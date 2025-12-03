@@ -1,0 +1,32 @@
+@import './variables.css';
+@import './reset.css';
+
+html,
+body {
+  font-size: var(--base-font-size);
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--background-color);
+  display: grid;
+  grid-template-columns: minmax(150px, 25%) 1fr;
+  grid-template-rows: 1fr;
+}
+
+#sidebar {
+  background: var(--third-color);
+  padding: calc(var(--base-padding) / 2);
+  font-family: var(--font-family);
+  font-size: var(--base-font-size);
+  color: var(--text-color);
+  display: flex;
+  height: 100vh;
+}
+
+#game-area {
+  background: var(--background-color);
+  padding: var(--base-padding);
+  height: 100vh;
+}
