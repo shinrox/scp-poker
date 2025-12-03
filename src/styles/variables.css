@@ -1,0 +1,47 @@
+:root {
+  --primary-color: #1f1d83;
+  --secondary-color: #0b7667;
+  --accent-color: #620f7c;
+  --third-color: #74a3d7;
+  --background-color: #fafafa;
+  --text-color: #333333;
+  --font-family: 'Arial', sans-serif;
+  --base-font-size: 100%;
+  --base-line-height: 1.5;
+  --base-padding: 1em;
+}
+
+[data-theme='pastel-1'] {
+  --primary-color: #56597a;
+  --secondary-color: #f087b1;
+  --accent-color: #74a3d7;
+  --third-color: #f7d16f;
+}
+
+[data-theme='pastel-2'] {
+  --primary-color: #9df0b3;
+  --secondary-color: #ddcdff;
+  --accent-color: #bbf0f8;
+  --third-color: #edb974;
+}
+
+[data-theme='pastel-3'] {
+  --primary-color: #f0e1de;
+  --secondary-color: #f7c9b6;
+  --accent-color: #83bdc0;
+  --third-color: #549bad;
+}
+
+[data-theme='cards-1'] {
+  --card-face-color: #e9e9e9;
+  --suit-red-color: #f087b1;
+  --suit-black-color: #a7c7e7;
+  --card-text-color: #39373b;
+}
+
+[data-theme='cards-2'] {
+  --card-face-color: #f5f5dc;
+  --suit-red-color: #f087b1;
+  --suit-black-color: #aaf0d1;
+  --card-text-color: #39373b;
+}
