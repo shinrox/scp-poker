@@ -1,5 +1,6 @@
 @import './variables.css';
 @import './reset.css';
+@import './sidebar.css';
 
 html,
 body {
@@ -13,16 +14,6 @@ body {
   display: grid;
   grid-template-columns: minmax(150px, 25%) 1fr;
   grid-template-rows: 1fr;
-}
-
-#sidebar {
-  background: var(--third-color);
-  padding: calc(var(--base-padding) / 2);
-  font-family: var(--font-family);
-  font-size: var(--base-font-size);
-  color: var(--text-color);
-  display: flex;
-  height: 100vh;
 }
 
 #game-area {

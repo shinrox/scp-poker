@@ -4,12 +4,30 @@
     <meta charset="utf-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <link href="../src/styles/main.css" rel="stylesheet" />
   </head>
   <body id="root">
-    <div id="sidebar"></div>
+    <div id="sidebar" class="sidebar">
+      <div class="sidebar__header">
+        <p>
+          Score <span id="score">0/1000</span></span>
+        </p>
+      </div>
+
+      <div class="sidebar__content">
+        <p>
+          Content
+        </p>
+      </div>
+
+      <div class="sidebar__footer">
+        <p>
+          footer
+        </p>
+      </div>
+    </div>
     <div id="game-area"></div>
 
     <script type="module">

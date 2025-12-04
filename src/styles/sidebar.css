@@ -1,0 +1,30 @@
+.sidebar {
+  background: var(--third-color);
+  padding: calc(var(--base-padding) / 2);
+  font-family: var(--font-family);
+  font-size: var(--base-font-size);
+  color: var(--text-color);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  color: var(--text-color);
+
+  > .sidebar__header {
+    align-self: start;
+    justify-self: center;
+    font-weight: bold;
+    padding-top: var(--base-padding);
+    padding-bottom: var(--base-padding);
+  }
+
+  > .sidebar__content {
+    align-self: center;
+    justify-self: center;
+  }
+
+  > .sidebar__footer {
+    align-self: end;
+    justify-self: center;
+    font-size: 0.875em;
+  }
+}
