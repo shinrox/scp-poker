@@ -10,9 +10,9 @@ body {
 }
 
 body {
-  background: var(--background-mesh-05);
+  background: var(--background-mesh-03);
   display: grid;
-  grid-template-columns: minmax(150px, 25%) 1fr;
+  grid-template-columns: 260px 1fr;
   grid-template-rows: 1fr;
 }
 
