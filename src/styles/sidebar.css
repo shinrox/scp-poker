@@ -22,7 +22,47 @@
 
   > .sidebar__footer {
     justify-self: center;
-    padding-top: var(--sm-padding);
-    padding-bottom: var(--sm-padding);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+
+    > .sidebar__footer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sm-padding);
+      padding: var(--sm-padding);
+      justify-content: space-evenly;
+      height: 100%;
+    }
+
+    > .player-info {
+      align-items: center;
+      display: flex;
+      flex-basis: 100%;
+      flex-wrap: wrap;
+      gap: var(--sm-padding);
+      justify-content: space-evenly;
+      padding: var(--sm-padding);
+
+      > .player-info__cash,
+      .player-info__hands,
+      .player-info__discards {
+        font-weight: bold;
+        text-align: center;
+        text-align: center;
+
+        > span {
+          font-weight: normal;
+        }
+      }
+
+      > .player-info__cash {
+        background-color: var(--secondary-color);
+        color: var(--text-light-color);
+        flex-basis: 100%;
+        padding: var(--base-padding);
+      }
+    }
   }
 }
