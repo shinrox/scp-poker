@@ -5,10 +5,10 @@
   "author": "js.gusmao@hotmail.com",
   "version": "0.0.0",
   "type": "module",
-  "main": "index.js",
-  "module": "src/index.js",
+  "main": "src/app.js",
+  "module": "src/app.js",
   "exports": {
-    ".": "./src/index.js"
+    ".": "./src/app.js"
   },
   "scripts": {
     "dev": "vite",
@@ -25,6 +25,10 @@
     "storybook:build": "npm run analyze -- --exclude dist && storybook build",
     "pds:export": "pds-export",
     "pds:build-icons": "pds-build-icons"
+  },
+  "dependencies": {
+    "lit": "^3.3.1",
+    "pure-ds": "^0.2.37"
   },
   "devDependencies": {
     "@babel/cli": "^7.28.3",
@@ -66,8 +70,5 @@
       "eslint --fix",
       "prettier --write"
     ]
-  },
-  "dependencies": {
-    "pure-ds": "^0.2.37"
   }
 }

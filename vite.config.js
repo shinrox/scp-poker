@@ -3,7 +3,9 @@ import babel from 'vite-plugin-babel';
 
 export default defineConfig({
   resolve: {
-    alias: { '#pds/lit': 'lit' },
+    alias: {
+      '#pds/lit': ['lit'],
+    },
   },
   plugins: [
     babel({
