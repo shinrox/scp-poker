@@ -5,10 +5,13 @@
   --third-color: #74a3d7;
   --background-color: #fafafa;
   --text-color: #333333;
+  --text-light-color: #fafafa;
   --font-family: 'Arial', sans-serif;
   --base-font-size: 100%;
   --base-line-height: 1.5;
   --base-padding: 1em;
+  --sm-padding: calc(var(--base-padding) / 2);
+  --lg-padding: calc(var(--base-padding) * 2);
 }
 
 [data-theme='pastel-1'] {
