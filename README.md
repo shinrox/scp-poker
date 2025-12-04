@@ -4,6 +4,12 @@
 npm i
 ```
 
+if peer resolution fails, use `--legacy-peer-deps` flag:
+
+```bash
+npm i --legacy-peer-deps
+```
+
 ## Usage
 
 To build the project, run
@@ -65,4 +71,5 @@ If you customize the configuration a lot, you can consider moving them to indivi
 ```bash
 npm start
 ```
+
 This will start a local server at `http://localhost:8000/demo/index.html` where you can see a demo of the component in action.
