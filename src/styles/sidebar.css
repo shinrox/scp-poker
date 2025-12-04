@@ -1,5 +1,5 @@
 .sidebar {
-  background-color: var(--third-color);
+  background-color: var(--color-gray-50);
   display: grid;
   grid-template-rows: auto 1fr auto;
   height: 100vh;
@@ -8,16 +8,19 @@
   > .sidebar__header {
     justify-self: center;
     font-weight: bold;
-    padding-top: var(--base-padding);
-    padding-bottom: var(--base-padding);
+    padding-top: var(--spacing-4);
+    padding-bottom: var(--spacing-4);
   }
 
   > .sidebar__content {
     align-items: center;
-    background-color: var(--primary-color);
-    color: var(--text-light-color);
+    background-color: var(--color-secondary-300);
     display: flex;
     justify-content: center;
+
+    > p {
+      color: var(--color-gray-50);
+    }
   }
 
   > .sidebar__footer {
@@ -26,13 +29,14 @@
     flex-direction: row;
     align-items: center;
     width: 100%;
+    padding: var(--spacing-2);
+    gap: var(--spacing-2);
 
     > .sidebar__footer-actions {
       display: flex;
       flex-direction: column;
-      gap: var(--sm-padding);
-      padding: var(--sm-padding);
-      justify-content: space-evenly;
+      justify-content: space-around;
+      gap: var(--spacing-2);
       height: 100%;
     }
 
@@ -41,15 +45,13 @@
       display: flex;
       flex-basis: 100%;
       flex-wrap: wrap;
-      gap: var(--sm-padding);
-      justify-content: space-evenly;
-      padding: var(--sm-padding);
+      gap: var(--spacing-2);
+      justify-content: space-around;
 
       > .player-info__cash,
       .player-info__hands,
       .player-info__discards {
         font-weight: bold;
-        text-align: center;
         text-align: center;
 
         > span {
@@ -58,10 +60,10 @@
       }
 
       > .player-info__cash {
-        background-color: var(--secondary-color);
-        color: var(--text-light-color);
+        background-color: var(--color-accent-300);
+        color: var(--color-gray-50);
         flex-basis: 100%;
-        padding: var(--base-padding);
+        padding: var(--spacing-4);
       }
     }
   }
