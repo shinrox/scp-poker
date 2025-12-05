@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "baseUrl": ".",
+    "paths": {
+      "#pds/lit": ["./node_modules/lit"]
+    }
+  },
+  "include": ["src/**/*"]
+}

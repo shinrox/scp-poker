@@ -3,30 +3,19 @@
 
 html,
 body {
-  font-size: var(--base-font-size);
   margin: 0;
   padding: 0;
+  color: var(--color-text-primary);
 }
 
 body {
-  background: var(--background-color);
+  background: var(--surface-base-bg);
   display: grid;
-  grid-template-columns: minmax(150px, 25%) 1fr;
+  grid-template-columns: 280px 1fr;
   grid-template-rows: 1fr;
 }
 
-#sidebar {
-  background: var(--third-color);
-  padding: calc(var(--base-padding) / 2);
-  font-family: var(--font-family);
-  font-size: var(--base-font-size);
-  color: var(--text-color);
-  display: flex;
-  height: 100vh;
-}
-
 #game-area {
-  background: var(--background-color);
-  padding: var(--base-padding);
+  padding: var(--spacing-4);
   height: 100vh;
 }

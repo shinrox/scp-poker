@@ -1,17 +1,21 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
+    <script type="importmap">
+      {
+        "imports": {
+          "#pds/lit": "/assets/js/lit.js"
+        }
+      }
+    </script>
     <meta charset="utf-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <link href="../src/styles/main.css" rel="stylesheet" />
   </head>
   <body id="root">
-    <div id="sidebar"></div>
-    <div id="game-area"></div>
-
     <script type="module">
       import '../src/app.js';
     </script>
