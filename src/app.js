@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/no-extraneous-dependencies
 import { PureSPA } from 'pure-web/spa';
 import { PDS } from 'pure-ds';
 import { config } from './views/config.js';
@@ -41,11 +42,14 @@ await PDS.start({
 });
 
 customElements.define(
-  'card-game',
-  class CardGame extends PureSPA {
+  'game-container',
+  class GameContainer extends PureSPA {
     static get config() {
-      console.log(this);
       return config;
     }
   },
 );
+
+const container = document.createElement('game-container');
+
+document.body.replaceChildren(container);

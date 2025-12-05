@@ -14,13 +14,21 @@ const styles = PDS.createStylesheet(`
 export class ViewGame extends LitElement {
   static properties = {
     player: { type: Object },
-    game: { type: Object },
   };
 
   constructor() {
     super();
     this.player = {};
-    this.game = {};
+    this.gameState = {
+      player: {},
+      currHands: 5,
+      currDiscards: 5,
+      maxDiscards: 5,
+      maxHands: 5,
+      currCash: 0,
+      targetScore: 1000,
+      currScore: 0,
+    };
   }
 
   async connectedCallback() {
@@ -35,8 +43,8 @@ export class ViewGame extends LitElement {
 
   render() {
     return html`
-      <custom-sidebar></custom-sidebar>
-      <div id="game-area"></div>
+      <custom-sidebar .gameState=${this.gameState}></custom-sidebar>
+      <div id="game-app"></div>
     `;
   }
 }

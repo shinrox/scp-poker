@@ -6,10 +6,12 @@ export const config = {
     '': {
       name: 'Start',
       run: ViewStart,
+      tagName: 'view-start',
     },
     '/game': {
       name: 'Game',
       run: ViewGame,
+      tagName: 'view-game',
     },
   },
 };
