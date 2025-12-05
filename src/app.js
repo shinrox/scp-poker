@@ -8,7 +8,7 @@ await PDS.start({
     // eslint-disable-next-line consistent-return
     mapper(tag) {
       if (tag.startsWith('custom-')) {
-        return `/src/components/${tag}/${tag}.js`;
+        return `/src/components/${tag}/index.js`;
       }
     },
   },
