@@ -1,4 +1,6 @@
+import { PureSPA } from 'pure-web/spa';
 import { PDS } from 'pure-ds';
+import { config } from './views/config.js';
 
 await PDS.start({
   preloadStyles: true,
@@ -9,6 +11,11 @@ await PDS.start({
     mapper(tag) {
       if (tag.startsWith('custom-')) {
         return `/src/components/${tag}/index.js`;
+      }
+
+      if (tag.startsWith('view-')) {
+        const tagname = tag.split('-').slice(1).join('-');
+        return `/src/views/${tagname}/index.js`;
       }
     },
   },
@@ -33,9 +40,12 @@ await PDS.start({
   scanExisting: true,
 });
 
-const sidebar = document.createElement('custom-sidebar');
-const gameView = document.createElement('div');
-
-gameView.setAttribute('id', 'game-area');
-
-document.body.replaceChildren(sidebar, gameView);
+customElements.define(
+  'card-game',
+  class CardGame extends PureSPA {
+    static get config() {
+      console.log(this);
+      return config;
+    }
+  },
+);

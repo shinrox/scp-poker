@@ -9,7 +9,8 @@ const __dirname = path.dirname(__filename);
 const hmr = process.argv.includes('--hmr');
 
 export default /** @type {import('@web/dev-server').DevServerConfig} */ ({
-  open: '/demo/',
+  open: true,
+  appIndex: 'index.html',
   static: {
     directory: path.resolve(__dirname, 'assets'),
     publicPath: '/assets',

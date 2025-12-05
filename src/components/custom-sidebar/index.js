@@ -3,6 +3,10 @@ import { html, LitElement } from 'lit';
 
 import { sidebarStyles } from './styles.css.js';
 
+const goBack = () => {
+  window.history.pushState({}, '', '/');
+};
+
 export class CustomSidebar extends LitElement {
   static properties = {
     targetScore: { type: Number },
@@ -52,7 +56,9 @@ export class CustomSidebar extends LitElement {
         <div class="sidebar__footer">
           <div class="sidebar__footer-actions">
             <button class="btn-primary" type="button">Info</button>
-            <button class="btn-outline" type="button">Options</button>
+            <button class="btn-outline" type="button" @click=${goBack}>
+              Sair
+            </button>
           </div>
           <div class="player-info">
             <div class="player-info__cash">$${this.currCash}</div>
