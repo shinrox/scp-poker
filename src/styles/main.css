@@ -9,7 +9,7 @@ body {
 }
 
 body {
-  background: var(--background-mesh-03);
+  background: var(--surface-base-bg);
   display: grid;
   grid-template-columns: 280px 1fr;
   grid-template-rows: 1fr;

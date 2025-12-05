@@ -13,17 +13,29 @@ await PDS.start({
     },
   },
   design: {
+    typography: {
+      baseFontSize: 16,
+      fontFamilyHeadings: 'Roboto, Arial, sans-serif',
+      fontFamilyBody: 'Roboto, Arial, sans-serif',
+    },
     colors: {
-      primary: '#1f1d83',
-      secondary: '#f087b1',
-      accent: '#74a3d7',
-      background: '#e7e6de',
+      primary: '#171717',
+      secondary: '#737373',
+      accent: '#525252',
+      background: '#ffffff',
       darkMode: {
-        background: '#16171a',
-        secondary: '#8b9199',
-        primary: '#06b6d4',
+        background: '#0a0a0a',
+        secondary: '#a3a3a3',
+        primary: '#737373',
       },
     },
   },
   scanExisting: true,
 });
+
+const sidebar = document.createElement('custom-sidebar');
+const gameView = document.createElement('div');
+
+gameView.setAttribute('id', 'game-area');
+
+document.body.replaceChildren(sidebar, gameView);

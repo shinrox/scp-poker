@@ -6,7 +6,7 @@ export const sidebarStyles = PDS.createStylesheet(`
       display: grid;
       grid-template-rows: auto 1fr auto;
       height: 100vh;
-      color: var(--text-color);
+      color: var(--color-text-primary);
       justify-items: center;
 
       > .sidebar__header {
