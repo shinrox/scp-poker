@@ -26,7 +26,7 @@ const styles = PDS.createStylesheet(`
     width: 100%;
     height: 100%;
     display: flex;
-    border: var(--border-width-thin) solid var(--color-primary-500);
+    border: var(--border-width-thick) solid var(--color-primary-500);
     border-radius: var(--radius-sm);
     cursor: pointer;
     margin: 0;
@@ -45,18 +45,10 @@ const styles = PDS.createStylesheet(`
       border-style: dotted;
       box-shadow: var(--shadow-xl) !important;
       transform: translate3d(0, -20px, 0) scale(1.1);
-
-      input[type="checkbox"]:checked:hover + label,
-      input[type="checkbox"]:checked:focus + label {
-        border-width: var(--border-width-thick);
-        transform: translate3d(0, -40px, 0) scale(1.1);
-      }
     }
-
   }
 
   input[type="checkbox"]:checked + label {
-    border-width: var(--border-width-thick);
     box-shadow: var(--shadow-xl);
     transform: translate3d(0, -40px, 0) scale(1.1);
   }
