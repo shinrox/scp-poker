@@ -1,4 +1,5 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
+/* eslint-disable import/no-extraneous-dependencies */
+import '@virtualstate/navigation/polyfill';
 import { PureSPA } from 'pure-web/spa';
 import { PDS } from 'pure-ds';
 import { config } from './views/config.js';
@@ -50,6 +51,8 @@ customElements.define(
   },
 );
 
-const container = document.createElement('game-container');
+setTimeout(() => {
+  const container = document.createElement('game-container');
 
-document.body.replaceChildren(container);
+  document.body.replaceChildren(container);
+}, 100);

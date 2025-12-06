@@ -1,69 +1,71 @@
-import Deck from "./Deck.js";
-import Hand from "./Hand.js";
+import Deck from './Deck.js';
+import Hand from './Hand.js';
 
 class Croupier {
-  deck = []
+  deck = [];
+
   deckIndex = 0;
 
   playerHand = [];
 
   _hand;
+
   _deck;
 
-  INITIAL_CARDS_START = 7
+  INITIAL_CARDS_START = 7;
 
   constructor() {
     const deck = new Deck();
-    this._deck = deck
-    
+    this._deck = deck;
+
     this.deck = deck.shuffle();
 
-    const hand = new Hand()
-    this._hand = hand
+    const hand = new Hand();
+    this._hand = hand;
 
     this.playerHand = hand.giveHand(this.deck, {
       start: 0,
-      end: this.INITIAL_CARDS_START
-    })
+      end: this.INITIAL_CARDS_START,
+    });
 
-    this.deckIndex = this.playerHand.length - 1
+    this.deckIndex = this.playerHand.length - 1;
   }
 
   _handStatusHandler(discardedHand = []) {
-    const currentPlayerHand = this.playerHand.filter(card => !discardedHand.includes(card))
+    const currentPlayerHand = this.playerHand.filter(
+      card => !discardedHand.includes(card),
+    );
 
-    let numberOfNewCards = this.INITIAL_CARDS_START - currentPlayerHand.length
+    const numberOfNewCards =
+      this.INITIAL_CARDS_START - currentPlayerHand.length;
 
-    if(this.deckIndex + numberOfNewCards + 1 > (this.deck.length - 1)) {
+    if (this.deckIndex + numberOfNewCards + 1 > this.deck.length - 1) {
       // handle event
-    } 
+    }
 
     const newPlayerCards = this._hand.giveHand(this.deck, {
       start: this.deckIndex + 1,
-      end: this.deckIndex + numberOfNewCards + 1
-    })
+      end: this.deckIndex + numberOfNewCards + 1,
+    });
 
-    this.playerHand = [
-      ...currentPlayerHand,
-      ...newPlayerCards
-    ]
+    this.playerHand = [...currentPlayerHand, ...newPlayerCards];
 
-    this.deckIndex = this.deckIndex + numberOfNewCards + 1
+    this.deckIndex = this.deckIndex + numberOfNewCards + 1;
   }
 
   evaluateHand(playedHand) {
-    const evaluatedHand = this._hand.checkHand(playedHand)
+    const evaluatedHand = this._hand.checkHand(playedHand);
 
-    return evaluatedHand
+    return evaluatedHand;
   }
 
   getPlayerHand() {
-    return this.playerHand
+    return this.playerHand;
   }
 }
 
 export default Croupier;
 
-const croupier = new Croupier
+const croupier = new Croupier();
 
-console.log(croupier.evaluateHand(['Ac', 'Ah']))
+console.log(croupier.evaluateHand(['Ac', 'Ah']));

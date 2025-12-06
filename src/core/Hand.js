@@ -1,21 +1,21 @@
-import Pokersolver from 'pokersolver';
+// import Pokersolver from 'pokersolver';
 
-class Hand { 
-  constructor() {}
-
+class Hand {
   giveHand(deck, { start, end }) {
-    const _deck = [...deck]
-    return _deck.slice(start, end)
+    const _deck = [...deck];
+    return _deck.slice(start, end);
   }
 
   checkHand(hand) {
-    var resolvedHand = Pokersolver.Hand.solve(hand);
+    // console.log(Pokersolver);
+    // var resolvedHand = Pokersolver.Hand.solve(hand);
 
     return {
-      name: resolvedHand.name,
-      description: resolvedHand.descr,
+      hand,
+      // name: resolvedHand.name,
+      // description: resolvedHand.descr,
     };
   }
 }
 
-export default Hand
+export default Hand;
