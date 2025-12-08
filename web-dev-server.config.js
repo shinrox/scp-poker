@@ -1,15 +1,16 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { hmrPlugin, presets } from '@open-wc/dev-server-hmr';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-// import { hmrPlugin, presets } from '@open-wc/dev-server-hmr';
 
 /** Use Hot Module replacement by adding --hmr to the start command */
 const hmr = process.argv.includes('--hmr');
 
 export default /** @type {import('@web/dev-server').DevServerConfig} */ ({
-  open: '/demo/',
+  open: true,
+  appIndex: 'index.html',
   static: {
     directory: path.resolve(__dirname, 'assets'),
     publicPath: '/assets',
@@ -29,7 +30,11 @@ export default /** @type {import('@web/dev-server').DevServerConfig} */ ({
 
   plugins: [
     /** Use Hot Module Replacement by uncommenting. Requires @open-wc/dev-server-hmr plugin */
-    // hmr && hmrPlugin({ exclude: ['**/*/node_modules/**/*'], presets: [presets.lit] }),
+    hmr &&
+      hmrPlugin({
+        exclude: ['**/*/node_modules/**/*'],
+        presets: [presets.lit],
+      }),
   ],
 
   // See documentation for all available options

@@ -1,4 +1,10 @@
+/* eslint-disable import/no-extraneous-dependencies */
+import '@virtualstate/navigation/polyfill';
+import { PureSPA } from 'pure-web/spa';
 import { PDS } from 'pure-ds';
+import { config } from './views/config.js';
+import GameProvider from './components/core-provider/index.js';
+import HeroComponent from './components/hero/index.js';
 
 await PDS.start({
   preloadStyles: true,
@@ -9,6 +15,11 @@ await PDS.start({
     mapper(tag) {
       if (tag.startsWith('custom-')) {
         return `/src/components/${tag}/index.js`;
+      }
+
+      if (tag.startsWith('view-')) {
+        const tagname = tag.split('-').slice(1).join('-');
+        return `/src/views/${tagname}/index.js`;
       }
     },
   },
@@ -33,9 +44,21 @@ await PDS.start({
   scanExisting: true,
 });
 
-const sidebar = document.createElement('custom-sidebar');
-const gameView = document.createElement('div');
+customElements.define(
+  'game-container',
+  class GameContainer extends PureSPA {
+    static get config() {
+      return config;
+    }
+  },
+);
 
-gameView.setAttribute('id', 'game-area');
+customElements.define('game-provider', GameProvider);
+customElements.define('hero-component', HeroComponent);
 
-document.body.replaceChildren(sidebar, gameView);
+const container = document.createElement('game-container');
+const hero = document.createElement('hero-component');
+
+hero.append(container);
+
+document.body.replaceChildren(hero);
