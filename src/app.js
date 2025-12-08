@@ -3,6 +3,8 @@ import '@virtualstate/navigation/polyfill';
 import { PureSPA } from 'pure-web/spa';
 import { PDS } from 'pure-ds';
 import { config } from './views/config.js';
+import GameProvider from './components/core-provider/index.js';
+import HeroComponent from './components/hero/index.js';
 
 await PDS.start({
   preloadStyles: true,
@@ -51,8 +53,12 @@ customElements.define(
   },
 );
 
-setTimeout(() => {
-  const container = document.createElement('game-container');
+customElements.define('game-provider', GameProvider);
+customElements.define('hero-component', HeroComponent);
 
-  document.body.replaceChildren(container);
-}, 100);
+const container = document.createElement('game-container');
+const hero = document.createElement('hero-component');
+
+hero.append(container);
+
+document.body.replaceChildren(hero);

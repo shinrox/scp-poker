@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import babel from 'vite-plugin-babel';
+import commonjs from 'vite-plugin-commonjs';
 
 export default defineConfig({
   resolve: {
@@ -16,6 +17,10 @@ export default defineConfig({
         ],
       },
     }),
+    commonjs(),
     // Other plugins if you have them
   ],
+  build: {
+    commonjsOptions: { transformMixedEsModules: true },
+  },
 });

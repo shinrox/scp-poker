@@ -1,0 +1,1695 @@
+<!-- eslint-disable -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Five Card Draw Poker with Lit Context (No Decorators)</title>
+    <!-- Lit dependencies -->
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "https://cdn.jsdelivr.net/npm/lit@3.0.0/+esm",
+          "@lit/context": "https://cdn.jsdelivr.net/npm/@lit/context@1.0.0/+esm"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Game will be mounted here -->
+    <div id="app"></div>
+
+    <script type="module">
+      // ==============================================
+      // IMPORTS
+      // ==============================================
+      import { LitElement, html, css } from 'lit';
+      import {
+        ContextProvider,
+        ContextConsumer,
+        createContext,
+      } from '@lit/context';
+
+      // ==============================================
+      // 1. STATE TYPES AND INTERFACES
+      // ==============================================
+
+      // Game Phase Enum
+      const GamePhase = {
+        INITIAL: 'initial',
+        BETTING: 'betting',
+        DEALING: 'dealing',
+        HOLDING: 'holding',
+        DRAWING: 'drawing',
+        EVALUATING: 'evaluating',
+        SHOWDOWN: 'showdown',
+        GAME_OVER: 'game_over',
+      };
+
+      // Card Interface
+      class Card {
+        constructor(suit, value) {
+          this.suit = suit;
+          this.value = value;
+          this.id = `${value}_${suit}`;
+          this.held = false;
+        }
+
+        static suits = ['hearts', 'diamonds', 'clubs', 'spades'];
+        static values = [
+          '2',
+          '3',
+          '4',
+          '5',
+          '6',
+          '7',
+          '8',
+          '9',
+          '10',
+          'J',
+          'Q',
+          'K',
+          'A',
+        ];
+      }
+
+      // Hand Ranking Interface
+      const HandRanking = {
+        HIGH_CARD: 0,
+        ONE_PAIR: 1,
+        TWO_PAIR: 2,
+        THREE_OF_A_KIND: 3,
+        STRAIGHT: 4,
+        FLUSH: 5,
+        FULL_HOUSE: 6,
+        FOUR_OF_A_KIND: 7,
+        STRAIGHT_FLUSH: 8,
+        ROYAL_FLUSH: 9,
+      };
+
+      // ==============================================
+      // 2. CONTEXT DEFINITIONS
+      // ==============================================
+
+      // Create context keys (can be Symbols or strings)
+      const gameContext = createContext(Symbol('game-context'));
+      const playerContext = createContext(Symbol('player-context'));
+      const tableContext = createContext(Symbol('table-context'));
+      const dealerContext = createContext(Symbol('dealer-context'));
+      const uiContext = createContext(Symbol('ui-context'));
+
+      class GameState {
+        constructor() {
+          this.phase = GamePhase.INITIAL;
+          this.round = 1;
+          this.pot = 0;
+          this.deck = [];
+          this.discardPile = [];
+          this.lastAction = null;
+          this.lastPayout = 0;
+          this.gameHistory = [];
+          this.stats = {
+            handsPlayed: 0,
+            totalWins: 0,
+            totalLosses: 0,
+            highestWin: 0,
+            currentStreak: 0,
+            bestStreak: 0,
+          };
+        }
+      }
+
+      class PlayerState {
+        constructor() {
+          this.id = 'player_1';
+          this.name = 'Player';
+          this.chips = 1000;
+          this.currentBet = 25;
+          this.hand = [];
+          this.handRank = null;
+          this.winnings = 0;
+          this.isActive = true;
+          this.actions = [];
+          this.performance = {
+            winRate: 0,
+            averageWin: 0,
+            favoriteHand: null,
+          };
+        }
+      }
+
+      class TableState {
+        constructor() {
+          this.id = 'table_1';
+          this.name = 'Main Table';
+          this.minBet = 10;
+          this.maxBet = 500;
+          this.betOptions = [25, 50, 100, 250, 500];
+          this.currentPlayers = 1;
+          this.maxPlayers = 6;
+          this.history = [];
+          this.communityCards = [];
+          this.potHistory = [];
+        }
+      }
+
+      class DealerState {
+        constructor() {
+          this.id = 'dealer_1';
+          this.name = 'Dealer';
+          this.hand = [];
+          this.isDealing = false;
+          this.dealSpeed = 'normal';
+          this.shuffleCount = 0;
+          this.deck = [];
+          this.discardPile = [];
+        }
+      }
+
+      class UIState {
+        constructor() {
+          this.theme = 'classic';
+          this.soundEnabled = true;
+          this.animationsEnabled = true;
+          this.cardSize = 'medium';
+          this.showHints = true;
+          this.showStats = false;
+          this.activeModal = null;
+          this.notifications = [];
+          this.loading = false;
+        }
+      }
+
+      // ==============================================
+      // 3. STATE STORE (Centralized Management)
+      // ==============================================
+
+      class PokerGameStore {
+        constructor() {
+          this.game = new GameState();
+          this.player = new PlayerState();
+          this.table = new TableState();
+          this.dealer = new DealerState();
+          this.ui = new UIState();
+          this.subscribers = new Set();
+          this.undoStack = [];
+          this.redoStack = [];
+        }
+
+        subscribe(callback) {
+          this.subscribers.add(callback);
+          return () => this.subscribers.delete(callback);
+        }
+
+        notify() {
+          // Clone the store to ensure reactivity works properly
+          const clonedStore = {
+            game: { ...this.game },
+            player: { ...this.player },
+            table: { ...this.table },
+            dealer: { ...this.dealer },
+            ui: { ...this.ui },
+          };
+
+          console.log({ ...clonedStore });
+          this.subscribers.forEach(callback => callback(clonedStore));
+        }
+
+        saveState() {
+          this.undoStack.push(
+            JSON.stringify({
+              game: { ...this.game },
+              player: { ...this.player },
+              table: { ...this.table },
+              dealer: { ...this.dealer },
+            }),
+          );
+
+          if (this.undoStack.length > 50) {
+            this.undoStack.shift();
+          }
+
+          this.redoStack = [];
+        }
+
+        undo() {
+          if (this.undoStack.length > 0) {
+            const lastState = this.undoStack.pop();
+            this.redoStack.push(
+              JSON.stringify({
+                game: { ...this.game },
+                player: { ...this.player },
+                table: { ...this.table },
+                dealer: { ...this.dealer },
+              }),
+            );
+
+            const restored = JSON.parse(lastState);
+            Object.assign(this.game, restored.game);
+            Object.assign(this.player, restored.player);
+            Object.assign(this.table, restored.table);
+            Object.assign(this.dealer, restored.dealer);
+
+            this.notify();
+            return true;
+          }
+          return false;
+        }
+
+        redo() {
+          if (this.redoStack.length > 0) {
+            const nextState = this.redoStack.pop();
+            this.undoStack.push(
+              JSON.stringify({
+                game: { ...this.game },
+                player: { ...this.player },
+                table: { ...this.table },
+                dealer: { ...this.dealer },
+              }),
+            );
+
+            const restored = JSON.parse(nextState);
+            Object.assign(this.game, restored.game);
+            Object.assign(this.player, restored.player);
+            Object.assign(this.table, restored.table);
+            Object.assign(this.dealer, restored.dealer);
+
+            this.notify();
+            return true;
+          }
+          return false;
+        }
+
+        placeBet(amount) {
+          this.saveState();
+
+          if (this.player.chips >= amount) {
+            this.player.chips -= amount;
+            this.player.currentBet = amount;
+            this.game.pot = amount;
+            this.game.phase = GamePhase.BETTING;
+            this.game.lastAction = `Bet ${amount} chips`;
+
+            this.notify();
+            return true;
+          }
+          return false;
+        }
+
+        dealCards() {
+          this.saveState();
+
+          this.dealer.deck = this.createDeck();
+          this.shuffleDeck(this.dealer.deck);
+
+          this.player.hand = this.dealer.deck.splice(0, 5);
+          this.player.hand.forEach(card => (card.held = false));
+
+          this.game.phase = GamePhase.DEALING;
+          this.game.lastAction = 'Dealt cards';
+          this.dealer.shuffleCount++;
+          this.dealer.isDealing = true;
+
+          this.notify();
+
+          setTimeout(() => {
+            this.dealer.isDealing = false;
+            this.game.phase = GamePhase.HOLDING;
+            this.notify();
+          }, 100);
+        }
+
+        toggleHoldCard(cardIndex) {
+          if (this.game.phase === GamePhase.HOLDING) {
+            this.saveState();
+
+            const card = this.player.hand[cardIndex];
+            card.held = !card.held;
+
+            this.game.lastAction = `Toggled hold for card ${cardIndex + 1}`;
+            this.notify();
+          }
+        }
+
+        drawCards() {
+          this.saveState();
+
+          this.game.phase = GamePhase.DRAWING;
+          this.dealer.isDealing = true;
+
+          this.player.hand.forEach((card, index) => {
+            if (!card.held && this.dealer.deck.length > 0) {
+              this.player.hand[index] = this.dealer.deck.shift();
+              this.player.hand[index].held = false;
+            }
+          });
+
+          this.dealer.discardPile.push(
+            ...this.player.hand.filter(card => card.held),
+          );
+
+          this.game.lastAction = 'Drew new cards';
+          this.notify();
+
+          setTimeout(() => {
+            this.dealer.isDealing = false;
+            this.evaluateHand();
+          }, 150);
+        }
+
+        evaluateHand() {
+          this.saveState();
+
+          const rank = this.calculateHandRank(this.player.hand);
+          this.player.handRank = rank;
+
+          const payout = this.calculatePayout(rank, this.player.currentBet);
+          this.player.winnings = payout;
+          this.player.chips += payout;
+
+          this.game.stats.handsPlayed++;
+          if (payout > 0) {
+            this.game.stats.totalWins++;
+            this.game.stats.currentStreak++;
+            this.game.stats.bestStreak = Math.max(
+              this.game.stats.bestStreak,
+              this.game.stats.currentStreak,
+            );
+            this.game.stats.highestWin = Math.max(
+              this.game.stats.highestWin,
+              payout,
+            );
+          } else {
+            this.game.stats.totalLosses++;
+            this.game.stats.currentStreak = 0;
+          }
+
+          this.game.stats.winRate =
+            (this.game.stats.totalWins / this.game.stats.handsPlayed) * 100;
+
+          this.game.lastPayout = payout;
+          this.game.phase = GamePhase.EVALUATING;
+          this.game.lastAction = `Hand evaluated: ${this.getHandName(rank)}`;
+
+          this.game.gameHistory.push({
+            round: this.game.round,
+            hand: [...this.player.hand],
+            rank,
+            payout,
+            bet: this.player.currentBet,
+            timestamp: new Date().toISOString(),
+          });
+
+          this.game.round++;
+
+          this.notify();
+
+          setTimeout(() => {
+            if (this.player.chips >= this.table.minBet) {
+              this.game.phase = GamePhase.BETTING;
+              this.player.winnings = 0;
+              this.player.handRank = null;
+              this.game.lastAction = 'Ready for next hand';
+              this.notify();
+            } else {
+              this.game.phase = GamePhase.GAME_OVER;
+              this.game.lastAction = 'Game Over - Insufficient chips';
+              this.notify();
+            }
+          }, 3000);
+        }
+
+        // Helper methods
+        createDeck() {
+          const deck = [];
+          for (const suit of Card.suits) {
+            for (const value of Card.values) {
+              deck.push(new Card(suit, value));
+            }
+          }
+          return deck;
+        }
+
+        shuffleDeck(deck) {
+          for (let i = deck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [deck[i], deck[j]] = [deck[j], deck[i]];
+          }
+          return deck;
+        }
+
+        calculateHandRank(hand) {
+          const values = hand.map(card => card.value);
+          const suits = hand.map(card => card.suit);
+
+          const valueCounts = values.reduce((acc, value) => {
+            acc[value] = (acc[value] || 0) + 1;
+            return acc;
+          }, {});
+
+          const suitCounts = suits.reduce((acc, suit) => {
+            acc[suit] = (acc[suit] || 0) + 1;
+            return acc;
+          }, {});
+
+          const isFlush = Object.values(suitCounts).some(count => count === 5);
+          const isStraight = this.isStraight(values);
+          const pairs = Object.values(valueCounts).filter(
+            count => count === 2,
+          ).length;
+          const threeOfAKind = Object.values(valueCounts).some(
+            count => count === 3,
+          );
+          const fourOfAKind = Object.values(valueCounts).some(
+            count => count === 4,
+          );
+          const fullHouse = pairs === 1 && threeOfAKind;
+
+          if (isFlush && isStraight) {
+            const hasRoyal =
+              values.includes('10') &&
+              values.includes('J') &&
+              values.includes('Q') &&
+              values.includes('K') &&
+              values.includes('A');
+            return hasRoyal
+              ? HandRanking.ROYAL_FLUSH
+              : HandRanking.STRAIGHT_FLUSH;
+          }
+          if (fourOfAKind) return HandRanking.FOUR_OF_A_KIND;
+          if (fullHouse) return HandRanking.FULL_HOUSE;
+          if (isFlush) return HandRanking.FLUSH;
+          if (isStraight) return HandRanking.STRAIGHT;
+          if (threeOfAKind) return HandRanking.THREE_OF_A_KIND;
+          if (pairs === 2) return HandRanking.TWO_PAIR;
+          if (pairs === 1) return HandRanking.ONE_PAIR;
+          return HandRanking.HIGH_CARD;
+        }
+
+        isStraight(values) {
+          const valueOrder = Card.values;
+          const indices = values
+            .map(v => valueOrder.indexOf(v))
+            .sort((a, b) => a - b);
+
+          for (let i = 1; i < indices.length; i++) {
+            if (indices[i] !== indices[i - 1] + 1) {
+              if (
+                values.includes('A') &&
+                values.includes('2') &&
+                values.includes('3') &&
+                values.includes('4') &&
+                values.includes('5')
+              ) {
+                return true;
+              }
+              return false;
+            }
+          }
+          return true;
+        }
+
+        calculatePayout(rank, bet) {
+          const payoutTable = {
+            [HandRanking.HIGH_CARD]: 0,
+            [HandRanking.ONE_PAIR]: 1,
+            [HandRanking.TWO_PAIR]: 2,
+            [HandRanking.THREE_OF_A_KIND]: 3,
+            [HandRanking.STRAIGHT]: 4,
+            [HandRanking.FLUSH]: 6,
+            [HandRanking.FULL_HOUSE]: 9,
+            [HandRanking.FOUR_OF_A_KIND]: 25,
+            [HandRanking.STRAIGHT_FLUSH]: 50,
+            [HandRanking.ROYAL_FLUSH]: 250,
+          };
+          return bet * payoutTable[rank];
+        }
+
+        getHandName(rank) {
+          const names = [
+            'High Card',
+            'One Pair',
+            'Two Pair',
+            'Three of a Kind',
+            'Straight',
+            'Flush',
+            'Full House',
+            'Four of a Kind',
+            'Straight Flush',
+            'Royal Flush',
+          ];
+          return names[rank];
+        }
+
+        // UI Actions
+        toggleSound() {
+          this.ui.soundEnabled = !this.ui.soundEnabled;
+          this.notify();
+        }
+
+        toggleAnimations() {
+          this.ui.animationsEnabled = !this.ui.animationsEnabled;
+          this.notify();
+        }
+
+        showModal(modalName) {
+          this.ui.activeModal = modalName;
+          this.notify();
+        }
+
+        hideModal() {
+          this.ui.activeModal = null;
+          this.notify();
+        }
+
+        addNotification(message, type = 'info') {
+          this.ui.notifications.push({
+            id: Date.now(),
+            message,
+            type,
+            timestamp: new Date(),
+          });
+
+          setTimeout(() => {
+            this.ui.notifications.shift();
+            this.notify();
+          }, 5000);
+
+          this.notify();
+        }
+
+        resetGame() {
+          this.saveState();
+
+          this.player = new PlayerState();
+          this.game = new GameState();
+          this.dealer = new DealerState();
+
+          this.game.phase = GamePhase.BETTING;
+          this.game.lastAction = 'Game reset';
+
+          this.notify();
+        }
+
+        // Persistence
+        saveToLocalStorage() {
+          const saveData = {
+            player: {
+              chips: this.player.chips,
+              currentBet: this.player.currentBet,
+            },
+            game: {
+              stats: this.game.stats,
+              round: this.game.round,
+            },
+            ui: {
+              theme: this.ui.theme,
+              soundEnabled: this.ui.soundEnabled,
+              animationsEnabled: this.ui.animationsEnabled,
+            },
+          };
+
+          localStorage.setItem('pokerGameState', JSON.stringify(saveData));
+        }
+
+        loadFromLocalStorage() {
+          const saved = JSON.parse(localStorage.getItem('pokerGameState'));
+          if (saved) {
+            Object.assign(this.player, saved.player);
+            Object.assign(this.game.stats, saved.game.stats);
+            this.game.round = saved.game.round || 1;
+            Object.assign(this.ui, saved.ui);
+            this.notify();
+          }
+        }
+      }
+
+      // ==============================================
+      // 4. CONTEXT PROVIDER COMPONENT
+      // ==============================================
+
+      class GameProvider extends LitElement {
+        static get properties() {
+          return {
+            store: { type: Object },
+            _gameProvider: { state: true },
+            _playerProvider: { state: true },
+            _tableProvider: { state: true },
+            _dealerProvider: { state: true },
+            _uiProvider: { state: true },
+          };
+        }
+
+        constructor() {
+          super();
+          this.store = new PokerGameStore();
+
+          // Initialize context providers
+          this._gameProvider = new ContextProvider(this, {
+            context: gameContext,
+            initialValue: this.store.game,
+          });
+
+          this._playerProvider = new ContextProvider(this, {
+            context: playerContext,
+            initialValue: this.store.player,
+          });
+
+          this._tableProvider = new ContextProvider(this, {
+            context: tableContext,
+            initialValue: this.store.table,
+          });
+
+          this._dealerProvider = new ContextProvider(this, {
+            context: dealerContext,
+            initialValue: this.store.dealer,
+          });
+
+          this._uiProvider = new ContextProvider(this, {
+            context: uiContext,
+            initialValue: this.store.ui,
+          });
+
+          // Subscribe to store changes and update providers
+          this.store.subscribe(storeState => {
+            console.log(
+              'subscribe update',
+              { ...this.store.game },
+              { ...storeState.game },
+            );
+            // Update the actual store objects
+            Object.assign(this.store.game, storeState.game);
+            Object.assign(this.store.player, storeState.player);
+            Object.assign(this.store.table, storeState.table);
+            Object.assign(this.store.dealer, storeState.dealer);
+            Object.assign(this.store.ui, storeState.ui);
+
+            // Update context providers with new values
+            this._gameProvider.setValue({ ...this.store.game });
+            this._playerProvider.setValue({ ...this.store.player });
+            this._tableProvider.setValue({ ...this.store.table });
+            this._dealerProvider.setValue({ ...this.store.dealer });
+            this._uiProvider.setValue({ ...this.store.ui });
+
+            // Request update to trigger re-render
+            this.requestUpdate();
+          });
+
+          // Load saved state
+          setTimeout(() => this.store.loadFromLocalStorage(), 0);
+
+          // Auto-save on changes
+          this.store.subscribe(() => {
+            this.store.saveToLocalStorage();
+          });
+        }
+
+        render() {
+          return html` <slot></slot> `;
+        }
+      }
+
+      customElements.define('game-provider', GameProvider);
+
+      // ==============================================
+      // 5. CONTEXT CONSUMER COMPONENTS
+      // ==============================================
+
+      class PlayerHand extends LitElement {
+        static get properties() {
+          return {
+            player: { type: Object, state: true },
+            game: { type: Object, state: true },
+            ui: { type: Object, state: true },
+          };
+        }
+
+        constructor() {
+          super();
+          this.player = null;
+          this.game = null;
+          this.ui = null;
+
+          // Create context consumers with proper subscription
+          this._gameConsumer = new ContextConsumer(this, {
+            context: gameContext,
+            subscribe: true,
+            callback: value => {
+              if (value !== this.game) {
+                this.game = value;
+                this.requestUpdate();
+              }
+            },
+          });
+
+          this._playerConsumer = new ContextConsumer(this, {
+            context: playerContext,
+            subscribe: true,
+            callback: value => {
+              if (value !== this.player) {
+                this.player = value;
+                this.requestUpdate();
+              }
+            },
+          });
+
+          this._uiConsumer = new ContextConsumer(this, {
+            context: uiContext,
+            subscribe: true,
+            callback: value => {
+              if (value !== this.ui) {
+                this.ui = value;
+                this.requestUpdate();
+              }
+            },
+          });
+        }
+
+        static get styles() {
+          return css`
+            .hand-container {
+              display: flex;
+              gap: 10px;
+              justify-content: center;
+              flex-wrap: wrap;
+              padding: 20px;
+            }
+
+            .card {
+              width: 100px;
+              height: 140px;
+              background: black;
+              border-radius: 8px;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              padding: 12px;
+              cursor: pointer;
+              transition: all 0.3s ease;
+              box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+              border: 3px solid transparent;
+              position: relative;
+            }
+
+            .card.held {
+              border-color: #ffd700;
+              background: #fff8dc;
+            }
+
+            .card:hover {
+              transform: translateY(-10px);
+              box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            }
+
+            .card-value {
+              font-size: 1.4em;
+              font-weight: bold;
+            }
+
+            .card-suit {
+              font-size: 2.5em;
+              text-align: center;
+              margin: auto;
+            }
+
+            .hold-indicator {
+              position: absolute;
+              bottom: 5px;
+              left: 0;
+              right: 0;
+              text-align: center;
+              font-size: 0.8em;
+              color: #ffd700;
+              font-weight: bold;
+            }
+
+            .suit-heart,
+            .suit-diamond {
+              color: #dc2626;
+            }
+            .suit-club,
+            .suit-spade {
+              color: #1f2937;
+            }
+
+            .no-cards {
+              text-align: center;
+              color: #9ca3af;
+              font-size: 1.2em;
+              padding: 40px;
+            }
+
+            @media (max-width: 768px) {
+              .card {
+                width: 70px;
+                height: 100px;
+                padding: 8px;
+              }
+
+              .card-value {
+                font-size: 1em;
+              }
+
+              .card-suit {
+                font-size: 1.8em;
+              }
+            }
+          `;
+        }
+
+        getSuitSymbol(suit) {
+          const symbols = {
+            hearts: '♥',
+            diamonds: '♦',
+            clubs: '♣',
+            spades: '♠',
+          };
+          return symbols[suit];
+        }
+
+        handleCardClick(index) {
+          if (this.game?.phase === GamePhase.HOLDING) {
+            const event = new CustomEvent('card-toggle', {
+              detail: { index },
+              bubbles: true,
+              composed: true,
+            });
+            this.dispatchEvent(event);
+          }
+        }
+
+        renderCard(card, index) {
+          const suitClass = `suit-${card.suit}`;
+          const isHoldingPhase = this.game?.phase === GamePhase.HOLDING;
+
+          return html`
+            <div
+              class="card ${card.held ? 'held' : ''}"
+              @click=${() => this.handleCardClick(index)}
+            >
+              <div class="card-value ${suitClass}">${card.value}</div>
+              <div class="card-suit ${suitClass}">
+                ${this.getSuitSymbol(card.suit)}
+              </div>
+              ${card.held ? html`<div class="hold-indicator">HELD</div>` : ''}
+            </div>
+          `;
+        }
+
+        render() {
+          console.log('PlayerHand render called', this.player?.hand?.length);
+
+          if (!this.player?.hand || this.player.hand.length === 0) {
+            return html`<div class="no-cards">No cards dealt yet</div>`;
+          }
+
+          return html`
+            <div class="hand-container">
+              ${this.player.hand.map((card, index) =>
+                this.renderCard(card, index),
+              )}
+            </div>
+          `;
+        }
+      }
+
+      customElements.define('player-hand', PlayerHand);
+
+      class GameControls extends LitElement {
+        static get properties() {
+          return {
+            game: { type: Object, state: true },
+            player: { type: Object, state: true },
+            table: { type: Object, state: true },
+          };
+        }
+
+        constructor() {
+          super();
+          this.game = null;
+          this.player = null;
+          this.table = null;
+
+          this._gameConsumer = new ContextConsumer(this, {
+            context: gameContext,
+            subscribe: true,
+            callback: value => {
+              console.log(
+                'GameControls game context updated',
+                value,
+                this.game,
+              );
+              if (value !== this.game) {
+                this.game = value;
+                this.requestUpdate();
+              }
+            },
+          });
+
+          this._playerConsumer = new ContextConsumer(this, {
+            context: playerContext,
+            subscribe: true,
+            callback: value => {
+              console.log('Player game context updated', value, this.player);
+              if (value !== this.player) {
+                this.player = value;
+                this.requestUpdate();
+              }
+            },
+          });
+
+          this._tableConsumer = new ContextConsumer(this, {
+            context: tableContext,
+            subscribe: true,
+            callback: value => {
+              console.log('Table game context updated', value, this.table);
+              if (value !== this.table) {
+                this.table = value;
+                this.requestUpdate();
+              }
+            },
+          });
+        }
+
+        static get styles() {
+          return css`
+            .controls-container {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              justify-content: center;
+              padding: 20px;
+              background: rgba(0, 0, 0, 0.1);
+              border-radius: 10px;
+              margin: 20px 0;
+            }
+
+            button {
+              padding: 12px 24px;
+              font-size: 1em;
+              font-weight: bold;
+              border: none;
+              border-radius: 25px;
+              cursor: pointer;
+              transition: all 0.3s ease;
+              min-width: 120px;
+            }
+
+            .deal-btn {
+              background: linear-gradient(135deg, #10b981, #059669);
+              color: white;
+            }
+
+            .draw-btn {
+              background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+              color: white;
+            }
+
+            .bet-btn {
+              background: linear-gradient(135deg, #f59e0b, #d97706);
+              color: white;
+            }
+
+            .reset-btn {
+              background: linear-gradient(135deg, #ef4444, #dc2626);
+              color: white;
+            }
+
+            button:hover:not(:disabled) {
+              transform: translateY(-2px);
+              box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+
+            button:disabled {
+              opacity: 0.5;
+              cursor: not-allowed;
+            }
+
+            .bet-options {
+              display: flex;
+              gap: 8px;
+              flex-wrap: wrap;
+              justify-content: center;
+            }
+
+            .bet-option {
+              background: rgba(255, 255, 255, 0.1);
+              padding: 8px 16px;
+              border-radius: 20px;
+              cursor: pointer;
+              transition: all 0.2s ease;
+              border: 2px solid transparent;
+            }
+
+            .bet-option.selected {
+              background: #f59e0b;
+              color: white;
+              border-color: #d97706;
+            }
+
+            .bet-option:hover:not(.selected) {
+              background: rgba(255, 255, 255, 0.2);
+            }
+
+            .controls-message {
+              text-align: center;
+              width: 100%;
+              color: #9ca3af;
+              font-size: 0.9em;
+              margin-top: 10px;
+            }
+          `;
+        }
+
+        handleDeal() {
+          console.log('Deal button clicked');
+          const event = new CustomEvent('deal', {
+            bubbles: true,
+            composed: true,
+          });
+          this.dispatchEvent(event);
+        }
+
+        handleDraw() {
+          console.log('Draw button clicked');
+          const event = new CustomEvent('draw', {
+            bubbles: true,
+            composed: true,
+          });
+          this.dispatchEvent(event);
+        }
+
+        handleBet(amount) {
+          console.log('Bet button clicked:', amount);
+          const event = new CustomEvent('bet', {
+            detail: { amount },
+            bubbles: true,
+            composed: true,
+          });
+          this.dispatchEvent(event);
+        }
+
+        handleReset() {
+          console.log('Reset button clicked');
+          const event = new CustomEvent('reset', {
+            bubbles: true,
+            composed: true,
+          });
+          this.dispatchEvent(event);
+        }
+
+        render() {
+          console.log(
+            'GameControls render called',
+            this.game?.phase,
+            this.player?.chips,
+          );
+
+          const canDeal =
+            this.game?.phase === GamePhase.BETTING &&
+            this.player?.chips >= this.player?.currentBet;
+
+          console.log({ canDeal }, this.game, this.player);
+
+          const canDraw = this.game?.phase === GamePhase.HOLDING;
+
+          const canBet =
+            this.game?.phase === GamePhase.BETTING ||
+            this.game?.phase === GamePhase.INITIAL;
+
+          const phaseMessage = this.game?.phase
+            ? `Current phase: ${this.game.phase}`
+            : 'Game not initialized';
+
+          return html`
+            <div class="controls-container">
+              <button
+                class="deal-btn"
+                @click=${this.handleDeal}
+                ?disabled=${!canDeal}
+              >
+                DEAL
+              </button>
+
+              <button
+                class="draw-btn"
+                @click=${this.handleDraw}
+                ?disabled=${!canDraw}
+              >
+                DRAW
+              </button>
+
+              ${canBet
+                ? html`
+                    <div class="bet-options">
+                      ${this.table?.betOptions?.map(
+                        amount => html`
+                          <div
+                            class="bet-option ${this.player?.currentBet ===
+                            amount
+                              ? 'selected'
+                              : ''}"
+                            @click=${() => this.handleBet(amount)}
+                          >
+                            ${amount}
+                          </div>
+                        `,
+                      )}
+                    </div>
+                  `
+                : ''}
+
+              <button class="reset-btn" @click=${this.handleReset}>
+                RESET
+              </button>
+
+              <div class="controls-message">
+                ${phaseMessage} | Chips: ${this.player?.chips || 0} | Bet:
+                ${this.player?.currentBet || 0}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      customElements.define('game-controls', GameControls);
+
+      class GameInfo extends LitElement {
+        static get properties() {
+          return {
+            game: { type: Object, state: true },
+            player: { type: Object, state: true },
+            ui: { type: Object, state: true },
+          };
+        }
+
+        constructor() {
+          super();
+          this.game = null;
+          this.player = null;
+          this.ui = null;
+
+          this._gameConsumer = new ContextConsumer(this, {
+            context: gameContext,
+            subscribe: true,
+            callback: value => {
+              if (value !== this.game) {
+                this.game = value;
+                this.requestUpdate();
+              }
+            },
+          });
+
+          this._playerConsumer = new ContextConsumer(this, {
+            context: playerContext,
+            subscribe: true,
+            callback: value => {
+              if (value !== this.player) {
+                this.player = value;
+                this.requestUpdate();
+              }
+            },
+          });
+
+          this._uiConsumer = new ContextConsumer(this, {
+            context: uiContext,
+            subscribe: true,
+            callback: value => {
+              if (value !== this.ui) {
+                this.ui = value;
+                this.requestUpdate();
+              }
+            },
+          });
+        }
+
+        static get styles() {
+          return css`
+            .info-container {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+              gap: 15px;
+              padding: 20px;
+            }
+
+            .info-card {
+              background: rgba(255, 255, 255, 0.05);
+              border-radius: 10px;
+              padding: 15px;
+              border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .info-title {
+              font-size: 0.9em;
+              color: #9ca3af;
+              margin-bottom: 5px;
+              text-transform: uppercase;
+              letter-spacing: 1px;
+            }
+
+            .info-value {
+              font-size: 1.8em;
+              font-weight: bold;
+              color: white;
+            }
+
+            .highlight {
+              color: #f59e0b;
+            }
+
+            .win {
+              color: #10b981;
+            }
+
+            .loss {
+              color: #ef4444;
+            }
+
+            .phase-indicator {
+              display: inline-block;
+              padding: 4px 12px;
+              border-radius: 20px;
+              font-size: 0.9em;
+              font-weight: bold;
+              background: rgba(59, 130, 246, 0.2);
+              color: #3b82f6;
+            }
+
+            .stats-grid {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 10px;
+              margin-top: 10px;
+            }
+
+            .stat-item {
+              font-size: 0.9em;
+            }
+
+            .stat-label {
+              color: #9ca3af;
+            }
+
+            .stat-value {
+              color: white;
+            }
+          `;
+        }
+
+        getHandName(rank) {
+          const names = [
+            'High Card',
+            'One Pair',
+            'Two Pair',
+            'Three of a Kind',
+            'Straight',
+            'Flush',
+            'Full House',
+            'Four of a Kind',
+            'Straight Flush',
+            'Royal Flush',
+          ];
+          return names[rank] || 'Not evaluated';
+        }
+
+        render() {
+          console.log(
+            'GameInfo render called',
+            this.player?.chips,
+            this.game?.phase,
+          );
+
+          if (!this.game || !this.player) {
+            return html`<div class="info-container">Loading game info...</div>`;
+          }
+
+          const handName = this.getHandName(this.player.handRank);
+          const winRate = this.game.stats?.winRate?.toFixed(1) || '0.0';
+
+          return html`
+            <div class="info-container">
+              <div class="info-card">
+                <div class="info-title">Player Chips</div>
+                <div
+                  class="info-value ${this.player.chips < 100
+                    ? 'loss'
+                    : 'highlight'}"
+                >
+                  ${this.player?.chips || 0}
+                </div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-title">Current Bet</div>
+                <div class="info-value">${this.player?.currentBet || 0}</div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-title">Winnings</div>
+                <div
+                  class="info-value ${this.player?.winnings > 0 ? 'win' : ''}"
+                >
+                  ${this.player?.winnings || 0}
+                </div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-title">Game Phase</div>
+                <div class="phase-indicator">
+                  ${this.game?.phase || 'Unknown'}
+                </div>
+                <div class="info-value">${handName}</div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-title">Statistics</div>
+                <div class="stats-grid">
+                  <div class="stat-item">
+                    <div class="stat-label">Win Rate</div>
+                    <div class="stat-value">${winRate}%</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-label">Hands Played</div>
+                    <div class="stat-value">
+                      ${this.game.stats?.handsPlayed || 0}
+                    </div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-label">Current Streak</div>
+                    <div class="stat-value">
+                      ${this.game.stats?.currentStreak || 0}
+                    </div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-label">Highest Win</div>
+                    <div class="stat-value">
+                      ${this.game.stats?.highestWin || 0}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      customElements.define('game-info', GameInfo);
+
+      class NotificationsPanel extends LitElement {
+        static get properties() {
+          return {
+            ui: { type: Object, state: true },
+          };
+        }
+
+        constructor() {
+          super();
+          this.ui = null;
+
+          this._uiConsumer = new ContextConsumer(this, {
+            context: uiContext,
+            subscribe: true,
+            callback: value => {
+              if (value !== this.ui) {
+                this.ui = value;
+                this.requestUpdate();
+              }
+            },
+          });
+        }
+
+        static get styles() {
+          return css`
+            .notifications-container {
+              position: fixed;
+              top: 20px;
+              right: 20px;
+              z-index: 1000;
+              max-width: 300px;
+            }
+
+            .notification {
+              background: rgba(0, 0, 0, 0.8);
+              color: white;
+              padding: 12px 16px;
+              margin-bottom: 10px;
+              border-radius: 8px;
+              border-left: 4px solid #3b82f6;
+              animation: slideIn 0.3s ease;
+              backdrop-filter: blur(10px);
+            }
+
+            .notification.info {
+              border-left-color: #3b82f6;
+            }
+
+            .notification.success {
+              border-left-color: #10b981;
+            }
+
+            .notification.warning {
+              border-left-color: #f59e0b;
+            }
+
+            .notification.error {
+              border-left-color: #ef4444;
+            }
+
+            @keyframes slideIn {
+              from {
+                transform: translateX(100%);
+                opacity: 0;
+              }
+              to {
+                transform: translateX(0);
+                opacity: 1;
+              }
+            }
+          `;
+        }
+
+        render() {
+          if (!this.ui?.notifications?.length) return html``;
+
+          return html`
+            <div class="notifications-container">
+              ${this.ui.notifications.map(
+                notification => html`
+                  <div class="notification ${notification.type}">
+                    ${notification.message}
+                  </div>
+                `,
+              )}
+            </div>
+          `;
+        }
+      }
+
+      customElements.define('notifications-panel', NotificationsPanel);
+
+      // ==============================================
+      // 6. MAIN GAME COMPONENT
+      // ==============================================
+
+      class PokerGame extends LitElement {
+        static get properties() {
+          return {
+            _gameProviderRef: { state: true },
+          };
+        }
+
+        constructor() {
+          super();
+          this._gameProviderRef = null;
+        }
+
+        static get styles() {
+          return css`
+            :host {
+              display: block;
+              min-height: 100vh;
+              background: linear-gradient(135deg, #1a472a 0%, #0a2e1a 100%);
+              color: white;
+              padding: 20px;
+            }
+
+            .game-container {
+              max-width: 1200px;
+              margin: 0 auto;
+              padding: 20px;
+            }
+
+            .game-header {
+              text-align: center;
+              margin-bottom: 30px;
+              padding-bottom: 20px;
+              border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+            }
+
+            .game-title {
+              font-size: 3em;
+              color: #ffd700;
+              text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+              margin: 0;
+            }
+
+            .game-subtitle {
+              color: #9ca3af;
+              font-size: 1.2em;
+              margin-top: 10px;
+            }
+
+            .game-area {
+              display: flex;
+              flex-direction: column;
+              gap: 30px;
+            }
+
+            .hand-section {
+              background: rgba(0, 0, 0, 0.3);
+              border-radius: 15px;
+              padding: 20px;
+              border: 2px solid rgba(255, 215, 0, 0.1);
+            }
+
+            .section-title {
+              color: #ffd700;
+              font-size: 1.5em;
+              margin-bottom: 15px;
+              text-align: center;
+            }
+          `;
+        }
+
+        connectedCallback() {
+          super.connectedCallback();
+          console.log('PokerGame connected');
+
+          this.addEventListener('deal', this.handleDeal);
+          this.addEventListener('draw', this.handleDraw);
+          this.addEventListener('bet', this.handleBet);
+          this.addEventListener('card-toggle', this.handleCardToggle);
+          this.addEventListener('reset', this.handleReset);
+        }
+
+        disconnectedCallback() {
+          super.disconnectedCallback();
+          this.removeEventListener('deal', this.handleDeal);
+          this.removeEventListener('draw', this.handleDraw);
+          this.removeEventListener('bet', this.handleBet);
+          this.removeEventListener('card-toggle', this.handleCardToggle);
+          this.removeEventListener('reset', this.handleReset);
+        }
+
+        firstUpdated() {
+          console.log('PokerGame firstUpdated');
+          this._gameProviderRef =
+            this.shadowRoot.querySelector('game-provider');
+          if (this._gameProviderRef) {
+            console.log('Game provider found');
+          }
+        }
+
+        handleDeal(event) {
+          console.log('Handle deal event');
+          if (this._gameProviderRef && this._gameProviderRef.store) {
+            console.log('Calling dealCards');
+            this._gameProviderRef.store.dealCards();
+            this._gameProviderRef.store.addNotification(
+              'Cards dealt! Select which cards to hold.',
+              'info',
+            );
+          } else {
+            console.error('Game provider or store not found');
+          }
+        }
+
+        handleDraw(event) {
+          console.log('Handle draw event');
+          if (this._gameProviderRef && this._gameProviderRef.store) {
+            this._gameProviderRef.store.drawCards();
+            this._gameProviderRef.store.addNotification(
+              'Drawing new cards...',
+              'info',
+            );
+          }
+        }
+
+        handleBet(event) {
+          console.log('Handle bet event:', event.detail);
+          if (this._gameProviderRef && this._gameProviderRef.store) {
+            if (this._gameProviderRef.store.placeBet(event.detail.amount)) {
+              this._gameProviderRef.store.addNotification(
+                `Bet placed: ${event.detail.amount} chips`,
+                'info',
+              );
+            } else {
+              this._gameProviderRef.store.addNotification(
+                'Not enough chips!',
+                'error',
+              );
+            }
+          }
+        }
+
+        handleCardToggle(event) {
+          console.log('Handle card toggle event:', event.detail);
+          if (this._gameProviderRef && this._gameProviderRef.store) {
+            this._gameProviderRef.store.toggleHoldCard(event.detail.index);
+          }
+        }
+
+        handleReset(event) {
+          console.log('Handle reset event');
+          if (this._gameProviderRef && this._gameProviderRef.store) {
+            this._gameProviderRef.store.resetGame();
+            this._gameProviderRef.store.addNotification('Game reset!', 'info');
+          }
+        }
+
+        render() {
+          return html`
+            <game-provider>
+              <notifications-panel></notifications-panel>
+
+              <div class="game-container">
+                <div class="game-header">
+                  <h1 class="game-title">♠️ ♥️ Five Card Draw Poker ♣️ ♦️</h1>
+                  <div class="game-subtitle">
+                    Advanced State Management with Lit Context
+                  </div>
+                </div>
+
+                <game-info></game-info>
+
+                <div class="game-area">
+                  <div class="hand-section">
+                    <div class="section-title">Your Hand</div>
+                    <player-hand></player-hand>
+                  </div>
+
+                  <game-controls></game-controls>
+                </div>
+              </div>
+            </game-provider>
+          `;
+        }
+      }
+
+      customElements.define('poker-game', PokerGame);
+
+      // ==============================================
+      // 7. APP INITIALIZATION
+      // ==============================================
+
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('DOM loaded, initializing game');
+        const app = document.getElementById('app');
+        if (app) {
+          app.innerHTML = '<poker-game></poker-game>';
+          console.log('Poker game element added to DOM');
+        }
+      });
+    </script>
+  </body>
+</html>
