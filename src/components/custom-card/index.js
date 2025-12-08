@@ -58,7 +58,32 @@ export class CustomCard extends LitElement {
   static properties = {
     card: { type: String },
     naipe: { type: String },
+    value: { type: String },
+    checked: { type: Boolean },
   };
+
+  onKeyUp(e) {
+    if (e.key === 'Escape') {
+      this.blur();
+    }
+  }
+
+  handleChange(ev) {
+    this.checked = ev.target.checked;
+    const innerEv = new CustomEvent('cardselected', {
+      ...ev,
+      detail: {
+        checked: this.checked,
+        value: this.value,
+      },
+    });
+
+    this.dispatchEvent(innerEv);
+  }
+
+  handleMouseLeave() {
+    this.blur();
+  }
 
   async connectedCallback() {
     super.connectedCallback();
@@ -68,16 +93,28 @@ export class CustomCard extends LitElement {
       ['tokens', 'primitives', 'utilities'],
       [styles],
     );
+
+    this.addEventListener('keyup', this.onKeyUp);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
+
+    this.removeEventListener('keyup', this.onKeyUp);
   }
 
   render() {
     return html`
-      <input type="checkbox" id="test-${this.card}" />
-      <label class="naipe-${this.naipe}" for="test-${this.card}"
+      <input
+        @change=${this.handleChange}
+        type="checkbox"
+        id="test-${this.card}"
+        .value=${this.value}
+      />
+      <label
+        class="naipe-${this.naipe}"
+        for="test-${this.card}"
+        @mouseleave=${this.handleMouseLeave}
         >${this.card}</label
       >
     `;

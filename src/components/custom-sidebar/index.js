@@ -1,29 +1,20 @@
 import { PDS } from 'pure-ds';
-import { html, LitElement } from 'lit';
+import { html } from 'lit';
 
 import { sidebarStyles } from './styles.css.js';
+import CoreConsumer from '../core-consumer/index.js';
+import { consumerProperties } from '../core-consumer/properties.js';
+
+// console.log('ue', CoreConsumer, props);
 
 const goBack = () => {
   window.history.pushState({}, '', '/');
 };
 
-export class CustomSidebar extends LitElement {
+export class CustomSidebar extends CoreConsumer {
   static properties = {
-    gameState: { type: Object },
+    ...consumerProperties,
   };
-
-  constructor() {
-    super();
-    this.targetScore = 1000;
-    this.currScore = 0;
-    this.currCash = 0;
-    this.maxHands = 5;
-    this.maxDiscards = 3;
-    this.currHands = 3;
-    this.currDiscards = 2;
-
-    console.log(this.gameState);
-  }
 
   async connectedCallback() {
     super.connectedCallback();
@@ -40,7 +31,7 @@ export class CustomSidebar extends LitElement {
       <div class="sidebar__header">
         <p class="score">Score</p>
         <span class="score__values"
-          >${this.gameState.currScore}/${this.gameState.targetScore}</span
+          >${this.player?.score}/${this.game?.score}</span
         >
       </div>
 
@@ -56,18 +47,17 @@ export class CustomSidebar extends LitElement {
           </button>
         </div>
         <div class="player-info">
-          <div class="player-info__cash">$${this.gameState.currCash}</div>
+          <div class="player-info__cash">$${this.player?.chips}</div>
           <div class="player-info__hands">
             <p>Hands</p>
             <span class="player-info__hands-value"
-              >${this.gameState.currHands}/${this.gameState.maxHands}</span
+              >${this.player?.handsPlayed}/${this.game?.maxHands}</span
             >
           </div>
           <div class="player-info__discards">
             <p>Discards</p>
             <span class="player-info__discards-value"
-              >${this.gameState.currDiscards}/${this.gameState
-                .maxDiscards}</span
+              >${this.player?.discards}/${this.game?.maxDiscards}</span
             >
           </div>
         </div>

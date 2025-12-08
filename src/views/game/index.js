@@ -1,7 +1,8 @@
 import { PDS } from 'pure-ds';
-import { html, LitElement } from 'lit';
+import { html } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
-import { createTable } from '../../core/Table.js';
+import CoreConsumer from '../../components/core-consumer/index.js';
+import { consumerProperties } from '../../components/core-consumer/properties.js';
 
 const styles = PDS.createStylesheet(`
   :host {
@@ -31,27 +32,10 @@ const styles = PDS.createStylesheet(`
   }
 `);
 
-export class ViewGame extends LitElement {
+export class ViewGame extends CoreConsumer {
   static properties = {
-    player: { type: Object },
-    table: { type: Object, attribute: false },
+    ...consumerProperties,
   };
-
-  constructor() {
-    super();
-    this.player = {};
-    this.table = createTable();
-    this.gameState = {
-      player: {},
-      currHands: 5,
-      currDiscards: 5,
-      maxDiscards: 5,
-      maxHands: 5,
-      currCash: 0,
-      targetScore: 1000,
-      currScore: 0,
-    };
-  }
 
   async connectedCallback() {
     super.connectedCallback();
@@ -63,21 +47,88 @@ export class ViewGame extends LitElement {
     );
   }
 
+  firstUpdated() {
+    const e = new CustomEvent('start', {
+      composed: true,
+      bubbles: true,
+      detail: { type: 'start' },
+    });
+    this.dispatchEvent(e);
+  }
+
+  onCardSelect(e) {
+    const cardId = e.detail.value;
+
+    this.dispatchEvent(
+      new CustomEvent('card-toggle', {
+        composed: true,
+        bubbles: true,
+        detail: {
+          cardId,
+          selected: e.detail.checked,
+        },
+      }),
+    );
+    // this.gameCroupier.setSelectedCard(selectedCard, e.detail.checked);
+  }
+
+  onPlay() {
+    console.log([...this.player.hand]);
+    this.dispatchEvent(
+      new CustomEvent('play', {
+        composed: true,
+        bubbles: true,
+        detail: {
+          name: 'play',
+        },
+      }),
+    );
+  }
+
+  onDiscard() {
+    this.dispatchEvent(
+      new CustomEvent('discard', {
+        composed: true,
+        bubbles: true,
+        detail: {
+          name: 'discard',
+        },
+      }),
+    );
+  }
+
+  renderCards() {
+    console.log('renderCards', { ...this.player });
+    return this.player
+      ? html`
+          <p>${this.player?.evaluated?.name}</p>
+          <div class="played-cards">
+            ${repeat(
+              this.player.hand,
+              card => card.id,
+              card => html`
+                <custom-card
+                  value=${card.id}
+                  @cardselected=${this.onCardSelect}
+                  card=${card.value}
+                  naipe=${card.suit}
+                ></custom-card>
+              `,
+            )}
+          </div>
+        `
+      : null;
+  }
+
   render() {
     return html`
-      <custom-sidebar .gameState=${this.gameState}></custom-sidebar>
+      <custom-sidebar></custom-sidebar>
       <div id="game-table">
-        <div class="played-cards">
-          ${repeat(
-            this.table.croupier.getPlayerHand(),
-            card => card,
-            card => {
-              const [, naipe] = card.split('');
-              return html`
-                <custom-card card=${card} naipe=${naipe}></custom-card>
-              `;
-            },
-          )}
+        ${this.renderCards()}
+
+        <div>
+          <button class="btn-primary" @click=${this.onPlay}>Play</button>
+          <button class="btn-ouline" @click=${this.onDiscard}>Discard</button>
         </div>
       </div>
     `;
