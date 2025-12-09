@@ -38,7 +38,7 @@ class Deck {
         const code = `${card.label}${suit}`;
         this._mappedCards[code] = {
           ...card,
-          id: crypto.randomUUID?.() || `${suit}_${card.label}_${order}`,
+          id: crypto.randomUUID(),
           value: `${card.label}${suit}`,
           suit,
           order,

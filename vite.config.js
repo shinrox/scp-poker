@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import babel from 'vite-plugin-babel';
 import commonjs from 'vite-plugin-commonjs';
+import basicSsl from '@vitejs/plugin-basic-ssl';
 
 export default defineConfig({
   resolve: {
@@ -9,6 +10,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    basicSsl(),
     babel({
       babelConfig: {
         plugins: [
