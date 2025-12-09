@@ -14,7 +14,7 @@ export default class Hero extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
-    console.log('PokerGame connected');
+    console.log('Hero PokerGame connected');
 
     this.addEventListener('start', this.handleStart);
     this.addEventListener('card-toggle', this.handleCardToggle);
@@ -32,51 +32,40 @@ export default class Hero extends LitElement {
     this.removeEventListener('discard', this.handleDiscard);
   }
 
-  firstUpdated() {
-    console.log('PokerGame firstUpdated');
-    this._gameProviderRef = this.shadowRoot.querySelector('game-provider');
-    if (this._gameProviderRef) {
-      console.log('Game provider found');
-    }
-  }
-
   handleStart() {
     this._gameProviderRef = this.shadowRoot.querySelector('game-provider');
-    console.log('PokerGame start', this._gameProviderRef);
     if (this._gameProviderRef) {
-      console.log('Game provider found');
+      console.log('Hero handle start');
       this._gameProviderRef.store.startGame();
     }
   }
 
   handlePlay() {
     this._gameProviderRef = this.shadowRoot.querySelector('game-provider');
-    console.log('PokerGame start', this._gameProviderRef);
     if (this._gameProviderRef) {
-      console.log('Game provider found');
+      console.log('Hero handlePlay');
       this._gameProviderRef.store.playCards();
     }
   }
 
   handleDiscard() {
     this._gameProviderRef = this.shadowRoot.querySelector('game-provider');
-    console.log('PokerGame start', this._gameProviderRef);
     if (this._gameProviderRef) {
-      console.log('Game provider found');
+      console.log('Hero handleDiscard');
       this._gameProviderRef.store.discardCards();
     }
   }
 
   handleCardToggle(event) {
-    console.log('Handle card toggle event:', event.detail);
     if (this._gameProviderRef && this._gameProviderRef.store) {
+      console.log('Hero handle card toggle event:', event.detail);
       this._gameProviderRef.store.toggleHoldCard(event.detail);
     }
   }
 
-  handleReset(event) {
-    console.log('Handle reset event');
+  handleReset() {
     if (this._gameProviderRef && this._gameProviderRef.store) {
+      console.log('Hero handle reset event');
       this._gameProviderRef.store.resetGame();
       this._gameProviderRef.store.addNotification('Game reset!', 'info');
     }

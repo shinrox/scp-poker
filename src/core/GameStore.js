@@ -9,9 +9,12 @@ import {
   CroupierState,
   ScoreState,
   UIState,
+  gameConfig,
 } from './state/index.js';
 
 export class Game {
+  _gameCroupier;
+
   payoutTable = {
     [HandRanking.HIGH_CARD]: 1,
     [HandRanking.ONE_PAIR]: 2,
@@ -26,17 +29,17 @@ export class Game {
   };
 
   constructor() {
-    this.game = GameState;
-    this.player = PlayerState;
-    this.table = TableState;
-    this.croupier = CroupierState;
-    this.score = ScoreState;
-    this.ui = UIState;
+    this._gameCroupier = new Croupier(gameConfig.maxHandSize);
+
+    this.game = { ...GameState };
+    this.player = { ...PlayerState };
+    this.table = { ...TableState };
+    this.croupier = { ...CroupierState };
+    this.score = { ...ScoreState };
+    this.ui = { ...UIState };
     this.subscribers = new Set();
     this.undoStack = [];
     this.redoStack = [];
-
-    this.gameCroupier = new Croupier();
   }
 
   subscribe(callback) {
@@ -44,53 +47,44 @@ export class Game {
     return () => this.subscribers.delete(callback);
   }
 
-  notify() {
-    // Clone the store to ensure reactivity works properly
-    const clonedStore = {
+  getClonedStore() {
+    return {
       game: { ...this.game },
       player: { ...this.player },
       table: { ...this.table },
       croupier: { ...this.croupier },
+      score: { ...this.score },
       ui: { ...this.ui },
     };
+  }
+
+  notify() {
+    const clonedStore = this.getClonedStore();
+
+    console.log('notify', clonedStore);
 
     this.subscribers.forEach(callback => callback(clonedStore));
   }
 
   saveState() {
-    this.undoStack.push(
-      JSON.stringify({
-        game: { ...this.game },
-        player: { ...this.player },
-        table: { ...this.table },
-        croupier: { ...this.croupier },
-      }),
-    );
-
-    if (this.undoStack.length > 50) {
-      this.undoStack.shift();
-    }
+    const { ui, ...store } = this.getClonedStore();
+    this.undoStack.push(JSON.stringify(store));
 
     this.redoStack = [];
   }
 
   undo() {
     if (this.undoStack.length > 0) {
+      const { ui, ...store } = this.getClonedStore();
       const lastState = this.undoStack.pop();
-      this.redoStack.push(
-        JSON.stringify({
-          game: { ...this.game },
-          player: { ...this.player },
-          table: { ...this.table },
-          croupier: { ...this.croupier },
-        }),
-      );
+      this.redoStack.push(JSON.stringify(store));
 
       const restored = JSON.parse(lastState);
       Object.assign(this.game, restored.game);
       Object.assign(this.player, restored.player);
       Object.assign(this.table, restored.table);
       Object.assign(this.croupier, restored.croupier);
+      Object.assign(this.score, restored.score);
 
       this.notify();
       return true;
@@ -101,20 +95,15 @@ export class Game {
   redo() {
     if (this.redoStack.length > 0) {
       const nextState = this.redoStack.pop();
-      this.undoStack.push(
-        JSON.stringify({
-          game: { ...this.game },
-          player: { ...this.player },
-          table: { ...this.table },
-          croupier: { ...this.croupier },
-        }),
-      );
+      const { ui, ...store } = this.getClonedStore();
+      this.undoStack.push(JSON.stringify(store));
 
       const restored = JSON.parse(nextState);
       Object.assign(this.game, restored.game);
       Object.assign(this.player, restored.player);
       Object.assign(this.table, restored.table);
       Object.assign(this.croupier, restored.croupier);
+      Object.assign(this.score, restored.score);
 
       this.notify();
       return true;
@@ -123,29 +112,28 @@ export class Game {
   }
 
   shuffle() {
-    this.gameCroupier.shuffle();
-    this.croupier.deck = this.gameCroupier.getDeck();
+    this._gameCroupier.shuffle();
   }
 
   startGame() {
-    this.croupier.deck = this.gameCroupier.getDeck();
-
     this.dealCards();
   }
 
   dealCards() {
     this.saveState();
 
-    this.gameCroupier.dealCards(
+    this._gameCroupier.dealCards(
       this.game.maxHandSize - this.player.hand.length,
     );
 
-    this.player.hand = this.gameCroupier.getPlayerHand();
+    this.player.hand = this._gameCroupier.getHand();
 
     this.game.phase = GamePhase.DEALING;
     this.game.lastAction = 'Dealt cards';
     this.croupier.shuffleCount += 1;
     this.croupier.isDealing = true;
+    this.croupier.deck = this._gameCroupier.getDeck();
+    this.croupier.graveyard = this._gameCroupier.getGraveyard();
 
     console.log('deal cards', { ...this.player });
     this.notify();
@@ -157,14 +145,14 @@ export class Game {
     }, 100);
   }
 
-  toggleHoldCard({ cardId, selected }) {
+  toggleHoldCard({ id, selected }) {
     if (this.game.phase === GamePhase.HOLDING) {
       this.saveState();
 
-      this.gameCroupier.setSelectedCard(cardId, selected);
-      this.player.hand = this.gameCroupier.getPlayerHand();
+      this._gameCroupier.setSelectedCard(id, selected);
+      this.player.hand = this._gameCroupier.getHand();
 
-      this.game.lastAction = `Toggled hold for card ${cardId}`;
+      this.game.lastAction = `Toggled hold for card ${id}`;
       this.evaluateHand();
 
       setTimeout(() => {
@@ -175,21 +163,24 @@ export class Game {
     }
   }
 
-  discardCards(updateDiscards = true) {
+  discardCards(shouldUpdateDiscard = true) {
     if (
       this.game.phase === GamePhase.HOLDING ||
       this.game.phase === GamePhase.PLAYING
     ) {
+      if (
+        shouldUpdateDiscard &&
+        this.player.discards >= this.game.maxDiscards
+      ) {
+        return;
+      }
+
       this.saveState();
 
-      // if (this.player.discards >= this.game.maxDiscards) {
-      //   return;
-      // }
+      this._gameCroupier.handleDiscard();
+      this.player.hand = this._gameCroupier.getHand();
 
-      this.gameCroupier.handleDiscard();
-      this.player.hand = this.gameCroupier.getPlayerHand();
-
-      if (updateDiscards) {
+      if (shouldUpdateDiscard) {
         this.player.discards += 1;
       }
 
@@ -198,6 +189,8 @@ export class Game {
 
       // this.croupier.shuffleCount += 1;
       this.croupier.isDealing = true;
+      this.croupier.deck = this._gameCroupier.getDeck();
+      this.croupier.graveyard = this._gameCroupier.getGraveyard();
       this.player.evaluated = null;
 
       this.notify();
@@ -219,8 +212,6 @@ export class Game {
 
       this.game.phase = GamePhase.PLAYING;
       this.evaluateHand();
-
-      this.handlePlay();
 
       setTimeout(() => {
         this.handlePlay();
@@ -297,7 +288,7 @@ export class Game {
   evaluateHand() {
     this.saveState();
 
-    this.player.evaluated = this.gameCroupier.evaluateHand();
+    this.player.evaluated = this._gameCroupier.evaluateHand();
     const { rank, name, handPlayed } = this.player.evaluated;
     this.game.phase = GamePhase.EVALUATING;
 
@@ -314,12 +305,10 @@ export class Game {
     this.notify();
   }
 
-  // Helper methods
   calculatePayout(rank, handScore) {
     return handScore * (this.payoutTable[rank - 1] || 0);
   }
 
-  // UI Actions
   toggleSound() {
     this.ui.soundEnabled = !this.ui.soundEnabled;
     this.notify();
@@ -357,19 +346,20 @@ export class Game {
   }
 
   resetGame() {
-    this.saveState();
-
-    this.player = new PlayerState();
-    this.game = new GameState();
-    this.croupier = new CroupierState();
+    this.player = { ...PlayerState };
+    this.game = { ...GameState };
+    this.table = { ...TableState };
+    this.croupier = { ...CroupierState };
+    this.score = { ...ScoreState };
 
     this.game.phase = GamePhase.HOLDING;
     this.game.lastAction = 'Game reset';
+    this.undoStack = [];
 
+    this.saveState();
     this.notify();
   }
 
-  // Persistence
   saveToLocalStorage() {
     const saveData = {
       player: {

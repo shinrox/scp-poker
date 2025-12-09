@@ -56,24 +56,21 @@ export class ViewGame extends CoreConsumer {
     this.dispatchEvent(e);
   }
 
-  onCardSelect(e) {
-    const cardId = e.detail.value;
-
+  onCardSelected(e) {
     this.dispatchEvent(
       new CustomEvent('card-toggle', {
         composed: true,
         bubbles: true,
         detail: {
-          cardId,
           selected: e.detail.checked,
+          value: e.target.value,
+          id: e.detail.id,
         },
       }),
     );
-    // this.gameCroupier.setSelectedCard(selectedCard, e.detail.checked);
   }
 
   onPlay() {
-    console.log([...this.player.hand]);
     this.dispatchEvent(
       new CustomEvent('play', {
         composed: true,
@@ -98,7 +95,6 @@ export class ViewGame extends CoreConsumer {
   }
 
   renderCards() {
-    console.log('renderCards', { ...this.player });
     return this.player
       ? html`
           <p>${this.player?.evaluated?.name}</p>
@@ -108,10 +104,11 @@ export class ViewGame extends CoreConsumer {
               card => card.id,
               card => html`
                 <custom-card
-                  value=${card.id}
-                  @cardselected=${this.onCardSelect}
-                  card=${card.value}
-                  naipe=${card.suit}
+                  id=${card.id}
+                  value=${card.value}
+                  @cardselected=${this.onCardSelected}
+                  label=${card.label}
+                  suit=${card.suit}
                 ></custom-card>
               `,
             )}

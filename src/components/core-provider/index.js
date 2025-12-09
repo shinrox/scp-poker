@@ -28,7 +28,6 @@ class GameProvider extends LitElement {
     super();
     this.store = new GameStore();
 
-    // Initialize context providers
     this._gameProvider = new ContextProvider(this, {
       context: gameContext,
       initialValue: this.store.game,
@@ -67,16 +66,6 @@ class GameProvider extends LitElement {
       Object.assign(this.store.score, storeState.score);
       Object.assign(this.store.ui, storeState.ui);
 
-      console.log(
-        'default subscribe',
-        { ...this.store.game },
-        { ...this.store.player },
-        { ...this.store.table },
-        { ...this.store.croupier },
-        { ...this.store.score },
-        { ...this.store.ui },
-      );
-
       this._gameProvider.setValue({ ...this.store.game });
       this._playerProvider.setValue({ ...this.store.player });
       this._tableProvider.setValue({ ...this.store.table });
@@ -85,13 +74,13 @@ class GameProvider extends LitElement {
       this._uiProvider.setValue({ ...this.store.ui });
     });
 
-    // // Load saved state
-    // setTimeout(() => this.store.loadFromLocalStorage(}, 0);
+    // Load saved state
+    setTimeout(() => this.store.loadFromLocalStorage(), 0);
 
-    // // Auto-save on changes
-    // this.store.subscribe(() => {
-    //   this.store.saveToLocalStorage();
-    // });
+    // Auto-save on changes
+    this.store.subscribe(() => {
+      this.store.saveToLocalStorage();
+    });
   }
 
   render() {

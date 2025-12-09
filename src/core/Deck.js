@@ -32,11 +32,16 @@ class Deck {
     }, []);
 
     this._deck = deck;
+
     return this._deck;
   }
 
   getDeck() {
     return this._deck;
+  }
+
+  getCardByCode(code) {
+    return this._mappedCards[code];
   }
 
   shuffle() {
@@ -46,10 +51,6 @@ class Deck {
   dealCards(count) {
     const cards = this._deck.splice(0, count);
     return cards;
-  }
-
-  getCardByCode(code) {
-    return this._mappedCards[code];
   }
 }
 

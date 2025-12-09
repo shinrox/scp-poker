@@ -16,9 +16,9 @@ class CoreConsumer extends LitElement {
     this.game = null;
     this.player = null;
     this.table = null;
-    this.ui = null;
     this.croupier = null;
     this.score = null;
+    this.ui = null;
 
     this._gameConsumer = new ContextConsumer(this, {
       context: gameContext,
