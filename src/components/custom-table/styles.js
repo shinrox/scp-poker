@@ -1,0 +1,62 @@
+import { css } from 'lit';
+import { PDS } from 'pure-ds';
+
+export const styles = PDS.createStylesheet(css`
+  :host {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr 150px;
+  }
+
+  .player {
+    align-self: flex-end;
+    display: flex;
+    justify-content: center;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+
+  .player-hand {
+    display: flex;
+    gap: var(--spacing-3);
+    padding: var(--spacing-6) var(--spacing-3);
+    align-items: center;
+    margin: 0 auto;
+  }
+
+  .player-hand__actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-3);
+    margin-bottom: var(--spacing-3);
+  }
+
+  .game-table__header {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .game-table__content {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+  }
+
+  .game-table__sidebar {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+`);
