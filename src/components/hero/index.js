@@ -21,6 +21,7 @@ export default class Hero extends LitElement {
     this.addEventListener('reset', this.handleReset);
     this.addEventListener('play', this.handlePlay);
     this.addEventListener('discard', this.handleDiscard);
+    this.addEventListener('handsortby', this.handleSortBy);
   }
 
   disconnectedCallback() {
@@ -30,6 +31,7 @@ export default class Hero extends LitElement {
     this.removeEventListener('reset', this.handleReset);
     this.removeEventListener('play', this.handlePlay);
     this.removeEventListener('discard', this.handleDiscard);
+    this.removeEventListener('handsortby', this.handleSortBy);
   }
 
   handleStart() {
@@ -60,6 +62,13 @@ export default class Hero extends LitElement {
     if (this._gameProviderRef && this._gameProviderRef.store) {
       console.log('Hero handle card toggle event:', event.detail);
       this._gameProviderRef.store.toggleHoldCard(event.detail);
+    }
+  }
+
+  handleSortBy(ev) {
+    if (this._gameProviderRef && this._gameProviderRef.store) {
+      console.log('Hero handle card toggle event:', ev.detail);
+      this._gameProviderRef.store.handleSortBy(ev.detail);
     }
   }
 

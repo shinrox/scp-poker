@@ -2,7 +2,7 @@ import Pokersolver from 'pokersolver';
 import Deck from './Deck.js';
 
 const sortFn = {
-  order: (a, b) => b.order - a.order || a.suit.localeCompare(b.suit),
+  rank: (a, b) => b.order - a.order || a.suit.localeCompare(b.suit),
   suit: (a, b) => a.suit.localeCompare(b.suit) || b.order - a.order,
 };
 class Croupier {
@@ -16,7 +16,7 @@ class Croupier {
 
   _maxHandSize = 7;
 
-  _sortBy = 'order';
+  _sortBy = 'rank';
 
   constructor(maxHandSize) {
     this._maxHandSize = maxHandSize;
