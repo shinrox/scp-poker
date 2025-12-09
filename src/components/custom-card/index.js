@@ -31,12 +31,29 @@ const styles = PDS.createStylesheet(`
     cursor: pointer;
     margin: 0;
     padding: 0;
+    position: relative;
+    font-size: 1.5rem;
 
-    &.naipe-h,
-    &.naipe-d {
+    &.suit-h,
+    &.suit-d {
       color: var(--color-danger-400);
       border-color: var(--color-danger-400);
     }
+
+
+    &::after {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 5px;
+      line-height: 1;
+      font-size: 1.6rem;
+    }
+
+    &.suit-s::after{ content: "\\2660"; }
+    &.suit-h::after{ content: "\\2665"; }
+    &.suit-d::after{ content: "\\2666"; }
+    &.suit-c::after{ content: "\\2663"; }
   }
 
   @media (hover: hover) {
@@ -56,8 +73,8 @@ const styles = PDS.createStylesheet(`
 
 export class CustomCard extends LitElement {
   static properties = {
-    card: { type: String },
-    naipe: { type: String },
+    label: { type: String },
+    suit: { type: String },
     value: { type: String },
     checked: { type: Boolean },
   };
@@ -75,6 +92,7 @@ export class CustomCard extends LitElement {
       detail: {
         checked: this.checked,
         value: this.value,
+        id: this.id,
       },
     });
 
@@ -108,14 +126,14 @@ export class CustomCard extends LitElement {
       <input
         @change=${this.handleChange}
         type="checkbox"
-        id="test-${this.card}"
+        id="${this.id}-${this.value}"
         .value=${this.value}
       />
       <label
-        class="naipe-${this.naipe}"
-        for="test-${this.card}"
+        class="suit-${this.suit}"
+        for="${this.id}-${this.value}"
         @mouseleave=${this.handleMouseLeave}
-        >${this.card}</label
+        >${this.label}</label
       >
     `;
   }
