@@ -224,6 +224,13 @@ export class Game {
     }
   }
 
+  handleSortBy({ sortBy }) {
+    this._gameCroupier.setSortBy(sortBy);
+    this._gameCroupier.sortHand();
+    this.player.hand = this._gameCroupier.sortHand();
+    this.notify();
+  }
+
   handlePlay() {
     const { rank, name, handScore } = this.player.evaluated;
     const payout = this.calculatePayout(rank, handScore);
