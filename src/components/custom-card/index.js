@@ -62,6 +62,7 @@ export class CustomCard extends LitElement {
         .value=${this.value}
       />
       <label
+        title="${this.label} of ${this.suit}"
         class="suit-${this.suit}"
         for="${this.id}-${this.value}"
         @mouseleave=${this.handleMouseLeave}

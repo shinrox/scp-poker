@@ -206,12 +206,17 @@ export class Game {
   playCards() {
     if (this.game.phase === GamePhase.HOLDING) {
       this.saveState();
+      this.evaluateHand();
+
+      if (!this.player.evaluated) {
+        this.game.phase = GamePhase.HOLDING;
+        this.notify();
+        return;
+      }
 
       this.player.handsPlayed += 1;
       this.game.lastAction = `Play selected cards`;
-
       this.game.phase = GamePhase.PLAYING;
-      this.evaluateHand();
 
       setTimeout(() => {
         this.handlePlay();
@@ -256,6 +261,19 @@ export class Game {
     this.notify();
 
     setTimeout(() => {
+      if (this.player.score >= this.game.score) {
+        this.croupier.isDealing = false;
+        this.game.phase = GamePhase.PLAYING;
+        this.player.handRank = null;
+        this.player.handsPlayed = 0;
+        this.player.discards = 0;
+        this.game.score = Math.ceil(this.game.score * 1.4);
+        this.game.lastAction = 'Ready for next round';
+        this.notify();
+        this.discardCards(false);
+        return;
+      }
+
       if (this.player.handsPlayed < this.game.maxHands) {
         this.croupier.isDealing = false;
         this.game.phase = GamePhase.PLAYING;
@@ -263,18 +281,6 @@ export class Game {
         this.player.handRank = null;
         this.game.lastAction = 'Ready for next hand';
         // this.notify();
-        this.discardCards(false);
-        return;
-      }
-
-      if (this.player.score >= this.game.score) {
-        this.croupier.isDealing = false;
-        this.game.phase = GamePhase.PLAYING;
-        this.player.handRank = null;
-        this.player.handsPlayed = 0;
-        this.game.score = Math.ceil(this.game.score * 1.4);
-        this.game.lastAction = 'Ready for next round';
-        this.notify();
         this.discardCards(false);
         return;
       }

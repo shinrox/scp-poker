@@ -10,6 +10,12 @@ if peer resolution fails, use `--legacy-peer-deps` flag:
 npm i --legacy-peer-deps
 ```
 
+## Development (run server with `web-dev-server`)
+
+```bash
+npm run dev
+```
+
 ## Usage
 
 To build the project, run
@@ -66,7 +72,7 @@ For most of the tools, the configuration is in the `package.json` to minimize th
 
 If you customize the configuration a lot, you can consider moving them to individual files.
 
-## Local Demo with `web-dev-server`
+## Local Demo with `web-dev-server` (after build)
 
 ```bash
 npm start

@@ -78,7 +78,7 @@ export class ViewGame extends CoreConsumer {
                     id=${card.id}
                     value=${card.value}
                     @cardselected=${this.onCardSelected}
-                    label=${card.label}
+                    label=${card.displayValue}
                     suit=${card.suit}
                   ></custom-card>
                 `,
