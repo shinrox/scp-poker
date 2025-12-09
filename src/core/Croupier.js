@@ -1,8 +1,12 @@
 import Pokersolver from 'pokersolver';
 import Deck from './Deck.js';
 
+const sortFn = {
+  order: (a, b) => b.order - a.order || a.suit.localeCompare(b.suit),
+  suit: (a, b) => a.suit.localeCompare(b.suit) || b.order - a.order,
+};
 class Croupier {
-  _deck = [];
+  _deck;
 
   _lastIndex = 0;
 
@@ -10,9 +14,12 @@ class Croupier {
 
   _hand = [];
 
-  maxHandSize = 7;
+  _maxHandSize = 7;
 
-  constructor() {
+  _sortBy = 'order';
+
+  constructor(maxHandSize) {
+    this._maxHandSize = maxHandSize;
     this.resetDeck();
   }
 
@@ -24,12 +31,8 @@ class Croupier {
     return this._graveyard;
   }
 
-  getPlayerHand() {
+  getHand() {
     return this._hand;
-  }
-
-  getCardById(cardId) {
-    return this._hand.find(item => item.id === cardId);
   }
 
   getCardByCode(code) {
@@ -49,16 +52,22 @@ class Croupier {
     });
   }
 
+  setMaxHandSize(handSize) {
+    this._maxHandSize = handSize;
+  }
+
+  setSortBy(sortBy) {
+    this._sortBy = sortBy;
+  }
+
   shuffle() {
-    this._deck.shuffle(this._deck);
+    this._deck.shuffle();
     return this.getDeck();
   }
 
   resetDeck() {
     this._deck = new Deck();
-
-    // this._deck = deck.createDeck();
-    this._deck.shuffle();
+    this.shuffle();
   }
 
   evaluateHand() {
@@ -86,17 +95,20 @@ class Croupier {
     };
   }
 
-  dealCards(count) {
-    const cards = this._deck.dealCards(count);
+  dealCards() {
+    const cards = this._deck.dealCards(this._maxHandSize - this._hand.length);
 
-    this._hand = cards;
-    console.log(cards);
+    this._hand = [...this._hand, ...cards];
 
-    return cards;
+    return this.sortHand();
   }
 
-  discard(cards) {
-    const { trash, keep } = cards.reduce(
+  sortHand() {
+    return this._hand.sort(sortFn[this._sortBy]);
+  }
+
+  handleDiscard() {
+    const { trash, keep } = this._hand.reduce(
       (acc, card) => {
         if (card.selected) {
           acc.trash.push(card);
@@ -114,34 +126,25 @@ class Croupier {
 
     this._graveyard = [...this._graveyard, ...trash];
 
-    console.log({ keep: [...keep], trash: [...trash] });
-    this._hand = [...keep, ...this.dealCards(this.maxHandSize - keep.length)];
-  }
-
-  handleDiscard() {
-    this.discard(this._hand);
-  }
-
-  play() {
-    const score = this.evaluateHand();
-
-    return score;
+    this._hand = keep;
+    this.dealCards();
   }
 }
 
 export default Croupier;
 
-const croupier = new Croupier();
+const croupier = new Croupier(7);
 
 croupier.dealCards(7);
 
+const _hand = croupier.getHand();
 console.log(
-  croupier.setSelectedCard(croupier.getPlayerHand()[0].id, true),
-  croupier.setSelectedCard(croupier.getPlayerHand()[1].id, true),
-  croupier.setSelectedCard(croupier.getPlayerHand()[2].id, true),
-  croupier.setSelectedCard(croupier.getPlayerHand()[3].id, true),
-  croupier.setSelectedCard(croupier.getPlayerHand()[4].id, true),
-  croupier.setSelectedCard(croupier.getPlayerHand()[5].id, true),
-  croupier.setSelectedCard(croupier.getPlayerHand()[6].id, true),
+  croupier.setSelectedCard(_hand[0].id, true),
+  croupier.setSelectedCard(_hand[1].id, true),
+  croupier.setSelectedCard(_hand[2].id, true),
+  croupier.setSelectedCard(_hand[3].id, true),
+  croupier.setSelectedCard(_hand[4].id, true),
+  croupier.setSelectedCard(_hand[5].id, true),
+  croupier.setSelectedCard(_hand[6].id, true),
   croupier.evaluateHand(),
 );

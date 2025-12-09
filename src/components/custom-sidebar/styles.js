@@ -1,6 +1,7 @@
 import { PDS } from 'pure-ds';
+import { css } from 'lit';
 
-export const sidebarStyles = PDS.createStylesheet(`
+export const sidebarStyles = PDS.createStylesheet(css`
   :host {
     background-color: var(--color-gray-50);
     display: grid;
@@ -15,7 +16,9 @@ export const sidebarStyles = PDS.createStylesheet(`
     padding-top: var(--spacing-4);
     padding-bottom: var(--spacing-4);
 
-    p { margin: 0 }
+    p {
+      margin: 0;
+    }
   }
 
   .sidebar__content {
@@ -70,5 +73,4 @@ export const sidebarStyles = PDS.createStylesheet(`
       }
     }
   }
-
 `);

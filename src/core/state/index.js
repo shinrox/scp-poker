@@ -15,11 +15,9 @@ export const GamePhase = {
   INITIAL: 'initial',
   DEALING: 'dealing',
   HOLDING: 'holding',
-  DRAWING: 'drawing',
   DISCARDING: 'discarding',
   EVALUATING: 'evaluating',
   PLAYING: 'playing',
-  SHOWDOWN: 'showdown',
   GAME_OVER: 'game_over',
 };
 
@@ -27,13 +25,10 @@ export const GameState = {
   phase: GamePhase.INITIAL,
   round: 1,
   pot: 0,
-  deck: [],
-  discardPile: [],
   lastAction: null,
   lastPayout: 0,
   gameHistory: [],
   maxHandSize: 7,
-  maxRounds: 5,
   maxHands: 5,
   maxPlayingHand: 5,
   maxDiscards: 5,
@@ -59,21 +54,16 @@ export const TableState = {
   id: 'table_1',
   name: 'Main Table',
   history: [],
-  currentPlayers: 1,
-  maxPlayers: 6,
-  communityCards: [],
-  potHistory: [],
 };
 
 export const CroupierState = {
   id: 'croupier_1',
   name: 'Croupier',
-  hand: [],
   deck: [],
   isDealing: false,
   dealSpeed: 'normal',
   shuffleCount: 0,
-  discardPile: [],
+  graveyard: [],
 };
 
 export const ScoreState = {
@@ -97,9 +87,10 @@ export const UIState = {
 };
 
 export const roundsConfig = [
-  { score: 300, playedHands: [], currScore: 0 },
-  { score: 600, playedHands: [], currScore: 0 },
-  { score: 900, playedHands: [], currScore: 0 },
+  { score: 300, playedHands: [] },
+  { score: 600, playedHands: [] },
+  { score: 900, playedHands: [] },
+  { score: 1900, playedHands: [] },
 ];
 
 export const matchesConfig = [

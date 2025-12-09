@@ -1,20 +1,19 @@
 import { PDS } from 'pure-ds';
 import { html } from 'lit';
 
-import { sidebarStyles } from './styles.css.js';
+import { sidebarStyles } from './styles.js';
 import CoreConsumer from '../core-consumer/index.js';
 import { consumerProperties } from '../core-consumer/properties.js';
-
-// console.log('ue', CoreConsumer, props);
-
-const goBack = () => {
-  window.history.pushState({}, '', '/');
-};
 
 export class CustomSidebar extends CoreConsumer {
   static properties = {
     ...consumerProperties,
   };
+
+  constructor() {
+    super();
+    this.adoptAllConsumers();
+  }
 
   async connectedCallback() {
     super.connectedCallback();
@@ -24,6 +23,11 @@ export class CustomSidebar extends CoreConsumer {
       ['tokens', 'primitives', 'components'],
       [sidebarStyles],
     );
+  }
+
+  goBack() {
+    window.history.pushState({}, '', '/');
+    return this;
   }
 
   render() {
@@ -42,7 +46,7 @@ export class CustomSidebar extends CoreConsumer {
       <div class="sidebar__footer">
         <div class="sidebar__footer-actions">
           <button class="btn-primary" type="button">Info</button>
-          <button class="btn-outline" type="button" @click=${goBack}>
+          <button class="btn-outline" type="button" @click=${this.goBack}>
             Sair
           </button>
         </div>

@@ -1,0 +1,78 @@
+import { PDS } from 'pure-ds';
+import { css } from 'lit';
+
+export const styles = PDS.createStylesheet(css`
+  :host {
+    display: block;
+    cursor: pointer;
+
+    input[type='checkbox'] {
+      opacity: 0;
+      position: absolute;
+    }
+
+    label {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      will-change: transform, box-shadow;
+      transition:
+        box-shadow 0.2s ease-in-out,
+        transform 0.2s ease-in-out;
+      transform-origin: center;
+      aspect-ratio: 5 / 7;
+      box-shadow: var(--shadow-md);
+      width: 70px;
+      height: auto;
+      border: var(--border-width-thick) solid var(--color-primary-500);
+      border-radius: var(--radius-sm);
+      margin: 0;
+      padding: 0;
+      position: relative;
+      font-size: 1.5rem;
+      background-color: var(--color-gray-50);
+
+      &.suit-h,
+      &.suit-d {
+        color: var(--color-danger-400);
+        border-color: var(--color-danger-400);
+      }
+
+      &::after {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 5px;
+        line-height: 1;
+        font-size: 1.6rem;
+      }
+
+      &.suit-s::after {
+        content: '\\2660';
+      }
+      &.suit-h::after {
+        content: '\\2665';
+      }
+      &.suit-d::after {
+        content: '\\2666';
+      }
+      &.suit-c::after {
+        content: '\\2663';
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    input[type='checkbox']:hover + label,
+    input[type='checkbox']:focus + label {
+      border-style: dotted;
+      box-shadow: var(--shadow-xl) !important;
+      transform: translate3d(0, -20px, 0) scale(1.1);
+    }
+  }
+
+  input[type='checkbox']:checked + label {
+    box-shadow: var(--shadow-lg);
+    transform: translate3d(0, -40px, 0) scale(1.1);
+  }
+`);
