@@ -38,6 +38,26 @@ export const styles = PDS.createStylesheet(css`
     margin-bottom: var(--spacing-3);
   }
 
+  .player-hand__sort-by {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto 1fr;
+    justify-content: center;
+    justify-items: center;
+    column-gap: var(--spacing-2);
+    row-gap: var(--spacing-2);
+
+    > button {
+      grid-row: 2;
+    }
+
+    > h6 {
+      margin: 0;
+      grid-row: 1;
+      grid-column: 1 / -1;
+    }
+  }
+
   .game-table__header {
     grid-column: 1;
     grid-row: 1;

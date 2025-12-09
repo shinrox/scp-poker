@@ -64,6 +64,26 @@ export class ViewGame extends CoreConsumer {
     );
   }
 
+  sortBy(sortBy) {
+    this.dispatchEvent(
+      new CustomEvent('handsortby', {
+        composed: true,
+        bubbles: true,
+        detail: {
+          sortBy,
+        },
+      }),
+    );
+  }
+
+  sortByRank() {
+    this.sortBy('rank');
+  }
+
+  sortBySuit() {
+    this.sortBy('suit');
+  }
+
   renderCards() {
     return this.player
       ? html`
@@ -78,7 +98,7 @@ export class ViewGame extends CoreConsumer {
                     id=${card.id}
                     value=${card.value}
                     @cardselected=${this.onCardSelected}
-                    label=${card.label}
+                    label=${card.displayValue}
                     suit=${card.suit}
                   ></custom-card>
                 `,
@@ -87,6 +107,16 @@ export class ViewGame extends CoreConsumer {
           </div>
           <div class="player-hand__actions">
             <button class="btn-primary" @click=${this.onPlay}>Play</button>
+
+            <div class="player-hand__sort-by">
+              <h6>sort by:</h6>
+              <button class="btn-outline btn-sm" @click=${this.sortByRank}>
+                Rank
+              </button>
+              <button class="btn-outline btn-sm" @click=${this.sortBySuit}>
+                Suit
+              </button>
+            </div>
             <button class="btn-ouline" @click=${this.onDiscard}>Discard</button>
           </div>
         `
