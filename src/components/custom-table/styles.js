@@ -24,7 +24,7 @@ export const styles = PDS.createStylesheet(css`
   .player-hand {
     display: flex;
     gap: var(--spacing-3);
-    padding: var(--spacing-6) var(--spacing-3);
+    padding: 3rem var(--spacing-3);
     align-items: center;
     margin: 0 auto;
   }

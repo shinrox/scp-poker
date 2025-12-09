@@ -30,6 +30,7 @@ export const styles = PDS.createStylesheet(css`
       padding: 0;
       position: relative;
       font-size: 1.5rem;
+      background-color: var(--color-gray-50);
 
       &.suit-h,
       &.suit-d {
