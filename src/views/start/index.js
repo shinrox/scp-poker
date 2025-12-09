@@ -1,10 +1,6 @@
 import { PDS } from 'pure-ds';
 import { html, LitElement } from 'lit';
 
-const startGame = () => {
-  window.history.pushState({}, '', '/game');
-};
-
 const styles = PDS.createStylesheet(`
   :host {
     display: grid;
@@ -38,9 +34,14 @@ export class ViewStart extends LitElement {
     );
   }
 
+  startGame() {
+    window.history.pushState({}, '', '/game');
+    return this;
+  }
+
   render() {
     return html`
-      <button class="btn-outline" @click=${startGame}>START</button>
+      <button class="btn-outline" @click=${this.startGame}>START</button>
     `;
   }
 }
