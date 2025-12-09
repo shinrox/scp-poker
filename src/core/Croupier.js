@@ -16,7 +16,7 @@ class Croupier {
 
   _maxHandSize = 7;
 
-  _sortBy = 'suit';
+  _sortBy = 'order';
 
   constructor(maxHandSize) {
     this._maxHandSize = maxHandSize;

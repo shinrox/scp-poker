@@ -1,5 +1,3 @@
-import { createCard } from './Card.js';
-
 class Deck {
   suits = Object.freeze({
     HEART: 'h',
@@ -8,7 +6,21 @@ class Deck {
     SPADE: 's',
   });
 
-  values = ['2', '3', '4', '5', '6', '7', '8', '9', 'T', 'J', 'Q', 'K', 'A'];
+  values = [
+    { label: '2', points: 2 },
+    { label: '3', points: 3 },
+    { label: '4', points: 4 },
+    { label: '5', points: 5 },
+    { label: '6', points: 6 },
+    { label: '7', points: 7 },
+    { label: '8', points: 8 },
+    { label: '9', points: 9 },
+    { label: 'T', points: 10 },
+    { label: 'J', points: 10 },
+    { label: 'Q', points: 10 },
+    { label: 'K', points: 10 },
+    { label: 'A', points: 11 },
+  ];
 
   _mappedCards = {};
 
@@ -21,10 +33,17 @@ class Deck {
   createDeck() {
     const suits = Object.values(this.suits);
 
-    const deck = this.values.reduce((acc, card) => {
+    const deck = this.values.reduce((acc, card, order) => {
       suits.forEach(suit => {
-        const code = `${card}${suit}`;
-        this._mappedCards[code] = createCard(card, suit);
+        const code = `${card.label}${suit}`;
+        this._mappedCards[code] = {
+          ...card,
+          id: crypto.randomUUID(),
+          value: `${card.label}${suit}`,
+          suit,
+          order,
+        };
+
         acc.push(this._mappedCards[code]);
       });
 
