@@ -74,10 +74,8 @@ class GameProvider extends LitElement {
       this._uiProvider.setValue({ ...this.store.ui });
     });
 
-    // Load saved state
     setTimeout(() => this.store.loadFromLocalStorage(), 0);
 
-    // Auto-save on changes
     this.store.subscribe(() => {
       this.store.saveToLocalStorage();
     });
