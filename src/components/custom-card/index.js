@@ -1,75 +1,7 @@
 import { PDS } from 'pure-ds';
 import { html, LitElement } from 'lit';
 
-const styles = PDS.createStylesheet(`
-  :host {
-    display: block;
-
-    label {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      will-change: transform, box-shadow;
-      transition: box-shadow 0.2s ease-in-out, transform  0.2s ease-in-out;
-      transform-origin: center;
-      aspect-ratio: 5 / 7;
-      width: 70px;
-    }
-  }
-
-  input[type="checkbox"] {
-    opacity: 0;
-    position: absolute;
-  }
-
-  label {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    border: var(--border-width-thick) solid var(--color-primary-500);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    margin: 0;
-    padding: 0;
-    position: relative;
-    font-size: 1.5rem;
-
-    &.suit-h,
-    &.suit-d {
-      color: var(--color-danger-400);
-      border-color: var(--color-danger-400);
-    }
-
-
-    &::after {
-      display: block;
-      position: absolute;
-      top: 0;
-      left: 5px;
-      line-height: 1;
-      font-size: 1.6rem;
-    }
-
-    &.suit-s::after{ content: "\\2660"; }
-    &.suit-h::after{ content: "\\2665"; }
-    &.suit-d::after{ content: "\\2666"; }
-    &.suit-c::after{ content: "\\2663"; }
-  }
-
-  @media (hover: hover) {
-    input[type="checkbox"]:hover + label,
-    input[type="checkbox"]:focus + label {
-      border-style: dotted;
-      box-shadow: var(--shadow-xl) !important;
-      transform: translate3d(0, -20px, 0) scale(1.1);
-    }
-  }
-
-  input[type="checkbox"]:checked + label {
-    box-shadow: var(--shadow-xl);
-    transform: translate3d(0, -40px, 0) scale(1.1);
-  }
-`);
+import { styles } from './styles.js';
 
 export class CustomCard extends LitElement {
   static properties = {
