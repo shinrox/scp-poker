@@ -122,9 +122,7 @@ export class Game {
   dealCards() {
     this.saveState();
 
-    this._gameCroupier.dealCards(
-      this.game.maxHandSize - this.table.hand.length,
-    );
+    this._gameCroupier.dealCards();
 
     this.table.hand = this._gameCroupier.getHand();
 
@@ -283,9 +281,11 @@ export class Game {
         this.player.score = 0;
         this.player.discards = 0;
         this.game.score = Math.ceil(this.game.score * 1.4);
+        this.table.hand = [];
         this.game.lastAction = 'Ready for next round';
-        this.notify();
-        this.discardCards(false);
+        this.croupier.deck = this._gameCroupier.resetDeck();
+        this.croupier.graveyard = this._gameCroupier.getGraveyard();
+        this.dealCards();
         return;
       }
 
