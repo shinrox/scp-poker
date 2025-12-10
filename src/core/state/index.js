@@ -39,21 +39,24 @@ export const PlayerState = {
   id: 'player_1',
   name: 'Player',
   chips: 1000,
-  hand: [],
   winnings: 0,
   actions: [],
-  handRank: null,
   isActive: true,
   discards: 0,
   handsPlayed: 0,
+  handsLeft: 0,
+  discardsLeft: 0,
   score: 0,
-  evaluated: {},
 };
 
 export const TableState = {
   id: 'table_1',
   name: 'Main Table',
+  evaluated: {},
+  hand: [],
   history: [],
+  handRank: null,
+  selectedCards: 0,
 };
 
 export const CroupierState = {

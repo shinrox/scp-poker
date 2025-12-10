@@ -85,13 +85,13 @@ export class ViewGame extends CoreConsumer {
   }
 
   renderCards() {
-    return this.player
+    return this.table
       ? html`
-          <p>${this.player.evaluated?.name}</p>
-          <div class="player">
-            <div class="player-hand">
+          <p>${this.table.evaluated?.name}</p>
+          <div class="table-hand-container">
+            <div class="table-hand">
               ${repeat(
-                this.player.hand,
+                this.table.hand,
                 card => card.id,
                 card => html`
                   <custom-card
@@ -105,10 +105,29 @@ export class ViewGame extends CoreConsumer {
               )}
             </div>
           </div>
-          <div class="player-hand__actions">
-            <button class="btn-primary" @click=${this.onPlay}>Play</button>
+        `
+      : null;
+  }
 
-            <div class="player-hand__sort-by">
+  renderActions() {
+    const hasSelectedCard = this.table?.selectedCards > 0;
+    const hasDiscards = this.player?.discardsLeft > 0;
+    const hasHands = this.player?.handsLeft > 0;
+    const canDiscard = hasDiscards && hasSelectedCard;
+    const canPlay = hasHands && hasSelectedCard;
+
+    return this.table
+      ? html`
+          <div class="table-hand__actions">
+            <button
+              class="btn-primary"
+              @click=${this.onPlay}
+              ?disabled=${!canPlay}
+            >
+              Play
+            </button>
+
+            <div class="table-hand__sort-by">
               <h6>sort by:</h6>
               <button class="btn-outline btn-sm" @click=${this.sortByRank}>
                 Rank
@@ -117,7 +136,13 @@ export class ViewGame extends CoreConsumer {
                 Suit
               </button>
             </div>
-            <button class="btn-ouline" @click=${this.onDiscard}>Discard</button>
+            <button
+              ?disabled=${!canDiscard}
+              class="btn-ouline"
+              @click=${this.onDiscard}
+            >
+              Discard
+            </button>
           </div>
         `
       : null;
@@ -127,7 +152,9 @@ export class ViewGame extends CoreConsumer {
     return html`
       <div class="game-table__header">HEADER</div>
 
-      <div class="game-table__content">${this.renderCards()}</div>
+      <div class="game-table__content">
+        ${this.renderCards()} ${this.renderActions()}
+      </div>
 
       <div class="game-table__sidebar">
         <div class="game-table__info">INFO</div>

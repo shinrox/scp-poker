@@ -10,7 +10,7 @@ export const styles = PDS.createStylesheet(css`
     grid-template-columns: 1fr 150px;
   }
 
-  .player {
+  .table-hand-container {
     align-self: flex-end;
     display: flex;
     justify-content: center;
@@ -21,15 +21,16 @@ export const styles = PDS.createStylesheet(css`
     gap: var(--spacing-3);
   }
 
-  .player-hand {
+  .table-hand {
     display: flex;
     gap: var(--spacing-3);
-    padding: 3rem var(--spacing-3);
+    padding: 3rem var(--spacing-3) var(--spacing-4);
     align-items: center;
     margin: 0 auto;
+    min-width: 586px;
   }
 
-  .player-hand__actions {
+  .table-hand__actions {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -38,7 +39,7 @@ export const styles = PDS.createStylesheet(css`
     margin-bottom: var(--spacing-3);
   }
 
-  .player-hand__sort-by {
+  .table-hand__sort-by {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: auto 1fr;
