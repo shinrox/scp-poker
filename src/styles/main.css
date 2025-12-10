@@ -6,6 +6,7 @@ body {
   margin: 0;
   padding: 0;
   color: var(--color-text-primary);
+  font-size: 1em;
 }
 
 body {
@@ -13,9 +14,4 @@ body {
   display: grid;
   grid-template-columns: 1fr;
   grid-template-rows: 1fr;
-}
-
-#game-area {
-  padding: var(--spacing-4);
-  height: 100vh;
 }

@@ -26,10 +26,8 @@ await PDS.start({
   design: {
     typography: {
       baseFontSize: 16,
-      fontFamilyHeadings:
-        '"Verdana","Nanum Gothic", Arial,sans-serif, Roboto, Arial, sans-serif',
-      fontFamilyBody:
-        '"Verdana","Nanum Gothic", Arial,sans-serif, Roboto, Arial, sans-serif',
+      fontFamilyHeadings: '"Roboto Condensend", Roboto, Arial, sans-serif',
+      fontFamilyBody: 'Roboto, Arial, sans-serif',
     },
     colors: {
       primary: '#171717',

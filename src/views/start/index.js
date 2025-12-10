@@ -10,14 +10,16 @@ const styles = PDS.createStylesheet(css`
     height: 100vh;
     justify-content: center;
     align-content: center;
+    row-gap: var(--spacing-4);
 
     > .game-title {
       text-align: center;
-      font-size: 70px;
+      font-size: 4rem;
       font-weight: 100;
+      margin: 0;
 
       > svg {
-        margin: 0 -12px;
+        margin: 0 -15px;
         vertical-align: middle;
       }
     }
@@ -56,6 +58,16 @@ export class ViewStart extends LitElement {
     return this;
   }
 
+  showInfo() {
+    console.log('show info');
+    return this;
+  }
+
+  loadGame() {
+    console.log('load game');
+    return this;
+  }
+
   render() {
     return html`
       <h4 class="game-title">
@@ -63,7 +75,9 @@ export class ViewStart extends LitElement {
         ${iconBuilder('1em')}
         <span>KER</span>
       </h4>
-      <button class="btn-outline" @click=${this.startGame}>START</button>
+      <button class="btn-outline" @click=${this.startGame}>NEW GAME</button>
+      <button class="btn-outline" @click=${this.loadGame}>LOAD GAME</button>
+      <button class="btn-outline" @click=${this.showInfo}>INFO</button>
     `;
   }
 }
