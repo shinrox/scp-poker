@@ -23,8 +23,8 @@ const styles = PDS.createStylesheet(css`
     }
 
     .svg-shadow {
-      filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.15))
-        drop-shadow(0 3px 4px rgba(0, 0, 0, 0.05));
+      filter: drop-shadow(1px 3px 4px rgba(0, 0, 0, 0.15))
+        drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.05));
     }
   }
 `);
@@ -58,11 +58,11 @@ export class ViewStart extends LitElement {
 
   render() {
     return html`
-      <h1 class="game-title">
+      <h4 class="game-title">
         <span>S.C.P</span>
-        ${iconBuilder(70)}
+        ${iconBuilder('1em')}
         <span>KER</span>
-      </h1>
+      </h4>
       <button class="btn-outline" @click=${this.startGame}>START</button>
     `;
   }
