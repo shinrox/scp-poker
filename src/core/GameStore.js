@@ -273,6 +273,7 @@ export class Game {
         this.game.phase = GamePhase.PLAYING;
         this.player.handRank = null;
         this.player.handsPlayed = 0;
+        this.player.score = 0;
         this.player.discards = 0;
         this.game.score = Math.ceil(this.game.score * 1.4);
         this.game.lastAction = 'Ready for next round';
