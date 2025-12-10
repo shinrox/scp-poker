@@ -28,6 +28,17 @@ const styles = PDS.createStylesheet(css`
       filter: drop-shadow(1px 3px 4px rgba(0, 0, 0, 0.15))
         drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.05));
     }
+
+    .game-options {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--spacing-4);
+
+      > .game-info {
+        flex: 1;
+      }
+    }
   }
 `);
 
@@ -75,9 +86,18 @@ export class ViewStart extends LitElement {
         ${iconBuilder('1em')}
         <span>KER</span>
       </h4>
-      <button class="btn-outline" @click=${this.startGame}>NEW GAME</button>
-      <button class="btn-outline" @click=${this.loadGame}>LOAD GAME</button>
-      <button class="btn-outline" @click=${this.showInfo}>INFO</button>
+      <button class="btn-outline" @click=${this.startGame}>NEW GAME (N)</button>
+      <button class="btn-outline" @click=${this.loadGame}>LOAD GAME (L)</button>
+
+      <div class="game-options">
+        <button class="game-info btn-outline" @click=${this.showInfo}>
+          INFO (I)
+        </button>
+
+        <button class="game-settings btn-outline">
+          <pds-icon icon="gear" label="Settings"></pds-icon> (S)
+        </button>
+      </div>
     `;
   }
 }
