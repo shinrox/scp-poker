@@ -127,7 +127,7 @@ class Croupier {
     this._graveyard = [...this._graveyard, ...trash];
 
     this._hand = keep;
-    this.dealCards();
+    // this.dealCards();
   }
 }
 

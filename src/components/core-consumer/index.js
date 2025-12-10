@@ -22,11 +22,20 @@ class CoreConsumer extends LitElement {
     table: getConsumer('table', tableContext),
     croupier: getConsumer('croupier', croupierContext),
     score: getConsumer('score', scoreContext),
-    ui: getConsumer('table', uiContext),
+    ui: getConsumer('ui', uiContext),
   };
+
+  registerConsumer(name, context) {
+    this.registeredConsumers[name] = getConsumer(name, context);
+  }
 
   adoptConsumer(name) {
     const { consumer, propertie, context } = this.registeredConsumers[name];
+
+    if (!this.registeredConsumers[name]) {
+      return;
+    }
+
     this[propertie] = null;
     this[consumer] = new ContextConsumer(this, {
       context,
