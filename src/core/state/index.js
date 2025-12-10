@@ -32,7 +32,7 @@ export const GameState = {
   maxHands: 5,
   maxPlayingHand: 5,
   maxDiscards: 5,
-  score: 1000,
+  score: 500,
 };
 
 export const PlayerState = {

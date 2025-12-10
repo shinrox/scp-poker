@@ -1,15 +1,32 @@
 import { PDS } from 'pure-ds';
-import { html, LitElement } from 'lit';
+import { css, html, LitElement } from 'lit';
 
-const styles = PDS.createStylesheet(`
+import { iconBuilder } from '../../icons/scp-logo.js';
+
+const styles = PDS.createStylesheet(css`
   :host {
     display: grid;
     width: 100vw;
     height: 100vh;
-    justify-items: center;
-    align-items: center;
-  }
+    justify-content: center;
+    align-content: center;
 
+    > .game-title {
+      text-align: center;
+      font-size: 70px;
+      font-weight: 100;
+
+      > svg {
+        margin: 0 -12px;
+        vertical-align: middle;
+      }
+    }
+
+    .svg-shadow {
+      filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.15))
+        drop-shadow(0 3px 4px rgba(0, 0, 0, 0.05));
+    }
+  }
 `);
 
 export class ViewStart extends LitElement {
@@ -41,6 +58,11 @@ export class ViewStart extends LitElement {
 
   render() {
     return html`
+      <h1 class="game-title">
+        <span>S.C.P</span>
+        ${iconBuilder(70)}
+        <span>KER</span>
+      </h1>
       <button class="btn-outline" @click=${this.startGame}>START</button>
     `;
   }
