@@ -115,25 +115,37 @@ export class ViewStart extends LitElement {
         ${iconBuilder('1em')}
         <span>KER</span>
       </h4>
-      <button data-shortchut="n" class="btn-outline" @click=${this.startGame}>
+      <button
+        class="btn-outline"
+        title="New game"
+        data-shortchut="n"
+        @click=${this.startGame}
+      >
         NEW GAME (N)
       </button>
-      <button data-shortchut="l" class="btn-outline" @click=${this.loadGame}>
+      <button
+        class="btn-outline"
+        title="Load game"
+        data-shortchut="l"
+        @click=${this.loadGame}
+      >
         LOAD GAME (L)
       </button>
 
       <div class="game-options">
         <button
-          data-shortchut="i"
           class="game-info btn-outline"
+          title="Game info"
+          data-shortchut="i"
           @click=${this.showInfo}
         >
           INFO (I)
         </button>
 
         <button
-          data-shortchut="s"
           class="game-settings btn-outline"
+          title="Game settings"
+          data-shortchut="s"
           @click=${this.showSettings}
         >
           <pds-icon icon="gear" aria-label="Game Settings"></pds-icon> (S)

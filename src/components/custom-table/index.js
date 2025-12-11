@@ -161,24 +161,34 @@ export class ViewGame extends CoreConsumer {
           <div class="table-hand__actions">
             <button
               class="btn-primary"
-              @click=${this.onPlay}
               ?disabled=${!canPlay}
+              title="Play selected"
+              @click=${this.onPlay}
             >
               Play (P)
             </button>
 
             <div class="table-hand__sort-by">
               <h6>sort by:</h6>
-              <button class="btn-outline btn-sm" @click=${this.sortByRank}>
+              <button
+                class="btn-outline btn-sm"
+                title="Sort by rank"
+                @click=${this.sortByRank}
+              >
                 Rank (R)
               </button>
-              <button class="btn-outline btn-sm" @click=${this.sortBySuit}>
+              <button
+                class="btn-outline btn-sm"
+                title="Sort by suit"
+                @click=${this.sortBySuit}
+              >
                 Suit (S)
               </button>
             </div>
             <button
-              ?disabled=${!canDiscard}
               class="btn-ouline"
+              ?disabled=${!canDiscard}
+              title="Discard selected"
               @click=${this.onDiscard}
             >
               Discard (D)

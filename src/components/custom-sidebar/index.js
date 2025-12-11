@@ -76,8 +76,15 @@ export class CustomSidebar extends CoreConsumer {
 
       <div class="sidebar__footer">
         <div class="sidebar__footer-actions">
-          <button class="btn-primary" type="button">Info (I)</button>
-          <button class="btn-outline" type="button" @click=${this.goBack}>
+          <button class="btn-primary" type="button" title="Game info">
+            Info (I)
+          </button>
+          <button
+            class="btn-outline"
+            type="button"
+            title="Quit"
+            @click=${this.goBack}
+          >
             Sair (Q)
           </button>
         </div>
