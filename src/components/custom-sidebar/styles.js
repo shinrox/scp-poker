@@ -49,7 +49,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     .player-info {
       align-items: center;
       display: flex;
-      flex-basis: 100%;
+      flex: 1;
       flex-wrap: wrap;
       gap: var(--spacing-2);
       justify-content: space-around;

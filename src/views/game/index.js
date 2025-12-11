@@ -15,7 +15,11 @@ export class ViewGame extends LitElement {
   async connectedCallback() {
     super.connectedCallback();
 
-    await PDS.adoptLayers(this.shadowRoot, ['tokens', 'utilities'], [styles]);
+    await PDS.adoptLayers(
+      this.shadowRoot,
+      ['tokens', 'primitives', 'utilities', 'components'],
+      [styles],
+    );
   }
 
   firstUpdated() {

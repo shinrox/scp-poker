@@ -2,6 +2,7 @@ import { PDS } from 'pure-ds';
 import { html, LitElement } from 'lit';
 
 import { styles } from './styles.js';
+import { iconBuilder } from '../../icons/scp-logo.js';
 
 export class CustomCard extends LitElement {
   static properties = {
@@ -9,11 +10,15 @@ export class CustomCard extends LitElement {
     suit: { type: String },
     value: { type: String },
     checked: { type: Boolean },
+    back: { type: Boolean },
+    disabled: { type: Boolean },
+    icon: { type: Boolean },
   };
 
   onKeyUp(e) {
     if (e.key === 'Escape') {
       this.blur();
+      e.stopPropagation();
     }
   }
 
@@ -21,6 +26,8 @@ export class CustomCard extends LitElement {
     this.checked = ev.target.checked;
     const innerEv = new CustomEvent('cardselected', {
       ...ev,
+      composed: true,
+      bubbles: true,
       detail: {
         checked: this.checked,
         value: this.value,
@@ -53,6 +60,14 @@ export class CustomCard extends LitElement {
     this.removeEventListener('keyup', this.onKeyUp);
   }
 
+  renderLabel() {
+    if (this.back && this.icon) {
+      return iconBuilder(50);
+    }
+
+    return this.label;
+  }
+
   render() {
     return html`
       <input
@@ -60,13 +75,15 @@ export class CustomCard extends LitElement {
         type="checkbox"
         id="${this.id}-${this.value}"
         .value=${this.value}
+        ?disabled=${this.disabled}
       />
       <label
-        class="suit-${this.suit}"
+        class="suit-${this.suit} ${this.back ? 'card-back' : ''}"
         for="${this.id}-${this.value}"
         @mouseleave=${this.handleMouseLeave}
-        >${this.label}</label
       >
+        ${this.renderLabel()}
+      </label>
     `;
   }
 }

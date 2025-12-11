@@ -1,4 +1,5 @@
 import Croupier from './Croupier.js';
+import { getNextRound, resetRounds } from './GameRound.js';
 
 import {
   HandRanking,
@@ -116,6 +117,8 @@ export class Game {
   }
 
   startGame() {
+    this.resetGame();
+    this.getNextRound();
     this.dealCards();
   }
 
@@ -269,7 +272,6 @@ export class Game {
       timestamp: new Date().toISOString(),
     });
 
-    this.game.round += 1;
     this.notify();
 
     setTimeout(() => {
@@ -285,6 +287,7 @@ export class Game {
         this.game.lastAction = 'Ready for next round';
         this.croupier.deck = this._gameCroupier.resetDeck();
         this.croupier.graveyard = this._gameCroupier.getGraveyard();
+        this.getNextRound();
         this.dealCards();
         return;
       }
@@ -365,6 +368,16 @@ export class Game {
     this.notify();
   }
 
+  getNextRound() {
+    this.game = {
+      ...this.game,
+      ...getNextRound(),
+    };
+
+    console.log(this.game);
+    this.notify();
+  }
+
   resetGame() {
     this.player = { ...PlayerState };
     this.game = { ...GameState };
@@ -375,7 +388,7 @@ export class Game {
     this.game.phase = GamePhase.HOLDING;
     this.game.lastAction = 'Game reset';
     this.undoStack = [];
-
+    resetRounds();
     this.saveState();
     this.notify();
   }

@@ -10,8 +10,16 @@ export class CustomSidebar extends CoreConsumer {
     ...consumerProperties,
   };
 
+  _shortcuts = {};
+
   constructor() {
     super();
+
+    this._shortcuts = {
+      i: this.showInfo,
+      q: this.goBack,
+    };
+
     this.adoptAllConsumers();
   }
 
@@ -23,11 +31,34 @@ export class CustomSidebar extends CoreConsumer {
       ['tokens', 'primitives', 'components'],
       [sidebarStyles],
     );
+
+    this.onKeyUp = this.onKeyUp.bind(this);
+    document.addEventListener('keyup', this.onKeyUp);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    document.removeEventListener('keyup', this.onKeyUp);
   }
 
   goBack() {
     window.history.pushState({}, '', '/');
     return this;
+  }
+
+  showInfo() {
+    console.log('show info');
+    return this;
+  }
+
+  onKeyUp(e) {
+    console.log(e.key);
+    const fn = this._shortcuts[e.key];
+
+    if (fn) {
+      fn.call(this);
+      e.stopPropagation();
+    }
   }
 
   render() {
@@ -40,14 +71,14 @@ export class CustomSidebar extends CoreConsumer {
       </div>
 
       <div class="sidebar__content">
-        <p>Content</p>
+        <p>ROUND: ${this.game?.round}</p>
       </div>
 
       <div class="sidebar__footer">
         <div class="sidebar__footer-actions">
-          <button class="btn-primary" type="button">Info</button>
+          <button class="btn-primary" type="button">Info (I)</button>
           <button class="btn-outline" type="button" @click=${this.goBack}>
-            Sair
+            Sair (Q)
           </button>
         </div>
         <div class="player-info">

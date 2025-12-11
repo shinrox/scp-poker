@@ -8,6 +8,7 @@ export const styles = PDS.createStylesheet(css`
     height: 100%;
     grid-template-rows: auto 1fr auto;
     grid-template-columns: 1fr 150px;
+    padding-bottom: var(--spacing-10);
   }
 
   .table-hand-container {
@@ -19,15 +20,16 @@ export const styles = PDS.createStylesheet(css`
     white-space: nowrap;
     flex-direction: column;
     gap: var(--spacing-3);
+    border-radius: var(--radius-xs);
+    box-shadow: inset var(--shadow-md);
+    padding: 3rem var(--spacing-3) var(--spacing-4);
   }
 
   .table-hand {
     display: flex;
     gap: var(--spacing-3);
-    padding: 3rem var(--spacing-3) var(--spacing-4);
     align-items: center;
     margin: 0 auto;
-    min-width: 586px;
   }
 
   .table-hand__actions {
@@ -36,7 +38,6 @@ export const styles = PDS.createStylesheet(css`
     align-items: center;
     justify-content: center;
     gap: var(--spacing-3);
-    margin-bottom: var(--spacing-3);
   }
 
   .table-hand__sort-by {
@@ -70,6 +71,8 @@ export const styles = PDS.createStylesheet(css`
     display: grid;
     grid-template-rows: auto 1fr auto;
     grid-template-columns: 1fr;
+    gap: var(--spacing-3);
+    padding: 0 var(--spacing-10);
   }
 
   .game-table__sidebar {
@@ -79,5 +82,31 @@ export const styles = PDS.createStylesheet(css`
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
+
+    > .game-table__deck-info {
+      width: 100%;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      grid-template-rows: 1fr auto;
+      grid-template-columns: 1fr;
+      row-gap: var(--spacing-4);
+
+      > .game-table__deck-container {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        margin: 0 auto;
+        width: 100%;
+        min-height: 110px;
+
+        > custom-card {
+          position: absolute;
+        }
+      }
+    }
   }
 `);
