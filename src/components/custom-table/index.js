@@ -150,7 +150,7 @@ export class ViewGame extends CoreConsumer {
   }
 
   renderActions() {
-    const hasSelectedCard = this.table?.selectedCards > 0;
+    const hasSelectedCard = this.hasSelectedCard();
     const hasDiscards = this.player?.discardsLeft > 0;
     const hasHands = this.player?.handsLeft > 0;
     const canDiscard = hasDiscards && hasSelectedCard;

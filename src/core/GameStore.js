@@ -140,6 +140,7 @@ export class Game {
 
     this.player.handsLeft = this.game.maxHands - this.player.handsPlayed;
     this.player.discardsLeft = this.game.maxDiscards - this.player.discards;
+    this.table.selectedCards = 0;
 
     this.notify();
 
