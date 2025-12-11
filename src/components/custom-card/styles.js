@@ -4,7 +4,6 @@ import { css } from 'lit';
 export const styles = PDS.createStylesheet(css`
   :host {
     display: block;
-    cursor: pointer;
 
     input[type='checkbox'] {
       opacity: 0;
@@ -31,6 +30,10 @@ export const styles = PDS.createStylesheet(css`
       position: relative;
       font-size: 1.5rem;
       background-color: var(--color-gray-50);
+
+      &:not(.card-back) {
+        cursor: pointer;
+      }
 
       &.suit-h,
       &.suit-d {
@@ -63,16 +66,16 @@ export const styles = PDS.createStylesheet(css`
   }
 
   @media (hover: hover) {
-    input[type='checkbox']:hover + label,
-    input[type='checkbox']:focus + label {
+    input[type='checkbox']:hover + label:not(.card-back),
+    input[type='checkbox']:focus + label:not(.card-back) {
       border-style: dotted;
       box-shadow: var(--shadow-xl) !important;
-      transform: translate3d(0, -20px, 0) scale(1.1);
+      transform: scale(1.1);
     }
   }
 
-  input[type='checkbox']:checked + label {
+  input[type='checkbox']:checked + label:not(.card-back) {
     box-shadow: var(--shadow-lg);
-    transform: translate3d(0, -40px, 0) scale(1.1);
+    transform: translate3d(0, -20px, 0) scale(1.1);
   }
 `);

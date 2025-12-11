@@ -48,10 +48,17 @@ export class ViewStart extends LitElement {
     game: { type: Object },
   };
 
+  _shortcuts = {};
+
   constructor() {
     super();
-    this.player = {};
-    this.game = {};
+
+    this._shortcuts = {
+      n: this.startGame,
+      l: this.loadGame,
+      i: this.showInfo,
+      s: this.showSettings,
+    };
   }
 
   async connectedCallback() {
@@ -62,10 +69,23 @@ export class ViewStart extends LitElement {
       ['primitives', 'components'],
       [styles],
     );
+
+    this.onKeyUp = this.onKeyUp.bind(this);
+    document.addEventListener('keyup', this.onKeyUp);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    document.removeEventListener('keyup', this.onKeyUp);
   }
 
   startGame() {
     window.history.pushState({}, '', '/game');
+    return this;
+  }
+
+  loadGame() {
+    console.log('load game');
     return this;
   }
 
@@ -74,9 +94,18 @@ export class ViewStart extends LitElement {
     return this;
   }
 
-  loadGame() {
-    console.log('load game');
+  showSettings() {
+    console.log('show settings');
     return this;
+  }
+
+  onKeyUp(e) {
+    const fn = this._shortcuts[e.key];
+
+    if (fn) {
+      fn.call(this);
+      e.stopPropagation();
+    }
   }
 
   render() {
@@ -86,16 +115,28 @@ export class ViewStart extends LitElement {
         ${iconBuilder('1em')}
         <span>KER</span>
       </h4>
-      <button class="btn-outline" @click=${this.startGame}>NEW GAME (N)</button>
-      <button class="btn-outline" @click=${this.loadGame}>LOAD GAME (L)</button>
+      <button data-shortchut="n" class="btn-outline" @click=${this.startGame}>
+        NEW GAME (N)
+      </button>
+      <button data-shortchut="l" class="btn-outline" @click=${this.loadGame}>
+        LOAD GAME (L)
+      </button>
 
       <div class="game-options">
-        <button class="game-info btn-outline" @click=${this.showInfo}>
+        <button
+          data-shortchut="i"
+          class="game-info btn-outline"
+          @click=${this.showInfo}
+        >
           INFO (I)
         </button>
 
-        <button class="game-settings btn-outline">
-          <pds-icon icon="gear" label="Settings"></pds-icon> (S)
+        <button
+          data-shortchut="s"
+          class="game-settings btn-outline"
+          @click=${this.showSettings}
+        >
+          <pds-icon icon="gear" aria-label="Game Settings"></pds-icon> (S)
         </button>
       </div>
     `;

@@ -32,7 +32,7 @@
     "lit": "^3.3.1",
     "poker-extval": "^3.2.1",
     "pokersolver": "^2.1.4",
-    "pure-ds": "^0.2.37"
+    "pure-ds": "^0.2.40"
   },
   "devDependencies": {
     "@babel/cli": "^7.28.3",

@@ -4,6 +4,10 @@ import commonjs from 'vite-plugin-commonjs';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 
 export default defineConfig({
+  build: { license: { fileName: 'license.txt' } },
+  server: {
+    https: true,
+  },
   resolve: {
     alias: {
       '#pds/lit': ['lit'],

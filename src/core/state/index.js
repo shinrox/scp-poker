@@ -67,6 +67,7 @@ export const CroupierState = {
   dealSpeed: 'normal',
   shuffleCount: 0,
   graveyard: [],
+  deckSize: 52,
 };
 
 export const ScoreState = {

@@ -11,9 +11,19 @@ export class ViewGame extends CoreConsumer {
     ...consumerProperties,
   };
 
+  _shortcuts = {};
+
   constructor() {
     super();
     this.adoptAllConsumers();
+
+    this._shortcuts = {
+      p: this.onPlay,
+      d: this.onDiscard,
+      r: this.sortByRank,
+      s: this.sortBySuit,
+      Enter: this.onPlay,
+    };
   }
 
   async connectedCallback() {
@@ -24,6 +34,14 @@ export class ViewGame extends CoreConsumer {
       ['tokens', 'primitives', 'components', 'utilities'],
       [styles],
     );
+
+    this.onKeyUp = this.onKeyUp.bind(this);
+    document.addEventListener('keyup', this.onKeyUp);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    document.removeEventListener('keyup', this.onKeyUp);
   }
 
   onCardSelected(e) {
@@ -40,7 +58,14 @@ export class ViewGame extends CoreConsumer {
     );
   }
 
+  hasSelectedCard() {
+    return this.table?.selectedCards > 0;
+  }
+
   onPlay() {
+    if (!this.hasSelectedCard()) {
+      return;
+    }
     this.dispatchEvent(
       new CustomEvent('play', {
         composed: true,
@@ -53,6 +78,9 @@ export class ViewGame extends CoreConsumer {
   }
 
   onDiscard() {
+    if (!this.hasSelectedCard()) {
+      return;
+    }
     this.dispatchEvent(
       new CustomEvent('discard', {
         composed: true,
@@ -76,11 +104,23 @@ export class ViewGame extends CoreConsumer {
     );
   }
 
+  onKeyUp(e) {
+    console.log(e.key);
+    const fn = this._shortcuts[e.key];
+
+    if (fn) {
+      fn.call(this);
+      e.stopPropagation();
+    }
+  }
+
   sortByRank() {
+    console.log(this);
     this.sortBy('rank');
   }
 
   sortBySuit() {
+    console.log(this);
     this.sortBy('suit');
   }
 
@@ -124,16 +164,16 @@ export class ViewGame extends CoreConsumer {
               @click=${this.onPlay}
               ?disabled=${!canPlay}
             >
-              Play
+              Play (P)
             </button>
 
             <div class="table-hand__sort-by">
               <h6>sort by:</h6>
               <button class="btn-outline btn-sm" @click=${this.sortByRank}>
-                Rank
+                Rank (R)
               </button>
               <button class="btn-outline btn-sm" @click=${this.sortBySuit}>
-                Suit
+                Suit (S)
               </button>
             </div>
             <button
@@ -141,23 +181,52 @@ export class ViewGame extends CoreConsumer {
               class="btn-ouline"
               @click=${this.onDiscard}
             >
-              Discard
+              Discard (D)
             </button>
           </div>
         `
       : null;
   }
 
+  renderDeck() {
+    const { deck = [], deckSize } = this.croupier || {};
+    const sliced = [...deck.slice(0, 14), { last: true }];
+    const half = Math.ceil(sliced.length / 2);
+
+    return html`
+      <div class="game-table__deck-container">
+        ${sliced.map(
+          (card, idx) =>
+            html`<custom-card
+              key=${idx}
+              disabled
+              back
+              ?icon=${card.last}
+              style="transform: translateY(${-(
+                idx - half
+              )}px) translateX(${idx - half}px)"
+            ></custom-card>`,
+        )}
+      </div>
+      <div>${deck.length}/${deckSize}</div>
+    `;
+  }
+
   render() {
     return html`
-      <div class="game-table__header">HEADER</div>
+      <div class="game-table__header">
+        <h4>HEADER</h4>
+      </div>
 
       <div class="game-table__content">
         ${this.renderCards()} ${this.renderActions()}
       </div>
 
       <div class="game-table__sidebar">
-        <div class="game-table__info">INFO</div>
+        <div class="game-table__info">
+          <h4>INFO</h4>
+        </div>
+        <div class="game-table__deck-info">${this.renderDeck()}</div>
       </div>
     `;
   }
