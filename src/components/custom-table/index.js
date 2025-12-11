@@ -200,8 +200,11 @@ export class ViewGame extends CoreConsumer {
 
   renderDeck() {
     const { deck = [], deckSize } = this.croupier || {};
-    const sliced = [...deck.slice(0, 14), { last: true }];
-    const half = Math.ceil(sliced.length / 2);
+    const sliced = [
+      ...deck.slice(0, Math.ceil(deck.length * 0.25)),
+      { last: true },
+    ];
+    const half = Math.floor(sliced.length / 2);
 
     return html`
       <div class="game-table__deck-container">
