@@ -66,16 +66,20 @@ export class SCPSidebar extends CoreConsumer {
   render() {
     return html`
       <div class="sidebar__header">
-        <nav data-dropdown="">
+        <nav data-dropdown="" class="align-left">
           <button class="btn-outline icon-only">
             <pds-icon icon="list"></pds-icon>
           </button>
           <menu>
             <li>
-              <a href="#" @click=${this.showInfo}>Info</a>
+              <a href="#" @click=${this.showInfo}>
+                <pds-icon icon="info" size="sm"> </pds-icon> Info (I)
+              </a>
             </li>
             <li>
-              <a href="/">Sair</a>
+              <a href="/">
+                <pds-icon icon="x-circle" size="sm"> </pds-icon> Quit (Q)
+              </a>
             </li>
           </menu>
         </nav>
