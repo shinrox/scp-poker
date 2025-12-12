@@ -17,6 +17,10 @@ await PDS.start({
         return `/src/components/${tag}/index.js`;
       }
 
+      if (tag.startsWith('scp-')) {
+        return `/src/components/${tag}/index.js`;
+      }
+
       if (tag.startsWith('view-')) {
         const tagname = tag.split('-').slice(1).join('-');
         return `/src/views/${tagname}/index.js`;

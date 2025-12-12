@@ -28,6 +28,7 @@ export class ViewGame extends LitElement {
       bubbles: true,
       detail: { type: 'start' },
     });
+
     this.dispatchEvent(e);
   }
 

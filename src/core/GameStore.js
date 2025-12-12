@@ -343,8 +343,14 @@ export class Game {
     this.notify();
   }
 
-  showModal(modalName) {
-    this.ui.activeModal = modalName;
+  showModal({ modal, tab }) {
+    this.ui.activeModal = modal;
+    this.ui.activeModalTab = tab;
+    this.notify();
+  }
+
+  showModalContent({ tab }) {
+    this.ui.activeModalTab = tab;
     this.notify();
   }
 

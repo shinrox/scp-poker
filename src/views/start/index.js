@@ -66,7 +66,7 @@ export class ViewStart extends LitElement {
 
     await PDS.adoptLayers(
       this.shadowRoot,
-      ['primitives', 'components'],
+      ['tokens', 'primitives', 'utilities', 'components'],
       [styles],
     );
 
