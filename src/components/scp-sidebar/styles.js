@@ -13,11 +13,19 @@ export const sidebarStyles = PDS.createStylesheet(css`
 
   .sidebar__header {
     font-weight: bold;
-    padding-top: var(--spacing-4);
-    padding-bottom: var(--spacing-4);
+    padding: var(--spacing-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
 
     p {
       margin: 0;
+    }
+
+    .sidebar__score {
+      flex: 1;
+      text-align: center;
     }
   }
 
@@ -36,7 +44,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     align-items: center;
     width: 100%;
     gap: var(--spacing-4);
-    margin: var(--spacing-4) 0;
+    padding-bottom: var(--spacing-4);
 
     .sidebar__footer-actions {
       display: flex;

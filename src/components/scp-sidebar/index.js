@@ -28,7 +28,7 @@ export class SCPSidebar extends CoreConsumer {
 
     await PDS.adoptLayers(
       this.shadowRoot,
-      ['tokens', 'primitives', 'components'],
+      ['tokens', 'primitives', 'components', 'utilities'],
       [sidebarStyles],
     );
 
@@ -46,7 +46,9 @@ export class SCPSidebar extends CoreConsumer {
     return this;
   }
 
-  showInfo() {
+  showInfo(e) {
+    e.preventDefault();
+    e.stopPropagation();
     console.log('show info');
     return this;
   }
@@ -56,7 +58,7 @@ export class SCPSidebar extends CoreConsumer {
     const fn = this._shortcuts[e.key];
 
     if (fn) {
-      fn.call(this);
+      fn.call(this, e);
       e.stopPropagation();
     }
   }
@@ -64,10 +66,25 @@ export class SCPSidebar extends CoreConsumer {
   render() {
     return html`
       <div class="sidebar__header">
-        <p class="score">Score</p>
-        <span class="score__values"
-          >${this.player?.score}/${this.game?.score}</span
-        >
+        <nav data-dropdown="">
+          <button class="btn-outline icon-only">
+            <pds-icon icon="list"></pds-icon>
+          </button>
+          <menu>
+            <li>
+              <a href="#" @click=${this.showInfo}>Info</a>
+            </li>
+            <li>
+              <a href="/">Sair</a>
+            </li>
+          </menu>
+        </nav>
+        <div class="sidebar__score">
+          <p class="score">Score</p>
+          <span class="score__values">
+            ${this.player?.score}/${this.game?.score}
+          </span>
+        </div>
       </div>
 
       <div class="sidebar__content">
@@ -75,19 +92,6 @@ export class SCPSidebar extends CoreConsumer {
       </div>
 
       <div class="sidebar__footer">
-        <div class="sidebar__footer-actions">
-          <button class="btn-primary btn-sm" type="button" title="Game info">
-            Info (I)
-          </button>
-          <button
-            class="btn-outline btn-sm"
-            type="button"
-            title="Quit"
-            @click=${this.goBack}
-          >
-            Sair (Q)
-          </button>
-        </div>
         <div class="player-info">
           <div class="player-info__cash">$${this.player?.chips}</div>
           <div class="player-info__hands">
