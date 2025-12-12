@@ -34,8 +34,8 @@ export class ViewGame extends LitElement {
 
   render() {
     return html`
-      <custom-sidebar></custom-sidebar>
-      <custom-table id="game-table"></custom-table>
+      <scp-sidebar></scp-sidebar>
+      <scp-table id="game-table"></scp-table>
     `;
   }
 }

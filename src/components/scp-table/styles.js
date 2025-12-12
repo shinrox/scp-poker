@@ -103,7 +103,7 @@ export const styles = PDS.createStylesheet(css`
         width: 100%;
         min-height: 110px;
 
-        > custom-card {
+        > scp-card {
           position: absolute;
         }
       }

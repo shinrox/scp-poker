@@ -151,13 +151,13 @@ export class ViewGame extends CoreConsumer {
                 this.table.hand,
                 card => card.id,
                 card => html`
-                  <custom-card
+                  <scp-card
                     id=${card.id}
                     value=${card.value}
                     @cardselected=${this.onCardSelected}
                     label=${card.displayValue}
                     suit=${card.suit}
-                  ></custom-card>
+                  ></scp-card>
                 `,
               )}
             </div>
@@ -228,7 +228,7 @@ export class ViewGame extends CoreConsumer {
       <div class="game-table__deck-container">
         ${sliced.map(
           (card, idx) =>
-            html`<custom-card
+            html`<scp-card
               key=${idx}
               ?disabled=${!card.last}
               back
@@ -237,7 +237,7 @@ export class ViewGame extends CoreConsumer {
               style="transform: translateY(${-(
                 idx - half
               )}px) translateX(${idx - half}px)"
-            ></custom-card>`,
+            ></scp-card>`,
         )}
       </div>
       <div>${deck.length}/${deckSize}</div>

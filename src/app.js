@@ -13,10 +13,6 @@ await PDS.start({
   autoDefine: {
     // eslint-disable-next-line consistent-return
     mapper(tag) {
-      if (tag.startsWith('custom-')) {
-        return `/src/components/${tag}/index.js`;
-      }
-
       if (tag.startsWith('scp-')) {
         return `/src/components/${tag}/index.js`;
       }
