@@ -4,12 +4,14 @@ export default class Hero extends LitElement {
   static get properties() {
     return {
       _gameProviderRef: { state: true },
+      _helpModal: { state: true },
     };
   }
 
   constructor() {
     super();
     this._gameProviderRef = null;
+    this._helpModal = null;
   }
 
   connectedCallback() {
@@ -22,6 +24,7 @@ export default class Hero extends LitElement {
     this.addEventListener('play', this.handlePlay);
     this.addEventListener('discard', this.handleDiscard);
     this.addEventListener('handsortby', this.handleSortBy);
+    this.addEventListener('showmodal', this.showModal);
   }
 
   disconnectedCallback() {
@@ -32,10 +35,16 @@ export default class Hero extends LitElement {
     this.removeEventListener('play', this.handlePlay);
     this.removeEventListener('discard', this.handleDiscard);
     this.removeEventListener('handsortby', this.handleSortBy);
+    this.removeEventListener('showmodal', this.showModal);
+    this._helpModal = null;
+  }
+
+  firstUpdated() {
+    this._helpModal = this.shadowRoot.getElementById('help');
   }
 
   handleStart() {
-    this._gameProviderRef = this.shadowRoot.querySelector('game-provider');
+    this.setProvider();
     if (this._gameProviderRef) {
       console.log('Hero handle start');
       this._gameProviderRef.store.startGame();
@@ -43,7 +52,7 @@ export default class Hero extends LitElement {
   }
 
   handlePlay() {
-    this._gameProviderRef = this.shadowRoot.querySelector('game-provider');
+    this.setProvider();
     if (this._gameProviderRef) {
       console.log('Hero handlePlay');
       this._gameProviderRef.store.playCards();
@@ -51,7 +60,7 @@ export default class Hero extends LitElement {
   }
 
   handleDiscard() {
-    this._gameProviderRef = this.shadowRoot.querySelector('game-provider');
+    this.setProvider();
     if (this._gameProviderRef) {
       console.log('Hero handleDiscard');
       this._gameProviderRef.store.discardCards();
@@ -59,6 +68,7 @@ export default class Hero extends LitElement {
   }
 
   handleCardToggle(event) {
+    this.setProvider();
     if (this._gameProviderRef && this._gameProviderRef.store) {
       console.log('Hero handle card toggle event:', event.detail);
       this._gameProviderRef.store.toggleHoldCard(event.detail);
@@ -66,6 +76,7 @@ export default class Hero extends LitElement {
   }
 
   handleSortBy(ev) {
+    this.setProvider();
     if (this._gameProviderRef && this._gameProviderRef.store) {
       console.log('Hero handle card toggle event:', ev.detail);
       this._gameProviderRef.store.handleSortBy(ev.detail);
@@ -73,18 +84,33 @@ export default class Hero extends LitElement {
   }
 
   handleReset() {
+    this.setProvider();
     if (this._gameProviderRef && this._gameProviderRef.store) {
       console.log('Hero handle reset event');
       this._gameProviderRef.store.resetGame();
-      this._gameProviderRef.store.addNotification('Game reset!', 'info');
     }
+  }
+
+  showModal(ev) {
+    this.setProvider();
+    if (this._gameProviderRef && this._gameProviderRef.store) {
+      console.log('Hero handle reset event');
+      this._gameProviderRef.store.showModal(ev.detail);
+      this._helpModal.showModal();
+    }
+  }
+
+  setProvider() {
+    this._gameProviderRef = this.shadowRoot.querySelector('scp-provider');
+    return this._gameProviderRef;
   }
 
   render() {
     return html`
-      <game-provider>
+      <scp-provider>
         <slot></slot>
-      </game-provider>
+        <scp-help id="help"></scp-help>
+      </scp-provider>
     `;
   }
 }

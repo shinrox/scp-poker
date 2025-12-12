@@ -8,13 +8,21 @@ export const styles = PDS.createStylesheet(css`
     input[type='checkbox'] {
       opacity: 0;
       position: absolute;
+
+      &:not(:disabled) + label {
+        will-change: transform, box-shadow;
+        cursor: pointer;
+      }
+
+      &:disabled + label.card-back {
+        border-color: var(--color-gray-500);
+      }
     }
 
     label {
       display: flex;
       justify-content: center;
       align-items: center;
-      will-change: transform, box-shadow;
       transition:
         box-shadow 0.2s ease-in-out,
         transform 0.2s ease-in-out;
@@ -30,10 +38,6 @@ export const styles = PDS.createStylesheet(css`
       position: relative;
       font-size: 1.5rem;
       background-color: var(--color-gray-50);
-
-      &:not(.card-back) {
-        cursor: pointer;
-      }
 
       &.suit-h,
       &.suit-d {
@@ -66,15 +70,15 @@ export const styles = PDS.createStylesheet(css`
   }
 
   @media (hover: hover) {
-    input[type='checkbox']:hover + label:not(.card-back),
-    input[type='checkbox']:focus + label:not(.card-back) {
+    input[type='checkbox']:hover:not(:disabled) + label,
+    input[type='checkbox']:focus:not(:disabled) + label {
       border-style: dotted;
       box-shadow: var(--shadow-xl) !important;
       transform: scale(1.1);
     }
   }
 
-  input[type='checkbox']:checked + label:not(.card-back) {
+  input[type='checkbox']:checked:not(:disabled) + label:not(.card-back) {
     box-shadow: var(--shadow-lg);
     transform: translate3d(0, -20px, 0) scale(1.1);
   }

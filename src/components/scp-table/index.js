@@ -19,9 +19,12 @@ export class ViewGame extends CoreConsumer {
 
     this._shortcuts = {
       p: this.onPlay,
-      d: this.onDiscard,
+      Backspace: this.onDiscard,
+      Delete: this.onDiscard,
       r: this.sortByRank,
       s: this.sortBySuit,
+      h: this.showModal,
+      d: this.showDeck,
       Enter: this.onPlay,
     };
   }
@@ -105,23 +108,37 @@ export class ViewGame extends CoreConsumer {
   }
 
   onKeyUp(e) {
-    console.log(e.key);
     const fn = this._shortcuts[e.key];
 
     if (fn) {
-      fn.call(this);
+      fn.call(this, e);
       e.stopPropagation();
     }
   }
 
   sortByRank() {
-    console.log(this);
     this.sortBy('rank');
   }
 
   sortBySuit() {
-    console.log(this);
     this.sortBy('suit');
+  }
+
+  showModal(tab) {
+    this.dispatchEvent(
+      new CustomEvent('showmodal', {
+        composed: true,
+        bubbles: true,
+        detail: {
+          modal: 'help',
+          tab,
+        },
+      }),
+    );
+  }
+
+  showDeck() {
+    this.showModal('deck');
   }
 
   renderCards() {
@@ -134,13 +151,13 @@ export class ViewGame extends CoreConsumer {
                 this.table.hand,
                 card => card.id,
                 card => html`
-                  <custom-card
+                  <scp-card
                     id=${card.id}
                     value=${card.value}
                     @cardselected=${this.onCardSelected}
                     label=${card.displayValue}
                     suit=${card.suit}
-                  ></custom-card>
+                  ></scp-card>
                 `,
               )}
             </div>
@@ -191,7 +208,7 @@ export class ViewGame extends CoreConsumer {
               title="Discard selected"
               @click=${this.onDiscard}
             >
-              Discard (D)
+              Discard (Del)
             </button>
           </div>
         `
@@ -207,18 +224,20 @@ export class ViewGame extends CoreConsumer {
     const half = Math.floor(sliced.length / 2);
 
     return html`
+      <h4>Deck (D)</h4>
       <div class="game-table__deck-container">
         ${sliced.map(
           (card, idx) =>
-            html`<custom-card
+            html`<scp-card
               key=${idx}
-              disabled
+              ?disabled=${!card.last}
               back
               ?icon=${card.last}
+              @cardselected=${this.showDeck}
               style="transform: translateY(${-(
                 idx - half
               )}px) translateX(${idx - half}px)"
-            ></custom-card>`,
+            ></scp-card>`,
         )}
       </div>
       <div>${deck.length}/${deckSize}</div>

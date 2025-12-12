@@ -6,7 +6,7 @@ const styles = PDS.createStylesheet(css`
     display: grid;
     width: 100vw;
     height: 100vh;
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 180px 1fr;
     grid-template-rows: 1fr;
   }
 `);
@@ -28,13 +28,14 @@ export class ViewGame extends LitElement {
       bubbles: true,
       detail: { type: 'start' },
     });
+
     this.dispatchEvent(e);
   }
 
   render() {
     return html`
-      <custom-sidebar></custom-sidebar>
-      <custom-table id="game-table"></custom-table>
+      <scp-sidebar></scp-sidebar>
+      <scp-table id="game-table"></scp-table>
     `;
   }
 }

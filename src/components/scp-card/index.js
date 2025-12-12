@@ -4,7 +4,7 @@ import { html, LitElement } from 'lit';
 import { styles } from './styles.js';
 import { iconBuilder } from '../../icons/scp-logo.js';
 
-export class CustomCard extends LitElement {
+export class SCPCard extends LitElement {
   static properties = {
     label: { type: String },
     suit: { type: String },
@@ -88,4 +88,4 @@ export class CustomCard extends LitElement {
   }
 }
 
-export default CustomCard;
+export default SCPCard;

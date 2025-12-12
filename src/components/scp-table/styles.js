@@ -7,8 +7,8 @@ export const styles = PDS.createStylesheet(css`
     width: 100%;
     height: 100%;
     grid-template-rows: auto 1fr auto;
-    grid-template-columns: 1fr 150px;
-    padding-bottom: var(--spacing-10);
+    grid-template-columns: 1fr 120px;
+    padding-bottom: 1rem;
   }
 
   .table-hand-container {
@@ -38,6 +38,7 @@ export const styles = PDS.createStylesheet(css`
     align-items: center;
     justify-content: center;
     gap: var(--spacing-3);
+    text-align: center;
   }
 
   .table-hand__sort-by {
@@ -72,7 +73,7 @@ export const styles = PDS.createStylesheet(css`
     grid-template-rows: auto 1fr auto;
     grid-template-columns: 1fr;
     gap: var(--spacing-3);
-    padding: 0 var(--spacing-10);
+    padding: 0 var(--spacing-5);
   }
 
   .game-table__sidebar {
@@ -103,7 +104,7 @@ export const styles = PDS.createStylesheet(css`
         width: 100%;
         min-height: 110px;
 
-        > custom-card {
+        > scp-card {
           position: absolute;
         }
       }

@@ -88,6 +88,7 @@ export const UIState = {
   showHints: true,
   showStats: false,
   activeModal: null,
+  activeModalTab: '',
 };
 
 export const roundsConfig = [

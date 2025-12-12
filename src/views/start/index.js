@@ -66,7 +66,7 @@ export class ViewStart extends LitElement {
 
     await PDS.adoptLayers(
       this.shadowRoot,
-      ['primitives', 'components'],
+      ['tokens', 'primitives', 'utilities', 'components'],
       [styles],
     );
 
@@ -103,7 +103,7 @@ export class ViewStart extends LitElement {
     const fn = this._shortcuts[e.key];
 
     if (fn) {
-      fn.call(this);
+      fn.call(this, e);
       e.stopPropagation();
     }
   }

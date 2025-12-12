@@ -5,7 +5,7 @@ import { sidebarStyles } from './styles.js';
 import CoreConsumer from '../core-consumer/index.js';
 import { consumerProperties } from '../core-consumer/properties.js';
 
-export class CustomSidebar extends CoreConsumer {
+export class SCPSidebar extends CoreConsumer {
   static properties = {
     ...consumerProperties,
   };
@@ -28,7 +28,7 @@ export class CustomSidebar extends CoreConsumer {
 
     await PDS.adoptLayers(
       this.shadowRoot,
-      ['tokens', 'primitives', 'components'],
+      ['tokens', 'primitives', 'components', 'utilities'],
       [sidebarStyles],
     );
 
@@ -46,7 +46,9 @@ export class CustomSidebar extends CoreConsumer {
     return this;
   }
 
-  showInfo() {
+  showInfo(e) {
+    e.preventDefault();
+    e.stopPropagation();
     console.log('show info');
     return this;
   }
@@ -56,7 +58,7 @@ export class CustomSidebar extends CoreConsumer {
     const fn = this._shortcuts[e.key];
 
     if (fn) {
-      fn.call(this);
+      fn.call(this, e);
       e.stopPropagation();
     }
   }
@@ -64,10 +66,29 @@ export class CustomSidebar extends CoreConsumer {
   render() {
     return html`
       <div class="sidebar__header">
-        <p class="score">Score</p>
-        <span class="score__values"
-          >${this.player?.score}/${this.game?.score}</span
-        >
+        <nav data-dropdown="" class="align-left">
+          <button class="btn-outline icon-only">
+            <pds-icon icon="list"></pds-icon>
+          </button>
+          <menu>
+            <li>
+              <a href="#" @click=${this.showInfo}>
+                <pds-icon icon="info" size="sm"> </pds-icon> Info (I)
+              </a>
+            </li>
+            <li>
+              <a href="/">
+                <pds-icon icon="x-circle" size="sm"> </pds-icon> Quit (Q)
+              </a>
+            </li>
+          </menu>
+        </nav>
+        <div class="sidebar__score">
+          <p class="score">Score</p>
+          <span class="score__values">
+            ${this.player?.score}/${this.game?.score}
+          </span>
+        </div>
       </div>
 
       <div class="sidebar__content">
@@ -75,19 +96,6 @@ export class CustomSidebar extends CoreConsumer {
       </div>
 
       <div class="sidebar__footer">
-        <div class="sidebar__footer-actions">
-          <button class="btn-primary" type="button" title="Game info">
-            Info (I)
-          </button>
-          <button
-            class="btn-outline"
-            type="button"
-            title="Quit"
-            @click=${this.goBack}
-          >
-            Sair (Q)
-          </button>
-        </div>
         <div class="player-info">
           <div class="player-info__cash">$${this.player?.chips}</div>
           <div class="player-info__hands">
@@ -108,4 +116,4 @@ export class CustomSidebar extends CoreConsumer {
   }
 }
 
-export default CustomSidebar;
+export default SCPSidebar;
