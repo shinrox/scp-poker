@@ -76,11 +76,11 @@ export class SCPSidebar extends CoreConsumer {
 
       <div class="sidebar__footer">
         <div class="sidebar__footer-actions">
-          <button class="btn-primary" type="button" title="Game info">
+          <button class="btn-primary btn-sm" type="button" title="Game info">
             Info (I)
           </button>
           <button
-            class="btn-outline"
+            class="btn-outline btn-sm"
             type="button"
             title="Quit"
             @click=${this.goBack}

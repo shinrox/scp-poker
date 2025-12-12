@@ -32,18 +32,19 @@ export const sidebarStyles = PDS.createStylesheet(css`
 
   .sidebar__footer {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     width: 100%;
-    padding: var(--spacing-4);
-    gap: var(--spacing-2);
+    gap: var(--spacing-4);
+    margin: var(--spacing-4) 0;
 
     .sidebar__footer-actions {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       justify-content: space-around;
-      gap: var(--spacing-2);
+      gap: var(--spacing-4);
       height: 100%;
+      align-items: center;
     }
 
     .player-info {

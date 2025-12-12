@@ -38,6 +38,7 @@ export const styles = PDS.createStylesheet(css`
     align-items: center;
     justify-content: center;
     gap: var(--spacing-3);
+    text-align: center;
   }
 
   .table-hand__sort-by {

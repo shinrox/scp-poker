@@ -6,7 +6,7 @@ const styles = PDS.createStylesheet(css`
     display: grid;
     width: 100vw;
     height: 100vh;
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 180px 1fr;
     grid-template-rows: 1fr;
   }
 `);
