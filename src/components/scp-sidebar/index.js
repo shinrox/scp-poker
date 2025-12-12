@@ -67,8 +67,8 @@ export class SCPSidebar extends CoreConsumer {
     return html`
       <div class="sidebar__header">
         <nav data-dropdown="" class="align-left">
-          <button class="btn-outline icon-only">
-            <pds-icon icon="list"></pds-icon>
+          <button class="btn-outline icon-only btn-sm">
+            <pds-icon icon="list" size="sm"></pds-icon>
           </button>
           <menu>
             <li>
