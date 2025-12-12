@@ -1,9 +1,10 @@
 /* eslint-disable import/no-extraneous-dependencies */
 import '@virtualstate/navigation/polyfill';
 import { PureSPA } from 'pure-web/spa';
+import { html } from 'lit';
 import { PDS } from 'pure-ds';
 import { config } from './views/config.js';
-import HeroComponent from './components/hero/index.js';
+import SCPHero from './components/scp-hero/index.js';
 import SCPProvider from './components/scp-provider/index.js';
 
 await PDS.start({
@@ -44,21 +45,26 @@ await PDS.start({
   scanExisting: true,
 });
 
+customElements.define('scp-hero', SCPHero);
+customElements.define('scp-provider', SCPProvider);
+
 customElements.define(
-  'game-container',
-  class GameContainer extends PureSPA {
+  'scp-container',
+  class SCPContainer extends PureSPA {
     static get config() {
       return config;
+    }
+
+    render() {
+      return html`
+        <scp-provider>
+          <scp-hero>${super.render()}</scp-hero>
+        </scp-provider>
+      `;
     }
   },
 );
 
-customElements.define('scp-provider', SCPProvider);
-customElements.define('hero-component', HeroComponent);
+const container = document.createElement('scp-container');
 
-const container = document.createElement('game-container');
-const hero = document.createElement('hero-component');
-
-hero.append(container);
-
-document.body.replaceChildren(hero);
+document.body.replaceChildren(container);

@@ -101,16 +101,14 @@ export default class Hero extends LitElement {
   }
 
   setProvider() {
-    this._gameProviderRef = this.shadowRoot.querySelector('scp-provider');
+    this._gameProviderRef = this.closest('scp-provider');
     return this._gameProviderRef;
   }
 
   render() {
     return html`
-      <scp-provider>
-        <slot></slot>
-        <scp-help id="help"></scp-help>
-      </scp-provider>
+      <slot></slot>
+      <scp-help id="help"></scp-help>
     `;
   }
 }
