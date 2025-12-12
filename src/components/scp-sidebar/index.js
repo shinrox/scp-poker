@@ -5,7 +5,7 @@ import { sidebarStyles } from './styles.js';
 import CoreConsumer from '../core-consumer/index.js';
 import { consumerProperties } from '../core-consumer/properties.js';
 
-export class CustomSidebar extends CoreConsumer {
+export class SCPSidebar extends CoreConsumer {
   static properties = {
     ...consumerProperties,
   };
@@ -108,4 +108,4 @@ export class CustomSidebar extends CoreConsumer {
   }
 }
 
-export default CustomSidebar;
+export default SCPSidebar;
