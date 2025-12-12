@@ -4,12 +4,14 @@ export default class Hero extends LitElement {
   static get properties() {
     return {
       _gameProviderRef: { state: true },
+      _helpModal: { state: true },
     };
   }
 
   constructor() {
     super();
     this._gameProviderRef = null;
+    this._helpModal = null;
   }
 
   connectedCallback() {
@@ -22,6 +24,7 @@ export default class Hero extends LitElement {
     this.addEventListener('play', this.handlePlay);
     this.addEventListener('discard', this.handleDiscard);
     this.addEventListener('handsortby', this.handleSortBy);
+    this.addEventListener('showmodal', this.showModal);
   }
 
   disconnectedCallback() {
@@ -32,6 +35,12 @@ export default class Hero extends LitElement {
     this.removeEventListener('play', this.handlePlay);
     this.removeEventListener('discard', this.handleDiscard);
     this.removeEventListener('handsortby', this.handleSortBy);
+    this.removeEventListener('showmodal', this.showModal);
+    this._helpModal = null;
+  }
+
+  firstUpdated() {
+    this._helpModal = this.shadowRoot.getElementById('help');
   }
 
   handleStart() {
@@ -76,7 +85,14 @@ export default class Hero extends LitElement {
     if (this._gameProviderRef && this._gameProviderRef.store) {
       console.log('Hero handle reset event');
       this._gameProviderRef.store.resetGame();
-      this._gameProviderRef.store.addNotification('Game reset!', 'info');
+    }
+  }
+
+  showModal(ev) {
+    if (this._gameProviderRef && this._gameProviderRef.store) {
+      console.log('Hero handle reset event');
+      this._gameProviderRef.store.showModal(ev.detail);
+      this._helpModal.showModal();
     }
   }
 
@@ -84,6 +100,7 @@ export default class Hero extends LitElement {
     return html`
       <game-provider>
         <slot></slot>
+        <scp-help id="help"></scp-help>
       </game-provider>
     `;
   }
