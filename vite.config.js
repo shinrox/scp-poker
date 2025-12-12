@@ -4,7 +4,10 @@ import commonjs from 'vite-plugin-commonjs';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 
 export default defineConfig({
-  build: { license: { fileName: 'license.txt' } },
+  build: {
+    license: { fileName: 'license.txt' },
+    commonjsOptions: { transformMixedEsModules: true },
+  },
   server: {
     https: true,
   },
@@ -26,7 +29,4 @@ export default defineConfig({
     commonjs(),
     // Other plugins if you have them
   ],
-  build: {
-    commonjsOptions: { transformMixedEsModules: true },
-  },
 });
