@@ -12,7 +12,7 @@ import {
   uiContext,
 } from '../../core/context.js';
 
-class GameProvider extends LitElement {
+class SCPProvider extends LitElement {
   static get properties() {
     return {
       store: { type: Object, attribute: false },
@@ -86,4 +86,4 @@ class GameProvider extends LitElement {
   }
 }
 
-export default GameProvider;
+export default SCPProvider;

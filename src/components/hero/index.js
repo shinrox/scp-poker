@@ -44,7 +44,7 @@ export default class Hero extends LitElement {
   }
 
   handleStart() {
-    this._gameProviderRef = this.shadowRoot.querySelector('game-provider');
+    this.setProvider();
     if (this._gameProviderRef) {
       console.log('Hero handle start');
       this._gameProviderRef.store.startGame();
@@ -52,7 +52,7 @@ export default class Hero extends LitElement {
   }
 
   handlePlay() {
-    this._gameProviderRef = this.shadowRoot.querySelector('game-provider');
+    this.setProvider();
     if (this._gameProviderRef) {
       console.log('Hero handlePlay');
       this._gameProviderRef.store.playCards();
@@ -60,7 +60,7 @@ export default class Hero extends LitElement {
   }
 
   handleDiscard() {
-    this._gameProviderRef = this.shadowRoot.querySelector('game-provider');
+    this.setProvider();
     if (this._gameProviderRef) {
       console.log('Hero handleDiscard');
       this._gameProviderRef.store.discardCards();
@@ -68,6 +68,7 @@ export default class Hero extends LitElement {
   }
 
   handleCardToggle(event) {
+    this.setProvider();
     if (this._gameProviderRef && this._gameProviderRef.store) {
       console.log('Hero handle card toggle event:', event.detail);
       this._gameProviderRef.store.toggleHoldCard(event.detail);
@@ -75,6 +76,7 @@ export default class Hero extends LitElement {
   }
 
   handleSortBy(ev) {
+    this.setProvider();
     if (this._gameProviderRef && this._gameProviderRef.store) {
       console.log('Hero handle card toggle event:', ev.detail);
       this._gameProviderRef.store.handleSortBy(ev.detail);
@@ -82,6 +84,7 @@ export default class Hero extends LitElement {
   }
 
   handleReset() {
+    this.setProvider();
     if (this._gameProviderRef && this._gameProviderRef.store) {
       console.log('Hero handle reset event');
       this._gameProviderRef.store.resetGame();
@@ -89,6 +92,7 @@ export default class Hero extends LitElement {
   }
 
   showModal(ev) {
+    this.setProvider();
     if (this._gameProviderRef && this._gameProviderRef.store) {
       console.log('Hero handle reset event');
       this._gameProviderRef.store.showModal(ev.detail);
@@ -96,12 +100,17 @@ export default class Hero extends LitElement {
     }
   }
 
+  setProvider() {
+    this._gameProviderRef = this.shadowRoot.querySelector('scp-provider');
+    return this._gameProviderRef;
+  }
+
   render() {
     return html`
-      <game-provider>
+      <scp-provider>
         <slot></slot>
         <scp-help id="help"></scp-help>
-      </game-provider>
+      </scp-provider>
     `;
   }
 }
