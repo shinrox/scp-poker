@@ -31,11 +31,13 @@ export const sidebarStyles = PDS.createStylesheet(css`
 
   .sidebar__content {
     width: 100%;
-    align-items: center;
     border-top: 1px solid var(--color-secondary-300);
     border-bottom: 1px solid var(--color-secondary-300);
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    justify-content: flex-start;
+    align-items: center;
   }
 
   .sidebar__footer {

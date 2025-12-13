@@ -27,13 +27,19 @@ export const styles = PDS.createStylesheet(css`
 
   .table-hand {
     display: flex;
-    /* gap: var(--spacing-3); */
     align-items: center;
     margin: 0 auto;
 
     .scp-card {
       margin-left: -1.3em;
     }
+  }
+
+  .table-hand_played-cards {
+    display: flex;
+    align-items: center;
+    justify-items: center;
+    justify-content: center;
   }
 
   .table-hand__actions {
@@ -74,7 +80,7 @@ export const styles = PDS.createStylesheet(css`
     grid-column: 1;
     grid-row: 2;
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: 1fr auto auto;
     grid-template-columns: 1fr;
     gap: var(--spacing-3);
     padding: 0 var(--spacing-5);

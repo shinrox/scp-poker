@@ -18,7 +18,8 @@ const styles = PDS.createStylesheet(css`
       margin-left: -1.4em;
     }
 
-    @media only screen and (min-width: 1080px) {
+    @media only screen and (min-width: 1078px) {
+      margin-left: 1.4em;
       justify-content: center;
     }
   }

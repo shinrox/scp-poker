@@ -71,6 +71,10 @@ export const TableState = {
   handRank: null,
   selectedCards: 0,
   payoutTable: {},
+  handPayout: {
+    score: 0,
+    multiplier: 0,
+  },
 };
 
 export const CroupierState = {

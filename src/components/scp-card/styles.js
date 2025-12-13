@@ -41,7 +41,7 @@ export const styles = PDS.createStylesheet(css`
       font-size: 1.5rem;
       background-color: var(--color-gray-50);
 
-      @media only screen and (min-width: 960px) {
+      @media only screen and (min-width: 900px) {
         width: 85px;
       }
 

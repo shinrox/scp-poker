@@ -93,6 +93,18 @@ export class SCPSidebar extends CoreConsumer {
 
       <div class="sidebar__content">
         <p>ROUND: ${this.game?.round}</p>
+
+        <div class="sidebar__hand-score">
+          <span class="badge pad-lg badge-info badge-lg">
+            ${this.table.handPayout?.score}
+          </span>
+          <pds-icon icon="x"></pds-icon>
+          <span class="badge pad-lg badge-danger badge-lg">
+            ${this.table.handPayout?.multiplier}
+          </span>
+        </div>
+
+        <span>${this.table.handPayout?.name}</span>
       </div>
 
       <div class="sidebar__footer">
