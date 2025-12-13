@@ -39,6 +39,10 @@ const styles = PDS.createStylesheet(css`
 `);
 
 class SCPModal extends LitElement {
+  static properties = {
+    hideCloseButton: { type: Boolean },
+  };
+
   async connectedCallback() {
     super.connectedCallback();
 
@@ -49,6 +53,17 @@ class SCPModal extends LitElement {
     );
   }
 
+  closeButton() {
+    return !this.hideCloseButton
+      ? html`<button
+          class="btn-outline icon-only close-button btn-sm"
+          @click="${this.closeModal}"
+        >
+          <pds-icon icon="x" size="md"></pds-icon>
+        </button>`
+      : null;
+  }
+
   render() {
     return html`
       <dialog id="dialog">
@@ -57,12 +72,7 @@ class SCPModal extends LitElement {
             <slot name="header" class="dialog-header-slot"></slot>
           </div>
 
-          <button
-            class="btn-outline icon-only close-button btn-sm"
-            @click="${this.closeModal}"
-          >
-            <pds-icon icon="x" size="md"></pds-icon>
-          </button>
+          ${this.closeButton()}
         </div>
         <slot></slot>
       </dialog>
