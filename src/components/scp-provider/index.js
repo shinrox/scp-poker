@@ -72,12 +72,12 @@ class SCPProvider extends PureSPA {
       Object.assign(this.store.score, storeState.score);
       Object.assign(this.store.ui, storeState.ui);
 
-      this._gameProvider.setValue(this.store.game);
-      this._playerProvider.setValue(this.store.player);
-      this._tableProvider.setValue(this.store.table);
-      this._croupierProvider.setValue(this.store.croupier);
-      this._scoreProvider.setValue(this.store.score);
-      this._uiProvider.setValue(this.store.ui);
+      this._gameProvider.setValue({ ...this.store.game });
+      this._playerProvider.setValue({ ...this.store.player });
+      this._tableProvider.setValue({ ...this.store.table });
+      this._croupierProvider.setValue({ ...this.store.croupier });
+      this._scoreProvider.setValue({ ...this.store.score });
+      this._uiProvider.setValue({ ...this.store.ui });
 
       this.requestUpdate();
     });
