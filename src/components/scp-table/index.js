@@ -173,7 +173,7 @@ export class ViewGame extends CoreConsumer {
     const hasHands = this.player?.handsLeft > 0;
     const canDiscard = hasDiscards && hasSelectedCard;
     const canPlay = hasHands && hasSelectedCard;
-
+    console.log({ canPlay, hasSelectedCard });
     return this.table
       ? html`
           <div class="table-hand__actions">

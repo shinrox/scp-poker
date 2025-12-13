@@ -1,0 +1,71 @@
+import { PDS } from 'pure-ds';
+import { html, css } from 'lit';
+import CoreConsumer from '../core-consumer/index.js';
+
+const styles = PDS.createStylesheet(css`
+  :host {
+    display: block;
+
+    td,
+    th {
+      text-align: center;
+    }
+  }
+`);
+
+class SCPHandsInfo extends CoreConsumer {
+  constructor() {
+    super();
+    this.adoptConsumer('table');
+  }
+
+  async connectedCallback() {
+    super.connectedCallback();
+
+    await PDS.adoptLayers(
+      this.shadowRoot,
+      ['tokens', 'primitives', 'components', 'utilities'],
+      [styles],
+    );
+  }
+
+  renderHands() {
+    const hands = Object.values(this.table?.payoutTable || {});
+    return hands.map(
+      hand => html`
+        <tr class="scp-hand-info">
+          <td>${hand.lvl}</td>
+          <td class="text-center">${hand.name}</td>
+          <td class="text-center">
+            <span class="badge badge-outline badge-primary badge-xl">
+              <span class="badge badge-info badge-lg">${hand.score}</span>
+              <pds-icon icon="x"></pds-icon>
+              <span class="badge badge-danger badge-lg">
+                ${hand.multiplier}
+              </span>
+            </span>
+          </td>
+          <td class="text-right">${hand.timesPlayed}</td>
+        </tr>
+      `,
+    );
+  }
+
+  render() {
+    return html`
+      <table class="table-striped">
+        <tr>
+          <th>Lvl</th>
+          <th class="text-center">Name</th>
+          <th class="text-center">Score</th>
+          <th class="text-right"># Played</th>
+        </tr>
+        <tbody>
+          ${this.renderHands()}
+        </tbody>
+      </table>
+    `;
+  }
+}
+
+export default SCPHandsInfo;

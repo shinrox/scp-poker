@@ -3,6 +3,7 @@ import { getNextRound, resetRounds } from './GameRound.js';
 
 import {
   HandRanking,
+  HandRankingNames,
   GamePhase,
   GameState,
   PlayerState,
@@ -16,17 +17,77 @@ import {
 export class Game {
   _gameCroupier;
 
-  payoutTable = {
-    [HandRanking.HIGH_CARD]: 1,
-    [HandRanking.ONE_PAIR]: 2,
-    [HandRanking.TWO_PAIR]: 3,
-    [HandRanking.THREE_OF_A_KIND]: 4,
-    [HandRanking.STRAIGHT]: 5,
-    [HandRanking.FLUSH]: 7,
-    [HandRanking.FULL_HOUSE]: 9,
-    [HandRanking.FOUR_OF_A_KIND]: 25,
-    [HandRanking.STRAIGHT_FLUSH]: 50,
-    [HandRanking.ROYAL_FLUSH]: 250,
+  _payoutTable = {
+    [HandRanking.HIGH_CARD]: {
+      name: HandRankingNames.HIGH_CARD,
+      score: 5,
+      multiplier: 1,
+      timesPlayed: 0,
+      lvl: 1,
+    },
+    [HandRanking.ONE_PAIR]: {
+      name: HandRankingNames.ONE_PAIR,
+      score: 10,
+      multiplier: 2,
+      timesPlayed: 0,
+      lvl: 1,
+    },
+    [HandRanking.TWO_PAIR]: {
+      name: HandRankingNames.TWO_PAIR,
+      score: 20,
+      multiplier: 2,
+      timesPlayed: 0,
+      lvl: 1,
+    },
+    [HandRanking.THREE_OF_A_KIND]: {
+      name: HandRankingNames.THREE_OF_A_KIND,
+      score: 30,
+      multiplier: 3,
+      timesPlayed: 0,
+      lvl: 1,
+    },
+    [HandRanking.STRAIGHT]: {
+      name: HandRankingNames.STRAIGHT,
+      score: 30,
+      multiplier: 4,
+      timesPlayed: 0,
+      lvl: 1,
+    },
+    [HandRanking.FLUSH]: {
+      name: HandRankingNames.FLUSH,
+      score: 35,
+      multiplier: 4,
+      timesPlayed: 0,
+      lvl: 1,
+    },
+    [HandRanking.FULL_HOUSE]: {
+      name: HandRankingNames.FULL_HOUSE,
+      score: 40,
+      multiplier: 4,
+      timesPlayed: 0,
+      lvl: 1,
+    },
+    [HandRanking.FOUR_OF_A_KIND]: {
+      name: HandRankingNames.FOUR_OF_A_KIND,
+      score: 60,
+      multiplier: 7,
+      timesPlayed: 0,
+      lvl: 1,
+    },
+    [HandRanking.STRAIGHT_FLUSH]: {
+      name: HandRankingNames.STRAIGHT_FLUSH,
+      score: 100,
+      multiplier: 8,
+      timesPlayed: 0,
+      lvl: 1,
+    },
+    [HandRanking.ROYAL_FLUSH]: {
+      name: HandRankingNames.ROYAL_FLUSH,
+      score: 150,
+      multiplier: 9,
+      timesPlayed: 0,
+      lvl: 1,
+    },
   };
 
   constructor() {
@@ -41,6 +102,8 @@ export class Game {
     this.subscribers = new Set();
     this.undoStack = [];
     this.redoStack = [];
+    this.table.payoutTable = this._payoutTable;
+    console.log(this.table);
   }
 
   subscribe(callback) {
@@ -53,8 +116,11 @@ export class Game {
       game: { ...this.game },
       player: { ...this.player },
       table: { ...this.table },
-      croupier: { ...this.croupier },
-      score: { ...this.score },
+      name: HandRankingNames.HIGH_CARD,
+      score: { ...this.croupier },
+      multiplier: { ...this.score },
+      timesPlayed: 0,
+      lvl: 1,
       ui: { ...this.ui },
     };
   }
@@ -245,6 +311,8 @@ export class Game {
     const { rank, name, handScore } = this.table.evaluated;
     const payout = this.calculatePayout(rank, handScore);
 
+    this._payoutTable[rank - 1].timesPlayed += 1;
+
     this.player.winnings = payout;
     this.player.chips += payout;
     this.player.score += payout;
@@ -265,6 +333,8 @@ export class Game {
     this.game.lastPayout = payout;
     this.game.phase = GamePhase.PLAYING;
     this.game.lastAction = `Hand evaluated: ${name}`;
+
+    this.table.payoutTable = this._payoutTable;
 
     this.game.gameHistory.push({
       round: this.game.round,
@@ -331,7 +401,9 @@ export class Game {
   }
 
   calculatePayout(rank, handScore) {
-    return handScore * (this.payoutTable[rank - 1] || 0);
+    const { score, multiplier } = this._payoutTable[rank - 1];
+
+    return (handScore + score) * multiplier;
   }
 
   toggleSound() {
@@ -390,11 +462,14 @@ export class Game {
     this.player = { ...PlayerState };
     this.game = { ...GameState };
     this.table = { ...TableState };
+
     this.croupier = { ...CroupierState };
     this.score = { ...ScoreState };
 
     this.game.phase = GamePhase.HOLDING;
     this.game.lastAction = 'Game reset';
+
+    this.table.payoutTable = this._payoutTable;
     this.undoStack = [];
     resetRounds();
     this.saveState();
@@ -406,8 +481,9 @@ export class Game {
       player: {
         chips: this.player.chips,
       },
-      game: {
-        score: this.score,
+      name: HandRankingNames.HIGH_CARD,
+      score: {
+        multipliermi: this.score,
         round: this.game.round,
       },
       ui: {
