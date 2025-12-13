@@ -73,14 +73,12 @@ class SCPHelp extends CoreConsumer {
     this.activeModalTab = tab;
   }
 
-  renderDeck() {
-    return html`<scp-deck-info></scp-deck-info>`;
-  }
-
   renderContent() {
     if (this.activeModalTab === 'deck') {
-      return this.renderDeck();
+      return html`<scp-deck-info></scp-deck-info>`;
     }
+
+    return null;
   }
 
   renderHeader() {

@@ -11,11 +11,15 @@ const styles = PDS.createStylesheet(css`
   .card-container {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     margin-top: -1.2em;
 
     .scp-card {
       margin-left: -1.4em;
+    }
+
+    @media only screen and (min-width: 1080px) {
+      justify-content: center;
     }
   }
 `);

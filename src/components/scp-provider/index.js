@@ -147,7 +147,7 @@ class SCPProvider extends PureSPA {
     console.log('Hero handle reset event');
     this.store.showModal(ev.detail);
 
-    const modal = this.shadowRoot.getElementById('game-help');
+    const modal = this.querySelector('#game-help');
     modal.showModal();
   }
 
