@@ -89,6 +89,7 @@ export const UIState = {
   showStats: false,
   activeModal: null,
   activeModalTab: '',
+  mappedCards: {},
 };
 
 export const roundsConfig = [

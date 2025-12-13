@@ -27,9 +27,13 @@ export const styles = PDS.createStylesheet(css`
 
   .table-hand {
     display: flex;
-    gap: var(--spacing-3);
+    /* gap: var(--spacing-3); */
     align-items: center;
     margin: 0 auto;
+
+    .scp-card {
+      margin-left: -1.3em;
+    }
   }
 
   .table-hand__actions {

@@ -25,6 +25,10 @@ class Croupier {
     return this._deck.getDeck();
   }
 
+  getMappedCards() {
+    return this._deck.getMappedCards();
+  }
+
   getGraveyard() {
     return this._graveyard;
   }
@@ -125,6 +129,8 @@ class Croupier {
     );
 
     this._graveyard = [...this._graveyard, ...trash];
+
+    this._deck.updateGraveyard(trash);
 
     this._hand = keep;
     // this.dealCards();

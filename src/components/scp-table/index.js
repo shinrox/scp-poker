@@ -152,6 +152,7 @@ export class ViewGame extends CoreConsumer {
                 card => card.id,
                 card => html`
                   <scp-card
+                    class="scp-card"
                     id=${card.id}
                     value=${card.value}
                     @cardselected=${this.onCardSelected}
@@ -231,7 +232,7 @@ export class ViewGame extends CoreConsumer {
             html`<scp-card
               key=${idx}
               ?disabled=${!card.last}
-              back
+              ?placeholder=${!card.last}
               ?icon=${card.last}
               @cardselected=${this.showDeck}
               style="transform: translateY(${-(

@@ -12,10 +12,6 @@ const styles = PDS.createStylesheet(css`
     justify-content: space-around;
     gap: var(--spacing-4);
   }
-
-  .large-div {
-    height: 10000px;
-  }
 `);
 
 class SCPHelp extends CoreConsumer {
@@ -75,6 +71,16 @@ class SCPHelp extends CoreConsumer {
     this.activeModalTab = tab;
   }
 
+  renderDeck() {
+    return html`<scp-deck-info></scp-deck-info>`;
+  }
+
+  renderContent() {
+    if (this.activeModalTab === 'deck') {
+      return this.renderDeck();
+    }
+  }
+
   renderHeader() {
     return html`<div slot="header" class="help-header">
       ${this.buttons.map(
@@ -83,6 +89,7 @@ class SCPHelp extends CoreConsumer {
             key=${tab}
             class=${this.activeModalTab === tab ? 'btn-primary' : 'btn-outline'}
             data-tab=${tab}
+            placeholder
             @click=${this.changeTab}
           >
             ${label}
@@ -97,11 +104,7 @@ class SCPHelp extends CoreConsumer {
     return html`
       <scp-dialog id="help-modal">
         ${this.renderHeader()}
-        <div class="help-content container">
-          <div class="large-div">
-            ${this.activeModal} ${this.activeModalTab}
-          </div>
-        </div>
+        <div class="help-content container">${this.renderContent()}</div>
       </scp-dialog>
     `;
   }
