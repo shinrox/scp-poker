@@ -41,8 +41,6 @@ class SCPHelp extends CoreConsumer {
       { label: 'Jokers', tab: 'jokers' },
       { label: 'Settings', tab: 'settings' },
     ];
-
-    console.log('constructor', this.activeModalTab, this.activeModal);
   }
 
   async connectedCallback() {
@@ -104,7 +102,6 @@ class SCPHelp extends CoreConsumer {
   }
 
   render() {
-    console.log('modal', this.activeModalTab, this.activeModal);
     return html`
       <scp-dialog id="help-modal">
         ${this.renderHeader()}

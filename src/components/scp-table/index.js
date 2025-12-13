@@ -47,15 +47,15 @@ export class ViewGame extends CoreConsumer {
     document.removeEventListener('keyup', this.onKeyUp);
   }
 
-  onCardSelected(e) {
+  onCardSelected(ev) {
     this.dispatchEvent(
       new CustomEvent('card-toggle', {
         composed: true,
         bubbles: true,
         detail: {
-          selected: e.detail.checked,
-          value: e.target.value,
-          id: e.detail.id,
+          selected: ev.detail.checked,
+          value: ev.target.value,
+          id: ev.detail.id,
         },
       }),
     );
@@ -107,12 +107,12 @@ export class ViewGame extends CoreConsumer {
     );
   }
 
-  onKeyUp(e) {
-    const fn = this._shortcuts[e.key];
+  onKeyUp(ev) {
+    const fn = this._shortcuts[ev.key];
 
     if (fn) {
-      fn.call(this, e);
-      e.stopPropagation();
+      fn.call(this, ev);
+      ev.stopPropagation();
     }
   }
 

@@ -23,13 +23,13 @@ export class ViewGame extends LitElement {
   }
 
   firstUpdated() {
-    const e = new CustomEvent('start', {
-      composed: true,
-      bubbles: true,
-      detail: { type: 'start' },
-    });
-
-    this.dispatchEvent(e);
+    this.dispatchEvent(
+      new CustomEvent('start', {
+        composed: true,
+        bubbles: true,
+        detail: { type: 'start' },
+      }),
+    );
   }
 
   render() {

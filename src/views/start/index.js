@@ -99,12 +99,12 @@ export class ViewStart extends LitElement {
     return this;
   }
 
-  onKeyUp(e) {
-    const fn = this._shortcuts[e.key];
+  onKeyUp(ev) {
+    const fn = this._shortcuts[ev.key];
 
     if (fn) {
-      fn.call(this, e);
-      e.stopPropagation();
+      fn.call(this, ev);
+      ev.stopPropagation();
     }
   }
 

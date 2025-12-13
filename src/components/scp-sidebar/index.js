@@ -46,20 +46,20 @@ export class SCPSidebar extends CoreConsumer {
     return this;
   }
 
-  showInfo(e) {
-    e.preventDefault();
-    e.stopPropagation();
+  showInfo(ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
     console.log('show info');
     return this;
   }
 
-  onKeyUp(e) {
-    console.log(e.key);
-    const fn = this._shortcuts[e.key];
+  onKeyUp(ev) {
+    console.log(ev.key);
+    const fn = this._shortcuts[ev.key];
 
     if (fn) {
-      fn.call(this, e);
-      e.stopPropagation();
+      fn.call(this, ev);
+      ev.stopPropagation();
     }
   }
 

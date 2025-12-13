@@ -1,9 +1,5 @@
-/* eslint-disable import/no-extraneous-dependencies */
 import '@virtualstate/navigation/polyfill';
-import { PureSPA } from 'pure-web/spa';
-import { html } from 'lit';
 import { PDS } from 'pure-ds';
-import { config } from './views/config.js';
 import SCPProvider from './components/scp-provider/index.js';
 
 await PDS.start({
@@ -45,20 +41,6 @@ await PDS.start({
 });
 
 customElements.define('scp-provider', SCPProvider);
-
-customElements.define(
-  'scp-container',
-  class SCPContainer extends PureSPA {
-    static get config() {
-      return config;
-    }
-
-    render() {
-      return html` <scp-provider> ${super.render()} </scp-provider> `;
-    }
-  },
-);
-
-const container = document.createElement('scp-container');
+const container = document.createElement('scp-provider');
 
 document.body.replaceChildren(container);

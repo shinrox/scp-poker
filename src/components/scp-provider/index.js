@@ -1,7 +1,9 @@
-import { html, LitElement } from 'lit';
+import { PureSPA } from 'pure-web/spa';
+import { html } from 'lit';
 import { ContextProvider } from '@lit/context';
 
 import GameStore from '../../core/GameStore.js';
+import { config } from '../../views/config.js';
 
 import {
   gameContext,
@@ -12,7 +14,11 @@ import {
   uiContext,
 } from '../../core/context.js';
 
-class SCPProvider extends LitElement {
+class SCPProvider extends PureSPA {
+  static get config() {
+    return config;
+  }
+
   static get properties() {
     return {
       store: { type: Object, attribute: false },
@@ -66,12 +72,12 @@ class SCPProvider extends LitElement {
       Object.assign(this.store.score, storeState.score);
       Object.assign(this.store.ui, storeState.ui);
 
-      this._gameProvider.setValue({ ...this.store.game });
-      this._playerProvider.setValue({ ...this.store.player });
-      this._tableProvider.setValue({ ...this.store.table });
-      this._croupierProvider.setValue({ ...this.store.croupier });
-      this._scoreProvider.setValue({ ...this.store.score });
-      this._uiProvider.setValue({ ...this.store.ui });
+      this._gameProvider.setValue(this.store.game);
+      this._playerProvider.setValue(this.store.player);
+      this._tableProvider.setValue(this.store.table);
+      this._croupierProvider.setValue(this.store.croupier);
+      this._scoreProvider.setValue(this.store.score);
+      this._uiProvider.setValue(this.store.ui);
 
       this.requestUpdate();
     });
@@ -122,8 +128,8 @@ class SCPProvider extends LitElement {
     this.store.discardCards();
   }
 
-  handleCardToggle(event) {
-    console.log('Hero handle card toggle event:', event.detail);
+  handleCardToggle(ev) {
+    console.log('Hero handle card toggle event:', ev.detail);
     this.store.toggleHoldCard(event.detail);
   }
 
@@ -147,7 +153,7 @@ class SCPProvider extends LitElement {
 
   render() {
     return html`
-      <slot></slot>
+      ${super.render()}
       <scp-help id="game-help"></scp-help>
     `;
   }

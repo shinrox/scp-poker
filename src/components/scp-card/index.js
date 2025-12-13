@@ -15,10 +15,10 @@ export class SCPCard extends LitElement {
     icon: { type: Boolean },
   };
 
-  onKeyUp(e) {
-    if (e.key === 'Escape') {
+  onKeyUp(ev) {
+    if (ev.key === 'Escape') {
       this.blur();
-      e.stopPropagation();
+      ev.stopPropagation();
     }
   }
 
