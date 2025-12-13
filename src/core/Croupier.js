@@ -138,19 +138,3 @@ class Croupier {
 }
 
 export default Croupier;
-
-const croupier = new Croupier(7);
-
-croupier.dealCards(7);
-
-const _hand = croupier.getHand();
-console.log(
-  croupier.setSelectedCard(_hand[0].id, true),
-  croupier.setSelectedCard(_hand[1].id, true),
-  croupier.setSelectedCard(_hand[2].id, true),
-  croupier.setSelectedCard(_hand[3].id, true),
-  croupier.setSelectedCard(_hand[4].id, true),
-  croupier.setSelectedCard(_hand[5].id, true),
-  croupier.setSelectedCard(_hand[6].id, true),
-  croupier.evaluateHand(),
-);

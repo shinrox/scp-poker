@@ -72,6 +72,8 @@ class SCPProvider extends LitElement {
       this._croupierProvider.setValue({ ...this.store.croupier });
       this._scoreProvider.setValue({ ...this.store.score });
       this._uiProvider.setValue({ ...this.store.ui });
+
+      this.requestUpdate();
     });
 
     setTimeout(() => this.store.loadFromLocalStorage(), 0);
@@ -81,8 +83,73 @@ class SCPProvider extends LitElement {
     });
   }
 
+  connectedCallback() {
+    super.connectedCallback();
+    console.log('Hero PokerGame connected');
+
+    this.addEventListener('start', this.handleStart);
+    this.addEventListener('card-toggle', this.handleCardToggle);
+    this.addEventListener('reset', this.handleReset);
+    this.addEventListener('play', this.handlePlay);
+    this.addEventListener('discard', this.handleDiscard);
+    this.addEventListener('handsortby', this.handleSortBy);
+    this.addEventListener('showmodal', this.showModal);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.removeEventListener('start', this.handleStart);
+    this.removeEventListener('card-toggle', this.handleCardToggle);
+    this.removeEventListener('reset', this.handleReset);
+    this.removeEventListener('play', this.handlePlay);
+    this.removeEventListener('discard', this.handleDiscard);
+    this.removeEventListener('handsortby', this.handleSortBy);
+    this.removeEventListener('showmodal', this.showModal);
+  }
+
+  handleStart() {
+    console.log('Hero handle start');
+    this.store.startGame();
+  }
+
+  handlePlay() {
+    console.log('Hero handlePlay');
+    this.store.playCards();
+  }
+
+  handleDiscard() {
+    console.log('Hero handleDiscard');
+    this.store.discardCards();
+  }
+
+  handleCardToggle(event) {
+    console.log('Hero handle card toggle event:', event.detail);
+    this.store.toggleHoldCard(event.detail);
+  }
+
+  handleSortBy(ev) {
+    console.log('Hero handle card toggle event:', ev.detail);
+    this.store.handleSortBy(ev.detail);
+  }
+
+  handleReset() {
+    console.log('Hero handle reset event');
+    this.store.resetGame();
+  }
+
+  showModal(ev) {
+    console.log('Hero handle reset event');
+    this.store.showModal(ev.detail);
+
+    const modal = this.shadowRoot.getElementById('game-help');
+    modal.showModal();
+  }
+
   render() {
-    return html` <slot></slot> `;
+    return html`
+      <slot></slot>
+      <scp-help id="game-help"></scp-help>
+    `;
   }
 }
 

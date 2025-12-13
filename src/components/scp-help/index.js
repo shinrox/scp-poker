@@ -3,6 +3,10 @@ import { html, css } from 'lit';
 import CoreConsumer from '../core-consumer/index.js';
 
 const styles = PDS.createStylesheet(css`
+  :host {
+    display: block;
+  }
+
   .help-content {
     overflow-y: auto;
   }

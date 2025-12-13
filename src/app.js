@@ -4,7 +4,6 @@ import { PureSPA } from 'pure-web/spa';
 import { html } from 'lit';
 import { PDS } from 'pure-ds';
 import { config } from './views/config.js';
-import SCPHero from './components/scp-hero/index.js';
 import SCPProvider from './components/scp-provider/index.js';
 
 await PDS.start({
@@ -45,7 +44,6 @@ await PDS.start({
   scanExisting: true,
 });
 
-customElements.define('scp-hero', SCPHero);
 customElements.define('scp-provider', SCPProvider);
 
 customElements.define(
@@ -56,11 +54,7 @@ customElements.define(
     }
 
     render() {
-      return html`
-        <scp-provider>
-          <scp-hero>${super.render()}</scp-hero>
-        </scp-provider>
-      `;
+      return html` <scp-provider> ${super.render()} </scp-provider> `;
     }
   },
 );

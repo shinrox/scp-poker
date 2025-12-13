@@ -31,7 +31,7 @@ export const styles = PDS.createStylesheet(css`
       transform-origin: center;
       aspect-ratio: 5 / 7;
       box-shadow: var(--shadow-md);
-      width: 70px;
+      width: 75px;
       height: auto;
       border: var(--border-width-thick) solid var(--color-primary-500);
       border-radius: var(--radius-sm);
@@ -40,6 +40,10 @@ export const styles = PDS.createStylesheet(css`
       position: relative;
       font-size: 1.5rem;
       background-color: var(--color-gray-50);
+
+      @media only screen and (min-width: 960px) {
+        width: 85px;
+      }
 
       &.suit-h,
       &.suit-d {

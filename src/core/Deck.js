@@ -38,8 +38,10 @@ class Deck {
           ...card,
           id: crypto.randomUUID(),
           value: `${card.label}${suit}`,
+          graveyard: false,
           suit,
           order,
+          lvl: 1,
         },
       };
 
