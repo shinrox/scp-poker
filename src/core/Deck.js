@@ -1,8 +1,8 @@
 class Deck {
   suits = Object.freeze({
-    HEART: 'h',
-    DIAMOND: 'd',
     CLUBS: 'c',
+    DIAMOND: 'd',
+    HEART: 'h',
     SPADE: 's',
   });
 
@@ -30,25 +30,31 @@ class Deck {
     this.createDeck();
   }
 
-  createDeck() {
-    const suits = Object.values(this.suits);
-
-    const deck = this.values.reduce((acc, card, order) => {
-      suits.forEach(suit => {
-        const code = `${card.label}${suit}`;
-        this._mappedCards[code] = {
+  createCards(suit, deck) {
+    this.values.forEach((card, order) => {
+      this._mappedCards[suit] = {
+        ...this._mappedCards[suit],
+        [card.label]: {
           ...card,
           id: crypto.randomUUID(),
           value: `${card.label}${suit}`,
           suit,
           order,
-        };
+        },
+      };
 
-        acc.push(this._mappedCards[code]);
-      });
+      deck.push(this._mappedCards[suit][card.label]);
+    });
+  }
 
-      return acc;
-    }, []);
+  createDeck() {
+    const suits = Object.values(this.suits);
+    const deck = [];
+
+    suits.forEach(suit => {
+      this._mappedCards[suit] = this._mappedCards[suit] || {};
+      this.createCards(suit, deck);
+    });
 
     this._deck = deck;
 
@@ -59,10 +65,6 @@ class Deck {
     return this._deck;
   }
 
-  getCardByCode(code) {
-    return this._mappedCards[code];
-  }
-
   shuffle() {
     return this._deck.sort(() => Math.random() - 0.5);
   }
@@ -70,6 +72,17 @@ class Deck {
   dealCards(count) {
     const cards = this._deck.splice(0, count);
     return cards;
+  }
+
+  updateGraveyard(cards) {
+    cards.forEach(card => {
+      const { label, suit } = card;
+      this._mappedCards[suit][label].graveyard = true;
+    });
+  }
+
+  getMappedCards() {
+    return this._mappedCards;
   }
 }
 

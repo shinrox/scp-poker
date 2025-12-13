@@ -10,7 +10,7 @@ export class SCPCard extends LitElement {
     suit: { type: String },
     value: { type: String },
     checked: { type: Boolean },
-    back: { type: Boolean },
+    placeholder: { type: Boolean },
     disabled: { type: Boolean },
     icon: { type: Boolean },
   };
@@ -61,7 +61,7 @@ export class SCPCard extends LitElement {
   }
 
   renderLabel() {
-    if (this.back && this.icon) {
+    if (this.icon) {
       return iconBuilder(50);
     }
 
@@ -78,7 +78,10 @@ export class SCPCard extends LitElement {
         ?disabled=${this.disabled}
       />
       <label
-        class="suit-${this.suit} ${this.back ? 'card-back' : ''}"
+        class="suit-${this.suit} ${this.placeholder ? 'placeholder' : ''} ${this
+          .icon
+          ? 'icon'
+          : ''}"
         for="${this.id}-${this.value}"
         @mouseleave=${this.handleMouseLeave}
       >

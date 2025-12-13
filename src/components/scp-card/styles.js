@@ -8,14 +8,16 @@ export const styles = PDS.createStylesheet(css`
     input[type='checkbox'] {
       opacity: 0;
       position: absolute;
+      appearance: none;
 
       &:not(:disabled) + label {
         will-change: transform, box-shadow;
         cursor: pointer;
       }
 
-      &:disabled + label.card-back {
-        border-color: var(--color-gray-500);
+      &:disabled + label.placeholder {
+        border-color: var(--color-gray-400);
+        color: var(--color-accent-50);
       }
     }
 
@@ -75,11 +77,20 @@ export const styles = PDS.createStylesheet(css`
       border-style: dotted;
       box-shadow: var(--shadow-xl) !important;
       transform: scale(1.1);
+      z-index: var(--z-dropdown);
     }
   }
 
-  input[type='checkbox']:checked:not(:disabled) + label:not(.card-back) {
+  input[type='checkbox']:checked + label:not(.placeholder):not(.icon) {
     box-shadow: var(--shadow-lg);
     transform: translate3d(0, -20px, 0) scale(1.1);
+  }
+
+  @media (hover: none) {
+    input[type='checkbox']:checked + label.placeholder:not(.icon) {
+      box-shadow: var(--shadow-lg);
+      transform: translate3d(0, -20px, 0) scale(1.1);
+      z-index: var(--z-dropdown);
+    }
   }
 `);

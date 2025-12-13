@@ -135,6 +135,7 @@ export class Game {
     this.croupier.isDealing = true;
     this.croupier.deck = this._gameCroupier.getDeck();
     this.croupier.graveyard = this._gameCroupier.getGraveyard();
+    this.ui.mappedCards = this._gameCroupier.getMappedCards();
 
     console.log('deal cards', { ...this.player });
 
