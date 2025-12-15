@@ -42,6 +42,7 @@ class Deck {
           suit,
           order,
           lvl: 1,
+          selected: false,
         },
       };
 

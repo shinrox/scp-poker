@@ -88,7 +88,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
-  @media only screen and (min-width: 768px) {
+  @media only screen and (min-width: 640px) {
     :host {
       height: 100vh;
       grid-template-columns: 1fr;

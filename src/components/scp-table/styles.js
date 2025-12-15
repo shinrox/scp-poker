@@ -9,6 +9,10 @@ export const styles = PDS.createStylesheet(css`
     grid-template-rows: auto 1fr auto;
     grid-template-columns: 1fr 120px;
     padding-bottom: 3rem;
+
+    @media only screen and (min-width: 800px) {
+      grid-template-columns: 1fr 170px;
+    }
   }
 
   .table-hand-container {

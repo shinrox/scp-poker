@@ -141,26 +141,25 @@ export class ViewGame extends CoreConsumer {
     this.showModal('deck');
   }
 
-  renderCards() {
+  renderCards(selected = false) {
     return this.table
       ? html`
-          <div class="table-hand-container">
-            <div class="table-hand">
-              ${repeat(
-                this.table.hand,
-                card => card.id,
-                card => html`
-                  <scp-card
-                    class="scp-card"
-                    id=${card.id}
-                    value=${card.value}
-                    @cardselected=${this.onCardSelected}
-                    label=${card.displayValue}
-                    suit=${card.suit}
-                  ></scp-card>
-                `,
-              )}
-            </div>
+          <div class="table-hand">
+            ${repeat(
+              this.table.hand.filter(item => item.selected === selected),
+              card => card.id,
+              card => html`
+                <scp-card
+                  class="scp-card"
+                  id=${card.id}
+                  ?checked=${card.selected}
+                  value=${card.value}
+                  @cardselected=${this.onCardSelected}
+                  label=${card.displayValue}
+                  suit=${card.suit}
+                ></scp-card>
+              `,
+            )}
           </div>
         `
       : null;
@@ -248,11 +247,14 @@ export class ViewGame extends CoreConsumer {
   render() {
     return html`
       <div class="game-table__header">
-        <h4>HEADER</h4>
+        <h4>HEADER ${window.innerWidth}x${window.innerHeight}</h4>
       </div>
 
       <div class="game-table__content">
-        ${this.renderCards()} ${this.renderActions()}
+        <div class="table-hand-container">
+          ${this.renderCards(true)} ${this.renderCards()}
+        </div>
+        ${this.renderActions()}
       </div>
 
       <div class="game-table__sidebar">

@@ -68,7 +68,7 @@ export class SCPCard extends LitElement {
 
   renderLabel() {
     if (this.icon) {
-      return iconBuilder(50);
+      return iconBuilder('70%');
     }
 
     return this.label;
@@ -82,6 +82,7 @@ export class SCPCard extends LitElement {
         type="checkbox"
         id="${this.id}-${this.value}"
         .value=${this.value}
+        ?checked=${this.checked}
         ?disabled=${this.disabled}
       />
       <label
