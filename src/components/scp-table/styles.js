@@ -108,7 +108,11 @@ export const styles = PDS.createStylesheet(css`
         position: relative;
         margin: 0 auto;
         width: 100%;
-        min-height: 110px;
+        min-height: 100px;
+
+        @media only screen and (min-width: 800px) {
+          min-height: 160px;
+        }
 
         > scp-card {
           position: absolute;
