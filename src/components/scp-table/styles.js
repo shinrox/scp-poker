@@ -8,13 +8,12 @@ export const styles = PDS.createStylesheet(css`
     height: 100%;
     grid-template-rows: auto 1fr auto;
     grid-template-columns: 1fr 120px;
-    padding-bottom: 1rem;
+    padding-bottom: 3rem;
   }
 
   .table-hand-container {
-    align-self: flex-end;
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     max-width: 100%;
     overflow-x: auto;
     white-space: nowrap;
@@ -22,24 +21,18 @@ export const styles = PDS.createStylesheet(css`
     gap: var(--spacing-3);
     border-radius: var(--radius-xs);
     box-shadow: inset var(--shadow-md);
-    padding: 3rem var(--spacing-3) var(--spacing-4);
+    padding-left: var(--spacing-5);
+    margin-left: var(--spacing-5);
   }
 
   .table-hand {
     display: flex;
     align-items: center;
-    margin: 0 auto;
+    margin: 0 auto var(--spacing-5);
 
     .scp-card {
-      margin-left: -1.3em;
+      margin-left: -1em;
     }
-  }
-
-  .table-hand_played-cards {
-    display: flex;
-    align-items: center;
-    justify-items: center;
-    justify-content: center;
   }
 
   .table-hand__actions {
@@ -80,10 +73,9 @@ export const styles = PDS.createStylesheet(css`
     grid-column: 1;
     grid-row: 2;
     display: grid;
-    grid-template-rows: 1fr auto auto;
+    grid-template-rows: 1fr auto;
     grid-template-columns: 1fr;
-    gap: var(--spacing-3);
-    padding: 0 var(--spacing-5);
+    gap: var(--spacing-4);
   }
 
   .game-table__sidebar {

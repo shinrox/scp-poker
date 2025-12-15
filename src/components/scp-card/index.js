@@ -13,7 +13,13 @@ export class SCPCard extends LitElement {
     placeholder: { type: Boolean },
     disabled: { type: Boolean },
     icon: { type: Boolean },
+    width: { type: String },
   };
+
+  constructor() {
+    super();
+    this.width = '75px';
+  }
 
   onKeyUp(ev) {
     if (ev.key === 'Escape') {
@@ -69,6 +75,7 @@ export class SCPCard extends LitElement {
   }
 
   render() {
+    this.style.setProperty('--scp-card-width', this.width);
     return html`
       <input
         @change=${this.handleChange}

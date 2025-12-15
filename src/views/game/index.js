@@ -6,8 +6,13 @@ const styles = PDS.createStylesheet(css`
     display: grid;
     width: 100vw;
     height: 100vh;
-    grid-template-columns: 180px 1fr;
-    grid-template-rows: 1fr;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+
+    @media only screen and (min-width: 768px) {
+      grid-template-columns: 180px 1fr;
+      grid-template-rows: 1fr;
+    }
   }
 `);
 

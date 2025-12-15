@@ -31,7 +31,7 @@ export const styles = PDS.createStylesheet(css`
       transform-origin: center;
       aspect-ratio: 5 / 7;
       box-shadow: var(--shadow-md);
-      width: 75px;
+      width: var(--scp-card-width);
       height: auto;
       border: var(--border-width-thick) solid var(--color-primary-500);
       border-radius: var(--radius-sm);
@@ -42,7 +42,7 @@ export const styles = PDS.createStylesheet(css`
       background-color: var(--color-gray-50);
 
       @media only screen and (min-width: 900px) {
-        width: 85px;
+        width: calc(var(--scp-card-width) * 1.2);
       }
 
       &.suit-h,
@@ -87,7 +87,7 @@ export const styles = PDS.createStylesheet(css`
 
   input[type='checkbox']:checked + label:not(.placeholder):not(.icon) {
     box-shadow: var(--shadow-lg);
-    transform: translate3d(0, -20px, 0) scale(1.1);
+    transform: translate3d(0, -80px, 0) scale(1.1);
   }
 
   @media (hover: none) {

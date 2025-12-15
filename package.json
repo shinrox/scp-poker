@@ -33,7 +33,8 @@
     "poker-extval": "^3.2.1",
     "pokersolver": "^2.1.4",
     "pure-ds": "^0.2.42",
-    "pure-web": "^1.1.30"
+    "pure-web": "^1.1.30",
+    "urlpattern-polyfill": "^10.1.0"
   },
   "devDependencies": {
     "@babel/cli": "^7.28.3",

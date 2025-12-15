@@ -144,7 +144,6 @@ export class ViewGame extends CoreConsumer {
   renderCards() {
     return this.table
       ? html`
-          <div class="table-hand_played-cards">PLAYED HAND</div>
           <div class="table-hand-container">
             <div class="table-hand">
               ${repeat(
@@ -235,6 +234,7 @@ export class ViewGame extends CoreConsumer {
               ?placeholder=${!card.last}
               ?icon=${card.last}
               @cardselected=${this.showDeck}
+              width="70px"
               style="transform: translateY(${-(
                 idx - half
               )}px) translateX(${idx - half}px)"
