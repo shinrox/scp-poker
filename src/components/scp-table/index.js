@@ -234,7 +234,7 @@ export class ViewGame extends CoreConsumer {
               ?disabled=${!card.last}
               ?placeholder=${!card.last}
               ?icon=${card.last}
-              card-width="60px"
+              card-width="50px"
               @cardselected=${this.showDeck}
               style="transform: translateY(${-(
                 idx - half

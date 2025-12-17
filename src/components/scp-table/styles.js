@@ -153,7 +153,7 @@ export const styles = PDS.createStylesheet(css`
         justify-content: center;
         position: relative;
         width: 100%;
-        height: 90px;
+        height: 80px;
         transform: rotate(-90deg);
 
         > scp-card {

@@ -14,7 +14,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
 
   .sidebar__header {
     font-weight: bold;
-    padding: var(--spacing-4);
+    padding: var(--spacing-2);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -48,24 +48,15 @@ export const sidebarStyles = PDS.createStylesheet(css`
     align-items: center;
     width: 100%;
     gap: var(--spacing-4);
-    padding-bottom: var(--spacing-4);
+    padding-bottom: var(--spacing-2);
     grid-row: 2;
-
-    .sidebar__footer-actions {
-      display: flex;
-      flex-direction: row;
-      justify-content: space-around;
-      gap: var(--spacing-4);
-      height: 100%;
-      align-items: center;
-    }
 
     .player-info {
       align-items: center;
       display: flex;
       flex: 1;
       flex-wrap: wrap;
-      gap: var(--spacing-2);
+      gap: var(--spacing-1);
       justify-content: space-around;
 
       .player-info__cash,
@@ -108,6 +99,21 @@ export const sidebarStyles = PDS.createStylesheet(css`
 
     .sidebar__footer {
       grid-row: 3;
+      padding-bottom: var(--spacing-4);
+    }
+  }
+
+  @media only screen and (min-height: 500px) and (min-width: 640px) {
+    .sidebar__header {
+      padding: var(--spacing-4);
+    }
+
+    .sidebar__footer {
+      padding-bottom: var(--spacing-4);
+    }
+
+    .player-info {
+      gap: var(--spacing-2);
     }
   }
 `);
