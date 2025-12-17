@@ -162,7 +162,7 @@ export const styles = PDS.createStylesheet(css`
     row-gap: var(--spacing-2);
     margin: 0 var(--spacing-2);
 
-    @media only screen and (min-width: 960px) {
+    @media only screen and (min-width: 900px) {
       row-gap: var(--spacing-6);
       margin-right: var(--spacing-10);
     }
