@@ -142,21 +142,29 @@ export class ViewGame extends CoreConsumer {
   }
 
   renderCards(selected = false) {
-    return repeat(
-      this.table.hand.filter(item => item.selected === selected),
-      card => card.id,
-      card => html`
-        <scp-card
-          class="scp-card ${card.dealing ? 'scp-card--dealing' : ''}"
-          id=${card.id}
-          ?checked=${card.selected}
-          value=${card.value}
-          @cardselected=${this.onCardSelected}
-          label=${card.displayValue}
-          suit=${card.suit}
-        ></scp-card>
-      `,
-    );
+    return html`
+      <div
+        class="game-table__hand game-table__hand--${selected
+          ? 'selected'
+          : 'holding'} ${this.game.phase.toLowerCase()}"
+      >
+        ${repeat(
+          this.table.hand.filter(item => item.selected === selected),
+          card => card.id,
+          card => html`
+            <scp-card
+              class="scp-card ${card.dealing ? 'scp-card--dealing' : ''}"
+              id=${card.id}
+              ?checked=${card.selected}
+              value=${card.value}
+              @cardselected=${this.onCardSelected}
+              label=${card.displayValue}
+              suit=${card.suit}
+            ></scp-card>
+          `,
+        )}
+      </div>
+    `;
   }
 
   renderActions() {
@@ -231,7 +239,7 @@ export class ViewGame extends CoreConsumer {
             ></scp-card>`,
         )}
       </div>
-      <div>${deck.length}/${deckSize}</div>
+      <div class="game-table__deck-cards">${deck.length}/${deckSize}</div>
     `;
   }
 
@@ -242,13 +250,11 @@ export class ViewGame extends CoreConsumer {
       </div>
 
       <div class="game-table__content ${this.game.phase.toLowerCase()}">
-        <div class="game-table__hand game-table__hand--selected">
-          ${this.renderCards(true)}
-        </div>
+        ${this.renderCards(true)}
+
         <div class="game-table__player">
-          <div class="game-table__hand game-table__hand--holding">
-            ${this.renderCards()}
-          </div>
+          ${this.renderCards()}
+
           <div class="game-table__deck-info">${this.renderDeck()}</div>
         </div>
       </div>

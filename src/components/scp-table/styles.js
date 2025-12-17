@@ -158,8 +158,9 @@ export const styles = PDS.createStylesheet(css`
     justify-items: center;
     grid-template-rows: 1fr auto;
     grid-template-columns: 1fr;
-    width: 150px;
-    row-gap: var(--spacing-4);
+    min-width: 80px;
+    row-gap: var(--spacing-2);
+    margin: 0 var(--spacing-2);
 
     > .game-table__deck-container {
       display: flex;
@@ -167,9 +168,8 @@ export const styles = PDS.createStylesheet(css`
       align-items: center;
       justify-content: center;
       position: relative;
-
       width: 100%;
-      height: 80px;
+      aspect-ratio: 5 / 7;
 
       > scp-card {
         position: absolute;
