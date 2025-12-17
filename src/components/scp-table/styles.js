@@ -1,5 +1,5 @@
 import { css } from 'lit';
-import { PDS } from 'pure-ds';
+import { PDS } from '@pure-ds/core';
 
 export const styles = PDS.createStylesheet(css`
   :host {

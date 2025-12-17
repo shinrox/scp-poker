@@ -1,5 +1,5 @@
 import '@virtualstate/navigation/polyfill';
-import { PDS } from 'pure-ds';
+import { PDS } from '@pure-ds/core';
 import SCPProvider from './components/scp-provider/index.js';
 
 if (!window.URLPattern) {

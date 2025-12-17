@@ -1,4 +1,4 @@
-import { PDS } from 'pure-ds';
+import { PDS } from '@pure-ds/core';
 import { css } from 'lit';
 
 export const styles = PDS.createStylesheet(css`

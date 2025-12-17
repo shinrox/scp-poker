@@ -1,4 +1,4 @@
-import { PDS } from 'pure-ds';
+import { PDS } from '@pure-ds/core';
 import { html } from 'lit';
 
 import { sidebarStyles } from './styles.js';

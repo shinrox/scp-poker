@@ -1,4 +1,4 @@
-import { PDS } from 'pure-ds';
+import { PDS } from '@pure-ds/core';
 import { css, html, LitElement } from 'lit';
 
 import { iconBuilder } from '../../icons/scp-logo.js';

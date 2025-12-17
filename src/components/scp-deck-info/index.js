@@ -1,4 +1,4 @@
-import { PDS } from 'pure-ds';
+import { PDS } from '@pure-ds/core';
 import { html, css } from 'lit';
 import CoreConsumer from '../core-consumer/index.js';
 
