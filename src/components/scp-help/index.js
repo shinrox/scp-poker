@@ -9,6 +9,7 @@ const styles = PDS.createStylesheet(css`
 
   .help-content {
     overflow-y: auto;
+    padding: 0;
   }
 
   .help-header {

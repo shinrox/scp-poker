@@ -10,6 +10,10 @@ export const sidebarStyles = PDS.createStylesheet(css`
     color: var(--color-text-primary);
     justify-items: center;
     border-bottom: 1px solid var(--color-secondary-300);
+
+    p {
+      margin: 0;
+    }
   }
 
   .sidebar__header {
@@ -22,10 +26,6 @@ export const sidebarStyles = PDS.createStylesheet(css`
     grid-column: 1 / span 2;
     border-bottom: 1px solid var(--color-secondary-300);
 
-    p {
-      margin: 0;
-    }
-
     .sidebar__score {
       flex: 1;
       text-align: center;
@@ -37,7 +37,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     display: flex;
     flex-direction: column;
     gap: var(--spacing-3);
-    justify-content: flex-start;
+    justify-content: center;
     align-items: center;
     grid-row: 2;
   }
@@ -55,7 +55,6 @@ export const sidebarStyles = PDS.createStylesheet(css`
       align-items: center;
       display: flex;
       flex: 1;
-      flex-wrap: wrap;
       gap: var(--spacing-1);
       justify-content: space-around;
 
@@ -114,6 +113,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
 
     .player-info {
       gap: var(--spacing-2);
+      flex-wrap: wrap;
     }
   }
 `);

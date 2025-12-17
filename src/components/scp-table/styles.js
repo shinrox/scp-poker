@@ -18,14 +18,14 @@ export const styles = PDS.createStylesheet(css`
       opacity: 1;
     }
     100% {
-      transform: translateX(50vw) translateY(30vh) rotate(-80deg);
+      transform: translateX(100vw) rotate(-80deg);
       opacity: 0;
     }
   }
 
   @keyframes dealing-effect {
     0% {
-      transform: translateX(30vw) translateY(6vh) rotate(-80deg);
+      transform: translateX(50vw) rotate(-80deg);
       opacity: 0;
     }
     100% {
