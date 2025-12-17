@@ -6,8 +6,13 @@ const styles = PDS.createStylesheet(css`
     display: grid;
     width: 100vw;
     height: 100vh;
-    grid-template-columns: 180px 1fr;
-    grid-template-rows: 1fr;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+
+    @media only screen and (min-width: 700px) {
+      grid-template-columns: 220px 1fr;
+      grid-template-rows: 1fr;
+    }
   }
 `);
 
@@ -22,7 +27,8 @@ export class ViewGame extends LitElement {
     );
   }
 
-  firstUpdated() {
+  async firstUpdated() {
+    await this.updateComplete;
     this.dispatchEvent(
       new CustomEvent('start', {
         composed: true,

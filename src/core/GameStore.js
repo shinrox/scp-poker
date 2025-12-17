@@ -105,7 +105,6 @@ export class Game {
     this.undoStack = [];
     this.redoStack = [];
     this.table.payoutTable = this._payoutTable;
-    console.log(this.table);
   }
 
   subscribe(callback) {
@@ -187,12 +186,21 @@ export class Game {
     this.dealCards();
   }
 
+  commit(ev) {
+    const { phase, action } = ev.detail;
+
+    const method = phase.charAt(0).toUpperCase() + phase.slice(1);
+    const fn = this[`${action}${method}`];
+
+    if (fn) {
+      fn.call(this, ev);
+    }
+  }
+
   dealCards() {
     this.saveState();
 
     this._gameCroupier.dealCards();
-
-    this.table.hand = this._gameCroupier.getHand();
 
     this.game.phase = GamePhase.DEALING;
     this.game.lastAction = 'Dealt cards';
@@ -201,20 +209,17 @@ export class Game {
     this.croupier.deck = this._gameCroupier.getDeck();
     this.croupier.graveyard = this._gameCroupier.getGraveyard();
     this.ui.mappedCards = this._gameCroupier.getMappedCards();
-
-    console.log('deal cards', { ...this.player });
+    this.table.handRank = null;
+    this.table.handPayout = {
+      score: 0,
+      multiplier: 0,
+    };
 
     this.player.handsLeft = this.game.maxHands - this.player.handsPlayed;
     this.player.discardsLeft = this.game.maxDiscards - this.player.discards;
     this.table.selectedCards = 0;
-
+    this.table.hand = this._gameCroupier.getHand();
     this.notify();
-
-    setTimeout(() => {
-      this.croupier.isDealing = false;
-      this.game.phase = GamePhase.HOLDING;
-      this.notify();
-    }, 100);
   }
 
   toggleHoldCard({ id, selected }) {
@@ -232,6 +237,7 @@ export class Game {
       setTimeout(() => {
         this.croupier.isDealing = false;
         this.game.phase = GamePhase.HOLDING;
+        console.log('toggle');
         this.notify();
       }, 100);
     }
@@ -249,31 +255,32 @@ export class Game {
         return;
       }
 
-      this.saveState();
+      this.game.phase = GamePhase.DISCARDING;
+      this.game.lastAction = `Discard selected cards`;
 
-      this._gameCroupier.handleDiscard();
-      this.table.hand = this._gameCroupier.getHand();
+      this.saveState();
 
       if (shouldUpdateDiscard) {
         this.player.discards += 1;
         this.player.discardsLeft = this.game.maxDiscards - this.player.discards;
       }
 
-      this.game.phase = GamePhase.DISCARDING;
-      this.game.lastAction = `Discard selected cards`;
-
-      this.croupier.graveyard = this._gameCroupier.getGraveyard();
       this.table.evaluated = null;
 
       this.notify();
-
-      setTimeout(() => {
-        // this.croupier.isDealing = false;
-        // this.game.phase = GamePhase.HOLDING;
-        this.dealCards();
-        // this.notify();
-      }, 300);
     }
+  }
+
+  commitDiscarding() {
+    this._gameCroupier.handleDiscard();
+    this.dealCards();
+  }
+
+  handleSortBy({ sortBy }) {
+    this._gameCroupier.setSortBy(sortBy);
+    this._gameCroupier.sortHand();
+    this.table.hand = this._gameCroupier.sortHand();
+    this.notify();
   }
 
   playCards() {
@@ -291,19 +298,8 @@ export class Game {
 
       this.game.lastAction = `Play selected cards`;
       this.game.phase = GamePhase.PLAYING;
-      this.notify();
-
-      setTimeout(() => {
-        this.handlePlay();
-      }, 100);
+      this.handlePlay();
     }
-  }
-
-  handleSortBy({ sortBy }) {
-    this._gameCroupier.setSortBy(sortBy);
-    this._gameCroupier.sortHand();
-    this.table.hand = this._gameCroupier.sortHand();
-    this.notify();
   }
 
   handlePlay() {
@@ -349,39 +345,43 @@ export class Game {
     });
 
     this.notify();
+  }
 
-    setTimeout(() => {
-      if (this.player.score >= this.game.score) {
-        this.croupier.isDealing = false;
-        this.game.phase = GamePhase.PLAYING;
-        this.table.handRank = null;
-        this.player.handsPlayed = 0;
-        this.player.score = 0;
-        this.player.discards = 0;
-        this.game.score = Math.ceil(this.game.score * 1.4);
-        this.table.hand = [];
-        this.game.lastAction = 'Ready for next round';
-        this.croupier.deck = this._gameCroupier.resetDeck();
-        this.croupier.graveyard = this._gameCroupier.getGraveyard();
-        this.getNextRound();
-        this.dealCards();
-        return;
-      }
+  commitDealing() {
+    this.game.phase = GamePhase.HOLDING;
+    this._gameCroupier.setDealtCards();
+    this.table.hand = this._gameCroupier.getHand();
+    this.notify();
+  }
 
+  commitPlaying() {
+    if (this.player.score >= this.game.score) {
       this.croupier.isDealing = false;
-      this.game.phase = GamePhase.PLAYING;
-      this.table.handRank = null;
-      this.game.lastAction = 'Ready for next hand';
+      this.game.phase = GamePhase.HOLDING;
+      this.player.handsPlayed = 0;
+      this.player.score = 0;
+      this.player.discards = 0;
+      this.game.score = Math.ceil(this.game.score * 1.4);
+      this.game.lastAction = 'Ready for next round';
+
       this.notify();
 
-      this.discardCards(false);
+      this.table.hand = [];
+      this.croupier.deck = this._gameCroupier.resetDeck();
+      this.croupier.graveyard = this._gameCroupier.getGraveyard();
+      this.getNextRound();
+      this.dealCards();
+      return;
+    }
 
-      if (this.player.handsPlayed === this.game.maxHands) {
-        this.game.phase = GamePhase.GAME_OVER;
-        this.game.lastAction = 'Game Over - Insufficient chips';
-        this.notify();
-      }
-    }, 200);
+    if (this.player.handsPlayed === this.game.maxHands) {
+      this.game.phase = GamePhase.GAME_OVER;
+      this.game.lastAction = 'Game Over - Insufficient chips';
+      this.notify();
+      return;
+    }
+
+    this.discardCards(false);
   }
 
   evaluateHand() {
@@ -462,9 +462,6 @@ export class Game {
       ...this.game,
       ...getNextRound(),
     };
-
-    console.log(this.game);
-    this.notify();
   }
 
   resetGame() {

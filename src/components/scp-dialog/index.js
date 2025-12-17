@@ -5,18 +5,21 @@ const styles = PDS.createStylesheet(css`
   dialog {
     border: 0;
     padding: var(--spacing-3);
-    max-width: 80vw;
-    max-height: 80vh;
+    max-width: 95vw;
+    max-height: 85vh;
     width: 100%;
     height: 100%;
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-lg);
+    margin: 0 auto;
   }
 
   dialog[open] {
     display: grid;
     grid-template-rows: auto 1fr;
     grid-template-columns: 1fr;
+    transform: translateY(-50%);
+    top: 50%;
   }
 
   dialog::backdrop {
@@ -34,7 +37,7 @@ const styles = PDS.createStylesheet(css`
   .dialog__header-content {
     overflow-x: auto;
     max-width: 100%;
-    padding: var(--spacing-4) var(--spacing-2);
+    padding: var(--spacing-2) 0;
   }
 `);
 
@@ -64,21 +67,6 @@ class SCPModal extends LitElement {
       : null;
   }
 
-  render() {
-    return html`
-      <dialog id="dialog">
-        <div class="dialog__header" name="header">
-          <div class="dialog__header-content">
-            <slot name="header" class="dialog-header-slot"></slot>
-          </div>
-
-          ${this.closeButton()}
-        </div>
-        <slot></slot>
-      </dialog>
-    `;
-  }
-
   firstUpdated() {
     this.dialog = this.shadowRoot.getElementById('dialog');
   }
@@ -90,6 +78,21 @@ class SCPModal extends LitElement {
   closeModal() {
     this.dialog.close();
     this.dispatchEvent(new CustomEvent('close', { detail: 'close' }));
+  }
+
+  render() {
+    return html`
+      <dialog id="dialog">
+        <div class="dialog__header">
+          <div class="dialog__header-content">
+            <slot name="header" class="dialog-header-slot"></slot>
+          </div>
+
+          ${this.closeButton()}
+        </div>
+        <slot></slot>
+      </dialog>
+    `;
   }
 }
 

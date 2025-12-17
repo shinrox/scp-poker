@@ -6,21 +6,21 @@ const styles = PDS.createStylesheet(css`
   :host {
     margin-top: var(--spacing-8);
     display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 1em;
   }
 
   .card-container {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: flex-start;
-    margin-top: -1.2em;
+    flex-wrap: wrap;
 
     .scp-card {
-      margin-left: -1.4em;
-    }
-
-    @media only screen and (min-width: 1078px) {
-      margin-left: 1.4em;
-      justify-content: center;
+      margin-top: -1.2em;
     }
   }
 `);
@@ -49,6 +49,7 @@ class SCPDeckInfo extends CoreConsumer {
           class="scp-card"
           suit=${card.suit}
           placeholder
+          static
           label=${card.displayValue}
           ?disabled=${card.graveyard}
         ></scp-card>

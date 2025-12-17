@@ -104,7 +104,7 @@ export class SCPSidebar extends CoreConsumer {
           </span>
         </div>
 
-        <span>${this.table.handPayout?.name}</span>
+        <div>${this.table.handPayout?.name}&nbsp;</div>
       </div>
 
       <div class="sidebar__footer">
@@ -113,13 +113,13 @@ export class SCPSidebar extends CoreConsumer {
           <div class="player-info__hands">
             <p>Hands</p>
             <span class="player-info__hands-value"
-              >${this.player?.handsPlayed}/${this.game?.maxHands}</span
+              >${this.game.maxHands - this.player.handsPlayed}</span
             >
           </div>
           <div class="player-info__discards">
             <p>Discards</p>
             <span class="player-info__discards-value"
-              >${this.player?.discards}/${this.game?.maxDiscards}</span
+              >${this.game.maxDiscards - this.player.discards}</span
             >
           </div>
         </div>

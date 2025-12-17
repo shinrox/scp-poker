@@ -13,7 +13,14 @@ export class SCPCard extends LitElement {
     placeholder: { type: Boolean },
     disabled: { type: Boolean },
     icon: { type: Boolean },
+    cardWidth: { type: String, attribute: 'card-width' },
+    static: { type: Boolean },
   };
+
+  constructor() {
+    super();
+    this.cardWidth = '75px';
+  }
 
   onKeyUp(ev) {
     if (ev.key === 'Escape') {
@@ -62,26 +69,29 @@ export class SCPCard extends LitElement {
 
   renderLabel() {
     if (this.icon) {
-      return iconBuilder(50);
+      return iconBuilder('70%');
     }
 
     return this.label;
   }
 
   render() {
+    this.style.setProperty('--scp-card-width', this.cardWidth);
+
     return html`
       <input
         @change=${this.handleChange}
         type="checkbox"
         id="${this.id}-${this.value}"
         .value=${this.value}
+        ?checked=${this.checked}
         ?disabled=${this.disabled}
       />
       <label
         class="suit-${this.suit} ${this.placeholder ? 'placeholder' : ''} ${this
-          .icon
-          ? 'icon'
-          : ''}"
+          .static
+          ? 'static'
+          : ''} ${this.icon ? 'icon' : ''}"
         for="${this.id}-${this.value}"
         @mouseleave=${this.handleMouseLeave}
       >

@@ -54,6 +54,13 @@ class Croupier {
     });
   }
 
+  setDealtCards() {
+    this._hand = this._hand.map(card => ({
+      ...card,
+      dealing: false,
+    }));
+  }
+
   setMaxHandSize(handSize) {
     this._maxHandSize = handSize;
   }

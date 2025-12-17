@@ -22,6 +22,7 @@ export const styles = PDS.createStylesheet(css`
     }
 
     label {
+      user-select: none;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -31,7 +32,7 @@ export const styles = PDS.createStylesheet(css`
       transform-origin: center;
       aspect-ratio: 5 / 7;
       box-shadow: var(--shadow-md);
-      width: 75px;
+      width: var(--scp-card-width);
       height: auto;
       border: var(--border-width-thick) solid var(--color-primary-500);
       border-radius: var(--radius-sm);
@@ -41,8 +42,16 @@ export const styles = PDS.createStylesheet(css`
       font-size: 1.5rem;
       background-color: var(--color-gray-50);
 
-      @media only screen and (min-width: 900px) {
-        width: 85px;
+      &:not(.static) {
+        width: calc(var(--scp-card-width) * 0.8);
+
+        @media only screen and (min-width: 780px) {
+          width: var(--scp-card-width);
+        }
+
+        @media only screen and (min-width: 960px) {
+          width: calc(var(--scp-card-width) * 1.2);
+        }
       }
 
       &.suit-h,
@@ -57,7 +66,7 @@ export const styles = PDS.createStylesheet(css`
         top: 0;
         left: 5px;
         line-height: 1;
-        font-size: 1.6rem;
+        font-size: 1em;
       }
 
       &.suit-s::after {
@@ -80,20 +89,20 @@ export const styles = PDS.createStylesheet(css`
     input[type='checkbox']:focus:not(:disabled) + label {
       border-style: dotted;
       box-shadow: var(--shadow-xl) !important;
-      transform: scale(1.1);
+      transform: scale(1.1) translateZ(0) rotate(0deg);
       z-index: var(--z-dropdown);
     }
   }
 
   input[type='checkbox']:checked + label:not(.placeholder):not(.icon) {
     box-shadow: var(--shadow-lg);
-    transform: translate3d(0, -20px, 0) scale(1.1);
+    transform: scale(1.1);
   }
 
   @media (hover: none) {
     input[type='checkbox']:checked + label.placeholder:not(.icon) {
       box-shadow: var(--shadow-lg);
-      transform: translate3d(0, -20px, 0) scale(1.1);
+      transform: scale(1.2);
       z-index: var(--z-dropdown);
     }
   }

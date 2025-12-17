@@ -2,6 +2,10 @@ import '@virtualstate/navigation/polyfill';
 import { PDS } from 'pure-ds';
 import SCPProvider from './components/scp-provider/index.js';
 
+if (!window.URLPattern) {
+  await import('urlpattern-polyfill');
+}
+
 await PDS.start({
   preloadStyles: true,
   criticalLayers: ['tokens', 'primitives'],
