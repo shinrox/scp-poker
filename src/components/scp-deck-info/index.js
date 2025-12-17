@@ -6,6 +6,11 @@ const styles = PDS.createStylesheet(css`
   :host {
     margin-top: var(--spacing-8);
     display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 1em;
   }
 
   .card-container {

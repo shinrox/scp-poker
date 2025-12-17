@@ -10,6 +10,7 @@ export const styles = PDS.createStylesheet(css`
     grid-template-columns: 1fr;
     padding-bottom: 2rem;
     margin: 0 auto;
+    max-width: 768px;
   }
 
   @keyframes discard-effect {
@@ -49,17 +50,6 @@ export const styles = PDS.createStylesheet(css`
       transform: rotate(2deg);
     }
   }
-
-  /* .table-hand-container {
-    display: flex;
-    justify-content: flex-end;
-    max-width: 100%;
-    white-space: nowrap;
-    flex-direction: column;
-    gap: var(--spacing-3);
-    border-radius: var(--radius-xs);
-    box-shadow: inset var(--shadow-md);
-  } */
 
   .game-table__hand {
     display: flex;

@@ -12,10 +12,6 @@ const styles = PDS.createStylesheet(css`
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-lg);
     margin: 0 auto;
-
-    @media only screen and (min-width: 700px) {
-      max-width: 80vw;
-    }
   }
 
   dialog[open] {
@@ -71,6 +67,19 @@ class SCPModal extends LitElement {
       : null;
   }
 
+  firstUpdated() {
+    this.dialog = this.shadowRoot.getElementById('dialog');
+  }
+
+  showModal() {
+    this.dialog.showModal();
+  }
+
+  closeModal() {
+    this.dialog.close();
+    this.dispatchEvent(new CustomEvent('close', { detail: 'close' }));
+  }
+
   render() {
     return html`
       <dialog id="dialog">
@@ -84,19 +93,6 @@ class SCPModal extends LitElement {
         <slot></slot>
       </dialog>
     `;
-  }
-
-  firstUpdated() {
-    this.dialog = this.shadowRoot.getElementById('dialog');
-  }
-
-  showModal() {
-    this.dialog.showModal();
-  }
-
-  closeModal() {
-    this.dialog.close();
-    this.dispatchEvent(new CustomEvent('close', { detail: 'close' }));
   }
 }
 
