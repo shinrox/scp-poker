@@ -44,6 +44,7 @@ class SCPDeckInfo extends CoreConsumer {
           class="scp-card"
           suit=${card.suit}
           placeholder
+          static
           label=${card.displayValue}
           ?disabled=${card.graveyard}
         ></scp-card>

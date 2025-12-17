@@ -36,7 +36,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-3);
+    gap: var(--spacing-1);
     justify-content: center;
     align-items: center;
     grid-row: 2;
@@ -78,7 +78,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
-  @media only screen and (min-width: 640px) {
+  @media only screen and (min-width: 700px) {
     :host {
       height: 100vh;
       grid-template-columns: 1fr;
@@ -102,13 +102,17 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
-  @media only screen and (min-height: 500px) and (min-width: 640px) {
+  @media only screen and (min-height: 500px) and (min-width: 700px) {
     .sidebar__header {
       padding: var(--spacing-4);
     }
 
     .sidebar__footer {
       padding-bottom: var(--spacing-4);
+    }
+
+    .sidebar__content {
+      gap: var(--spacing-3);
     }
 
     .player-info {

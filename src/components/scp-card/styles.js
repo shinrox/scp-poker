@@ -42,6 +42,18 @@ export const styles = PDS.createStylesheet(css`
       font-size: 1.5rem;
       background-color: var(--color-gray-50);
 
+      &:not(.static) {
+        width: calc(var(--scp-card-width) * 0.8);
+
+        @media only screen and (min-width: 780px) {
+          width: var(--scp-card-width);
+        }
+
+        @media only screen and (min-width: 960px) {
+          width: calc(var(--scp-card-width) * 1.2);
+        }
+      }
+
       &.suit-h,
       &.suit-d {
         color: var(--color-danger-400);

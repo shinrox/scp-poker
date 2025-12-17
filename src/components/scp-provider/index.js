@@ -141,7 +141,7 @@ class SCPProvider extends PureSPA {
   }
 
   handleSortBy(ev) {
-    console.log('Hero handle card toggle event:', ev.detail);
+    console.log('Hero handle card sort by:', ev.detail);
     this.store.handleSortBy(ev.detail);
   }
 

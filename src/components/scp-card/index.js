@@ -14,6 +14,7 @@ export class SCPCard extends LitElement {
     disabled: { type: Boolean },
     icon: { type: Boolean },
     cardWidth: { type: String, attribute: 'card-width' },
+    static: { type: Boolean },
   };
 
   constructor() {
@@ -88,9 +89,9 @@ export class SCPCard extends LitElement {
       />
       <label
         class="suit-${this.suit} ${this.placeholder ? 'placeholder' : ''} ${this
-          .icon
-          ? 'icon'
-          : ''}"
+          .static
+          ? 'static'
+          : ''} ${this.icon ? 'icon' : ''}"
         for="${this.id}-${this.value}"
         @mouseleave=${this.handleMouseLeave}
       >

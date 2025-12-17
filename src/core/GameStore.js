@@ -237,6 +237,7 @@ export class Game {
       setTimeout(() => {
         this.croupier.isDealing = false;
         this.game.phase = GamePhase.HOLDING;
+        console.log('toggle');
         this.notify();
       }, 100);
     }

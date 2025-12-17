@@ -142,31 +142,21 @@ export class ViewGame extends CoreConsumer {
   }
 
   renderCards(selected = false) {
-    return this.table
-      ? html`
-          <div
-            class="table-hand ${selected
-              ? 'table-hand--selected'
-              : 'table-hand--holding'} ${this.game.phase.toLowerCase()}"
-          >
-            ${repeat(
-              this.table.hand.filter(item => item.selected === selected),
-              card => card.id,
-              card => html`
-                <scp-card
-                  class="scp-card ${card.dealing ? 'scp-card--dealing' : ''}"
-                  id=${card.id}
-                  ?checked=${card.selected}
-                  value=${card.value}
-                  @cardselected=${this.onCardSelected}
-                  label=${card.displayValue}
-                  suit=${card.suit}
-                ></scp-card>
-              `,
-            )}
-          </div>
-        `
-      : null;
+    return repeat(
+      this.table.hand.filter(item => item.selected === selected),
+      card => card.id,
+      card => html`
+        <scp-card
+          class="scp-card ${card.dealing ? 'scp-card--dealing' : ''}"
+          id=${card.id}
+          ?checked=${card.selected}
+          value=${card.value}
+          @cardselected=${this.onCardSelected}
+          label=${card.displayValue}
+          suit=${card.suit}
+        ></scp-card>
+      `,
+    );
   }
 
   renderActions() {
@@ -234,7 +224,6 @@ export class ViewGame extends CoreConsumer {
               ?disabled=${!card.last}
               ?placeholder=${!card.last}
               ?icon=${card.last}
-              card-width="50px"
               @cardselected=${this.showDeck}
               style="transform: translateY(${-(
                 idx - half
@@ -250,13 +239,17 @@ export class ViewGame extends CoreConsumer {
     return html`
       <div class="game-table__header">
         <h4>HEADER ${window.innerWidth}x${window.innerHeight}</h4>
-
-        <div class="game-table__deck-info">${this.renderDeck()}</div>
       </div>
 
-      <div class="game-table__content">
-        <div class="table-hand-container">
-          ${this.renderCards(true)} ${this.renderCards()}
+      <div class="game-table__content ${this.game.phase.toLowerCase()}">
+        <div class="game-table__hand game-table__hand--selected">
+          ${this.renderCards(true)}
+        </div>
+        <div class="game-table__player">
+          <div class="game-table__hand game-table__hand--holding">
+            ${this.renderCards()}
+          </div>
+          <div class="game-table__deck-info">${this.renderDeck()}</div>
         </div>
       </div>
 
@@ -278,9 +271,9 @@ export class ViewGame extends CoreConsumer {
     await this.getUpdateComplete(deck);
 
     const querySelectors = {
-      discarding: '.table-hand--selected .scp-card',
-      playing: '.table-hand--selected .scp-card',
-      dealing: '.table-hand--holding .scp-card--dealing',
+      discarding: '.game-table__hand--selected .scp-card',
+      playing: '.game-table__hand--selected .scp-card',
+      dealing: '.game-table__hand--holding .scp-card--dealing',
     };
 
     const cards = Array.from(

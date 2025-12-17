@@ -9,7 +9,7 @@ const styles = PDS.createStylesheet(css`
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
 
-    @media only screen and (min-width: 640px) {
+    @media only screen and (min-width: 700px) {
       grid-template-columns: 220px 1fr;
       grid-template-rows: 1fr;
     }

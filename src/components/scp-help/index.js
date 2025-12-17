@@ -20,7 +20,7 @@ const styles = PDS.createStylesheet(css`
     gap: var(--spacing-4);
     text-align: center;
 
-    @media only screen and (min-width: 740px) {
+    @media only screen and (min-width: 700px) {
       justify-content: center;
     }
   }

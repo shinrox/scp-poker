@@ -13,7 +13,7 @@ const styles = PDS.createStylesheet(css`
     box-shadow: var(--shadow-lg);
     margin: 0 auto;
 
-    @media only screen and (min-width: 600px) {
+    @media only screen and (min-width: 700px) {
       max-width: 80vw;
     }
   }

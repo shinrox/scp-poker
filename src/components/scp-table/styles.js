@@ -50,7 +50,7 @@ export const styles = PDS.createStylesheet(css`
     }
   }
 
-  .table-hand-container {
+  /* .table-hand-container {
     display: flex;
     justify-content: flex-end;
     max-width: 100%;
@@ -59,9 +59,9 @@ export const styles = PDS.createStylesheet(css`
     gap: var(--spacing-3);
     border-radius: var(--radius-xs);
     box-shadow: inset var(--shadow-md);
-  }
+  } */
 
-  .table-hand {
+  .game-table__hand {
     display: flex;
     align-items: center;
     margin: 0 auto var(--spacing-5);
@@ -73,8 +73,8 @@ export const styles = PDS.createStylesheet(css`
     }
   }
 
-  .table-hand--selected {
-    > .scp-card {
+  .game-table__hand--selected {
+    .scp-card {
       transform-origin: center center;
 
       &.discarding {
@@ -89,8 +89,13 @@ export const styles = PDS.createStylesheet(css`
     }
   }
 
-  .table-hand--holding {
-    > .scp-card--dealing {
+  .game-table__player {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .game-table__hand--holding {
+    .scp-card--dealing {
       transform: translateX(20vw) translateY(6vh) rotate(-80deg);
       opacity: 0;
 
@@ -136,31 +141,6 @@ export const styles = PDS.createStylesheet(css`
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    > .game-table__deck-info {
-      display: grid;
-      align-items: center;
-      justify-items: center;
-      grid-template-rows: 1fr auto;
-      grid-template-columns: 1fr;
-      width: 150px;
-
-      > .game-table__deck-container {
-        display: flex;
-        flex-direction: column;
-        gap: var(--spacing-2);
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        width: 100%;
-        height: 80px;
-        transform: rotate(-90deg);
-
-        > scp-card {
-          position: absolute;
-        }
-      }
-    }
   }
 
   .game-table__content {
@@ -170,5 +150,30 @@ export const styles = PDS.createStylesheet(css`
     grid-template-rows: 1fr auto;
     grid-template-columns: 1fr;
     gap: var(--spacing-4);
+  }
+
+  .game-table__deck-info {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    grid-template-rows: 1fr auto;
+    grid-template-columns: 1fr;
+    width: 150px;
+    row-gap: var(--spacing-4);
+
+    > .game-table__deck-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+
+      width: 100%;
+      height: 80px;
+
+      > scp-card {
+        position: absolute;
+      }
+    }
   }
 `);

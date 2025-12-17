@@ -104,7 +104,7 @@ export class SCPSidebar extends CoreConsumer {
           </span>
         </div>
 
-        <span>${this.table.handPayout?.name}</span>
+        <div>${this.table.handPayout?.name}&nbsp;</div>
       </div>
 
       <div class="sidebar__footer">
