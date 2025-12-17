@@ -17,6 +17,7 @@ const styles = PDS.createStylesheet(css`
     grid-auto-flow: column;
     grid-auto-columns: min-content;
     gap: var(--spacing-4);
+    text-align: center;
 
     @media only screen and (min-width: 740px) {
       justify-content: center;
