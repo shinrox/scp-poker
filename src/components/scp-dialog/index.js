@@ -5,13 +5,17 @@ const styles = PDS.createStylesheet(css`
   dialog {
     border: 0;
     padding: var(--spacing-3);
-    max-width: 85vw;
+    max-width: 95vw;
     max-height: 85vh;
     width: 100%;
     height: 100%;
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-lg);
     margin: 0 auto;
+
+    @media only screen and (min-width: 600px) {
+      max-width: 80vw;
+    }
   }
 
   dialog[open] {
@@ -37,7 +41,7 @@ const styles = PDS.createStylesheet(css`
   .dialog__header-content {
     overflow-x: auto;
     max-width: 100%;
-    padding: var(--spacing-4) var(--spacing-2);
+    padding: var(--spacing-2) 0;
   }
 `);
 
