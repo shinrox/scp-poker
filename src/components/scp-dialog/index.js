@@ -5,18 +5,21 @@ const styles = PDS.createStylesheet(css`
   dialog {
     border: 0;
     padding: var(--spacing-3);
-    max-width: 80vw;
-    max-height: 80vh;
+    max-width: 85vw;
+    max-height: 85vh;
     width: 100%;
     height: 100%;
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-lg);
+    margin: 0 auto;
   }
 
   dialog[open] {
     display: grid;
     grid-template-rows: auto 1fr;
     grid-template-columns: 1fr;
+    transform: translateY(-50%);
+    top: 50%;
   }
 
   dialog::backdrop {
@@ -67,7 +70,7 @@ class SCPModal extends LitElement {
   render() {
     return html`
       <dialog id="dialog">
-        <div class="dialog__header" name="header">
+        <div class="dialog__header">
           <div class="dialog__header-content">
             <slot name="header" class="dialog-header-slot"></slot>
           </div>

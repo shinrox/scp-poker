@@ -22,6 +22,7 @@ export const styles = PDS.createStylesheet(css`
     }
 
     label {
+      user-select: none;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -31,7 +32,7 @@ export const styles = PDS.createStylesheet(css`
       transform-origin: center;
       aspect-ratio: 5 / 7;
       box-shadow: var(--shadow-md);
-      width: calc(var(--scp-card-width) * 0.73);
+      width: var(--scp-card-width);
       height: auto;
       border: var(--border-width-thick) solid var(--color-primary-500);
       border-radius: var(--radius-sm);
@@ -40,20 +41,6 @@ export const styles = PDS.createStylesheet(css`
       position: relative;
       font-size: 1.5rem;
       background-color: var(--color-gray-50);
-
-      @media only screen and (min-width: 768px) {
-        width: var(--scp-card-width);
-      }
-
-      @media only screen and (min-width: 900px) and (min-height: 400px) {
-        width: calc(var(--scp-card-width) * 1.2);
-        font-size: 1.7rem;
-      }
-
-      @media only screen and (min-width: 1000px) and (min-height: 400px) {
-        width: calc(var(--scp-card-width) * 1.4);
-        font-size: 2rem;
-      }
 
       &.suit-h,
       &.suit-d {
@@ -103,7 +90,7 @@ export const styles = PDS.createStylesheet(css`
   @media (hover: none) {
     input[type='checkbox']:checked + label.placeholder:not(.icon) {
       box-shadow: var(--shadow-lg);
-      transform: scale(1.1);
+      transform: scale(1.2);
       z-index: var(--z-dropdown);
     }
   }

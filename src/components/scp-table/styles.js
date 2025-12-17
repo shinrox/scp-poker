@@ -4,14 +4,49 @@ import { PDS } from 'pure-ds';
 export const styles = PDS.createStylesheet(css`
   :host {
     display: grid;
-    width: 100%;
+    width: 98%;
     height: 100%;
     grid-template-rows: auto 1fr auto;
-    grid-template-columns: 1fr 120px;
-    padding-bottom: 3rem;
+    grid-template-columns: 1fr;
+    padding-bottom: 2rem;
+    margin: 0 auto;
+  }
 
-    @media only screen and (min-width: 800px) {
-      grid-template-columns: 1fr 170px;
+  @keyframes discard-effect {
+    0% {
+      transform: translateX(0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(50vw) translateY(30vh) rotate(-80deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes dealing-effect {
+    0% {
+      transform: translateX(30vw) translateY(6vh) rotate(-80deg);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0) rotate(0deg);
+      opacity: 1;
+    }
+  }
+
+  @keyframes shake {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(2deg);
+    }
+    50% {
+      transform: rotate(-2deg);
+    }
+    75% {
+      transform: rotate(2deg);
     }
   }
 
@@ -19,23 +54,50 @@ export const styles = PDS.createStylesheet(css`
     display: flex;
     justify-content: flex-end;
     max-width: 100%;
-    overflow-x: auto;
     white-space: nowrap;
     flex-direction: column;
     gap: var(--spacing-3);
     border-radius: var(--radius-xs);
     box-shadow: inset var(--shadow-md);
-    padding-left: var(--spacing-5);
-    margin-left: var(--spacing-5);
   }
 
   .table-hand {
     display: flex;
     align-items: center;
     margin: 0 auto var(--spacing-5);
+    padding-left: 1em;
 
     .scp-card {
       margin-left: -1em;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .table-hand--selected {
+    > .scp-card {
+      transform-origin: center center;
+
+      &.discarding {
+        animation: discard-effect 0.5s forwards;
+        animation-delay: calc(0.1s + var(--index) * 0.1s);
+      }
+
+      &.playing {
+        animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        animation-delay: calc(0.1s + var(--index) * 0.1s);
+      }
+    }
+  }
+
+  .table-hand--holding {
+    > .scp-card--dealing {
+      transform: translateX(20vw) translateY(6vh) rotate(-80deg);
+      opacity: 0;
+
+      &.dealing {
+        animation: dealing-effect 0.5s forwards;
+        animation-delay: calc(0.1s + var(--index) * 0.1s);
+      }
     }
   }
 
@@ -71,6 +133,34 @@ export const styles = PDS.createStylesheet(css`
   .game-table__header {
     grid-column: 1;
     grid-row: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    > .game-table__deck-info {
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      grid-template-rows: 1fr auto;
+      grid-template-columns: 1fr;
+      width: 150px;
+
+      > .game-table__deck-container {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-2);
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        width: 100%;
+        height: 90px;
+        transform: rotate(-90deg);
+
+        > scp-card {
+          position: absolute;
+        }
+      }
+    }
   }
 
   .game-table__content {
@@ -80,44 +170,5 @@ export const styles = PDS.createStylesheet(css`
     grid-template-rows: 1fr auto;
     grid-template-columns: 1fr;
     gap: var(--spacing-4);
-  }
-
-  .game-table__sidebar {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-
-    > .game-table__deck-info {
-      width: 100%;
-      display: grid;
-      align-items: center;
-      justify-items: center;
-      grid-template-rows: 1fr auto;
-      grid-template-columns: 1fr;
-      row-gap: var(--spacing-4);
-
-      > .game-table__deck-container {
-        display: flex;
-        flex-direction: column;
-        gap: var(--spacing-4);
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        margin: 0 auto;
-        width: 100%;
-        min-height: 100px;
-
-        @media only screen and (min-width: 800px) {
-          min-height: 160px;
-        }
-
-        > scp-card {
-          position: absolute;
-        }
-      }
-    }
   }
 `);

@@ -144,13 +144,17 @@ export class ViewGame extends CoreConsumer {
   renderCards(selected = false) {
     return this.table
       ? html`
-          <div class="table-hand">
+          <div
+            class="table-hand ${selected
+              ? 'table-hand--selected'
+              : 'table-hand--holding'} ${this.game.phase.toLowerCase()}"
+          >
             ${repeat(
               this.table.hand.filter(item => item.selected === selected),
               card => card.id,
               card => html`
                 <scp-card
-                  class="scp-card"
+                  class="scp-card ${card.dealing ? 'scp-card--dealing' : ''}"
                   id=${card.id}
                   ?checked=${card.selected}
                   value=${card.value}
@@ -171,47 +175,45 @@ export class ViewGame extends CoreConsumer {
     const hasHands = this.player?.handsLeft > 0;
     const canDiscard = hasDiscards && hasSelectedCard;
     const canPlay = hasHands && hasSelectedCard;
-    console.log({ canPlay, hasSelectedCard });
-    return this.table
-      ? html`
-          <div class="table-hand__actions">
-            <button
-              class="btn-primary"
-              ?disabled=${!canPlay}
-              title="Play selected"
-              @click=${this.onPlay}
-            >
-              Play (P)
-            </button>
 
-            <div class="table-hand__sort-by">
-              <h6>sort by:</h6>
-              <button
-                class="btn-outline btn-sm"
-                title="Sort by rank"
-                @click=${this.sortByRank}
-              >
-                Rank (R)
-              </button>
-              <button
-                class="btn-outline btn-sm"
-                title="Sort by suit"
-                @click=${this.sortBySuit}
-              >
-                Suit (S)
-              </button>
-            </div>
-            <button
-              class="btn-ouline"
-              ?disabled=${!canDiscard}
-              title="Discard selected"
-              @click=${this.onDiscard}
-            >
-              Discard (Del)
-            </button>
-          </div>
-        `
-      : null;
+    return html`
+      <div class="table-hand__actions">
+        <button
+          class="btn-primary"
+          ?disabled=${!canPlay}
+          title="Play selected"
+          @click=${this.onPlay}
+        >
+          Play (P)
+        </button>
+
+        <div class="table-hand__sort-by">
+          <h6>sort by:</h6>
+          <button
+            class="btn-outline btn-sm"
+            title="Sort by rank"
+            @click=${this.sortByRank}
+          >
+            Rank (R)
+          </button>
+          <button
+            class="btn-outline btn-sm"
+            title="Sort by suit"
+            @click=${this.sortBySuit}
+          >
+            Suit (S)
+          </button>
+        </div>
+        <button
+          class="btn-ouline"
+          ?disabled=${!canDiscard}
+          title="Discard selected"
+          @click=${this.onDiscard}
+        >
+          Discard (Del)
+        </button>
+      </div>
+    `;
   }
 
   renderDeck() {
@@ -223,17 +225,17 @@ export class ViewGame extends CoreConsumer {
     const half = Math.floor(sliced.length / 2);
 
     return html`
-      <h4>Deck (D)</h4>
       <div class="game-table__deck-container">
         ${sliced.map(
           (card, idx) =>
             html`<scp-card
               key=${idx}
+              class=${card.last ? 'deck-cover' : ''}
               ?disabled=${!card.last}
               ?placeholder=${!card.last}
               ?icon=${card.last}
+              card-width="60px"
               @cardselected=${this.showDeck}
-              width="70px"
               style="transform: translateY(${-(
                 idx - half
               )}px) translateX(${idx - half}px)"
@@ -248,22 +250,81 @@ export class ViewGame extends CoreConsumer {
     return html`
       <div class="game-table__header">
         <h4>HEADER ${window.innerWidth}x${window.innerHeight}</h4>
+
+        <div class="game-table__deck-info">${this.renderDeck()}</div>
       </div>
 
       <div class="game-table__content">
         <div class="table-hand-container">
           ${this.renderCards(true)} ${this.renderCards()}
         </div>
-        ${this.renderActions()}
       </div>
 
-      <div class="game-table__sidebar">
-        <div class="game-table__info">
-          <h4>INFO</h4>
-        </div>
-        <div class="game-table__deck-info">${this.renderDeck()}</div>
-      </div>
+      ${this.renderActions()}
     `;
+  }
+
+  async updated() {
+    const phases = ['discarding', 'playing', 'dealing'];
+    const { phase } = this.game || {};
+    if (!phases.includes(phase)) {
+      return;
+    }
+
+    const deck = this.renderRoot.querySelector(
+      '.game-table__deck-container .deck-cover',
+    );
+
+    await this.getUpdateComplete(deck);
+
+    const querySelectors = {
+      discarding: '.table-hand--selected .scp-card',
+      playing: '.table-hand--selected .scp-card',
+      dealing: '.table-hand--holding .scp-card--dealing',
+    };
+
+    const cards = Array.from(
+      this.renderRoot.querySelectorAll(querySelectors[phase]),
+    );
+
+    if (phase === 'discarding') {
+      cards.reverse();
+    }
+
+    for (let idx = 0; idx < cards.length; idx += 1) {
+      const card = cards[idx];
+
+      card.classList.remove(...phases);
+      card.classList.add(phase);
+
+      card.style.setProperty('--index', idx);
+      if (idx === cards.length - 1) {
+        card.addEventListener(
+          'animationend',
+          () => {
+            this.dispatchEvent(
+              new CustomEvent('gameanimationend', {
+                bubbles: true,
+                composed: true,
+                detail: {
+                  phase,
+                  action: 'commit',
+                },
+              }),
+            );
+          },
+          { once: true },
+        );
+      }
+    }
+  }
+
+  async getUpdateComplete(child) {
+    const result = await super.getUpdateComplete();
+    if (child) {
+      await child.updateComplete;
+    }
+    return result;
   }
 }
 

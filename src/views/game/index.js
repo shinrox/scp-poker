@@ -27,7 +27,8 @@ export class ViewGame extends LitElement {
     );
   }
 
-  firstUpdated() {
+  async firstUpdated() {
+    await this.updateComplete;
     this.dispatchEvent(
       new CustomEvent('start', {
         composed: true,

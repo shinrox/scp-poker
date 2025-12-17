@@ -96,10 +96,11 @@ class SCPProvider extends PureSPA {
     this.addEventListener('start', this.handleStart);
     this.addEventListener('card-toggle', this.handleCardToggle);
     this.addEventListener('reset', this.handleReset);
-    this.addEventListener('play', this.handlePlay);
+    this.addEventListener('play', this.playCards);
     this.addEventListener('discard', this.handleDiscard);
     this.addEventListener('handsortby', this.handleSortBy);
     this.addEventListener('showmodal', this.showModal);
+    this.addEventListener('gameanimationend', this.onAnimationEnd);
   }
 
   disconnectedCallback() {
@@ -107,10 +108,16 @@ class SCPProvider extends PureSPA {
     this.removeEventListener('start', this.handleStart);
     this.removeEventListener('card-toggle', this.handleCardToggle);
     this.removeEventListener('reset', this.handleReset);
-    this.removeEventListener('play', this.handlePlay);
+    this.removeEventListener('play', this.playCards);
     this.removeEventListener('discard', this.handleDiscard);
     this.removeEventListener('handsortby', this.handleSortBy);
     this.removeEventListener('showmodal', this.showModal);
+    this.removeEventListener('gameanimationend', this.onAnimationEnd);
+  }
+
+  onAnimationEnd(ev) {
+    console.log('animation end', ev, this);
+    return this.store.commit(ev);
   }
 
   handleStart() {
@@ -118,8 +125,8 @@ class SCPProvider extends PureSPA {
     this.store.startGame();
   }
 
-  handlePlay() {
-    console.log('Hero handlePlay');
+  playCards() {
+    console.log('Hero play cards');
     this.store.playCards();
   }
 
@@ -130,7 +137,7 @@ class SCPProvider extends PureSPA {
 
   handleCardToggle(ev) {
     console.log('Hero handle card toggle event:', ev.detail);
-    this.store.toggleHoldCard(event.detail);
+    this.store.toggleHoldCard(ev.detail);
   }
 
   handleSortBy(ev) {

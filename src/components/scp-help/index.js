@@ -12,9 +12,15 @@ const styles = PDS.createStylesheet(css`
   }
 
   .help-header {
-    display: flex;
+    display: grid;
     justify-content: space-around;
+    grid-auto-flow: column;
+    grid-auto-columns: min-content;
     gap: var(--spacing-4);
+
+    @media only screen and (min-width: 740px) {
+      justify-content: center;
+    }
   }
 `);
 
@@ -36,7 +42,7 @@ class SCPHelp extends CoreConsumer {
 
     this.buttons = [
       { label: 'Help', tab: 'help' },
-      { label: 'Deck', tab: 'deck' },
+      { label: 'Deck (D)', tab: 'deck' },
       { label: 'Hands', tab: 'hands' },
       { label: 'Jokers', tab: 'jokers' },
       { label: 'Settings', tab: 'settings' },
@@ -98,7 +104,9 @@ class SCPHelp extends CoreConsumer {
         ({ label, tab }) => html`
           <button
             key=${tab}
-            class=${this.activeModalTab === tab ? 'btn-primary' : 'btn-outline'}
+            class="${this.activeModalTab === tab
+              ? 'btn-primary'
+              : 'btn-outline'}"
             data-tab=${tab}
             placeholder
             @click=${this.changeTab}

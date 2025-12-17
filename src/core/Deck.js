@@ -74,7 +74,7 @@ class Deck {
 
   dealCards(count) {
     const cards = this._deck.splice(0, count);
-    return cards;
+    return cards.map(card => ({ ...card, dealing: true }));
   }
 
   updateGraveyard(cards) {
