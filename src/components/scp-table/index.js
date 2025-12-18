@@ -176,6 +176,8 @@ export class ViewGame extends CoreConsumer {
               ?checked=${card.selected}
               value=${card.value}
               card-width="90px"
+              ?disabled=${!card.selected &&
+              this.table.selectedCards === this.game.maxPlayingHand}
               @cardselected=${this.onCardSelected}
               label=${card.displayValue}
               suit=${card.suit}

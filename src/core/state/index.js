@@ -43,9 +43,9 @@ export const GameState = {
   lastPayout: 0,
   gameHistory: [],
   maxHandSize: 7,
-  maxHands: 5,
+  maxHands: 4,
   maxPlayingHand: 5,
-  maxDiscards: 5,
+  maxDiscards: 4,
   roundScores: [],
 };
 

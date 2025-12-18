@@ -19,6 +19,12 @@ export const styles = PDS.createStylesheet(css`
         border-color: var(--color-gray-400);
         color: var(--color-accent-50);
       }
+
+      &:disabled + label:not(.placeholder) {
+        border-style: dashed;
+        border-color: var(--color-gray-400);
+        cursor: not-allowed;
+      }
     }
 
     label {
@@ -41,16 +47,17 @@ export const styles = PDS.createStylesheet(css`
       position: relative;
       font-size: 1.5rem;
       background-color: var(--color-gray-50);
-      transform: translateY(var(--scp-card-y)) translateX(var(--scp-card-x));
+      transform: translateY(var(--scp-card-y)) translateX(var(--scp-card-x))
+        translateZ(0);
 
       &:not(.static) {
         width: calc(var(--scp-card-width) * 0.8);
 
-        @media only screen and (min-width: 780px) {
+        @media only screen and (min-width: 780px) and (min-height: 600px) {
           width: var(--scp-card-width);
         }
 
-        @media only screen and (min-width: 1060px) {
+        @media only screen and (min-width: 1060px) and (min-height: 600px) {
           width: calc(var(--scp-card-width) * 1.2);
         }
       }
