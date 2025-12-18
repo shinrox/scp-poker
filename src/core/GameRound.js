@@ -1,6 +1,6 @@
 const rules = {
   scoreMultiplier: 1,
-  score: 0,
+  score: 300,
   chips: 3,
 };
 
