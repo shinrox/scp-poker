@@ -54,12 +54,12 @@ export class SCPSidebar extends CoreConsumer {
   }
 
   onKeyUp(ev) {
-    console.log(ev.key);
     const fn = this._shortcuts[ev.key];
 
     if (fn) {
       fn.call(this, ev);
       ev.stopPropagation();
+      ev.preventDefault();
     }
   }
 

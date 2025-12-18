@@ -38,12 +38,17 @@ const styles = PDS.createStylesheet(css`
     overflow-x: auto;
     max-width: 100%;
     padding: var(--spacing-2) 0;
+
+    &:focus-visible {
+      outline: none;
+    }
   }
 `);
 
 class SCPModal extends LitElement {
   static properties = {
-    hideCloseButton: { type: Boolean },
+    hideClose: { type: Boolean, attribute: 'hide-close' },
+    noCancel: { type: Boolean, attribute: 'no-cancel' },
   };
 
   async connectedCallback() {
@@ -57,7 +62,7 @@ class SCPModal extends LitElement {
   }
 
   closeButton() {
-    return !this.hideCloseButton
+    return !this.hideClose
       ? html`<button
           class="btn-outline icon-only close-button btn-sm"
           @click="${this.closeModal}"
@@ -80,12 +85,20 @@ class SCPModal extends LitElement {
     this.dispatchEvent(new CustomEvent('close', { detail: 'close' }));
   }
 
+  handleEsc(ev) {
+    if (ev.key === 'Escape' && this.noCancel) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      ev.stopPropagation();
+    }
+  }
+
   render() {
     return html`
-      <dialog id="dialog">
+      <dialog id="dialog" @keydown=${this.handleEsc}>
         <div class="dialog__header">
           <div class="dialog__header-content">
-            <slot name="header" class="dialog-header-slot"></slot>
+            <slot name="header" class="dialog__header--slot"></slot>
           </div>
 
           ${this.closeButton()}

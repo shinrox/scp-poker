@@ -1,5 +1,5 @@
 import { PureSPA } from 'pure-web/spa';
-import { html } from 'lit';
+import { html, css } from 'lit';
 import { ContextProvider } from '@lit/context';
 
 import GameStore from '../../core/GameStore.js';
@@ -15,6 +15,19 @@ import {
 } from '../../core/context.js';
 
 class SCPProvider extends PureSPA {
+  styles = css`
+    :host {
+      .loading-container {
+        display: grid;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        background-color: black;
+      }
+    }
+  `;
+
   static get config() {
     return config;
   }
@@ -32,7 +45,7 @@ class SCPProvider extends PureSPA {
 
   constructor() {
     super();
-    this.store = new GameStore();
+    this.store = new GameStore(this);
 
     this._gameProvider = new ContextProvider(this, {
       context: gameContext,
@@ -154,14 +167,36 @@ class SCPProvider extends PureSPA {
     console.log('Hero handle reset event');
     this.store.showModal(ev.detail);
 
-    const modal = this.querySelector('#game-help');
-    modal.showModal();
+    const querySelectors = {
+      help: '#game-help',
+      'next-round': '#game-next-round',
+    };
+
+    const modal = this.querySelector(querySelectors[ev.detail.modal]);
+
+    if (modal) {
+      modal.showModal();
+    }
+  }
+
+  startNextRound() {
+    this.store.startNextRound();
+    this.querySelector('#game-next-round').closeModal();
+  }
+
+  // eslint-disable-next-line class-methods-use-this
+  loadingPage() {
+    return html` <div class="loading-container">LOADING...</div>`;
   }
 
   render() {
     return html`
       ${super.render()}
       <scp-help id="game-help"></scp-help>
+      <scp-next-round
+        id="game-next-round"
+        @nextround=${this.startNextRound}
+      ></scp-next-round>
     `;
   }
 }

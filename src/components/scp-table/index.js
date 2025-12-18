@@ -18,14 +18,17 @@ export class ViewGame extends CoreConsumer {
     this.adoptAllConsumers();
 
     this._shortcuts = {
-      p: this.onPlay,
       Backspace: this.onDiscard,
       Delete: this.onDiscard,
+      Enter: this.onPlay,
+      c: this.showSettingsModal,
+      d: this.showDeckModal,
+      h: this.showHandsModal,
+      i: this.showInfoModal,
+      j: this.showJokersModal,
+      p: this.onPlay,
       r: this.sortByRank,
       s: this.sortBySuit,
-      h: this.showModal,
-      d: this.showDeck,
-      Enter: this.onPlay,
     };
   }
 
@@ -137,7 +140,23 @@ export class ViewGame extends CoreConsumer {
     );
   }
 
-  showDeck() {
+  showInfoModal() {
+    this.showModal('help');
+  }
+
+  showHandsModal() {
+    this.showModal('hands');
+  }
+
+  showSettingsModal() {
+    this.showModal('settings');
+  }
+
+  showJokersModal() {
+    this.showModal('jokers');
+  }
+
+  showDeckModal() {
     this.showModal('deck');
   }
 
@@ -232,7 +251,7 @@ export class ViewGame extends CoreConsumer {
               ?disabled=${!card.last}
               ?placeholder=${!card.last}
               ?icon=${card.last}
-              @cardselected=${this.showDeck}
+              @cardselected=${this.showDeckModal}
               style="transform: translateY(${-(
                 idx - half
               )}px) translateX(${idx - half}px)"

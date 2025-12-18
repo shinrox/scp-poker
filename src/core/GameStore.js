@@ -92,7 +92,10 @@ export class Game {
 
   _payoutTable = getPayoutTable();
 
-  constructor() {
+  _provider;
+
+  constructor(provider) {
+    this._provider = provider;
     this._gameCroupier = new Croupier(gameConfig.maxHandSize);
 
     this.game = { ...GameState };
@@ -182,8 +185,7 @@ export class Game {
 
   startGame() {
     this.resetGame();
-    this.getNextRound();
-    this.dealCards();
+    this.prepareNextRound();
   }
 
   commit(ev) {
@@ -309,7 +311,6 @@ export class Game {
     this._payoutTable[rank - 1].timesPlayed += 1;
 
     this.player.winnings = payout;
-    this.player.chips += payout;
     this.player.score += payout;
 
     if (payout > 0) {
@@ -357,20 +358,16 @@ export class Game {
   commitPlaying() {
     if (this.player.score >= this.game.score) {
       this.croupier.isDealing = false;
-      this.game.phase = GamePhase.HOLDING;
-      this.player.handsPlayed = 0;
-      this.player.score = 0;
-      this.player.discards = 0;
-      this.game.score = Math.ceil(this.game.score * 1.4);
+      this.game.phase = GamePhase.SHOPPING;
+
       this.game.lastAction = 'Ready for next round';
 
-      this.notify();
+      this.updateGameScores();
 
-      this.table.hand = [];
-      this.croupier.deck = this._gameCroupier.resetDeck();
-      this.croupier.graveyard = this._gameCroupier.getGraveyard();
-      this.getNextRound();
-      this.dealCards();
+      this.notify();
+      this._provider.showModal({
+        detail: { modal: 'next-round', tab: 'score' },
+      });
       return;
     }
 
@@ -382,6 +379,44 @@ export class Game {
     }
 
     this.discardCards(false);
+  }
+
+  updateGameScores() {
+    const handsLeft = Math.max(0, this.game.maxHands - this.player.handsPlayed);
+    const noDiscardUsed = !this.player.discards;
+
+    const scores = [
+      {
+        label: `score at least: ${this.game.score}`,
+        chips: this.game.chips,
+      },
+      {
+        label: `${handsLeft} hands left [$1 per hand]`,
+        chips: Math.max(0, this.game.maxHands - this.player.handsPlayed),
+      },
+    ];
+
+    if (noDiscardUsed) {
+      scores.push({
+        label: 'no discard used',
+        chips: 2,
+      });
+    }
+
+    this.game.roundScores = scores;
+    this.game.totalPayout = scores.reduce((acc, crr) => acc + crr.chips, 0);
+  }
+
+  startNextRound() {
+    this.player.chips += this.game.totalPayout;
+    this.game.totalPayout = 0;
+    this.player.handsPlayed = 0;
+    this.player.score = 0;
+    this.player.discards = 0;
+    this.table.hand = [];
+    this.croupier.deck = this._gameCroupier.resetDeck();
+    this.croupier.graveyard = this._gameCroupier.getGraveyard();
+    this.prepareNextRound();
   }
 
   evaluateHand() {
@@ -457,11 +492,13 @@ export class Game {
     this.notify();
   }
 
-  getNextRound() {
+  prepareNextRound() {
     this.game = {
       ...this.game,
       ...getNextRound(),
     };
+
+    this.dealCards();
   }
 
   resetGame() {
