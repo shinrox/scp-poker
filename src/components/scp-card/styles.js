@@ -41,6 +41,7 @@ export const styles = PDS.createStylesheet(css`
       position: relative;
       font-size: 1.5rem;
       background-color: var(--color-gray-50);
+      transform: translateY(var(--scp-card-y)) translateX(var(--scp-card-x));
 
       &:not(.static) {
         width: calc(var(--scp-card-width) * 0.8);
@@ -49,7 +50,7 @@ export const styles = PDS.createStylesheet(css`
           width: var(--scp-card-width);
         }
 
-        @media only screen and (min-width: 960px) {
+        @media only screen and (min-width: 1060px) {
           width: calc(var(--scp-card-width) * 1.2);
         }
       }

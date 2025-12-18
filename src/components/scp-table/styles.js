@@ -10,7 +10,7 @@ export const styles = PDS.createStylesheet(css`
     grid-template-columns: 1fr;
     padding-bottom: 2rem;
     margin: 0 auto;
-    max-width: 768px;
+    max-width: 900px;
   }
 
   @keyframes discard-effect {
@@ -64,6 +64,9 @@ export const styles = PDS.createStylesheet(css`
   }
 
   .game-table__hand--selected {
+    align-items: flex-end;
+    margin-bottom: 0;
+
     .scp-card {
       transform-origin: center center;
 
@@ -82,9 +85,17 @@ export const styles = PDS.createStylesheet(css`
   .game-table__player {
     display: flex;
     justify-content: space-between;
+    flex-direction: column;
+    gap: var(--spacing-2);
+
+    @media only screen and (min-width: 900px) {
+      flex-direction: row;
+    }
   }
 
   .game-table__hand--holding {
+    order: 0;
+
     .scp-card--dealing {
       transform: translateX(20vw) translateY(6vh) rotate(-80deg);
       opacity: 0;
@@ -144,6 +155,7 @@ export const styles = PDS.createStylesheet(css`
 
   .game-table__deck-info {
     display: grid;
+    align-self: end;
     align-items: center;
     justify-items: center;
     grid-template-rows: 1fr auto;
@@ -151,10 +163,11 @@ export const styles = PDS.createStylesheet(css`
     min-width: 80px;
     row-gap: var(--spacing-2);
     margin: 0 var(--spacing-2);
+    order: -1;
 
     @media only screen and (min-width: 900px) {
-      row-gap: var(--spacing-6);
-      margin-right: var(--spacing-10);
+      row-gap: var(--spacing-3);
+      order: 1;
     }
 
     > .game-table__deck-container {

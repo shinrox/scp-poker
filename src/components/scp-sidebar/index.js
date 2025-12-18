@@ -50,6 +50,16 @@ export class SCPSidebar extends CoreConsumer {
     ev.preventDefault();
     ev.stopPropagation();
     console.log('show info');
+    this.dispatchEvent(
+      new CustomEvent('showmodal', {
+        bubbles: true,
+        composed: true,
+        detail: {
+          modal: 'help',
+          tab: 'info',
+        },
+      }),
+    );
     return this;
   }
 

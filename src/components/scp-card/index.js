@@ -15,11 +15,15 @@ export class SCPCard extends LitElement {
     icon: { type: Boolean },
     cardWidth: { type: String, attribute: 'card-width' },
     static: { type: Boolean },
+    cardX: { type: String, attribute: 'card-x' },
+    cardY: { type: String, attribute: 'card-y' },
   };
 
   constructor() {
     super();
     this.cardWidth = '75px';
+    this.cardX = '0';
+    this.cardY = '0';
   }
 
   onKeyUp(ev) {
@@ -77,6 +81,8 @@ export class SCPCard extends LitElement {
 
   render() {
     this.style.setProperty('--scp-card-width', this.cardWidth);
+    this.style.setProperty('--scp-card-x', this.cardX);
+    this.style.setProperty('--scp-card-y', this.cardY);
 
     return html`
       <input

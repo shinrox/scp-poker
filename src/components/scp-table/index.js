@@ -26,7 +26,6 @@ export class ViewGame extends CoreConsumer {
       h: this.showHandsModal,
       i: this.showInfoModal,
       j: this.showJokersModal,
-      p: this.onPlay,
       r: this.sortByRank,
       s: this.sortBySuit,
     };
@@ -141,7 +140,7 @@ export class ViewGame extends CoreConsumer {
   }
 
   showInfoModal() {
-    this.showModal('help');
+    this.showModal('info');
   }
 
   showHandsModal() {
@@ -176,6 +175,7 @@ export class ViewGame extends CoreConsumer {
               id=${card.id}
               ?checked=${card.selected}
               value=${card.value}
+              card-width="90px"
               @cardselected=${this.onCardSelected}
               label=${card.displayValue}
               suit=${card.suit}
@@ -201,7 +201,7 @@ export class ViewGame extends CoreConsumer {
           title="Play selected"
           @click=${this.onPlay}
         >
-          Play (P)
+          Play (&#9166;)
         </button>
 
         <div class="table-hand__sort-by">
@@ -227,7 +227,7 @@ export class ViewGame extends CoreConsumer {
           title="Discard selected"
           @click=${this.onDiscard}
         >
-          Discard (Del)
+          Discard (&#8998;)
         </button>
       </div>
     `;
@@ -243,18 +243,19 @@ export class ViewGame extends CoreConsumer {
 
     return html`
       <div class="game-table__deck-container">
-        ${sliced.map(
+        ${repeat(
+          sliced,
+          card => card.id,
           (card, idx) =>
             html`<scp-card
-              key=${idx}
               class=${card.last ? 'deck-cover' : ''}
               ?disabled=${!card.last}
               ?placeholder=${!card.last}
               ?icon=${card.last}
               @cardselected=${this.showDeckModal}
-              style="transform: translateY(${-(
-                idx - half
-              )}px) translateX(${idx - half}px)"
+              card-width="65px"
+              card-x="${idx - half}px"
+              card-y="${-(idx - half)}px"
             ></scp-card>`,
         )}
       </div>

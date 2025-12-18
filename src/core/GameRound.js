@@ -27,7 +27,7 @@ export function getNextRound() {
       rules.scoreMultiplier = 1;
     }
 
-    if (roundState.round % 5 === 0) {
+    if (roundState.round % 5 === 0 && rules.chips < 7) {
       rules.chips += 1;
     }
   }
