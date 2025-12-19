@@ -1,5 +1,7 @@
 import { PDS } from '@pure-ds/core';
 import { html, css } from 'lit';
+import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+
 import CoreConsumer from '../core-consumer/index.js';
 
 const styles = PDS.createStylesheet(css`
@@ -15,11 +17,11 @@ const styles = PDS.createStylesheet(css`
 
   .next-round__content {
     overflow-y: auto;
+  }
 
-    .score__item {
-      display: flex;
-      justify-content: space-between;
-    }
+  .next-round__score-item {
+    display: flex;
+    justify-content: space-between;
   }
 
   .next-round__header {
@@ -34,7 +36,12 @@ const styles = PDS.createStylesheet(css`
     }
   }
 
-  .next-round__footer {
+  .next-round__score-footer {
+    display: flex;
+    justify-content: center;
+  }
+
+  .next-round__shop-footer {
     display: flex;
     justify-content: space-between;
   }
@@ -107,25 +114,26 @@ class SCPNextRound extends CoreConsumer {
   renderScore() {
     return html`
       <div class="next-round__content">
-        SCORE CONTENT
-
         <div class="score__wrapper">
           ${this.game.roundScores.map(
             score => html`
-              <div class="score__item">
-                <span class="score__item-label">${score.label}</span>
+              <div class="next-round__score-item">
+                <span class="score__item-label">
+                  ${unsafeHTML(score.label)}
+                </span>
+                <pds-icon icon="poker-chip" size="lg"></pds-icon>
                 <span class="score__item-value">$${score.chips}</span>
               </div>
             `,
           )}
 
-          <div class="score__item">
+          <div class="next-round__score-item">
             <span class="score__item-label">Total:</span>
             <span class="score__item-value">$${this.game.totalPayout}</span>
           </div>
         </div>
       </div>
-      <div class="next-round__footer">
+      <div class="next-round__score-footer">
         <button class="btn-primary" type="button" @click=${this.showShop}>
           continue
         </button>
@@ -135,8 +143,11 @@ class SCPNextRound extends CoreConsumer {
 
   renderShop() {
     return html`
-      <div class="next-round__content">SHOP CONTENT</div>
-      <div class="next-round__footer">
+      <div class="next-round__shop">SHOP CONTENT</div>
+      <div class="next-round__shop-footer">
+        <button class="btn-outline" type="button" @click=${this.playNextLevel}>
+          quit
+        </button>
         <button class="btn-primary" type="button" @click=${this.playNextLevel}>
           play next
         </button>

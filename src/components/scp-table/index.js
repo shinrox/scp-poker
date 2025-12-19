@@ -159,19 +159,17 @@ export class ViewGame extends CoreConsumer {
     this.showModal('deck');
   }
 
-  renderCards(selected = false) {
+  renderCards() {
     return html`
-      <div
-        class="game-table__hand game-table__hand--${selected
-          ? 'selected'
-          : 'holding'} ${this.game.phase.toLowerCase()}"
-      >
+      <div class="game-table__hand game-table__hand--holding">
         ${repeat(
-          this.table.hand.filter(item => item.selected === selected),
+          this.table.hand,
           card => card.id,
           card => html`
             <scp-card
-              class="scp-card ${card.dealing ? 'scp-card--dealing' : ''}"
+              class="scp-card ${card.selected ? 'selected' : ''} ${card.dealing
+                ? 'scp-card--dealing'
+                : ''}"
               id=${card.id}
               ?checked=${card.selected}
               value=${card.value}
@@ -272,8 +270,6 @@ export class ViewGame extends CoreConsumer {
       </div>
 
       <div class="game-table__content ${this.game.phase.toLowerCase()}">
-        ${this.renderCards(true)}
-
         <div class="game-table__player">
           ${this.renderCards()}
 
@@ -299,8 +295,8 @@ export class ViewGame extends CoreConsumer {
     await this.getUpdateComplete(deck);
 
     const querySelectors = {
-      discarding: '.game-table__hand--selected .scp-card',
-      playing: '.game-table__hand--selected .scp-card',
+      discarding: '.game-table__hand--holding .scp-card.selected',
+      playing: '.game-table__hand--holding .scp-card.selected',
       dealing: '.game-table__hand--holding .scp-card--dealing',
     };
 
@@ -323,6 +319,8 @@ export class ViewGame extends CoreConsumer {
         card.addEventListener(
           'animationend',
           () => {
+            cards.forEach(el => el.classList.add('played'));
+
             this.dispatchEvent(
               new CustomEvent('gameanimationend', {
                 bubbles: true,

@@ -387,11 +387,12 @@ export class Game {
 
     const scores = [
       {
-        label: `score at least: ${this.game.score}`,
+        label: `score at least: <b>${this.game.score}</b> <scp-icon icon="poker-chip"></scp-icon>`,
         chips: this.game.chips,
+        icon: 'poker-chip',
       },
       {
-        label: `${handsLeft} hands left [$1 per hand]`,
+        label: `<b>${handsLeft}</b> hands left [$1 per hand]`,
         chips: Math.max(0, this.game.maxHands - this.player.handsPlayed),
       },
     ];
