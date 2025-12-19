@@ -20,4 +20,5 @@
 /dist/
 /out-tsc/
 assets
+public/assets
 

@@ -12,8 +12,8 @@ export default /** @type {import('@web/dev-server').DevServerConfig} */ ({
   open: true,
   appIndex: 'index.html',
   static: {
-    directory: path.resolve(__dirname, 'assets'),
-    publicPath: '/assets',
+    directory: path.resolve(__dirname, 'public/assets'),
+    publicPath: '/public',
   },
   /** Use regular watch mode if HMR is not enabled. */
   watch: !hmr,
