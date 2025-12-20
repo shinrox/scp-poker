@@ -236,19 +236,14 @@ export class Game {
       this.game.lastAction = `Toggled hold for card ${id}`;
       this.evaluateHand();
 
-      setTimeout(() => {
-        this.croupier.isDealing = false;
-        this.game.phase = GamePhase.HOLDING;
-        console.log('toggle');
-        this.notify();
-      }, 100);
+      this.notify();
     }
   }
 
   discardCards(shouldUpdateDiscard = true) {
     if (
       this.game.phase === GamePhase.HOLDING ||
-      this.game.phase === GamePhase.PLAYING
+      this.game.phase === GamePhase.EVALUATING
     ) {
       if (
         shouldUpdateDiscard &&
@@ -305,13 +300,21 @@ export class Game {
   }
 
   handlePlay() {
-    const { rank, name, handScore } = this.table.evaluated;
-    const payout = this.calculatePayout(rank, handScore);
+    const { rank, name } = this.table.evaluated;
 
-    this._payoutTable[rank - 1].timesPlayed += 1;
+    this.setScoringCards();
+
+    const handScore = this.table.hand
+      .filter(item => item.scoring)
+      .reduce((acc, card) => {
+        const result = acc + card.points;
+        return result;
+      }, 0);
+
+    const payout = this.calculatePayout(rank, handScore);
+    this._payoutTable[rank].timesPlayed += 1;
 
     this.player.winnings = payout;
-    this.player.score += payout;
 
     if (payout > 0) {
       this.score.totalWins += 1;
@@ -326,16 +329,11 @@ export class Game {
       this.score.currentStreak = 0;
     }
 
-    this.game.lastPayout = payout;
     this.game.phase = GamePhase.PLAYING;
+    this.game.lastPayout = payout;
     this.game.lastAction = `Hand evaluated: ${name}`;
 
     this.table.payoutTable = this._payoutTable;
-
-    this.table.handPayout = {
-      score: 0,
-      multiplier: 0,
-    };
 
     this.game.gameHistory.push({
       round: this.game.round,
@@ -356,6 +354,49 @@ export class Game {
   }
 
   commitPlaying() {
+    this.croupier.isDealing = false;
+    this.game.phase = GamePhase.EVALUATING;
+
+    this.game.lastAction = 'Ready for evaluate';
+    this.notify();
+  }
+
+  setScoringCards() {
+    const hands = {
+      [HandRanking.HIGH_CARD]: hand => hand.find(item => item.length > 0),
+      [HandRanking.ONE_PAIR]: hand => hand.filter(item => item.length > 1),
+      [HandRanking.TWO_PAIR]: hand => hand.filter(item => item.length > 1),
+      [HandRanking.THREE_OF_A_KIND]: hand =>
+        hand.filter(item => item.length > 1),
+      [HandRanking.STRAIGHT]: hand => hand.filter(item => item.length > 0),
+      [HandRanking.FLUSH]: hand => hand.filter(item => item.length > 0),
+      [HandRanking.FULL_HOUSE]: hand => hand.filter(item => item.length > 1),
+      [HandRanking.FOUR_OF_A_KIND]: hand =>
+        hand.filter(item => item.length > 1),
+      [HandRanking.STRAIGHT_FLUSH]: hand =>
+        hand.filter(item => item.length > 0),
+      [HandRanking.ROYAL_FLUSH]: hand => hand.filter(item => item.length > 0),
+    };
+
+    const { rank, values } = this.table.evaluated;
+
+    const scoringCards = hands[rank](values).flat();
+    this.table.hand = this.table.hand.map(card => ({
+      ...card,
+      scoring: !!scoringCards.find(
+        item => item.suit === card.suit && item.value === card.label,
+      ),
+    }));
+  }
+
+  commitEvaluating() {
+    this.player.score += this.game.lastPayout;
+
+    this.table.handPayout = {
+      score: 0,
+      multiplier: 0,
+    };
+
     if (this.player.score >= this.game.score) {
       this.croupier.isDealing = false;
       this.game.phase = GamePhase.SHOPPING;
@@ -387,7 +428,10 @@ export class Game {
 
     const scores = [
       {
-        label: `score at least: <b>${this.game.score}</b> <scp-icon icon="poker-chip"></scp-icon>`,
+        label: `
+          <span>score at least: <b>${this.game.score}</b></span>
+          <pds-icon sprite="/src/icons/scp-icons.svg" icon="poker-chip"></pds-icon>
+        `,
         chips: this.game.chips,
         icon: 'poker-chip',
       },
@@ -406,10 +450,11 @@ export class Game {
 
     this.game.roundScores = scores;
     this.game.totalPayout = scores.reduce((acc, crr) => acc + crr.chips, 0);
+    this.player.chips += this.game.totalPayout;
+    this.notify();
   }
 
   startNextRound() {
-    this.player.chips += this.game.totalPayout;
     this.game.totalPayout = 0;
     this.player.handsPlayed = 0;
     this.player.score = 0;
@@ -425,7 +470,6 @@ export class Game {
 
     this.table.evaluated = this._gameCroupier.evaluateHand();
     const { rank, name, handPlayed } = this.table.evaluated;
-    this.game.phase = GamePhase.EVALUATING;
 
     if (handPlayed.length === 0) {
       this.table.evaluated = null;
@@ -440,13 +484,13 @@ export class Game {
 
     this.table.handRank = rank;
     this.game.lastAction = `Hand evaluated: ${name}`;
-    this.table.handPayout = this._payoutTable[rank - 1];
+    this.table.handPayout = this._payoutTable[rank];
 
     this.notify();
   }
 
   calculatePayout(rank, handScore) {
-    const { score, multiplier } = this._payoutTable[rank - 1];
+    const { score, multiplier } = this._payoutTable[rank];
 
     return (handScore + score) * multiplier;
   }

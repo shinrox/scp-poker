@@ -1,8 +1,6 @@
 import { PDS } from '@pure-ds/core';
 import { css, html, LitElement } from 'lit';
 
-import { iconBuilder } from '../../icons/scp-logo.js';
-
 const styles = PDS.createStylesheet(css`
   :host {
     display: grid;
@@ -18,7 +16,7 @@ const styles = PDS.createStylesheet(css`
       font-weight: 100;
       margin: 0;
 
-      > svg {
+      svg {
         margin: 0 -15px;
         vertical-align: middle;
       }
@@ -112,7 +110,11 @@ export class ViewStart extends LitElement {
     return html`
       <h4 class="game-title">
         <span>S.C.P</span>
-        ${iconBuilder('1em')}
+        <pds-icon
+          sprite="/src/icons/scp-icons.svg"
+          icon="scp"
+          size="1em"
+        ></pds-icon>
         <span>KER</span>
       </h4>
       <button

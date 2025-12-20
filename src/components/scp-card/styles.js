@@ -48,14 +48,14 @@ export const styles = PDS.createStylesheet(css`
       position: relative;
       font-size: 1.5rem;
       background-color: var(--color-gray-50);
-      transform: translateY(var(--scp-card-y)) translateX(var(--scp-card-x))
-        translateZ(0);
+      transform: translateX(var(--scp-card-x)) translateY(var(--scp-card-y));
 
       &:not(.static) {
         width: calc(var(--scp-card-width) * 0.8);
 
         @media only screen and (min-width: 780px) and (min-height: 600px) {
           width: var(--scp-card-width);
+          font-size: 1.6rem;
         }
 
         @media only screen and (min-width: 1060px) and (min-height: 600px) {
@@ -75,7 +75,7 @@ export const styles = PDS.createStylesheet(css`
         top: 0;
         left: 5px;
         line-height: 1;
-        font-size: 1em;
+        font-size: 1.1em;
       }
 
       &.suit-s::after {

@@ -30,6 +30,7 @@ export const GamePhase = {
   HOLDING: 'holding',
   DISCARDING: 'discarding',
   EVALUATING: 'evaluating',
+  SCORING: 'scoring',
   PLAYING: 'playing',
   SHOPPING: 'shopping',
   GAME_OVER: 'game_over',
@@ -45,7 +46,7 @@ export const GameState = {
   maxHandSize: 7,
   maxHands: 4,
   maxPlayingHand: 5,
-  maxDiscards: 4,
+  maxDiscards: 6,
   roundScores: [],
 };
 

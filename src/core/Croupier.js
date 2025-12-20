@@ -94,14 +94,9 @@ class Croupier {
     const cards = handPlayed.map(card => card.value);
     const evaluated = Pokersolver.Hand.solve(cards);
 
-    const handScore = handPlayed.reduce((acc, card) => {
-      const result = acc + card.points;
-      return result;
-    }, 0);
-
     return {
       ...evaluated,
-      handScore,
+      rank: evaluated.rank - 1,
       handPlayed,
     };
   }

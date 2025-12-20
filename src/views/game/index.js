@@ -4,8 +4,8 @@ import { html, css, LitElement } from 'lit';
 const styles = PDS.createStylesheet(css`
   :host {
     display: grid;
-    width: 100vw;
-    height: 100vh;
+    width: 100dvw;
+    height: 100dvh;
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
 

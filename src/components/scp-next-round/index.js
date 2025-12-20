@@ -30,9 +30,11 @@ const styles = PDS.createStylesheet(css`
     grid-auto-flow: column;
     gap: var(--spacing-4);
     text-align: center;
+    align-items: center;
+    padding: 0 var(--spacing-4);
 
-    @media only screen and (min-width: 700px) {
-      justify-content: center;
+    .header__icon {
+      justify-self: start;
     }
   }
 
@@ -44,6 +46,35 @@ const styles = PDS.createStylesheet(css`
   .next-round__shop-footer {
     display: flex;
     justify-content: space-between;
+  }
+
+  .open {
+    .rotating {
+      will-change: transform;
+    }
+  }
+
+  .rotating {
+    animation: spin 4s linear infinite;
+    transform-origin: center;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(90deg);
+    }
+    50% {
+      transform: rotate(180deg);
+    }
+    75% {
+      transform: rotate(270deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
   }
 `);
 
@@ -82,6 +113,7 @@ class SCPNextRound extends CoreConsumer {
   }
 
   showModal() {
+    this.classList.add('open');
     this.activeModal = this.ui?.activeModal;
     this.activeModalTab = this.ui?.activeModalTab;
 
@@ -89,6 +121,7 @@ class SCPNextRound extends CoreConsumer {
   }
 
   closeModal() {
+    this.classList.remove('open');
     console.log(this.dialog);
     this.dialog.closeModal();
   }
@@ -103,12 +136,23 @@ class SCPNextRound extends CoreConsumer {
 
   renderHeader() {
     let title = 'rewards';
+    let desc = `player score: ${this.player.score}`;
 
     if (this.activeModalTab === 'shop') {
       title = 'shop';
+      desc = `player chips: ${this.player.chips}`;
     }
 
-    return html`<h4>${title}</h4>`;
+    return html`
+      <pds-icon
+        sprite="/src/icons/scp-icons.svg"
+        size="30px"
+        class="header__icon rotating"
+        icon="poker-chip"
+      ></pds-icon>
+      <h4>${title}</h4>
+      <span>${desc}</span>
+    `;
   }
 
   renderScore() {

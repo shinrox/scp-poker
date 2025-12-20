@@ -6,9 +6,9 @@ export const styles = PDS.createStylesheet(css`
     display: grid;
     width: 98%;
     height: 100%;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr;
     grid-template-columns: 1fr;
-    padding-bottom: 2rem;
+    padding-bottom: 1rem;
     margin: 0 auto;
     max-width: 900px;
   }
@@ -37,29 +37,40 @@ export const styles = PDS.createStylesheet(css`
   @keyframes shake {
     0%,
     100% {
-      transform: rotate(0deg);
+      transform: translate3d(var(--move-x), var(--move-y), 0) rotate(0deg);
     }
     25% {
-      transform: rotate(2deg);
+      transform: translate3d(var(--move-x), var(--move-y), 0) rotate(2deg);
     }
     50% {
-      transform: rotate(-2deg);
+      transform: translate3d(var(--move-x), var(--move-y), 0) rotate(-2deg);
     }
     75% {
-      transform: rotate(2deg);
+      transform: translate3d(var(--move-x), var(--move-y), 0) rotate(2deg);
     }
   }
 
   @keyframes playing {
     0% {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    70% {
-      transform: translate3d(-40px, -160%, 0) scale(1);
+      transform: translate3d(0, 0, 0);
     }
 
     100% {
-      transform: translate3d(-40px, -160%, 0) rotate(-2deg) scale(1.1);
+      transform: translate3d(var(--move-x), var(--move-y), 0);
+    }
+  }
+
+  @keyframes evaluating {
+    0% {
+      transform: translate3d(var(--move-x), var(--move-y), 0);
+    }
+
+    50% {
+      transform: translate3d(var(--move-x), calc(-30px + var(--move-y)), 0);
+    }
+
+    100% {
+      transform: translate3d(var(--move-x), var(--move-y), 0);
     }
   }
 
@@ -88,18 +99,28 @@ export const styles = PDS.createStylesheet(css`
 
       &.discarding {
         animation: discard-effect 0.5s forwards;
-        animation-delay: calc(0.1s + var(--index) * 0.1s);
+        animation-delay: calc(0.05s + var(--index) * 0.1s);
       }
 
       &.playing {
         z-index: 1;
-        animation: playing 1s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
-        animation-delay: calc(0.4s + var(--index) * 0.4s);
+        animation: playing 0.5s ease-in-out forwards;
+        animation-delay: calc(var(--index) * 0.25s);
       }
 
       &.played {
         z-index: 1;
-        transform: translate3d(-40px, -160%, 0) rotate(-2deg) scale(1.1);
+        transform: translate3d(var(--move-x), var(--move-y), 0);
+      }
+
+      &.evaluating {
+        z-index: 1;
+
+        &.scoring {
+          animation: evaluating 1s ease-in-out forwards;
+          transform-origin: center bottom;
+          animation-delay: calc(var(--index) * 0.2s);
+        }
       }
     }
 
@@ -116,21 +137,31 @@ export const styles = PDS.createStylesheet(css`
 
   .table-hand__actions {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
+    align-items: stretch;
+    justify-content: flex-end;
     gap: var(--spacing-3);
     text-align: center;
+    flex-direction: column;
+
+    @media only screen and (min-height: 500px) {
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+    }
   }
 
   .table-hand__sort-by {
-    display: grid;
+    display: none;
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: auto 1fr;
     justify-content: center;
     justify-items: center;
     column-gap: var(--spacing-2);
     row-gap: var(--spacing-2);
+
+    @media only screen and (min-height: 500px) {
+      display: grid;
+    }
 
     > button {
       grid-row: 2;
@@ -155,9 +186,14 @@ export const styles = PDS.createStylesheet(css`
     grid-column: 1;
     grid-row: 2;
     display: grid;
-    grid-template-rows: 1fr auto;
-    grid-template-columns: 1fr;
     gap: var(--spacing-4);
+    grid-template-rows: 1fr;
+    grid-template-columns: 1fr auto;
+
+    @media only screen and (min-height: 500px) {
+      grid-template-rows: 1fr auto;
+      grid-template-columns: 1fr;
+    }
   }
 
   .game-table__deck-info {
@@ -167,7 +203,7 @@ export const styles = PDS.createStylesheet(css`
     justify-items: center;
     grid-template-rows: 1fr auto;
     grid-template-columns: 1fr;
-    min-width: 80px;
+    padding: 0 var(--spacing-4);
     row-gap: var(--spacing-2);
     margin: 0 var(--spacing-2);
     order: -1;
@@ -178,16 +214,18 @@ export const styles = PDS.createStylesheet(css`
     }
 
     > .game-table__deck-container {
-      display: flex;
-      flex-direction: column;
+      display: grid;
       align-items: center;
       justify-content: center;
+      grid-template-rows: 1fr;
+      grid-auto-rows: 0;
       position: relative;
       width: 100%;
       aspect-ratio: 5 / 7;
 
       > scp-card {
-        position: absolute;
+        grid-row: 1;
+        grid-column: 1;
       }
     }
   }

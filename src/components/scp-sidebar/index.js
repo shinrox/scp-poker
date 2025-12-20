@@ -75,7 +75,7 @@ export class SCPSidebar extends CoreConsumer {
 
   render() {
     return html`
-      <div class="sidebar__header">
+      <div class="sidebar__header ${this.game.phase}">
         <nav data-dropdown="" class="align-left">
           <button class="btn-outline icon-only btn-sm">
             <pds-icon icon="list" size="sm"></pds-icon>
@@ -93,18 +93,28 @@ export class SCPSidebar extends CoreConsumer {
             </li>
           </menu>
         </nav>
-        <div class="sidebar__score">
-          <p class="score">Score</p>
-          <span class="score__values">
-            ${this.player?.score}/${this.game?.score}
+
+        <div class="sidebar__round">
+          <p class="sidebar__round-info">Round: ${this.game.round}</p>
+        </div>
+
+        <div class="sidebar__round-score">
+          <spam>score at least</spam>
+          <span class="sidebar__round-score-value">
+            <pds-icon
+              sprite="/src/icons/scp-icons.svg"
+              icon="poker-chip"
+              width="25px"
+              height="25px"
+            ></pds-icon>
+            <span>${this.game.score}</span>
           </span>
         </div>
       </div>
 
       <div class="sidebar__content">
-        <p>ROUND: ${this.game?.round}</p>
-
         <div class="sidebar__hand-score">
+          <div>round score: ${this.player.score}&nbsp;</div>
           <span class="badge pad-lg badge-info badge-lg">
             ${this.table.handPayout?.score}
           </span>

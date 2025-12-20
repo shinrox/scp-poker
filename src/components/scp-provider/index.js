@@ -17,6 +17,8 @@ import {
 class SCPProvider extends PureSPA {
   styles = css`
     :host {
+      display: block;
+
       .loading-container {
         display: grid;
         align-items: center;
@@ -46,7 +48,6 @@ class SCPProvider extends PureSPA {
   constructor() {
     super();
     this.store = new GameStore(this);
-
     this._gameProvider = new ContextProvider(this, {
       context: gameContext,
       initialValue: this.store.game,
