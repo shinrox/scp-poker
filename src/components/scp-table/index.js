@@ -202,39 +202,24 @@ export class ViewGame extends CoreConsumer {
 
     return html`
       <div class="table-hand__actions">
-        <button
-          class="btn-primary"
-          ?disabled=${!canPlay}
-          title="Play selected"
-          @click=${this.onPlay}
-        >
-          Play (&#9166;)
-        </button>
+        <div class="game-table__deck-info">${this.renderDeck()}</div>
 
-        <div class="table-hand__sort-by">
-          <h6>sort by:</h6>
-          <button
-            class="btn-outline btn-sm"
-            title="Sort by rank"
-            @click=${this.sortByRank}
-          >
-            Rank (R)
-          </button>
-          <button
-            class="btn-outline btn-sm"
-            title="Sort by suit"
-            @click=${this.sortBySuit}
-          >
-            Suit (S)
-          </button>
-        </div>
         <button
           class="btn-ouline"
           ?disabled=${!canDiscard}
           title="Discard selected"
           @click=${this.onDiscard}
         >
-          Discard (&#8998;)
+          Discard
+        </button>
+
+        <button
+          class="btn-primary"
+          ?disabled=${!canPlay}
+          title="Play selected"
+          @click=${this.onPlay}
+        >
+          Play
         </button>
       </div>
     `;
@@ -277,11 +262,7 @@ export class ViewGame extends CoreConsumer {
       </div>
 
       <div class="game-table__content ${this.game.phase.toLowerCase()}">
-        <div class="game-table__player">
-          ${this.renderCards()}
-
-          <div class="game-table__deck-info">${this.renderDeck()}</div>
-        </div>
+        <div class="game-table__player">${this.renderCards()}</div>
         ${this.renderActions()}
       </div>
     `;
