@@ -78,7 +78,7 @@ class Croupier {
     this._deck = new Deck();
     this._graveyard = [];
     this._hand = [];
-    this.shuffle();
+    return this.shuffle();
   }
 
   evaluateHand() {

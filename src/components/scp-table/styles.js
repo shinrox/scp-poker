@@ -78,11 +78,10 @@ export const styles = PDS.createStylesheet(css`
     display: flex;
     justify-content: flex-end;
     flex-direction: column;
-    gap: var(--spacing-7);
+    gap: var(--spacing-2);
     align-items: flex-end;
 
     @media only screen and (min-width: 900px) {
-      flex-direction: row;
       gap: var(--spacing-2);
     }
   }
@@ -91,7 +90,7 @@ export const styles = PDS.createStylesheet(css`
     order: 0;
     display: flex;
     align-items: center;
-    margin: 0 auto var(--spacing-5);
+    margin: var(--spacing-7) auto 0;
     padding-left: 1em;
 
     .scp-card {
@@ -185,15 +184,22 @@ export const styles = PDS.createStylesheet(css`
   .game-table__content {
     grid-column: 1;
     grid-row: 2;
-    display: grid;
+    display: flex;
     gap: var(--spacing-4);
-    grid-template-rows: 1fr;
-    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: flex-end;
 
     @media only screen and (min-height: 500px) {
-      grid-template-rows: 1fr auto;
-      grid-template-columns: 1fr;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
     }
+  }
+
+  .game-table__player-hand-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
   }
 
   .game-table__deck-info {

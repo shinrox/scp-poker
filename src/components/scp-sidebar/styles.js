@@ -9,20 +9,10 @@ export const sidebarStyles = PDS.createStylesheet(css`
     grid-template-rows: auto 1fr;
     color: var(--color-text-primary);
     justify-items: center;
-    border-bottom: 1px solid var(--color-secondary-300);
 
     p {
       margin: 0;
       font-weight: bold;
-    }
-  }
-
-  @keyframes rotateBorder {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
     }
   }
 
@@ -33,26 +23,11 @@ export const sidebarStyles = PDS.createStylesheet(css`
     justify-content: space-between;
     width: 100%;
     grid-column: 1 / span 2;
-    border-bottom: 1px solid var(--color-secondary-300);
     flex-wrap: wrap;
 
     .sidebar__round {
       flex: 1;
       text-align: center;
-    }
-
-    .sidebar__round-score {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-flow: column;
-      width: max-content;
-      padding: var(--spacing-2);
-      border-radius: var(--radius-sm);
-      background-color: var(--color-surface-subtle);
-      position: relative;
-      overflow: hidden;
-      z-index: 0;
     }
 
     .sidebar__round-score-value {
@@ -61,6 +36,18 @@ export const sidebarStyles = PDS.createStylesheet(css`
       justify-content: center;
       grid-auto-flow: column;
     }
+  }
+
+  .sidebar__round-score {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-flow: column;
+    width: max-content;
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: var(--radius-sm);
+    position: relative;
+    z-index: 0;
   }
 
   .sidebar__content {
@@ -114,12 +101,10 @@ export const sidebarStyles = PDS.createStylesheet(css`
       height: 100vh;
       grid-template-columns: 1fr;
       grid-template-rows: auto 1fr auto;
-      border-bottom: 0 none;
     }
 
     .sidebar__header {
       grid-column: 1;
-      border-bottom: 0 none;
       padding: var(--spacing-2) var(--spacing-4);
       justify-items: center;
       display: grid;
@@ -130,11 +115,6 @@ export const sidebarStyles = PDS.createStylesheet(css`
       .sidebar__round-score {
         grid-column: 1 / -1;
       }
-    }
-
-    .sidebar__content {
-      border-top: 1px solid var(--color-secondary-300);
-      border-bottom: 1px solid var(--color-secondary-300);
     }
 
     .sidebar__footer {
@@ -158,44 +138,63 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
-  .playing,
-  .evaluating {
+  .sidebar__round-score {
+    &:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+
+      background-image: linear-gradient(
+        120deg,
+        var(--color-danger-300),
+        #000,
+        var(--color-danger-300)
+      );
+      background-size: 300% 300%;
+      clip-path: polygon(
+        0% 100%,
+        3px 100%,
+        3px 3px,
+        calc(100% - 3px) 3px,
+        calc(100% - 3px) calc(100% - 3px),
+        3px calc(100% - 3px),
+        3px 100%,
+        100% 100%,
+        100% 0%,
+        0% 0%
+      );
+      border-radius: var(--radius-xs);
+      will-change: background-position;
+    }
+  }
+
+  .sidebar__content.playing,
+  .sidebar__content.evaluating {
     .sidebar__round-score {
       &:before {
-        content: '';
-        position: absolute;
-        left: -50%;
-        top: -50%;
-        width: 200%;
-        height: 200%;
-        background-color: var(--color-surface-subtle);
-        background-repeat: no-repeat;
-        background-size:
-          50% 50%,
-          50% 50%;
-        background-position:
-          0 0,
-          100% 0,
-          100% 100%,
-          0 100%;
-
-        background-image: conic-gradient(from 0deg, #000, #fafafa, #000);
+        background-image: linear-gradient(
+          120deg,
+          var(--color-success-300),
+          var(--color-primary-300),
+          var(--color-success-300)
+        );
         animation: rotateBorder 2s linear infinite;
-        z-index: -2;
-        border-radius: 8px;
       }
+    }
+  }
 
-      &::after {
-        content: '';
-        position: absolute;
-        z-index: -1;
-        left: 4px;
-        top: 4px;
-        width: calc(100% - 8px);
-        height: calc(100% - 8px);
-        background: var(--color-surface-subtle);
-        border-radius: 5px;
-      }
+  @keyframes rotateBorder {
+    0% {
+      background-position: 15% 0%;
+    }
+    50% {
+      background-position: 85% 100%;
+    }
+    100% {
+      background-position: 15% 0%;
     }
   }
 `);

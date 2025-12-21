@@ -46,7 +46,7 @@ export const GameState = {
   maxHandSize: 7,
   maxHands: 4,
   maxPlayingHand: 5,
-  maxDiscards: 6,
+  maxDiscards: 10,
   roundScores: [],
 };
 

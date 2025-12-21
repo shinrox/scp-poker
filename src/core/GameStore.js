@@ -201,6 +201,7 @@ export class Game {
 
   dealCards() {
     this.saveState();
+    const shouldCommit = this.croupier.deck.length <= 0;
 
     this._gameCroupier.dealCards();
 
@@ -221,6 +222,12 @@ export class Game {
     this.player.discardsLeft = this.game.maxDiscards - this.player.discards;
     this.table.selectedCards = 0;
     this.table.hand = this._gameCroupier.getHand();
+
+    if (shouldCommit) {
+      this.commitDealing();
+      return;
+    }
+
     this.notify();
   }
 

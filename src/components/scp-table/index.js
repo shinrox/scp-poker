@@ -119,11 +119,15 @@ export class ViewGame extends CoreConsumer {
     }
   }
 
-  sortByRank() {
+  sortByRank(ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
     this.sortBy('rank');
   }
 
-  sortBySuit() {
+  sortBySuit(ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
     this.sortBy('suit');
   }
 
@@ -158,6 +162,11 @@ export class ViewGame extends CoreConsumer {
 
   showDeckModal() {
     this.showModal('deck');
+  }
+
+  goBack() {
+    window.history.pushState({}, '', '/');
+    return this;
   }
 
   renderCards() {
@@ -262,7 +271,69 @@ export class ViewGame extends CoreConsumer {
       </div>
 
       <div class="game-table__content ${this.game.phase.toLowerCase()}">
-        <div class="game-table__player">${this.renderCards()}</div>
+        <div class="game-table__player">
+          <div class="game-table__hand-menu btn-group">
+            <nav data-dropdown="" class="align-right">
+              <button class="btn-outline btn-sm icon-only">
+                <pds-icon
+                  sprite="/src/icons/scp-icons.svg"
+                  icon="arrows-down-up"
+                  size="sm"
+                ></pds-icon>
+              </button>
+              <menu>
+                <li>
+                  <a href="#" @click=${this.sortByRank}>
+                    <pds-icon
+                      icon="number-square-two"
+                      sprite="/src/icons/scp-icons.svg"
+                      size="sm"
+                    >
+                    </pds-icon>
+                    Rank (R)
+                  </a>
+                </li>
+                <li>
+                  <a href="#" @click=${this.sortBySuit}>
+                    <pds-icon
+                      icon="spade"
+                      sprite="/src/icons/scp-icons.svg"
+                      size="sm"
+                    ></pds-icon>
+                    Suit (S)
+                  </a>
+                </li>
+              </menu>
+            </nav>
+
+            <nav data-dropdown="" class="align-right">
+              <button class="btn-outline icon-only btn-sm">
+                <pds-icon
+                  sprite="/src/icons/scp-icons.svg"
+                  icon="dots-three-outline-vertical"
+                  size="sm"
+                ></pds-icon>
+              </button>
+              <menu>
+                <li>
+                  <a href="#" @click=${this.showInfoModal}>
+                    <pds-icon icon="info" size="sm"> </pds-icon> Info (I)
+                  </a>
+                </li>
+                <li>
+                  <a href="/">
+                    <pds-icon icon="x-circle" size="sm"> </pds-icon> Quit (Q)
+                  </a>
+                </li>
+              </menu>
+            </nav>
+          </div>
+
+          ${this.renderCards()}
+          <div class="game-table__player-hand-info">
+            ${this.table.handPayout?.name}&nbsp;
+          </div>
+        </div>
         ${this.renderActions()}
       </div>
     `;
@@ -291,6 +362,10 @@ export class ViewGame extends CoreConsumer {
     const cards = Array.from(
       this.renderRoot.querySelectorAll(querySelectors[phase]),
     );
+
+    if (cards.length <= 0) {
+      return;
+    }
 
     console.log('selectedd', cards);
     if (phase === 'discarding') {
