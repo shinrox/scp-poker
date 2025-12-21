@@ -210,26 +210,81 @@ export class ViewGame extends CoreConsumer {
     const canPlay = hasHands && hasSelectedCard;
 
     return html`
-      <div class="table-hand__actions">
-        <div class="game-table__deck-info">${this.renderDeck()}</div>
-
+      <div class="table-hand__actions btn-group">
         <button
-          class="btn-ouline"
+          class="btn-ouline icon-danger icon-only"
           ?disabled=${!canDiscard}
           title="Discard selected"
           @click=${this.onDiscard}
         >
-          Discard
+          <pds-icon icon="trash"></pds-icon>
         </button>
 
         <button
-          class="btn-primary"
+          class="btn-primary icon-only"
           ?disabled=${!canPlay}
           title="Play selected"
           @click=${this.onPlay}
         >
-          Play
+          <pds-icon icon="play"></pds-icon>
         </button>
+
+        <nav data-dropdown="" class="align-right" data-mode="up">
+          <button class="btn-outline btn-sm icon-only" title="Sort hand">
+            <pds-icon
+              sprite="/src/icons/scp-icons.svg"
+              icon="arrows-down-up"
+              size="sm"
+            ></pds-icon>
+          </button>
+          <menu>
+            <li>
+              <a href="#" @click=${this.sortByRank}>
+                <pds-icon
+                  icon="number-square-two"
+                  sprite="/src/icons/scp-icons.svg"
+                  size="sm"
+                >
+                </pds-icon>
+                Rank (R)
+              </a>
+            </li>
+            <li>
+              <a href="#" @click=${this.sortBySuit}>
+                <pds-icon
+                  icon="spade"
+                  sprite="/src/icons/scp-icons.svg"
+                  size="sm"
+                ></pds-icon>
+                Suit (S)
+              </a>
+            </li>
+          </menu>
+        </nav>
+
+        <nav data-dropdown="" class="align-right" data-mode="up">
+          <button class="btn-outline icon-only btn-sm" title="More options">
+            <pds-icon
+              sprite="/src/icons/scp-icons.svg"
+              icon="dots-three-outline-vertical"
+              size="sm"
+            ></pds-icon>
+          </button>
+          <menu>
+            <li>
+              <a href="#" @click=${this.showInfoModal}>
+                <pds-icon icon="info" size="sm"> </pds-icon> Info (I)
+              </a>
+            </li>
+            <li>
+              <a href="/">
+                <pds-icon icon="x-circle" size="sm"> </pds-icon> Quit (Q)
+              </a>
+            </li>
+          </menu>
+        </nav>
+
+        <div class="game-table__deck-info">${this.renderDeck()}</div>
       </div>
     `;
   }
@@ -271,66 +326,10 @@ export class ViewGame extends CoreConsumer {
       </div>
 
       <div class="game-table__content ${this.game.phase.toLowerCase()}">
-        <div class="game-table__player">
-          <div class="game-table__hand-menu btn-group">
-            <nav data-dropdown="" class="align-right">
-              <button class="btn-outline btn-sm icon-only">
-                <pds-icon
-                  sprite="/src/icons/scp-icons.svg"
-                  icon="arrows-down-up"
-                  size="sm"
-                ></pds-icon>
-              </button>
-              <menu>
-                <li>
-                  <a href="#" @click=${this.sortByRank}>
-                    <pds-icon
-                      icon="number-square-two"
-                      sprite="/src/icons/scp-icons.svg"
-                      size="sm"
-                    >
-                    </pds-icon>
-                    Rank (R)
-                  </a>
-                </li>
-                <li>
-                  <a href="#" @click=${this.sortBySuit}>
-                    <pds-icon
-                      icon="spade"
-                      sprite="/src/icons/scp-icons.svg"
-                      size="sm"
-                    ></pds-icon>
-                    Suit (S)
-                  </a>
-                </li>
-              </menu>
-            </nav>
-
-            <nav data-dropdown="" class="align-right">
-              <button class="btn-outline icon-only btn-sm">
-                <pds-icon
-                  sprite="/src/icons/scp-icons.svg"
-                  icon="dots-three-outline-vertical"
-                  size="sm"
-                ></pds-icon>
-              </button>
-              <menu>
-                <li>
-                  <a href="#" @click=${this.showInfoModal}>
-                    <pds-icon icon="info" size="sm"> </pds-icon> Info (I)
-                  </a>
-                </li>
-                <li>
-                  <a href="/">
-                    <pds-icon icon="x-circle" size="sm"> </pds-icon> Quit (Q)
-                  </a>
-                </li>
-              </menu>
-            </nav>
-          </div>
-
+        <div class="game-table__hand-area">
           ${this.renderCards()}
-          <div class="game-table__player-hand-info">
+
+          <div class="game-table__hand-info">
             ${this.table.handPayout?.name}&nbsp;
           </div>
         </div>
@@ -373,7 +372,7 @@ export class ViewGame extends CoreConsumer {
     }
 
     const containerRect = this.renderRoot
-      .querySelector('.game-table__player')
+      .querySelector('.game-table__hand')
       .getBoundingClientRect();
     const screenCenter = containerRect.left + containerRect.width / 2;
 

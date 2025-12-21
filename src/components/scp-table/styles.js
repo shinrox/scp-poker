@@ -8,7 +8,6 @@ export const styles = PDS.createStylesheet(css`
     height: 100%;
     grid-template-rows: auto 1fr;
     grid-template-columns: 1fr;
-    padding-bottom: var(--spacing-2);
     margin: 0 auto;
     max-width: 900px;
   }
@@ -74,7 +73,7 @@ export const styles = PDS.createStylesheet(css`
     }
   }
 
-  .game-table__player {
+  .game-table__hand-area {
     display: flex;
     justify-content: flex-end;
     flex-direction: column;
@@ -90,7 +89,7 @@ export const styles = PDS.createStylesheet(css`
     order: 0;
     display: flex;
     align-items: center;
-    margin: var(--spacing-7) auto 0;
+    margin: 0 auto;
     padding-left: 1em;
 
     .scp-card {
@@ -185,7 +184,7 @@ export const styles = PDS.createStylesheet(css`
     grid-column: 1;
     grid-row: 2;
     display: flex;
-    gap: var(--spacing-4);
+    gap: var(--spacing-2);
     justify-content: center;
     align-items: flex-end;
 
@@ -193,10 +192,11 @@ export const styles = PDS.createStylesheet(css`
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
+      gap: var(--spacing-4);
     }
   }
 
-  .game-table__player-hand-info {
+  .game-table__hand-info {
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -210,9 +210,14 @@ export const styles = PDS.createStylesheet(css`
     grid-template-columns: 1fr;
     padding: 0 var(--spacing-4);
     row-gap: var(--spacing-2);
+    margin-top: var(--spacing-3);
 
     @media only screen and (min-width: 900px) {
       row-gap: var(--spacing-3);
+    }
+
+    @media only screen and (min-height: 500px) {
+      margin-top: 0;
     }
 
     > .game-table__deck-container {
