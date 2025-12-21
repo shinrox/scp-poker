@@ -1,8 +1,8 @@
 import { PDS } from '@pure-ds/core';
 import { html, LitElement } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
 
 import { styles } from './styles.js';
-import { iconBuilder } from '../../icons/scp-logo.js';
 
 export class SCPCard extends LitElement {
   static properties = {
@@ -15,11 +15,15 @@ export class SCPCard extends LitElement {
     icon: { type: Boolean },
     cardWidth: { type: String, attribute: 'card-width' },
     static: { type: Boolean },
+    cardX: { type: String, attribute: 'card-x' },
+    cardY: { type: String, attribute: 'card-y' },
   };
 
   constructor() {
     super();
     this.cardWidth = '75px';
+    this.cardX = '0';
+    this.cardY = '0';
   }
 
   onKeyUp(ev) {
@@ -69,7 +73,11 @@ export class SCPCard extends LitElement {
 
   renderLabel() {
     if (this.icon) {
-      return iconBuilder('70%');
+      return html`<pds-icon
+        size="lg"
+        sprite="/src/icons/scp-icons.svg"
+        icon="scp"
+      ></pds-icon>`;
     }
 
     return this.label;
@@ -77,6 +85,15 @@ export class SCPCard extends LitElement {
 
   render() {
     this.style.setProperty('--scp-card-width', this.cardWidth);
+    this.style.setProperty('--scp-card-x', this.cardX);
+    this.style.setProperty('--scp-card-y', this.cardY);
+
+    const labelClasses = {
+      placeholder: this.placeholder,
+      static: this.static,
+      icon: this.icon,
+      [`suit-${this.suit}`]: true,
+    };
 
     return html`
       <input
@@ -88,10 +105,7 @@ export class SCPCard extends LitElement {
         ?disabled=${this.disabled}
       />
       <label
-        class="suit-${this.suit} ${this.placeholder ? 'placeholder' : ''} ${this
-          .static
-          ? 'static'
-          : ''} ${this.icon ? 'icon' : ''}"
+        class="${classMap(labelClasses)}"
         for="${this.id}-${this.value}"
         @mouseleave=${this.handleMouseLeave}
       >

@@ -10,15 +10,8 @@ export class SCPSidebar extends CoreConsumer {
     ...consumerProperties,
   };
 
-  _shortcuts = {};
-
   constructor() {
     super();
-
-    this._shortcuts = {
-      i: this.showInfo,
-      q: this.goBack,
-    };
 
     this.adoptAllConsumers();
   }
@@ -31,69 +24,30 @@ export class SCPSidebar extends CoreConsumer {
       ['tokens', 'primitives', 'components', 'utilities'],
       [sidebarStyles],
     );
-
-    this.onKeyUp = this.onKeyUp.bind(this);
-    document.addEventListener('keyup', this.onKeyUp);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
-    document.removeEventListener('keyup', this.onKeyUp);
-  }
-
-  goBack() {
-    window.history.pushState({}, '', '/');
-    return this;
-  }
-
-  showInfo(ev) {
-    ev.preventDefault();
-    ev.stopPropagation();
-    console.log('show info');
-    return this;
-  }
-
-  onKeyUp(ev) {
-    console.log(ev.key);
-    const fn = this._shortcuts[ev.key];
-
-    if (fn) {
-      fn.call(this, ev);
-      ev.stopPropagation();
-    }
   }
 
   render() {
     return html`
-      <div class="sidebar__header">
-        <nav data-dropdown="" class="align-left">
-          <button class="btn-outline icon-only btn-sm">
-            <pds-icon icon="list" size="sm"></pds-icon>
-          </button>
-          <menu>
-            <li>
-              <a href="#" @click=${this.showInfo}>
-                <pds-icon icon="info" size="sm"> </pds-icon> Info (I)
-              </a>
-            </li>
-            <li>
-              <a href="/">
-                <pds-icon icon="x-circle" size="sm"> </pds-icon> Quit (Q)
-              </a>
-            </li>
-          </menu>
-        </nav>
-        <div class="sidebar__score">
-          <p class="score">Score</p>
-          <span class="score__values">
-            ${this.player?.score}/${this.game?.score}
-          </span>
-        </div>
+      <div class="sidebar__round-info ${this.game.phase}">
+        <h4>Round: ${this.game.round}</h4>
+        <spam>score at least</spam>
+        <span class="sidebar__round-score-value">
+          <pds-icon
+            sprite="/src/icons/scp-icons.svg"
+            icon="poker-chip"
+            width="25px"
+            height="25px"
+          ></pds-icon>
+          <span>${this.game.score}</span>
+        </span>
       </div>
 
-      <div class="sidebar__content">
-        <p>ROUND: ${this.game?.round}</p>
-
+      <div class="sidebar__round-score ${this.game.phase} border-gradient-soft">
+        <h4>round score: ${this.player.score}&nbsp;</h4>
         <div class="sidebar__hand-score">
           <span class="badge pad-lg badge-info badge-lg">
             ${this.table.handPayout?.score}
@@ -103,26 +57,32 @@ export class SCPSidebar extends CoreConsumer {
             ${this.table.handPayout?.multiplier}
           </span>
         </div>
-
-        <div>${this.table.handPayout?.name}&nbsp;</div>
       </div>
 
-      <div class="sidebar__footer">
-        <div class="player-info">
-          <div class="player-info__cash">$${this.player?.chips}</div>
-          <div class="player-info__hands">
-            <p>Hands</p>
-            <span class="player-info__hands-value"
+      <div class="sidebar__player-info ${this.game.phase} ">
+        <div class="sidebar__player-status">
+          <div class="sidebar__player-hands">
+            <h5>Hands</h5>
+            <span class="sidebar__player-hands-value"
               >${this.game.maxHands - this.player.handsPlayed}</span
             >
           </div>
-          <div class="player-info__discards">
-            <p>Discards</p>
-            <span class="player-info__discards-value"
+          <div class="sidebar__player-discards">
+            <h5>Discards</h5>
+            <span class="sidebar__player-discards-value"
               >${this.game.maxDiscards - this.player.discards}</span
             >
           </div>
         </div>
+
+        <p class="sidebar__player-cash surface-elevated">
+          <pds-icon
+            sprite="/src/icons/scp-icons.svg"
+            icon="currency-dollar"
+            size="sm"
+          ></pds-icon>
+          ${this.player?.chips}
+        </p>
       </div>
     `;
   }

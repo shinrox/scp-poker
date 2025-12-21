@@ -6,16 +6,15 @@ export const styles = PDS.createStylesheet(css`
     display: grid;
     width: 98%;
     height: 100%;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr;
     grid-template-columns: 1fr;
-    padding-bottom: 2rem;
+    padding-bottom: var(--spacing-2);
     margin: 0 auto;
-    max-width: 768px;
+    max-width: 900px;
   }
 
   @keyframes discard-effect {
     0% {
-      transform: translateX(0) rotate(0deg);
       opacity: 1;
     }
     100% {
@@ -38,55 +37,94 @@ export const styles = PDS.createStylesheet(css`
   @keyframes shake {
     0%,
     100% {
-      transform: rotate(0deg);
+      transform: translate3d(var(--move-x), var(--move-y), 0) rotate(0deg);
     }
     25% {
-      transform: rotate(2deg);
+      transform: translate3d(var(--move-x), var(--move-y), 0) rotate(2deg);
     }
     50% {
-      transform: rotate(-2deg);
+      transform: translate3d(var(--move-x), var(--move-y), 0) rotate(-2deg);
     }
     75% {
-      transform: rotate(2deg);
+      transform: translate3d(var(--move-x), var(--move-y), 0) rotate(2deg);
     }
   }
 
-  .game-table__hand {
-    display: flex;
-    align-items: center;
-    margin: 0 auto var(--spacing-5);
-    padding-left: 1em;
-
-    .scp-card {
-      margin-left: -1em;
+  @keyframes playing {
+    0% {
       transform: translate3d(0, 0, 0);
     }
+
+    100% {
+      transform: translate3d(var(--move-x), var(--move-y), 0);
+    }
   }
 
-  .game-table__hand--selected {
-    .scp-card {
-      transform-origin: center center;
+  @keyframes evaluating {
+    0% {
+      transform: translate3d(var(--move-x), var(--move-y), 0);
+    }
 
-      &.discarding {
-        animation: discard-effect 0.5s forwards;
-        animation-delay: calc(0.1s + var(--index) * 0.1s);
-      }
+    50% {
+      transform: translate3d(var(--move-x), calc(-30px + var(--move-y)), 0);
+    }
 
-      &.playing {
-        animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-        animation-delay: calc(0.1s + var(--index) * 0.1s);
-      }
+    100% {
+      transform: translate3d(var(--move-x), var(--move-y), 0);
     }
   }
 
   .game-table__player {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    align-items: flex-end;
+
+    @media only screen and (min-width: 900px) {
+      gap: var(--spacing-2);
+    }
   }
 
-  .game-table__hand--holding {
+  .game-table__hand {
+    order: 0;
+    display: flex;
+    align-items: center;
+    margin: var(--spacing-7) auto 0;
+    padding-left: 1em;
+
+    .scp-card {
+      margin-left: -1em;
+
+      &.discarding {
+        animation: discard-effect 0.5s forwards;
+        animation-delay: calc(0.05s + var(--index) * 0.1s);
+      }
+
+      &.playing {
+        z-index: 1;
+        animation: playing 0.5s ease-in-out forwards;
+        animation-delay: calc(var(--index) * 0.25s);
+      }
+
+      &.played {
+        z-index: 1;
+        transform: translate3d(var(--move-x), var(--move-y), 0);
+      }
+
+      &.evaluating {
+        z-index: 1;
+
+        &.scoring {
+          animation: evaluating 1s ease-in-out forwards;
+          transform-origin: center bottom;
+          animation-delay: calc(var(--index) * 0.2s);
+        }
+      }
+    }
+
     .scp-card--dealing {
-      transform: translateX(20vw) translateY(6vh) rotate(-80deg);
+      transform: translateX(50vw) rotate(-80deg);
       opacity: 0;
 
       &.dealing {
@@ -98,21 +136,31 @@ export const styles = PDS.createStylesheet(css`
 
   .table-hand__actions {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     gap: var(--spacing-3);
     text-align: center;
+    flex-direction: column;
+
+    @media only screen and (min-height: 500px) {
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+    }
   }
 
   .table-hand__sort-by {
-    display: grid;
+    display: none;
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: auto 1fr;
     justify-content: center;
     justify-items: center;
     column-gap: var(--spacing-2);
     row-gap: var(--spacing-2);
+
+    @media only screen and (min-height: 500px) {
+      display: grid;
+    }
 
     > button {
       grid-row: 2;
@@ -136,10 +184,22 @@ export const styles = PDS.createStylesheet(css`
   .game-table__content {
     grid-column: 1;
     grid-row: 2;
-    display: grid;
-    grid-template-rows: 1fr auto;
-    grid-template-columns: 1fr;
+    display: flex;
     gap: var(--spacing-4);
+    justify-content: center;
+    align-items: flex-end;
+
+    @media only screen and (min-height: 500px) {
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+  }
+
+  .game-table__player-hand-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
   }
 
   .game-table__deck-info {
@@ -148,26 +208,26 @@ export const styles = PDS.createStylesheet(css`
     justify-items: center;
     grid-template-rows: 1fr auto;
     grid-template-columns: 1fr;
-    min-width: 80px;
+    padding: 0 var(--spacing-4);
     row-gap: var(--spacing-2);
-    margin: 0 var(--spacing-2);
 
     @media only screen and (min-width: 900px) {
-      row-gap: var(--spacing-6);
-      margin-right: var(--spacing-10);
+      row-gap: var(--spacing-3);
     }
 
     > .game-table__deck-container {
-      display: flex;
-      flex-direction: column;
+      display: grid;
       align-items: center;
       justify-content: center;
+      grid-template-rows: 1fr;
+      grid-auto-rows: 0;
       position: relative;
       width: 100%;
       aspect-ratio: 5 / 7;
 
       > scp-card {
-        position: absolute;
+        grid-row: 1;
+        grid-column: 1;
       }
     }
   }

@@ -19,6 +19,13 @@ export const styles = PDS.createStylesheet(css`
         border-color: var(--color-gray-400);
         color: var(--color-accent-50);
       }
+
+      &:disabled + label:not(.placeholder) {
+        border-style: dashed;
+        border-color: var(--color-gray-400);
+        background-color: var(--color-gray-100);
+        cursor: not-allowed;
+      }
     }
 
     label {
@@ -29,7 +36,7 @@ export const styles = PDS.createStylesheet(css`
       transition:
         box-shadow 0.2s ease-in-out,
         transform 0.2s ease-in-out;
-      transform-origin: center;
+      transform-origin: center bottom;
       aspect-ratio: 5 / 7;
       box-shadow: var(--shadow-md);
       width: var(--scp-card-width);
@@ -41,15 +48,17 @@ export const styles = PDS.createStylesheet(css`
       position: relative;
       font-size: 1.5rem;
       background-color: var(--color-gray-50);
+      transform: translateX(var(--scp-card-x)) translateY(var(--scp-card-y));
 
       &:not(.static) {
         width: calc(var(--scp-card-width) * 0.8);
 
-        @media only screen and (min-width: 780px) {
+        @media only screen and (min-width: 780px) and (min-height: 600px) {
           width: var(--scp-card-width);
+          font-size: 1.6rem;
         }
 
-        @media only screen and (min-width: 960px) {
+        @media only screen and (min-width: 1060px) and (min-height: 600px) {
           width: calc(var(--scp-card-width) * 1.2);
         }
       }
@@ -66,7 +75,7 @@ export const styles = PDS.createStylesheet(css`
         top: 0;
         left: 5px;
         line-height: 1;
-        font-size: 1em;
+        font-size: 1.1em;
       }
 
       &.suit-s::after {
@@ -89,14 +98,14 @@ export const styles = PDS.createStylesheet(css`
     input[type='checkbox']:focus:not(:disabled) + label {
       border-style: dotted;
       box-shadow: var(--shadow-xl) !important;
-      transform: scale(1.1) translateZ(0) rotate(0deg);
+      transform: scale(1.2) translateZ(1000px);
       z-index: var(--z-dropdown);
     }
   }
 
   input[type='checkbox']:checked + label:not(.placeholder):not(.icon) {
     box-shadow: var(--shadow-lg);
-    transform: scale(1.1);
+    transform: scale(1.1) translateY(-20%) rotate(0deg);
   }
 
   @media (hover: none) {

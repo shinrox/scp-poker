@@ -1,6 +1,7 @@
 import { PDS } from '@pure-ds/core';
 import { html } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
+import { classMap } from 'lit/directives/class-map.js';
 import CoreConsumer from '../core-consumer/index.js';
 import { consumerProperties } from '../core-consumer/properties.js';
 
@@ -18,14 +19,16 @@ export class ViewGame extends CoreConsumer {
     this.adoptAllConsumers();
 
     this._shortcuts = {
-      p: this.onPlay,
       Backspace: this.onDiscard,
       Delete: this.onDiscard,
+      Enter: this.onPlay,
+      c: this.showSettingsModal,
+      d: this.showDeckModal,
+      h: this.showHandsModal,
+      i: this.showInfoModal,
+      j: this.showJokersModal,
       r: this.sortByRank,
       s: this.sortBySuit,
-      h: this.showModal,
-      d: this.showDeck,
-      Enter: this.onPlay,
     };
   }
 
@@ -116,11 +119,15 @@ export class ViewGame extends CoreConsumer {
     }
   }
 
-  sortByRank() {
+  sortByRank(ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
     this.sortBy('rank');
   }
 
-  sortBySuit() {
+  sortBySuit(ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
     this.sortBy('suit');
   }
 
@@ -137,31 +144,59 @@ export class ViewGame extends CoreConsumer {
     );
   }
 
-  showDeck() {
+  showInfoModal() {
+    this.showModal('info');
+  }
+
+  showHandsModal() {
+    this.showModal('hands');
+  }
+
+  showSettingsModal() {
+    this.showModal('settings');
+  }
+
+  showJokersModal() {
+    this.showModal('jokers');
+  }
+
+  showDeckModal() {
     this.showModal('deck');
   }
 
-  renderCards(selected = false) {
+  goBack() {
+    window.history.pushState({}, '', '/');
+    return this;
+  }
+
+  renderCards() {
     return html`
-      <div
-        class="game-table__hand game-table__hand--${selected
-          ? 'selected'
-          : 'holding'} ${this.game.phase.toLowerCase()}"
-      >
+      <div class="game-table__hand game-table__hand--holding">
         ${repeat(
-          this.table.hand.filter(item => item.selected === selected),
+          this.table.hand,
           card => card.id,
-          card => html`
-            <scp-card
-              class="scp-card ${card.dealing ? 'scp-card--dealing' : ''}"
-              id=${card.id}
-              ?checked=${card.selected}
-              value=${card.value}
-              @cardselected=${this.onCardSelected}
-              label=${card.displayValue}
-              suit=${card.suit}
-            ></scp-card>
-          `,
+          card => {
+            const classes = {
+              selected: card.selected,
+              'scp-card--dealing': card.dealing,
+              scoring: card.scoring,
+            };
+
+            return html`
+              <scp-card
+                class="scp-card ${classMap(classes)}"
+                id=${card.id}
+                ?checked=${card.selected}
+                value=${card.value}
+                card-width="90px"
+                ?disabled=${!card.selected &&
+                this.table.selectedCards === this.game.maxPlayingHand}
+                @cardselected=${this.onCardSelected}
+                label=${card.displayValue}
+                suit=${card.suit}
+              ></scp-card>
+            `;
+          },
         )}
       </div>
     `;
@@ -176,39 +211,24 @@ export class ViewGame extends CoreConsumer {
 
     return html`
       <div class="table-hand__actions">
-        <button
-          class="btn-primary"
-          ?disabled=${!canPlay}
-          title="Play selected"
-          @click=${this.onPlay}
-        >
-          Play (P)
-        </button>
+        <div class="game-table__deck-info">${this.renderDeck()}</div>
 
-        <div class="table-hand__sort-by">
-          <h6>sort by:</h6>
-          <button
-            class="btn-outline btn-sm"
-            title="Sort by rank"
-            @click=${this.sortByRank}
-          >
-            Rank (R)
-          </button>
-          <button
-            class="btn-outline btn-sm"
-            title="Sort by suit"
-            @click=${this.sortBySuit}
-          >
-            Suit (S)
-          </button>
-        </div>
         <button
           class="btn-ouline"
           ?disabled=${!canDiscard}
           title="Discard selected"
           @click=${this.onDiscard}
         >
-          Discard (Del)
+          Discard
+        </button>
+
+        <button
+          class="btn-primary"
+          ?disabled=${!canPlay}
+          title="Play selected"
+          @click=${this.onPlay}
+        >
+          Play
         </button>
       </div>
     `;
@@ -224,18 +244,19 @@ export class ViewGame extends CoreConsumer {
 
     return html`
       <div class="game-table__deck-container">
-        ${sliced.map(
+        ${repeat(
+          sliced,
+          card => card.id,
           (card, idx) =>
             html`<scp-card
-              key=${idx}
               class=${card.last ? 'deck-cover' : ''}
               ?disabled=${!card.last}
               ?placeholder=${!card.last}
               ?icon=${card.last}
-              @cardselected=${this.showDeck}
-              style="transform: translateY(${-(
-                idx - half
-              )}px) translateX(${idx - half}px)"
+              @cardselected=${this.showDeckModal}
+              card-width="65px"
+              card-x="${idx - half}px"
+              card-y="${-(idx - half)}px"
             ></scp-card>`,
         )}
       </div>
@@ -250,21 +271,76 @@ export class ViewGame extends CoreConsumer {
       </div>
 
       <div class="game-table__content ${this.game.phase.toLowerCase()}">
-        ${this.renderCards(true)}
-
         <div class="game-table__player">
+          <div class="game-table__hand-menu btn-group">
+            <nav data-dropdown="" class="align-right">
+              <button class="btn-outline btn-sm icon-only">
+                <pds-icon
+                  sprite="/src/icons/scp-icons.svg"
+                  icon="arrows-down-up"
+                  size="sm"
+                ></pds-icon>
+              </button>
+              <menu>
+                <li>
+                  <a href="#" @click=${this.sortByRank}>
+                    <pds-icon
+                      icon="number-square-two"
+                      sprite="/src/icons/scp-icons.svg"
+                      size="sm"
+                    >
+                    </pds-icon>
+                    Rank (R)
+                  </a>
+                </li>
+                <li>
+                  <a href="#" @click=${this.sortBySuit}>
+                    <pds-icon
+                      icon="spade"
+                      sprite="/src/icons/scp-icons.svg"
+                      size="sm"
+                    ></pds-icon>
+                    Suit (S)
+                  </a>
+                </li>
+              </menu>
+            </nav>
+
+            <nav data-dropdown="" class="align-right">
+              <button class="btn-outline icon-only btn-sm">
+                <pds-icon
+                  sprite="/src/icons/scp-icons.svg"
+                  icon="dots-three-outline-vertical"
+                  size="sm"
+                ></pds-icon>
+              </button>
+              <menu>
+                <li>
+                  <a href="#" @click=${this.showInfoModal}>
+                    <pds-icon icon="info" size="sm"> </pds-icon> Info (I)
+                  </a>
+                </li>
+                <li>
+                  <a href="/">
+                    <pds-icon icon="x-circle" size="sm"> </pds-icon> Quit (Q)
+                  </a>
+                </li>
+              </menu>
+            </nav>
+          </div>
+
           ${this.renderCards()}
-
-          <div class="game-table__deck-info">${this.renderDeck()}</div>
+          <div class="game-table__player-hand-info">
+            ${this.table.handPayout?.name}&nbsp;
+          </div>
         </div>
+        ${this.renderActions()}
       </div>
-
-      ${this.renderActions()}
     `;
   }
 
   async updated() {
-    const phases = ['discarding', 'playing', 'dealing'];
+    const phases = ['discarding', 'playing', 'dealing', 'evaluating'];
     const { phase } = this.game || {};
     if (!phases.includes(phase)) {
       return;
@@ -277,8 +353,9 @@ export class ViewGame extends CoreConsumer {
     await this.getUpdateComplete(deck);
 
     const querySelectors = {
-      discarding: '.game-table__hand--selected .scp-card',
-      playing: '.game-table__hand--selected .scp-card',
+      discarding: '.game-table__hand--holding .scp-card.selected',
+      playing: '.game-table__hand--holding .scp-card.selected',
+      evaluating: '.game-table__hand--holding .scp-card.scoring',
       dealing: '.game-table__hand--holding .scp-card--dealing',
     };
 
@@ -286,21 +363,53 @@ export class ViewGame extends CoreConsumer {
       this.renderRoot.querySelectorAll(querySelectors[phase]),
     );
 
+    if (cards.length <= 0) {
+      return;
+    }
+
+    console.log('selectedd', cards);
     if (phase === 'discarding') {
       cards.reverse();
     }
 
+    const containerRect = this.renderRoot
+      .querySelector('.game-table__player')
+      .getBoundingClientRect();
+    const screenCenter = containerRect.left + containerRect.width / 2;
+
+    const [first] = cards;
+    const firstCardRect = first.getBoundingClientRect();
+    const centerOffset =
+      screenCenter - (cards.length * firstCardRect.width) / 2;
+
     for (let idx = 0; idx < cards.length; idx += 1) {
       const card = cards[idx];
 
+      if (phase === 'playing') {
+        const cardRect = card.getBoundingClientRect();
+
+        const offsetX = centerOffset + idx * cardRect.width;
+
+        const xDistance = offsetX - cardRect.left;
+
+        const moveTo = { x: xDistance, y: -(cardRect.height * 1.15) };
+
+        card.style.setProperty('--move-x', `${moveTo.x}px`);
+        card.style.setProperty('--move-y', `${moveTo.y}px`);
+      }
+
       card.classList.remove(...phases);
       card.classList.add(phase);
-
       card.style.setProperty('--index', idx);
+
       if (idx === cards.length - 1) {
         card.addEventListener(
           'animationend',
           () => {
+            if (phase === 'playing') {
+              cards.forEach(el => el.classList.add('played'));
+            }
+
             this.dispatchEvent(
               new CustomEvent('gameanimationend', {
                 bubbles: true,

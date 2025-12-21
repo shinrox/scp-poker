@@ -43,11 +43,11 @@ class SCPHelp extends CoreConsumer {
     }
 
     this.buttons = [
-      { label: 'Help', tab: 'help' },
+      { label: 'Info (I)', tab: 'info' },
       { label: 'Deck (D)', tab: 'deck' },
-      { label: 'Hands', tab: 'hands' },
-      { label: 'Jokers', tab: 'jokers' },
-      { label: 'Settings', tab: 'settings' },
+      { label: 'Hands (H)', tab: 'hands' },
+      { label: 'Jokers (J)', tab: 'jokers' },
+      { label: 'Settings (S)', tab: 'settings' },
     ];
   }
 

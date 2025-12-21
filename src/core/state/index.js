@@ -30,28 +30,30 @@ export const GamePhase = {
   HOLDING: 'holding',
   DISCARDING: 'discarding',
   EVALUATING: 'evaluating',
+  SCORING: 'scoring',
   PLAYING: 'playing',
+  SHOPPING: 'shopping',
   GAME_OVER: 'game_over',
 };
 
 export const GameState = {
   phase: GamePhase.INITIAL,
   round: 1,
-  pot: 0,
+  chips: 0,
   lastAction: null,
   lastPayout: 0,
   gameHistory: [],
   maxHandSize: 7,
-  maxHands: 5,
+  maxHands: 4,
   maxPlayingHand: 5,
-  maxDiscards: 5,
-  score: 500,
+  maxDiscards: 4,
+  roundScores: [],
 };
 
 export const PlayerState = {
   id: 'player_1',
   name: 'Player',
-  chips: 1000,
+  chips: 0,
   winnings: 0,
   actions: [],
   isActive: true,
