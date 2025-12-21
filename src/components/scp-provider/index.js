@@ -15,7 +15,7 @@ import {
 } from '../../core/context.js';
 
 class SCPProvider extends PureSPA {
-  styles = css`
+  static styles = css`
     :host {
       display: block;
 

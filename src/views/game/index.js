@@ -40,7 +40,7 @@ export class ViewGame extends LitElement {
 
   render() {
     return html`
-      <scp-sidebar></scp-sidebar>
+      <scp-sidebar class="surface-overlay smart-surfaces-surface"></scp-sidebar>
       <scp-table id="game-table"></scp-table>
     `;
   }

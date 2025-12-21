@@ -3,12 +3,9 @@ import { css } from 'lit';
 
 export const sidebarStyles = PDS.createStylesheet(css`
   :host {
-    background-color: var(--color-gray-50);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto 1fr;
-    color: var(--color-text-primary);
-    justify-items: center;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
 
     p {
       margin: 0;
@@ -17,18 +14,10 @@ export const sidebarStyles = PDS.createStylesheet(css`
   }
 
   .sidebar__header {
-    padding: var(--spacing-2);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    grid-column: 1 / span 2;
+    justify-content: center;
     flex-wrap: wrap;
-
-    .sidebar__round {
-      flex: 1;
-      text-align: center;
-    }
 
     .sidebar__round-score-value {
       display: grid;
@@ -51,23 +40,18 @@ export const sidebarStyles = PDS.createStylesheet(css`
   }
 
   .sidebar__content {
-    width: 100%;
     display: flex;
     flex-direction: column;
     gap: var(--spacing-1);
     justify-content: center;
     align-items: center;
-    grid-row: 2;
   }
 
   .sidebar__footer {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 100%;
     gap: var(--spacing-4);
-    padding-bottom: var(--spacing-2);
-    grid-row: 2;
 
     .player-info {
       align-items: center;
@@ -75,6 +59,8 @@ export const sidebarStyles = PDS.createStylesheet(css`
       flex: 1;
       gap: var(--spacing-1);
       justify-content: space-around;
+      flex-wrap: wrap;
+      flex-flow: row;
 
       .player-info__cash,
       .player-info__hands,
@@ -86,40 +72,29 @@ export const sidebarStyles = PDS.createStylesheet(css`
           font-weight: normal;
         }
       }
-
-      .player-info__cash {
-        background-color: var(--color-accent-300);
-        color: var(--color-gray-50);
-        flex-basis: 100%;
-        padding: var(--spacing-4);
-      }
+    }
+    .player-info__cash {
+      width: 100%;
+      padding: var(--spacing-3) 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
   }
 
   @media only screen and (min-width: 700px) {
     :host {
       height: 100vh;
-      grid-template-columns: 1fr;
-      grid-template-rows: auto 1fr auto;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .sidebar__header {
       grid-column: 1;
       padding: var(--spacing-2) var(--spacing-4);
       justify-items: center;
-      display: grid;
       row-gap: var(--spacing-2);
-      grid-template-columns: auto 1fr;
-      grid-template-rows: auto 1fr;
-
-      .sidebar__round-score {
-        grid-column: 1 / -1;
-      }
-    }
-
-    .sidebar__footer {
-      grid-row: 3;
-      padding-bottom: var(--spacing-4);
     }
   }
 

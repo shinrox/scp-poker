@@ -565,6 +565,8 @@ export class Game {
     this.game.lastAction = 'Game reset';
     this._gameCroupier = new Croupier(gameConfig.maxHandSize);
 
+    this.croupier.deck = this._gameCroupier.getDeck();
+
     this._payoutTable = getPayoutTable();
     this.table.payoutTable = this._payoutTable;
     this.undoStack = [];

@@ -33,11 +33,8 @@ export class SCPSidebar extends CoreConsumer {
   render() {
     return html`
       <div class="sidebar__header ${this.game.phase}">
-        <div class="sidebar__round">
-          <p class="sidebar__round-info">Round: ${this.game.round}</p>
-        </div>
-
         <div class="sidebar__round-score">
+          <p class="sidebar__round-info">Round: ${this.game.round}</p>
           <spam>score at least</spam>
           <span class="sidebar__round-score-value">
             <pds-icon
@@ -66,9 +63,11 @@ export class SCPSidebar extends CoreConsumer {
         </div>
       </div>
 
-      <div class="sidebar__footer ${this.game.phase}">
+      <div class="sidebar__footer ${this.game.phase} ">
+        <div class="player-info__cash surface-elevated smart-surfaces-surface">
+          $${this.player?.chips}
+        </div>
         <div class="player-info">
-          <div class="player-info__cash">$${this.player?.chips}</div>
           <div class="player-info__hands">
             <p>Hands</p>
             <span class="player-info__hands-value"
