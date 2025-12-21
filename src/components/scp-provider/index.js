@@ -17,7 +17,9 @@ import {
 class SCPProvider extends PureSPA {
   static styles = css`
     :host {
-      display: block;
+      display: grid;
+      align-self: center;
+      justify-self: center;
 
       .loading-container {
         display: grid;

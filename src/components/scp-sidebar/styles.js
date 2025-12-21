@@ -6,18 +6,22 @@ export const sidebarStyles = PDS.createStylesheet(css`
     display: flex;
     justify-content: space-around;
     align-items: center;
+    position: relative;
 
-    p {
+    p,
+    h4,
+    h5 {
       margin: 0;
-      font-weight: bold;
     }
   }
 
-  .sidebar__header {
+  .sidebar__round-info {
     display: flex;
-    align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
+    align-items: center;
+    flex-flow: column;
+    gap: var(--spacing-1);
+    padding: var(--spacing-2) 0;
 
     .sidebar__round-score-value {
       display: grid;
@@ -33,39 +37,31 @@ export const sidebarStyles = PDS.createStylesheet(css`
     align-items: center;
     flex-flow: column;
     width: max-content;
-    padding: var(--spacing-2) var(--spacing-4);
+    padding: var(--spacing-4);
     border-radius: var(--radius-sm);
     position: relative;
+    gap: var(--spacing-2);
     z-index: 0;
   }
 
-  .sidebar__content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-1);
-    justify-content: center;
-    align-items: center;
-  }
-
-  .sidebar__footer {
+  .sidebar__player-info {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--spacing-4);
 
-    .player-info {
+    .sidebar__player-status {
       align-items: center;
       display: flex;
       flex: 1;
-      gap: var(--spacing-1);
+      gap: var(--spacing-2);
       justify-content: space-around;
       flex-wrap: wrap;
       flex-flow: row;
 
-      .player-info__cash,
-      .player-info__hands,
-      .player-info__discards {
-        font-weight: bold;
+      .sidebar__player-cash,
+      .sidebar__player-hands,
+      .sidebar__player-discards {
         text-align: center;
 
         > span {
@@ -73,7 +69,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
         }
       }
     }
-    .player-info__cash {
+    .sidebar__player-cash {
       width: 100%;
       padding: var(--spacing-3) 0;
       display: flex;
@@ -84,36 +80,25 @@ export const sidebarStyles = PDS.createStylesheet(css`
 
   @media only screen and (min-width: 700px) {
     :host {
-      height: 100vh;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-    }
-
-    .sidebar__header {
-      grid-column: 1;
-      padding: var(--spacing-2) var(--spacing-4);
-      justify-items: center;
-      row-gap: var(--spacing-2);
+      gap: var(--spacing-3);
     }
   }
 
   @media only screen and (min-height: 500px) and (min-width: 700px) {
-    .sidebar__footer {
+    .sidebar__player-info {
       padding-bottom: var(--spacing-4);
     }
 
-    .sidebar__content {
-      gap: var(--spacing-3);
-    }
-
-    .player-info {
+    .sidebar__player-status {
       gap: var(--spacing-2);
       flex-wrap: wrap;
     }
   }
 
-  .sidebar__round-score {
+  :host {
     &:before {
       content: '';
       position: absolute;
@@ -124,9 +109,9 @@ export const sidebarStyles = PDS.createStylesheet(css`
 
       background-image: linear-gradient(
         120deg,
-        var(--color-danger-300),
-        #000,
-        var(--color-danger-300)
+        var(--color-gray-200),
+        var(--color-primary-300),
+        var(--color-gray-100)
       );
       background-size: 300% 300%;
       clip-path: polygon(
@@ -141,35 +126,46 @@ export const sidebarStyles = PDS.createStylesheet(css`
         100% 0%,
         0% 0%
       );
+      transform: scale(1);
       border-radius: var(--radius-xs);
-      will-change: background-position;
     }
   }
 
-  .sidebar__content.playing,
-  .sidebar__content.evaluating {
-    .sidebar__round-score {
-      &:before {
-        background-image: linear-gradient(
-          120deg,
-          var(--color-success-300),
-          var(--color-primary-300),
-          var(--color-success-300)
-        );
-        animation: rotateBorder 2s linear infinite;
-      }
+  :host(.evaluating),
+  :host(.playing) {
+    &:before {
+      background-image: linear-gradient(
+        120deg,
+        var(--color-success-600),
+        var(--color-success-300),
+        var(--color-success-600)
+      );
+    }
+  }
+
+  :host(.evaluating),
+  :host(.playing) {
+    &:before {
+      transform-origin: center;
+      will-change: transform, background-position;
+      box-shadow: var(--shadow-lg);
+      transform: scale(1);
+      animation: rotateBorder 2.5s ease-in-out infinite;
     }
   }
 
   @keyframes rotateBorder {
     0% {
       background-position: 15% 0%;
+      transform: scale(1);
     }
     50% {
       background-position: 85% 100%;
+      transform: scale(1.04);
     }
     100% {
       background-position: 15% 0%;
+      transform: scale(1);
     }
   }
 `);

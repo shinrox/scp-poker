@@ -8,7 +8,7 @@ export const styles = PDS.createStylesheet(css`
     height: 100%;
     grid-template-rows: auto 1fr;
     grid-template-columns: 1fr;
-    padding-bottom: 1rem;
+    padding-bottom: var(--spacing-2);
     margin: 0 auto;
     max-width: 900px;
   }
