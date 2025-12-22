@@ -33,42 +33,66 @@ export class SCPSidebar extends CoreConsumer {
   render() {
     return html`
       <div class="sidebar__round-info ${this.game.phase}">
-        <h4>Round: ${this.game.round}</h4>
+        <h4>ROUND ${this.game.round}</h4>
         <spam>score at least</spam>
         <span class="sidebar__round-score-value">
           <pds-icon
             sprite="/src/icons/scp-icons.svg"
-            icon="poker-chip"
-            width="25px"
-            height="25px"
+            icon="coin-vertical"
           ></pds-icon>
           <span>${this.game.score}</span>
         </span>
       </div>
 
       <div class="sidebar__round-score ${this.game.phase} border-gradient-soft">
-        <h4>round score: ${this.player.score}&nbsp;</h4>
-        <div class="sidebar__hand-score">
-          <span class="badge pad-lg badge-info badge-lg">
+        <h4 title="Current score">
+          score
+          <pds-icon sprite="/src/icons/scp-icons.svg" icon="coins"></pds-icon>
+          ${this.player.score}
+        </h4>
+        <div
+          class="sidebar__hand-score"
+          title="Current hand chips and multipliers"
+        >
+          <span
+            class="badge pad-lg badge-info badge-lg"
+            title="Current hand chips"
+          >
             ${this.table.handPayout?.score}
           </span>
           <pds-icon icon="x"></pds-icon>
-          <span class="badge pad-lg badge-danger badge-lg">
+          <span
+            class="badge pad-lg badge-danger badge-lg"
+            title="Current hand multiplier"
+          >
             ${this.table.handPayout?.multiplier}
           </span>
         </div>
+
+        <p class="game-table__hand-name">
+          ${this.table.handPayout?.name}&nbsp;
+        </p>
       </div>
 
       <div class="sidebar__player-info ${this.game.phase} ">
         <div class="sidebar__player-status">
-          <div class="sidebar__player-hands">
-            <h5>Hands</h5>
+          <div class="sidebar__player-hands" title="Hands left">
+            <pds-icon
+              icon="hand"
+              size="lg"
+              sprite="/src/icons/scp-icons.svg"
+            ></pds-icon>
             <span class="sidebar__player-hands-value"
               >${this.game.maxHands - this.player.handsPlayed}</span
             >
           </div>
-          <div class="sidebar__player-discards">
-            <h5>Discards</h5>
+          <div class="sidebar__player-discards" title="Discards left">
+            <pds-icon
+              size="lg"
+              class="icon-danger"
+              icon="trash-simple"
+              sprite="/src/icons/scp-icons.svg"
+            ></pds-icon>
             <span class="sidebar__player-discards-value"
               >${this.game.maxDiscards - this.player.discards}</span
             >

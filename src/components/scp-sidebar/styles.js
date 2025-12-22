@@ -149,7 +149,6 @@ export const sidebarStyles = PDS.createStylesheet(css`
       transform-origin: center;
       will-change: transform, background-position;
       box-shadow: var(--shadow-lg);
-      transform: scale(1);
       animation: rotateBorder 2.5s ease-in-out infinite;
     }
   }
@@ -157,15 +156,12 @@ export const sidebarStyles = PDS.createStylesheet(css`
   @keyframes rotateBorder {
     0% {
       background-position: 15% 0%;
-      transform: scale(1);
     }
     50% {
       background-position: 85% 100%;
-      transform: scale(1.04);
     }
     100% {
       background-position: 15% 0%;
-      transform: scale(1);
     }
   }
 `);

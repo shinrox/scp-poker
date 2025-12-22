@@ -98,20 +98,20 @@ export const styles = PDS.createStylesheet(css`
     input[type='checkbox']:focus:not(:disabled) + label {
       border-style: dotted;
       box-shadow: var(--shadow-xl) !important;
-      transform: scale(1.2) translateZ(1000px);
+      transform: scale(1.2) translateZ(100px);
       z-index: var(--z-dropdown);
     }
   }
 
   input[type='checkbox']:checked + label:not(.placeholder):not(.icon) {
     box-shadow: var(--shadow-lg);
-    transform: scale(1.1) translateY(-20%) rotate(0deg);
+    transform: scale(1) translateY(-20%) rotate(0deg);
   }
 
   @media (hover: none) {
     input[type='checkbox']:checked + label.placeholder:not(.icon) {
       box-shadow: var(--shadow-lg);
-      transform: scale(1.2);
+      transform: scale(1.2) translateZ(100px);
       z-index: var(--z-dropdown);
     }
   }

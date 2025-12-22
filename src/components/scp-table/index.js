@@ -209,20 +209,29 @@ export class ViewGame extends CoreConsumer {
     const canDiscard = hasDiscards && hasSelectedCard;
     const canPlay = hasHands && hasSelectedCard;
 
+    const isWorking = ['playing', 'discarding', 'evaluating'].includes(
+      this.game.phase,
+    );
+    const working = isWorking ? 'btn-working' : '';
+
     return html`
-      <div class="table-hand__actions btn-group">
+      <div class="table-hand__actions">
         <button
-          class="btn-ouline icon-danger icon-only"
-          ?disabled=${!canDiscard}
+          class="btn-outline icon-only btn-sm"
+          ?disabled=${!canDiscard || isWorking}
           title="Discard selected"
           @click=${this.onDiscard}
         >
-          <pds-icon icon="trash"></pds-icon>
+          <pds-icon
+            class="icon-danger"
+            sprite="/src/icons/scp-icons.svg"
+            icon="trash-simple"
+          ></pds-icon>
         </button>
 
         <button
-          class="btn-primary icon-only"
-          ?disabled=${!canPlay}
+          class="btn-primary icon-only btn-sm ${working}"
+          ?disabled=${!canPlay || isWorking}
           title="Play selected"
           @click=${this.onPlay}
         >
@@ -326,13 +335,7 @@ export class ViewGame extends CoreConsumer {
       </div>
 
       <div class="game-table__content ${this.game.phase.toLowerCase()}">
-        <div class="game-table__hand-area">
-          ${this.renderCards()}
-
-          <div class="game-table__hand-info">
-            ${this.table.handPayout?.name}&nbsp;
-          </div>
-        </div>
+        <div class="game-table__hand-area">${this.renderCards()}</div>
         ${this.renderActions()}
       </div>
     `;
