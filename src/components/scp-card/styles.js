@@ -43,6 +43,7 @@ export const styles = PDS.createStylesheet(css`
       height: auto;
       border: var(--border-width-thick) solid var(--color-primary-500);
       border-radius: var(--radius-sm);
+      color: var(--color-gray-700);
       margin: 0;
       padding: 0;
       position: relative;

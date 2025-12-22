@@ -44,12 +44,20 @@ export class SCPSidebar extends CoreConsumer {
         </span>
       </div>
 
-      <div class="sidebar__round-score ${this.game.phase} border-gradient-soft">
+      <div
+        class="sidebar__round-score ${this.game
+          .phase} card border-gradient-soft"
+      >
         <h4 title="Current score">
           score
           <pds-icon sprite="/src/icons/scp-icons.svg" icon="coins"></pds-icon>
           ${this.player.score}
         </h4>
+
+        <p class="game-table__hand-name">
+          ${this.table.handPayout?.name}&nbsp;
+        </p>
+
         <div
           class="sidebar__hand-score"
           title="Current hand chips and multipliers"
@@ -68,10 +76,6 @@ export class SCPSidebar extends CoreConsumer {
             ${this.table.handPayout?.multiplier}
           </span>
         </div>
-
-        <p class="game-table__hand-name">
-          ${this.table.handPayout?.name || 'select cards'}
-        </p>
       </div>
 
       <div class="sidebar__player-info ${this.game.phase} ">

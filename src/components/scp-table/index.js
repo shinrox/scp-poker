@@ -19,6 +19,7 @@ export class ViewGame extends CoreConsumer {
     this.adoptAllConsumers();
 
     this._shortcuts = {
+      t: this.toggleTheme,
       Backspace: this.onDiscard,
       Delete: this.onDiscard,
       Enter: this.onPlay,
@@ -142,6 +143,11 @@ export class ViewGame extends CoreConsumer {
         },
       }),
     );
+  }
+
+  async toggleTheme() {
+    await PDS.setTheme(PDS.theme !== 'dark' ? 'dark' : 'light');
+    return this;
   }
 
   showInfoModal() {
@@ -369,7 +375,6 @@ export class ViewGame extends CoreConsumer {
       return;
     }
 
-    console.log('selectedd', cards);
     if (phase === 'discarding') {
       cards.reverse();
     }

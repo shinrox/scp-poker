@@ -196,12 +196,6 @@ export const styles = PDS.createStylesheet(css`
     }
   }
 
-  .game-table__hand-info {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-  }
-
   .game-table__deck-info {
     display: grid;
     align-items: center;
@@ -210,14 +204,10 @@ export const styles = PDS.createStylesheet(css`
     grid-template-columns: 1fr;
     padding: 0 var(--spacing-4);
     row-gap: var(--spacing-2);
-    margin-top: var(--spacing-3);
+    margin-top: var(--spacing-2);
 
     @media only screen and (min-width: 900px) {
       row-gap: var(--spacing-3);
-    }
-
-    @media only screen and (min-height: 500px) {
-      margin-top: 0;
     }
 
     > .game-table__deck-container {
