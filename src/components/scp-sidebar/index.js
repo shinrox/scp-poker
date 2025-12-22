@@ -70,7 +70,7 @@ export class SCPSidebar extends CoreConsumer {
         </div>
 
         <p class="game-table__hand-name">
-          ${this.table.handPayout?.name}&nbsp;
+          ${this.table.handPayout?.name || 'select cards'}
         </p>
       </div>
 

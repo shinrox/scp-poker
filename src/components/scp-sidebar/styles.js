@@ -37,7 +37,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     align-items: center;
     flex-flow: column;
     width: max-content;
-    padding: var(--spacing-4);
+    padding: var(--spacing-2) var(--spacing-4);
     border-radius: var(--radius-sm);
     position: relative;
     gap: var(--spacing-2);
