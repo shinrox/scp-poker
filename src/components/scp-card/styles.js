@@ -11,20 +11,28 @@ export const styles = PDS.createStylesheet(css`
       appearance: none;
 
       &:not(:disabled) + label {
-        will-change: transform, box-shadow;
+        will-change: transform;
         cursor: pointer;
       }
 
       &:disabled + label.placeholder {
-        border-color: var(--color-gray-400);
-        color: var(--color-accent-50);
+        color: var(--color-input-disabled-text);
+        background-color: var(--color-input-disabled-bg);
       }
 
       &:disabled + label:not(.placeholder) {
         border-style: dashed;
-        border-color: var(--color-gray-400);
-        background-color: var(--color-gray-100);
+        background-color: var(--color-input-disabled-bg);
         cursor: not-allowed;
+        color: var(--color-input-disabled-text);
+      }
+
+      &:not(:disabled) + label {
+        &.suit-d,
+        &.suit-h {
+          color: var(--color-danger-400);
+          border-color: var(--color-danger-400);
+        }
       }
     }
 
@@ -38,17 +46,15 @@ export const styles = PDS.createStylesheet(css`
         transform 0.2s ease-in-out;
       transform-origin: center bottom;
       aspect-ratio: 5 / 7;
-      box-shadow: var(--shadow-md);
       width: var(--scp-card-width);
       height: auto;
       border: var(--border-width-thick) solid var(--color-primary-500);
       border-radius: var(--radius-sm);
-      color: var(--color-gray-700);
       margin: 0;
       padding: 0;
       position: relative;
       font-size: 1.5rem;
-      background-color: var(--color-gray-50);
+      background-color: var(--color-surface-base);
       transform: translateX(var(--scp-card-x)) translateY(var(--scp-card-y));
 
       &:not(.static) {
@@ -58,12 +64,6 @@ export const styles = PDS.createStylesheet(css`
           width: var(--scp-card-width);
           font-size: 1.6rem;
         }
-      }
-
-      &.suit-h,
-      &.suit-d {
-        color: var(--color-danger-400);
-        border-color: var(--color-danger-400);
       }
 
       &::after {
@@ -94,20 +94,17 @@ export const styles = PDS.createStylesheet(css`
     input[type='checkbox']:hover:not(:disabled) + label,
     input[type='checkbox']:focus:not(:disabled) + label {
       border-style: dotted;
-      box-shadow: var(--shadow-xl) !important;
       transform: scale(1.2) translateZ(100px);
       z-index: var(--z-dropdown);
     }
   }
 
   input[type='checkbox']:checked + label:not(.placeholder):not(.icon) {
-    box-shadow: var(--shadow-lg);
     transform: scale(1) translateY(-20%) rotate(0deg);
   }
 
   @media (hover: none) {
     input[type='checkbox']:checked + label.placeholder:not(.icon) {
-      box-shadow: var(--shadow-lg);
       transform: scale(1.2) translateZ(100px);
       z-index: var(--z-dropdown);
     }

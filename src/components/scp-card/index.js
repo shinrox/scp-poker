@@ -93,6 +93,7 @@ export class SCPCard extends LitElement {
       static: this.static,
       icon: this.icon,
       [`suit-${this.suit}`]: true,
+      'surface-overlay': true,
     };
 
     return html`
