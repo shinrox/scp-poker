@@ -54,13 +54,9 @@ export const styles = PDS.createStylesheet(css`
       &:not(.static) {
         width: calc(var(--scp-card-width) * 0.8);
 
-        @media only screen and (min-width: 780px) and (min-height: 600px) {
+        @media only screen and (min-width: 860px) and (min-height: 600px) {
           width: var(--scp-card-width);
           font-size: 1.6rem;
-        }
-
-        @media only screen and (min-width: 1060px) and (min-height: 600px) {
-          width: calc(var(--scp-card-width) * 1.2);
         }
       }
 
