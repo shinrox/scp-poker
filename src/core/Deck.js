@@ -1,3 +1,5 @@
+import { getRandom } from './utils/index.js';
+
 class Deck {
   suits = Object.freeze({
     CLUBS: 'c',
@@ -73,8 +75,20 @@ class Deck {
   }
 
   dealCards(count) {
-    const cards = this._deck.splice(0, count);
-    return cards.map(card => ({ ...card, dealing: true }));
+    const cards = [];
+    let maxIdx = this._deck.length;
+
+    for (let i = 0; i < count; i += 1) {
+      maxIdx -= 1;
+
+      const idx = getRandom({ max: maxIdx });
+      const [card] = this._deck.splice(idx, 1);
+      cards.push({
+        ...card,
+        dealing: true,
+      });
+    }
+    return cards;
   }
 
   updateGraveyard(cards) {

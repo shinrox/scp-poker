@@ -3,7 +3,6 @@ import { getNextRound, resetRounds } from './GameRound.js';
 
 import {
   HandRanking,
-  HandRankingNames,
   GamePhase,
   GameState,
   PlayerState,
@@ -12,80 +11,8 @@ import {
   ScoreState,
   UIState,
   gameConfig,
+  getPayoutTable,
 } from './state/index.js';
-
-const getPayoutTable = () => ({
-  [HandRanking.HIGH_CARD]: {
-    name: HandRankingNames.HIGH_CARD,
-    score: 5,
-    multiplier: 1,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.ONE_PAIR]: {
-    name: HandRankingNames.ONE_PAIR,
-    score: 10,
-    multiplier: 2,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.TWO_PAIR]: {
-    name: HandRankingNames.TWO_PAIR,
-    score: 20,
-    multiplier: 2,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.THREE_OF_A_KIND]: {
-    name: HandRankingNames.THREE_OF_A_KIND,
-    score: 30,
-    multiplier: 3,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.STRAIGHT]: {
-    name: HandRankingNames.STRAIGHT,
-    score: 30,
-    multiplier: 4,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.FLUSH]: {
-    name: HandRankingNames.FLUSH,
-    score: 35,
-    multiplier: 4,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.FULL_HOUSE]: {
-    name: HandRankingNames.FULL_HOUSE,
-    score: 40,
-    multiplier: 4,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.FOUR_OF_A_KIND]: {
-    name: HandRankingNames.FOUR_OF_A_KIND,
-    score: 60,
-    multiplier: 7,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.STRAIGHT_FLUSH]: {
-    name: HandRankingNames.STRAIGHT_FLUSH,
-    score: 100,
-    multiplier: 8,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.ROYAL_FLUSH]: {
-    name: HandRankingNames.ROYAL_FLUSH,
-    score: 150,
-    multiplier: 9,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-});
 
 export class Game {
   _gameCroupier;
