@@ -38,7 +38,7 @@ export class SCPSidebar extends CoreConsumer {
         <span class="sidebar__round-score-value">
           <pds-icon
             sprite="/src/icons/scp-icons.svg"
-            icon="coin-vertical"
+            icon="poker-chip"
           ></pds-icon>
           <span>${this.game.score}</span>
         </span>
@@ -50,7 +50,10 @@ export class SCPSidebar extends CoreConsumer {
       >
         <h4 title="Current score">
           score
-          <pds-icon sprite="/src/icons/scp-icons.svg" icon="coins"></pds-icon>
+          <pds-icon
+            sprite="/src/icons/scp-icons.svg"
+            icon="poker-chip"
+          ></pds-icon>
           ${this.player.score}
         </h4>
 
@@ -106,7 +109,7 @@ export class SCPSidebar extends CoreConsumer {
         <p class="sidebar__player-cash surface-elevated">
           <pds-icon
             sprite="/src/icons/scp-icons.svg"
-            icon="currency-dollar"
+            icon="coins"
             size="sm"
           ></pds-icon>
           ${this.player?.chips}

@@ -48,6 +48,11 @@ export const GameState = {
   maxPlayingHand: 5,
   maxDiscards: 4,
   roundScores: [],
+  jokers: [],
+  vouchers: [],
+  maxShopJokers: 2,
+  maxShopVouchers: 1,
+  maxShopQuality: 0,
 };
 
 export const PlayerState = {
@@ -62,6 +67,8 @@ export const PlayerState = {
   handsLeft: 0,
   discardsLeft: 0,
   score: 0,
+  jokers: [],
+  vouchers: [],
 };
 
 export const TableState = {

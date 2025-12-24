@@ -110,6 +110,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: var(--spacing-2);
     }
   }
 

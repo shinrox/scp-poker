@@ -3,6 +3,8 @@ import Joker from './base.js';
 import { getRandom } from '../utils/index.js';
 
 export class RandomMultJoker extends Joker {
+  name = 'Random Mult';
+
   maxBonusMultiplier = 25;
 
   get description() {

@@ -1,6 +1,8 @@
 import Joker from './base.js';
 
 export class SelfDestructableJoker extends Joker {
+  name = 'Tic Tac';
+
   price = 4;
 
   growth = 25;

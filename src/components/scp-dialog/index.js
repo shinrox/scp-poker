@@ -46,6 +46,8 @@ const styles = PDS.createStylesheet(css`
 `);
 
 class SCPModal extends LitElement {
+  static renderMode = 'light';
+
   static properties = {
     hideClose: { type: Boolean, attribute: 'hide-close' },
     noCancel: { type: Boolean, attribute: 'no-cancel' },
@@ -95,7 +97,7 @@ class SCPModal extends LitElement {
 
   render() {
     return html`
-      <dialog id="dialog" @keydown=${this.handleEsc}>
+      <dialog class="surface-overlay" id="dialog" @keydown=${this.handleEsc}>
         <div class="dialog__header">
           <div class="dialog__header-content">
             <slot name="header" class="dialog__header--slot"></slot>

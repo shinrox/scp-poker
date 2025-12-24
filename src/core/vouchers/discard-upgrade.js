@@ -1,15 +1,22 @@
-export class DiscardUpgradeVoucher {
+import { Voucher } from './base.js';
+
+export class DiscardUpgrade extends Voucher {
   name = 'Trash pile';
 
-  description = 'Add an additional card slot to the shop.';
+  description = 'Increase player max discards';
 
   price = 8;
 
   bonusDiscards = 1;
 
+  quality = 0;
+
   onBuy(data) {
-    data.increaseDiscards({
-      maxDiscards: data.game.maxDiscards + this.bonusDiscards,
-    });
+    return {
+      base: 'game',
+      data: {
+        maxDiscards: data.game.maxDiscards + this.bonusDiscards,
+      },
+    };
   }
 }

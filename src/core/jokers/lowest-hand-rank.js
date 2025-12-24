@@ -1,6 +1,8 @@
 import Joker from './base.js';
 
 export class LowestHandRankJoker extends Joker {
+  name = 'Minority power';
+
   bonusMultiplier = 2;
 
   get description() {

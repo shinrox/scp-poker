@@ -12,6 +12,8 @@ export class SuitJoker extends Joker {
 
     this.suit = suit;
 
+    this.name = `Suit ${suit} Mult`;
+
     this.icon = suit;
   }
 

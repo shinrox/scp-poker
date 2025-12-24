@@ -192,6 +192,16 @@ class SCPProvider extends PureSPA {
     return html` <div class="loading-container">LOADING...</div>`;
   }
 
+  quitGame() {
+    window.history.pushState({}, '', '/');
+    return this;
+  }
+
+  onBuy(ev) {
+    console.log(ev);
+    this.store.handleBuy(ev);
+  }
+
   render() {
     return html`
       ${super.render()}
@@ -199,6 +209,8 @@ class SCPProvider extends PureSPA {
       <scp-next-round
         id="game-next-round"
         @nextround=${this.startNextRound}
+        @quitgame=${this.quitGame}
+        @buy=${this.onBuy}
       ></scp-next-round>
     `;
   }

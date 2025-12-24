@@ -13,6 +13,15 @@ export const styles = PDS.createStylesheet(css`
       &:not(:disabled) + label {
         will-change: transform;
         cursor: pointer;
+
+        &:not(.holding) {
+          pointer-events: none;
+        }
+
+        &.placeholder,
+        &.cover {
+          pointer-events: all;
+        }
       }
 
       &:disabled + label.placeholder {

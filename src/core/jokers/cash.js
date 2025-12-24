@@ -1,6 +1,8 @@
 import Joker from './base.js';
 
 export class CashJoker extends Joker {
+  name = 'Trash Bank';
+
   bonusMultiplier = 2;
 
   cashRatio = 5;

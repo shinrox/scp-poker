@@ -338,6 +338,7 @@ export class Game {
       this.game.lastAction = 'Ready for next round';
 
       this.updateGameScores();
+      this.prepareShop();
 
       this.notify();
       this._provider.showModal({
@@ -363,11 +364,13 @@ export class Game {
     const scores = [
       {
         label: `
-          <span>score at least: <b>${this.game.score}</b></span>
-          <pds-icon sprite="/src/icons/scp-icons.svg" icon="poker-chip"></pds-icon>
+          <div class="score__round">
+            <span>score at least</span>
+            <b><pds-icon sprite="/src/icons/scp-icons.svg" icon="poker-chip"></pds-icon> ${this.game.score}</b>
+
+          </div>
         `,
         chips: this.game.chips,
-        icon: 'poker-chip',
       },
       {
         label: `<b>${handsLeft}</b> hands left [$1 per hand]`,
@@ -478,6 +481,38 @@ export class Game {
     };
 
     this.dealCards();
+  }
+
+  prepareShop() {
+    this.game.jokers = getJokers(this.game);
+    this.game.vouchers = getVouchers(this.game);
+  }
+
+  handleBuy(ev) {
+    const { type, uuid } = ev.detail;
+
+    console.log(type, uuid);
+    const shelfItem = this.game[type].find(item => item.uuid === uuid);
+
+    shelfItem.sold = true;
+
+    const onBuy = shelfItem.onBuy && shelfItem.onBuy(this);
+
+    if (onBuy) {
+      this.update(onBuy);
+    }
+
+    this.player.chips -= shelfItem.price;
+    this.player[type].push(shelfItem);
+    this.notify();
+  }
+
+  update({ base, data }) {
+    console.log('update', this, base, data);
+    this[base] = {
+      ...this[base],
+      ...data,
+    };
   }
 
   resetGame() {

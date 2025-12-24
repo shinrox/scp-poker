@@ -13,12 +13,13 @@ export class HandTrackerJoker extends Joker {
     this.rank = data.rank;
     this.handName = data.name;
     this.name = `${data.name} Tracker`;
+    this.bonusMultiplier = 0;
   }
 
   get description() {
     return `
       Adds the number of times that <u>${this.handName}</u> has been played
-       this round to Mult
+       this round to Mult, currently ${this.bonusMultiplier}
     `;
   }
 
@@ -26,17 +27,14 @@ export class HandTrackerJoker extends Joker {
     const { rank } = data.table.evaluated;
     let mult = 0;
 
-    this.hands[rank] = this.hands[rank] || 0;
-
-    this.hands[rank] += 1;
-
     if (this.rank === rank) {
+      this.bonusMultiplier += 1;
       mult = 1;
     }
 
     return {
       ...data,
-      currentMultiplier: data.currentMultiplier + this.hands[rank] * mult,
+      currentMultiplier: data.currentMultiplier + this.bonusMultiplier * mult,
     };
   }
 }

@@ -1,6 +1,8 @@
 import Joker from './base.js';
 
 export class MultJoker extends Joker {
+  name = 'Mult';
+
   price = 2;
 
   bonusMultiplier = 4;

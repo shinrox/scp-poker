@@ -1,6 +1,8 @@
 import Joker from './base.js';
 
 export class CardUpgradeJoker extends Joker {
+  name = 'Card upgrade';
+
   bonusChips = 5;
 
   quality = 1;

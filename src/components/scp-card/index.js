@@ -9,7 +9,9 @@ export class SCPCard extends LitElement {
     label: { type: String },
     suit: { type: String },
     value: { type: String },
+    phase: { type: String, attribute: true },
     checked: { type: Boolean },
+    cover: { type: Boolean, attribute: true },
     placeholder: { type: Boolean },
     disabled: { type: Boolean },
     icon: { type: Boolean },
@@ -24,6 +26,7 @@ export class SCPCard extends LitElement {
     this.cardWidth = '75px';
     this.cardX = '0';
     this.cardY = '0';
+    this.phase = '';
   }
 
   onKeyUp(ev) {
@@ -94,6 +97,8 @@ export class SCPCard extends LitElement {
       icon: this.icon,
       [`suit-${this.suit}`]: true,
       'surface-overlay': true,
+      [this.phase]: true,
+      cover: this.cover,
     };
 
     return html`

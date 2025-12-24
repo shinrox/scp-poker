@@ -1,6 +1,8 @@
 import Joker from './base.js';
 
 export class FaceJoker extends Joker {
+  name = 'Face Joker';
+
   bonusMultiplier = 3;
 
   get description() {

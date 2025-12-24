@@ -1,6 +1,8 @@
 import Joker from './base.js';
 
 export class NoDiscardsJoker extends Joker {
+  name = 'No discards left';
+
   bonusMultiplier = 10;
 
   get description() {

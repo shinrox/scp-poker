@@ -170,11 +170,6 @@ export class ViewGame extends CoreConsumer {
     this.showModal('deck');
   }
 
-  goBack() {
-    window.history.pushState({}, '', '/');
-    return this;
-  }
-
   renderCards() {
     return html`
       <div class="game-table__hand game-table__hand--holding">
@@ -195,6 +190,7 @@ export class ViewGame extends CoreConsumer {
                 ?checked=${card.selected}
                 value=${card.value}
                 card-width="90px"
+                phase=${this.game.phase}
                 ?disabled=${!card.selected &&
                 this.table.selectedCards === this.game.maxPlayingHand}
                 @cardselected=${this.onCardSelected}
@@ -319,12 +315,13 @@ export class ViewGame extends CoreConsumer {
           card => card.id,
           (card, idx) =>
             html`<scp-card
-              class=${card.last ? 'deck-cover' : ''}
+              class="${card.last ? 'deck-cover' : ''}"
               ?disabled=${!card.last}
               ?placeholder=${!card.last}
+              cover=${card.last}
               ?icon=${card.last}
               @cardselected=${this.showDeckModal}
-              card-width="65px"
+              card-width="60px"
               card-x="${idx - half}px"
               card-y="${-(idx - half)}px"
             ></scp-card>`,
