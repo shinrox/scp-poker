@@ -14,36 +14,6 @@ export const sidebarStyles = PDS.createStylesheet(css`
     h5 {
       margin: 0;
     }
-
-    &:before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-
-      background-image: linear-gradient(
-        -120deg,
-        var(--color-gray-200),
-        var(--color-primary-300),
-        var(--color-gray-100)
-      );
-      background-size: 300% 300%;
-      clip-path: polygon(
-        0% 100%,
-        3px 100%,
-        3px 3px,
-        calc(100% - 3px) 3px,
-        calc(100% - 3px) calc(100% - 3px),
-        3px calc(100% - 3px),
-        3px 100%,
-        100% 100%,
-        100% 0%,
-        0% 0%
-      );
-      border-radius: var(--radius-xs);
-    }
   }
 
   .sidebar__round-info {
@@ -54,12 +24,27 @@ export const sidebarStyles = PDS.createStylesheet(css`
     gap: var(--spacing-1);
     padding: var(--spacing-2) 0;
     flex: 1;
+    transform: scale(1);
+    transform-origin: center bottom;
+    will-change: transform;
 
     .sidebar__round-score-value {
       display: grid;
       align-items: center;
       justify-content: center;
       grid-auto-flow: column;
+    }
+  }
+
+  @keyframes pulse {
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  :host(.round-start) {
+    .sidebar__round-info {
+      animation: pulse 0.7s ease-in-out 2 both;
     }
   }
 
@@ -83,6 +68,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     align-items: center;
     gap: var(--spacing-4);
     flex: 1;
+    padding: 0 var(--spacing-3);
 
     .sidebar__player-status {
       align-items: center;
@@ -133,40 +119,6 @@ export const sidebarStyles = PDS.createStylesheet(css`
     .sidebar__player-status {
       gap: var(--spacing-2);
       flex-wrap: wrap;
-    }
-  }
-
-  :host(.evaluating),
-  :host(.playing) {
-    &:before {
-      background-image: linear-gradient(
-        120deg,
-        var(--color-success-600),
-        var(--color-success-300),
-        var(--color-success-600)
-      );
-    }
-  }
-
-  :host(.evaluating),
-  :host(.playing) {
-    &:before {
-      transform-origin: center;
-      will-change: transform, background-position;
-      box-shadow: var(--shadow-lg);
-      animation: rotateBorder 2.5s ease-in-out infinite;
-    }
-  }
-
-  @keyframes rotateBorder {
-    0% {
-      background-position: 15% 0%;
-    }
-    50% {
-      background-position: 85% 100%;
-    }
-    100% {
-      background-position: 15% 0%;
     }
   }
 `);

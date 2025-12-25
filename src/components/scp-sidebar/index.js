@@ -46,7 +46,7 @@ export class SCPSidebar extends CoreConsumer {
 
       <div
         class="sidebar__round-score ${this.game
-          .phase} card border-gradient-soft"
+          .phase} card border-gradient-soft shadow-md"
       >
         <h4 title="Current score">
           score

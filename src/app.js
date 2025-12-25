@@ -33,10 +33,10 @@ await PDS.start({
       primary: '#171717',
       secondary: '#737373',
       accent: '#525252',
-      background: '#ffffff',
+      background: '#fafafa',
       info: '#1a73e8',
       darkMode: {
-        primary: '#343434',
+        primary: '#121212',
         secondary: '#a3a3a3',
         background: '#a2a2a2',
         info: '#1a73e8',

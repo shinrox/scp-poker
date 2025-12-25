@@ -19,6 +19,7 @@ export class ViewGame extends CoreConsumer {
     this.adoptAllConsumers();
 
     this._shortcuts = {
+      q: this.quitGame,
       t: this.toggleTheme,
       Backspace: this.onDiscard,
       Delete: this.onDiscard,
@@ -145,6 +146,18 @@ export class ViewGame extends CoreConsumer {
     );
   }
 
+  quitGame(ev) {
+    ev.stopPropagation();
+    ev.preventDefault();
+    this.dispatchEvent(
+      new CustomEvent('quitgame', {
+        composed: true,
+        bubbles: true,
+        detail: {},
+      }),
+    );
+  }
+
   async toggleTheme() {
     await PDS.setTheme(PDS.theme !== 'dark' ? 'dark' : 'light');
     return this;
@@ -173,7 +186,11 @@ export class ViewGame extends CoreConsumer {
   renderJokers() {
     if (this.player.jokers.length === 0) {
       return html`<div class="joker__placeholder flex items-center">
-        <h3>Jokers</h3>
+        <pds-icon
+          sprite="/src/icons/scp-icons.svg"
+          icon="jester-hat"
+          size="3em"
+        ></pds-icon>
       </div>`;
     }
 
@@ -335,7 +352,7 @@ export class ViewGame extends CoreConsumer {
               </a>
             </li>
             <li>
-              <a href="/">
+              <a href="#" @click=${this.quitGame}>
                 <pds-icon icon="x-circle" size="sm"> </pds-icon> Quit (Q)
               </a>
             </li>
@@ -392,7 +409,10 @@ export class ViewGame extends CoreConsumer {
           </span>
         </div>
 
-        <div class="game-table__hand-area">${this.renderCards()}</div>
+        <div class="game-table__hand-area">
+          ${this.renderCards()}
+          <span>${this.table.hand?.length}/${this.game.maxHandSize}</span>
+        </div>
       </div>
       ${this.renderActions()}
     `;

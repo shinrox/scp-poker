@@ -9,10 +9,10 @@ const styles = PDS.createStylesheet(css`
     grid-template-rows: auto 1fr;
     align-items: center;
     justify-content: center;
-    gap: var(--spacing-2);
+    gap: var(--spacing-3);
 
     @media only screen and (min-width: 700px) {
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 200px 1fr;
       grid-template-rows: 1fr;
 
       scp-sidebar {
@@ -49,7 +49,9 @@ export class ViewGame extends CoreConsumer {
 
   render() {
     return html`
-      <scp-sidebar class="surface-overlay ${this.game?.phase}"></scp-sidebar>
+      <scp-sidebar
+        class="${this.game?.phase} ${this.game?.status}"
+      ></scp-sidebar>
       <scp-table id="game-table"></scp-table>
     `;
   }

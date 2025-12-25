@@ -117,6 +117,7 @@ class SCPProvider extends PureSPA {
     this.addEventListener('handsortby', this.handleSortBy);
     this.addEventListener('showmodal', this.showModal);
     this.addEventListener('gameanimationend', this.onAnimationEnd);
+    this.addEventListener('quitgame', this.quitGame);
   }
 
   disconnectedCallback() {
@@ -129,6 +130,7 @@ class SCPProvider extends PureSPA {
     this.removeEventListener('handsortby', this.handleSortBy);
     this.removeEventListener('showmodal', this.showModal);
     this.removeEventListener('gameanimationend', this.onAnimationEnd);
+    this.removeEventListener('quitgame', this.quitGame);
   }
 
   onAnimationEnd(ev) {

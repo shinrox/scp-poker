@@ -86,10 +86,10 @@ export const styles = PDS.createStylesheet(css`
     align-items: flex-end;
     grid-template-columns: 1fr;
     align-self: stretch;
-    flex: 1;
+    grid-template-rows: 1fr auto;
 
-    @media only screen and (min-width: 900px) {
-      gap: var(--spacing-2);
+    > span {
+      justify-self: center;
     }
   }
 
@@ -98,16 +98,16 @@ export const styles = PDS.createStylesheet(css`
     display: flex;
     align-items: center;
     margin: 0 auto;
-    padding-left: 1em;
-    width: 100%;
+    width: 90%;
 
     &:not(.holding) {
       cursor: progress;
     }
 
     .scp-card {
-      margin-left: -1em;
-      flex: 1;
+      &:not(:first-child) {
+        margin-left: -1em;
+      }
 
       &.discarding {
         animation: discard-effect 0.5s forwards;
@@ -193,7 +193,7 @@ export const styles = PDS.createStylesheet(css`
     grid-template-rows: 1fr auto;
     grid-template-columns: 1fr;
     padding: 0 var(--spacing-4);
-    row-gap: var(--spacing-2);
+    row-gap: var(--spacing-3);
     margin-top: var(--spacing-2);
 
     @media only screen and (min-width: 900px) {
@@ -224,6 +224,7 @@ export const styles = PDS.createStylesheet(css`
     grid-template-columns: 1fr;
     grid-template-rows: 1fr auto;
     width: 100%;
+    row-gap: var(--spacing-2);
 
     > span {
       justify-self: flex-end;
@@ -235,22 +236,6 @@ export const styles = PDS.createStylesheet(css`
     display: flex;
     width: 100%;
     justify-content: center;
-
-    h3 {
-      background: linear-gradient(
-        45deg,
-        var(--color-joker-placeholder-min),
-        var(--color-joker-placeholder-max),
-        var(--color-joker-placeholder-min)
-      );
-      background-clip: text;
-      -webkit-background-clip: text;
-      background-position: -100% 0;
-      color: transparent;
-      animation: shimmer 3s linear 2;
-      background-size: 200% 100%;
-      text-transform: uppercase;
-    }
   }
 
   .game-table__jokers {

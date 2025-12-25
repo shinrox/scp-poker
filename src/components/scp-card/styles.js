@@ -4,6 +4,7 @@ import { css } from 'lit';
 export const styles = PDS.createStylesheet(css`
   :host {
     display: flex;
+    flex: 1;
 
     input[type='checkbox'] {
       opacity: 0;
