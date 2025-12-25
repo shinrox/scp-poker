@@ -6,10 +6,15 @@ export const styles = PDS.createStylesheet(css`
     display: grid;
     width: 98%;
     height: 100%;
-    grid-template-rows: auto 1fr;
-    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    grid-template-columns: 1fr auto;
     margin: 0 auto;
     max-width: 900px;
+
+    @media only screen and (min-height: 650px) {
+      grid-template-rows: 1fr auto;
+      grid-template-columns: 1fr;
+    }
   }
 
   @keyframes discard-effect {
@@ -74,11 +79,13 @@ export const styles = PDS.createStylesheet(css`
   }
 
   .game-table__hand-area {
-    display: flex;
-    justify-content: flex-end;
-    flex-direction: column;
+    display: grid;
+    justify-content: center;
     gap: var(--spacing-2);
     align-items: flex-end;
+    grid-template-columns: 1fr;
+    align-self: stretch;
+    flex: 1;
 
     @media only screen and (min-width: 900px) {
       gap: var(--spacing-2);
@@ -91,6 +98,7 @@ export const styles = PDS.createStylesheet(css`
     align-items: center;
     margin: 0 auto;
     padding-left: 1em;
+    width: 100%;
 
     &:not(.holding) {
       cursor: progress;
@@ -98,6 +106,7 @@ export const styles = PDS.createStylesheet(css`
 
     .scp-card {
       margin-left: -1em;
+      flex: 1;
 
       &.discarding {
         animation: discard-effect 0.5s forwards;
@@ -145,7 +154,7 @@ export const styles = PDS.createStylesheet(css`
     text-align: center;
     flex-direction: column;
 
-    @media only screen and (min-height: 500px) {
+    @media only screen and (min-height: 650px) {
       flex-direction: row;
       justify-content: center;
       align-items: center;
@@ -161,7 +170,7 @@ export const styles = PDS.createStylesheet(css`
     column-gap: var(--spacing-2);
     row-gap: var(--spacing-2);
 
-    @media only screen and (min-height: 500px) {
+    @media only screen and (min-height: 650px) {
       display: grid;
     }
 
@@ -177,25 +186,24 @@ export const styles = PDS.createStylesheet(css`
   }
 
   .game-table__header {
-    grid-column: 1;
-    grid-row: 1;
-    display: flex;
-    justify-content: space-between;
+    display: grid;
     align-items: center;
-    width: 100%;
-    overflow: hidden;
+    flex-direction: column;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+
+    > span {
+      justify-self: flex-end;
+    }
   }
 
   .game-table__content {
-    grid-column: 1;
-    grid-row: 2;
     display: flex;
     gap: var(--spacing-2);
     justify-content: center;
-    align-items: flex-end;
+    flex-direction: column;
 
-    @media only screen and (min-height: 500px) {
-      flex-direction: column;
+    @media only screen and (min-height: 650px) {
       align-items: center;
       justify-content: flex-end;
       gap: var(--spacing-4);
@@ -234,14 +242,26 @@ export const styles = PDS.createStylesheet(css`
   }
 
   .game-table__jokers {
+    display: flex;
+    padding-left: 1.2em;
     overflow-x: auto;
+    padding-bottom: var(--spacing-5);
 
     .joker {
       aspect-ratio: 5 / 7;
-      min-width: 100px;
-      max-height: 140px;
+      max-width: 90px;
+      flex: 1;
       padding: var(--spacing-2);
       margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-left: -1.2em;
+
+      padding,
+      h4 {
+        margin: 0;
+      }
     }
 
     .joker__bonus {

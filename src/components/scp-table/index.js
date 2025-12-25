@@ -171,6 +171,10 @@ export class ViewGame extends CoreConsumer {
   }
 
   renderJokers() {
+    if (this.player.jokers.length === 0) {
+      return html`<article>Jokers</article>`;
+    }
+
     return repeat(
       this.player.jokers,
       joker => joker.uuid,
@@ -374,19 +378,17 @@ export class ViewGame extends CoreConsumer {
 
   render() {
     return html`
-      <div class="game-table__header">
-        <div class="game-table__jokers">
-          <pds-scrollrow snap="start"> ${this.renderJokers()} </pds-scrollrow>
+      <div class="game-table__content ${this.game.phase.toLowerCase()}">
+        <div class="game-table__header">
+          <div class="game-table__jokers">${this.renderJokers()}</div>
           <span>
             ${this.player.jokers.length || 0}/${this.game.maxPlayerJokers}
           </span>
         </div>
-      </div>
 
-      <div class="game-table__content ${this.game.phase.toLowerCase()}">
         <div class="game-table__hand-area">${this.renderCards()}</div>
-        ${this.renderActions()}
       </div>
+      ${this.renderActions()}
     `;
   }
 

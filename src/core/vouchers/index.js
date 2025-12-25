@@ -1,6 +1,7 @@
 import { MaxHandUpgrade } from './max-hand-upgrade.js';
 import { DiscardUpgrade } from './discard-upgrade.js';
 import { HandUpgrade } from './hand-upgrade.js';
+import { HandSizeUpgrade } from './hand-size-upgrade.js';
 import { ShopDiscount } from './shop-discount.js';
 import { ShopItemsUpgrade } from './shop-items-upgrade.js';
 
@@ -28,5 +29,6 @@ export const vouchers = [
   new DiscardUpgrade({}),
   new ShopDiscount({}),
   new ShopItemsUpgrade({}),
+  new HandSizeUpgrade({}),
   ...getHandVouchers(),
 ];

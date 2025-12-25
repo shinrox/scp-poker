@@ -5,19 +5,18 @@ import CoreConsumer from '../core-consumer/index.js';
 const styles = PDS.createStylesheet(css`
   :host {
     margin-top: var(--spacing-8);
-    display: block;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
+    display: grid;
     padding-top: 1em;
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    grid-auto-flow: row;
   }
 
   .card-container {
-    display: flex;
+    display: grid;
     align-items: flex-start;
     justify-content: flex-start;
-    flex-wrap: wrap;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
 
     .scp-card {
       margin-top: -1.2em;

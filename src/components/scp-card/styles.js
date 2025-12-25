@@ -3,7 +3,7 @@ import { css } from 'lit';
 
 export const styles = PDS.createStylesheet(css`
   :host {
-    display: block;
+    display: flex;
 
     input[type='checkbox'] {
       opacity: 0;
@@ -55,7 +55,8 @@ export const styles = PDS.createStylesheet(css`
         transform 0.2s ease-in-out;
       transform-origin: center bottom;
       aspect-ratio: 5 / 7;
-      width: var(--scp-card-width);
+      flex: 1;
+      max-width: 90px;
       height: auto;
       border: var(--border-width-thick) solid var(--color-primary-500);
       border-radius: var(--radius-sm);
@@ -67,10 +68,7 @@ export const styles = PDS.createStylesheet(css`
       transform: translateX(var(--scp-card-x)) translateY(var(--scp-card-y));
 
       &:not(.static) {
-        width: calc(var(--scp-card-width) * 0.8);
-
-        @media only screen and (min-width: 860px) and (min-height: 600px) {
-          width: var(--scp-card-width);
+        @media only screen and (min-width: 860px) and (min-height: 650px) {
           font-size: 1.6rem;
         }
       }

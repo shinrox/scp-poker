@@ -127,7 +127,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
-  @media only screen and (min-height: 500px) and (min-width: 700px) {
+  @media only screen and (min-height: 650px) and (min-width: 700px) {
     .sidebar__player-info {
       padding-bottom: var(--spacing-4);
     }
