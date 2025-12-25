@@ -92,6 +92,10 @@ export const styles = PDS.createStylesheet(css`
     margin: 0 auto;
     padding-left: 1em;
 
+    &:not(.holding) {
+      cursor: progress;
+    }
+
     .scp-card {
       margin-left: -1em;
 
@@ -223,6 +227,28 @@ export const styles = PDS.createStylesheet(css`
       > scp-card {
         grid-row: 1;
         grid-column: 1;
+      }
+    }
+  }
+
+  .game-table__jokers {
+    overflow-x: auto;
+
+    .joker {
+      aspect-ratio: 5 / 7;
+      min-width: 100px;
+      max-height: 140px;
+      padding: var(--spacing-2);
+      margin-bottom: 0;
+    }
+
+    .joker__bonus {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      pds-icon {
+        vertical-align: text-bottom;
       }
     }
   }

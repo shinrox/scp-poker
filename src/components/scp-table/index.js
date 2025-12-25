@@ -170,9 +170,50 @@ export class ViewGame extends CoreConsumer {
     this.showModal('deck');
   }
 
+  renderJokers() {
+    return repeat(
+      this.player.jokers,
+      joker => joker.uuid,
+      joker => {
+        const classes = {
+          [this.game.phase]: true,
+        };
+
+        return html`
+          <article
+            class="joker card surface-overlay ${classMap(
+              classes,
+            )} border-gradient-primary"
+          >
+            <h4>${joker.name}</h4>
+
+            <div class="joker__bonus">
+              <p class="icon-danger">
+                +${joker.bonusMultiplier}<pds-icon
+                  icon="x"
+                  size="sm"
+                ></pds-icon>
+              </p>
+              <p>
+                +${joker.bonusChips || 0}
+                <pds-icon
+                  sprite="/src/icons/scp-icons.svg"
+                  icon="poker-chip"
+                  size="sm"
+                ></pds-icon>
+              </p>
+            </div>
+          </article>
+        `;
+      },
+    );
+  }
+
   renderCards() {
     return html`
-      <div class="game-table__hand game-table__hand--holding">
+      <div
+        class="game-table__hand game-table__hand--holding ${this.game.phase}"
+      >
         ${repeat(
           this.table.hand,
           card => card.id,
@@ -334,7 +375,12 @@ export class ViewGame extends CoreConsumer {
   render() {
     return html`
       <div class="game-table__header">
-        <h4>HEADER ${window.innerWidth}x${window.innerHeight}</h4>
+        <div class="game-table__jokers">
+          <pds-scrollrow snap="start"> ${this.renderJokers()} </pds-scrollrow>
+          <span>
+            ${this.player.jokers.length || 0}/${this.game.maxPlayerJokers}
+          </span>
+        </div>
       </div>
 
       <div class="game-table__content ${this.game.phase.toLowerCase()}">

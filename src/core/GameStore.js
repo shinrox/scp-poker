@@ -131,6 +131,7 @@ export class Game {
     this.saveState();
     const shouldCommit = this.croupier.deck.length <= 0;
 
+    this._gameCroupier.setMaxHandSize(this.game.maxHandSize);
     this._gameCroupier.dealCards();
 
     this.game.phase = GamePhase.DEALING;

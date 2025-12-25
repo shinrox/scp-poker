@@ -53,6 +53,7 @@ export const GameState = {
   maxShopJokers: 2,
   maxShopVouchers: 1,
   maxShopQuality: 0,
+  maxPlayerJokers: 5,
 };
 
 export const PlayerState = {
@@ -189,6 +190,7 @@ export const getPayoutTable = () => ({
     description: 'Three cards of the same rank.',
     possibleMatches: [HandRanking.FULL_HOUSE, HandRanking.FOUR_OF_A_KIND],
     lvl: 1,
+    code: 'SCP-173',
   },
   [HandRanking.STRAIGHT]: {
     name: HandRankingNames.STRAIGHT,
