@@ -5,17 +5,13 @@ import CoreConsumer from '../../components/core-consumer/index.js';
 const styles = PDS.createStylesheet(css`
   :host {
     display: grid;
-    width: 95dvw;
-    height: 95dvh;
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
     align-items: center;
     justify-content: center;
-    align-self: center;
-    justify-self: center;
     gap: var(--spacing-2);
 
-    @media only screen and (min-width: 700px) {
+    @media only screen and (min-width: 650px) {
       grid-template-columns: 220px 1fr;
       grid-template-rows: 1fr;
 

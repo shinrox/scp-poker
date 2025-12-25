@@ -11,7 +11,6 @@ export class SCPCard extends LitElement {
     value: { type: String },
     phase: { type: String, attribute: true },
     checked: { type: Boolean },
-    cover: { type: Boolean, attribute: true },
     placeholder: { type: Boolean },
     disabled: { type: Boolean },
     icon: { type: Boolean },
@@ -96,9 +95,7 @@ export class SCPCard extends LitElement {
       static: this.static,
       icon: this.icon,
       [`suit-${this.suit}`]: true,
-      'surface-overlay': true,
       [this.phase]: true,
-      cover: this.cover,
     };
 
     return html`
@@ -111,7 +108,7 @@ export class SCPCard extends LitElement {
         ?disabled=${this.disabled}
       />
       <label
-        class="${classMap(labelClasses)}"
+        class="surface-overlay ${classMap(labelClasses)}"
         for="${this.id}-${this.value}"
         @mouseleave=${this.handleMouseLeave}
       >

@@ -19,8 +19,12 @@ export const styles = PDS.createStylesheet(css`
         }
 
         &.placeholder,
-        &.cover {
+        &.suit-back {
           pointer-events: all;
+        }
+
+        &.suit-back {
+          padding: var(--spacing-2);
         }
       }
 
@@ -68,7 +72,7 @@ export const styles = PDS.createStylesheet(css`
       transform: translateX(var(--scp-card-x)) translateY(var(--scp-card-y));
 
       &:not(.static) {
-        @media only screen and (min-width: 860px) and (min-height: 650px) {
+        @media only screen and (min-width: 860px) and (min-height: 680px) {
           font-size: 1.6rem;
         }
       }

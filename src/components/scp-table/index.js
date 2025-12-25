@@ -172,7 +172,9 @@ export class ViewGame extends CoreConsumer {
 
   renderJokers() {
     if (this.player.jokers.length === 0) {
-      return html`<article>Jokers</article>`;
+      return html`<div class="joker__placeholder flex items-center">
+        <h3>Jokers</h3>
+      </div>`;
     }
 
     return repeat(
@@ -184,7 +186,7 @@ export class ViewGame extends CoreConsumer {
         };
 
         return html`
-          <article
+          <section
             class="joker card surface-overlay ${classMap(
               classes,
             )} border-gradient-primary"
@@ -207,7 +209,7 @@ export class ViewGame extends CoreConsumer {
                 ></pds-icon>
               </p>
             </div>
-          </article>
+          </section>
         `;
       },
     );
@@ -363,7 +365,7 @@ export class ViewGame extends CoreConsumer {
               class="${card.last ? 'deck-cover' : ''}"
               ?disabled=${!card.last}
               ?placeholder=${!card.last}
-              cover=${card.last}
+              suit="back"
               ?icon=${card.last}
               @cardselected=${this.showDeckModal}
               card-width="60px"
@@ -378,9 +380,13 @@ export class ViewGame extends CoreConsumer {
 
   render() {
     return html`
-      <div class="game-table__content ${this.game.phase.toLowerCase()}">
-        <div class="game-table__header">
-          <div class="game-table__jokers">${this.renderJokers()}</div>
+      <div
+        class="game-table__content surface-elevated ${this.game.phase.toLowerCase()}"
+      >
+        <div class="game-table__header ">
+          <div class="game-table__jokers surface-subtle">
+            ${this.renderJokers()}
+          </div>
           <span>
             ${this.player.jokers.length || 0}/${this.game.maxPlayerJokers}
           </span>

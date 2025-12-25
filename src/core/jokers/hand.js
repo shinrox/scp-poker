@@ -9,6 +9,8 @@ export class HandJoker extends Joker {
 
   bonusMultiplier = 3;
 
+  quality = 1;
+
   constructor(data) {
     super(data);
     const { rank, name, possibleMatches = [] } = data;
@@ -20,7 +22,7 @@ export class HandJoker extends Joker {
     if (rank > 4) {
       this.price = 5;
       this.bonusMultiplier = 5;
-      this.quality = 1;
+      this.quality = 2;
     }
   }
 

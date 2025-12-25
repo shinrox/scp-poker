@@ -42,7 +42,6 @@ export const sidebarStyles = PDS.createStylesheet(css`
         100% 0%,
         0% 0%
       );
-      transform: scale(1);
       border-radius: var(--radius-xs);
     }
   }
@@ -111,10 +110,11 @@ export const sidebarStyles = PDS.createStylesheet(css`
       align-items: center;
       justify-content: center;
       gap: var(--spacing-2);
+      box-shadow: inset var(--shadow-lg);
     }
   }
 
-  @media only screen and (min-width: 700px) {
+  @media only screen and (min-width: 650px) {
     :host {
       flex-direction: column;
       justify-content: space-between;

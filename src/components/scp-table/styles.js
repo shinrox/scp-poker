@@ -4,12 +4,13 @@ import { PDS } from '@pure-ds/core';
 export const styles = PDS.createStylesheet(css`
   :host {
     display: grid;
-    width: 98%;
+    width: 100%;
     height: 100%;
     grid-template-rows: 1fr;
     grid-template-columns: 1fr auto;
     margin: 0 auto;
-    max-width: 900px;
+    max-width: 800px;
+    gap: var(--spacing-2);
 
     @media only screen and (min-height: 650px) {
       grid-template-rows: 1fr auto;
@@ -185,27 +186,26 @@ export const styles = PDS.createStylesheet(css`
     }
   }
 
-  .game-table__header {
-    display: grid;
-    align-items: center;
-    flex-direction: column;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr auto;
-
-    > span {
-      justify-self: flex-end;
+  @keyframes shimmer {
+    0% {
+      background-position: -100% 0;
+    }
+    100% {
+      background-position: 100% 0;
     }
   }
 
   .game-table__content {
     display: flex;
     gap: var(--spacing-2);
-    justify-content: center;
+    justify-content: space-between;
     flex-direction: column;
+    align-items: center;
+    border-radius: var(--radius-sm);
+    box-shadow: inset var(--shadow-lg);
+    padding: var(--spacing-2);
 
     @media only screen and (min-height: 650px) {
-      align-items: center;
-      justify-content: flex-end;
       gap: var(--spacing-4);
     }
   }
@@ -241,11 +241,47 @@ export const styles = PDS.createStylesheet(css`
     }
   }
 
+  .game-table__header {
+    display: grid;
+    align-items: center;
+    flex-direction: column;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    width: 100%;
+
+    > span {
+      justify-self: flex-end;
+    }
+  }
+
+  .joker__placeholder {
+    min-height: 100px;
+    display: flex;
+    width: 100%;
+    justify-content: center;
+
+    h3 {
+      background: linear-gradient(
+        45deg,
+        var(--color-joker-placeholder-min),
+        var(--color-joker-placeholder-max),
+        var(--color-joker-placeholder-min)
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      background-position: -100% 0;
+      color: transparent;
+      animation: shimmer 3s linear 2;
+      background-size: 200% 100%;
+      text-transform: uppercase;
+    }
+  }
+
   .game-table__jokers {
     display: flex;
     padding-left: 1.2em;
     overflow-x: auto;
-    padding-bottom: var(--spacing-5);
+    padding: var(--spacing-4);
 
     .joker {
       aspect-ratio: 5 / 7;
@@ -256,7 +292,10 @@ export const styles = PDS.createStylesheet(css`
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      margin-left: -1.2em;
+
+      &:not(:first-child) {
+        margin-left: -1.2em;
+      }
 
       padding,
       h4 {

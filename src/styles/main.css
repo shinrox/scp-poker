@@ -20,4 +20,19 @@ body {
 
 scp-provider {
   margin: 0 auto;
+  width: 95dvw;
+  height: 95dvh;
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
+}
+
+:root {
+  --color-joker-placeholder-min: rgba(0, 0, 0, 0.1);
+  --color-joker-placeholder-max: rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme='dark'] {
+  --color-joker-placeholder-min: rgba(255, 255, 255, 0.1);
+  --color-joker-placeholder-max: rgba(255, 255, 255, 0.3);
 }

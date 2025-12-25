@@ -7,6 +7,8 @@ export class HandTrackerJoker extends Joker {
 
   rank;
 
+  quality = 1;
+
   constructor(data) {
     super(data);
 
@@ -14,6 +16,10 @@ export class HandTrackerJoker extends Joker {
     this.handName = data.name;
     this.name = `${data.name} Tracker`;
     this.bonusMultiplier = 0;
+
+    if (this.rank > 4) {
+      this.quality = 2;
+    }
   }
 
   get description() {

@@ -4,12 +4,13 @@ import CoreConsumer from '../core-consumer/index.js';
 
 const styles = PDS.createStylesheet(css`
   :host {
-    margin-top: var(--spacing-8);
     display: grid;
     padding-top: 1em;
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
     grid-auto-flow: row;
+    max-width: 1110px;
+    margin: var(--spacing-8) auto;
   }
 
   .card-container {
