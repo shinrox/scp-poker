@@ -11,7 +11,7 @@ const styles = PDS.createStylesheet(css`
     justify-content: center;
     gap: var(--spacing-2);
 
-    @media only screen and (min-width: 650px) {
+    @media only screen and (min-width: 700px) {
       grid-template-columns: 220px 1fr;
       grid-template-rows: 1fr;
 

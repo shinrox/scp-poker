@@ -162,30 +162,6 @@ export const styles = PDS.createStylesheet(css`
     }
   }
 
-  .table-hand__sort-by {
-    display: none;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: auto 1fr;
-    justify-content: center;
-    justify-items: center;
-    column-gap: var(--spacing-2);
-    row-gap: var(--spacing-2);
-
-    @media only screen and (min-height: 650px) {
-      display: grid;
-    }
-
-    > button {
-      grid-row: 2;
-    }
-
-    > h6 {
-      margin: 0;
-      grid-row: 1;
-      grid-column: 1 / -1;
-    }
-  }
-
   @keyframes shimmer {
     0% {
       background-position: -100% 0;

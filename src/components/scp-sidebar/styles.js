@@ -114,7 +114,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
-  @media only screen and (min-width: 650px) {
+  @media only screen and (min-width: 700px) {
     :host {
       flex-direction: column;
       justify-content: space-between;
@@ -125,9 +125,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
         width: 100%;
       }
     }
-  }
 
-  @media only screen and (min-height: 650px) and (min-width: 700px) {
     .sidebar__player-info {
       padding-bottom: var(--spacing-4);
     }
