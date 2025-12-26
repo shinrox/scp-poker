@@ -11,7 +11,7 @@ export class HandJoker extends Joker {
 
   quality = 1;
 
-  icon = 'target';
+  icon = 'tracker';
 
   powerUps = [
     {
