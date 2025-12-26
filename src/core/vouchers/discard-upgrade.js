@@ -5,13 +5,20 @@ export class DiscardUpgrade extends Voucher {
 
   description = 'Increase player max discards';
 
-  price = 8;
+  _price = 8;
 
   bonusDiscards = 1;
 
   quality = 0;
 
+  icon = 'trash-simple';
+
+  powerUps = [
+    { icon: 'trash-simple', label: '+1', value: 1, field: 'maxDiscards' },
+  ];
+
   onBuy(data) {
+    super.onBuy();
     return {
       base: 'game',
       data: {

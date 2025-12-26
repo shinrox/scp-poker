@@ -9,6 +9,24 @@ export class HandTrackerJoker extends Joker {
 
   quality = 1;
 
+  icon = 'detective-simple';
+
+  powerUps = [
+    {
+      icon: 'x',
+      label: '[+X]',
+      value: 1,
+      field: 'currentMultiplier',
+    },
+  ];
+
+  get description() {
+    return `
+      Adds the number of times that <u>${this.handName}</u> has been played
+       this round to Mult, currently ${this.bonusMultiplier}
+    `;
+  }
+
   constructor(data) {
     super(data);
 
@@ -17,16 +35,13 @@ export class HandTrackerJoker extends Joker {
     this.name = `${data.name} Tracker`;
     this.bonusMultiplier = 0;
 
+    if (this.rank === 3) {
+      this.icon = 'native-american';
+    }
+
     if (this.rank > 4) {
       this.quality = 2;
     }
-  }
-
-  get description() {
-    return `
-      Adds the number of times that <u>${this.handName}</u> has been played
-       this round to Mult, currently ${this.bonusMultiplier}
-    `;
   }
 
   onIndependent(data) {

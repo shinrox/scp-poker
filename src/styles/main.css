@@ -30,9 +30,11 @@ scp-provider {
 :root {
   --color-joker-placeholder-min: rgba(0, 0, 0, 0.1);
   --color-joker-placeholder-max: rgba(0, 0, 0, 0.3);
+  --scp-color-border: var(--color-gray-700);
 }
 
 html[data-theme='dark'] {
   --color-joker-placeholder-min: rgba(255, 255, 255, 0.1);
   --color-joker-placeholder-max: rgba(255, 255, 255, 0.3);
+  --scp-color-border: var(--color-gray-100);
 }

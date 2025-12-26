@@ -3,9 +3,22 @@ import Joker from './base.js';
 export class SelfDestructableJoker extends Joker {
   name = 'Tic Tac';
 
-  price = 4;
+  _price = 4;
 
   growth = 25;
+
+  icon = 'gas-mask';
+
+  get powerUps() {
+    return [
+      {
+        icon: 'x',
+        label: `[+${this.growth}]`,
+        value: 1,
+        field: 'currentMultiplier',
+      },
+    ];
+  }
 
   get description() {
     return `

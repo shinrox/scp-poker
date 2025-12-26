@@ -5,6 +5,17 @@ export class LowestHandRankJoker extends Joker {
 
   bonusMultiplier = 2;
 
+  icon = 'raised-fist';
+
+  powerUps = [
+    {
+      icon: 'x',
+      label: '[+2]',
+      value: 1,
+      field: 'currentMultiplier',
+    },
+  ];
+
   get description() {
     return `Adds <u>${this.bonusMultiplier} times</u> the rank of the <u>lowest</u> ranked card held in hand to Mult`;
   }

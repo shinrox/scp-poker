@@ -3,9 +3,18 @@ import Joker from './base.js';
 export class SuitJoker extends Joker {
   suit;
 
-  icon;
-
   bonusMultiplier = 3;
+
+  icon = 'buffalo-skull';
+
+  powerUps = [
+    {
+      icon: 'x',
+      label: '[+3]',
+      value: 1,
+      field: 'currentMultiplier',
+    },
+  ];
 
   constructor({ suit }) {
     super();
@@ -13,13 +22,11 @@ export class SuitJoker extends Joker {
     this.suit = suit;
 
     this.name = `Suit ${suit} Mult`;
-
-    this.icon = suit;
   }
 
   get description() {
     return `
-      Played cards with <pds-icon icon="${this.icon}"></pds-icon> suit give
+      Played cards with <pds-icon icon="${this.suit}"></pds-icon> suit give
       <strong>+${this.bonusMultiplier}</strong> Mult when scored
       `;
   }

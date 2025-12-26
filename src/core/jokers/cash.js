@@ -9,6 +9,17 @@ export class CashJoker extends Joker {
 
   quality = 1;
 
+  icon = 'piggy-bank';
+
+  powerUps = [
+    {
+      icon: 'x',
+      label: '[+2]',
+      value: 2,
+      field: 'currentMultiplier',
+    },
+  ];
+
   get description() {
     return `
       <strong>+${this.bonusMultiplier}</strong> Mult for every

@@ -286,6 +286,7 @@ export class Game {
     this.game.phase = GamePhase.HOLDING;
     this._gameCroupier.setDealtCards();
     this.table.hand = this._gameCroupier.getHand();
+    this.game.status = 'idle';
     this.notify();
   }
 
@@ -479,6 +480,7 @@ export class Game {
   prepareNextRound() {
     this.game = {
       ...this.game,
+      status: 'round-start',
       ...getNextRound(),
     };
 
@@ -496,8 +498,6 @@ export class Game {
     console.log(type, uuid);
     const shelfItem = this.game[type].find(item => item.uuid === uuid);
 
-    shelfItem.sold = true;
-
     const onBuy = shelfItem.onBuy && shelfItem.onBuy(this);
 
     if (onBuy) {
@@ -506,6 +506,28 @@ export class Game {
 
     this.player.chips -= shelfItem.price;
     this.player[type].push(shelfItem);
+    this.notify();
+  }
+
+  handleSell(ev) {
+    const { type, uuid } = ev.detail;
+
+    console.log(type, uuid);
+    const playerItemIdx = this.player[type].findIndex(
+      item => item.uuid === uuid,
+    );
+
+    const playerItem = this.player[type][playerItemIdx];
+
+    const onSell = playerItem.onSell && playerItem.onSell(this);
+
+    this.player[type].splice(playerItemIdx, 1);
+
+    if (onSell) {
+      this.update(onSell);
+    }
+
+    this.player.chips += playerItem.price;
     this.notify();
   }
 

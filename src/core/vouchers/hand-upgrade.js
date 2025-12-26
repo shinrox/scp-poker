@@ -3,13 +3,17 @@ import { Voucher } from './base.js';
 export class HandUpgrade extends Voucher {
   name = 'Overstock';
 
-  price = 6;
+  _price = 6;
 
   rank;
 
   upgrade;
 
   quality = 1;
+
+  icon = 'upgrade-poker-hand';
+
+  powerUps = [{ icon: 'hand', label: '+1', value: 1, field: 'payoutTable' }];
 
   constructor(data) {
     super();
@@ -20,7 +24,7 @@ export class HandUpgrade extends Voucher {
     this.upgrade = upgrade;
 
     if (rank > 4) {
-      this.price = 10;
+      this._price = 10;
       this.quality = 2;
     }
   }
@@ -30,6 +34,7 @@ export class HandUpgrade extends Voucher {
   }
 
   onBuy(data) {
+    super.onBuy();
     const { payoutTable } = data.game;
     const [bonusChips, bonusMult] = this.upgrade;
 

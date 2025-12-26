@@ -5,6 +5,17 @@ export class ChipsJoker extends Joker {
 
   bonusChips = 30;
 
+  icon = 'old-freak';
+
+  powerUps = [
+    {
+      icon: 'poker-chip',
+      label: '+30',
+      value: 30,
+      field: 'currentChips',
+    },
+  ];
+
   get description() {
     return `<chips>+${this.bonusChips}</chips> Chips for each remaining <u>discard</u>`;
   }

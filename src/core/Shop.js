@@ -5,8 +5,8 @@ import { getRandom } from './utils/index.js';
 console.log(jokers, vouchers);
 
 const getRandomItems = (list, count) => {
-  if (list.length < count) {
-    return [];
+  if (list.length - count <= -1) {
+    return list;
   }
 
   const result = [];

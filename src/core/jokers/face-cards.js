@@ -5,6 +5,17 @@ export class FaceJoker extends Joker {
 
   bonusMultiplier = 3;
 
+  icon = 'upgrade-shop-items';
+
+  powerUps = [
+    {
+      icon: 'x',
+      label: '[+3]',
+      value: 1,
+      field: 'currentMultiplier',
+    },
+  ];
+
   get description() {
     return `
       Played <u>face cards</u> give <mult>+${this.bonusMultiplier}</mult>
@@ -13,16 +24,15 @@ export class FaceJoker extends Joker {
   }
 
   onScored(data) {
-    let acesCounted = 0;
+    let bonus = 0;
 
     if (data.card.order > 8) {
-      acesCounted += 1;
+      bonus += this.bonusMultiplier;
     }
 
     return {
       ...data,
-      currentMultiplier:
-        data.currentMultiplier + acesCounted * this.bonusMultiplier,
+      currentMultiplier: data.currentMultiplier + bonus,
     };
   }
 }

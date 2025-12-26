@@ -162,15 +162,6 @@ export const styles = PDS.createStylesheet(css`
     }
   }
 
-  @keyframes shimmer {
-    0% {
-      background-position: -100% 0;
-    }
-    100% {
-      background-position: 100% 0;
-    }
-  }
-
   .game-table__content {
     display: flex;
     gap: var(--spacing-2);

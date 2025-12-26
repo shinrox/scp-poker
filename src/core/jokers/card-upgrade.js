@@ -7,6 +7,10 @@ export class CardUpgradeJoker extends Joker {
 
   quality = 1;
 
+  icon = 'upgrade-up-out';
+
+  powerUps = [{ icon: 'poker-chip', label: '+1', value: 1, field: 'chips' }];
+
   get description() {
     return `Every played card permanently gains +${this.bonusChips} chips when scored`;
   }

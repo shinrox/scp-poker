@@ -5,17 +5,24 @@ export class ShopDiscount extends Voucher {
 
   description = 'Shop items are 20% cheaper';
 
-  price = 10;
+  _price = 10;
 
   quality = 1;
 
   priceRatio = 0.8;
 
-  onBuy(data) {
+  icon = 'coin-vertical';
+
+  powerUps = [
+    { icon: 'coin-vertical', label: '+1', value: 0.8, field: 'priceRatio' },
+  ];
+
+  onBuy() {
+    super.onBuy();
     return {
       base: 'game',
       data: {
-        priceRatio: data.game.priceRatio * this.priceRatio,
+        priceRatio: this.priceRatio,
       },
     };
   }

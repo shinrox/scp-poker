@@ -7,6 +7,17 @@ export class RandomMultJoker extends Joker {
 
   maxBonusMultiplier = 25;
 
+  icon = 'clown-makeup';
+
+  powerUps = [
+    {
+      icon: 'x',
+      label: '[+R]',
+      value: 1,
+      field: 'currentMultiplier',
+    },
+  ];
+
   get description() {
     return `
       <mult>+RANDOM</mult> Mult (0 to ${this.maxBonusMultiplier})

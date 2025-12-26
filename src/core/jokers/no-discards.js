@@ -5,6 +5,17 @@ export class NoDiscardsJoker extends Joker {
 
   bonusMultiplier = 10;
 
+  icon = 'trash-simple';
+
+  powerUps = [
+    {
+      icon: 'x',
+      label: '[+10]',
+      value: 1,
+      field: 'currentMultiplier',
+    },
+  ];
+
   get description() {
     return `
       <mult>+${this.bonusMultiplier}</mult> Mult when <u>0</u> discards remaining

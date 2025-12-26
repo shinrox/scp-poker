@@ -204,6 +204,10 @@ class SCPProvider extends PureSPA {
     this.store.handleBuy(ev);
   }
 
+  onSell(ev) {
+    this.store.handleSell(ev);
+  }
+
   render() {
     return html`
       ${super.render()}
@@ -213,6 +217,7 @@ class SCPProvider extends PureSPA {
         @nextround=${this.startNextRound}
         @quitgame=${this.quitGame}
         @buy=${this.onBuy}
+        @sell=${this.onSell}
       ></scp-next-round>
     `;
   }
