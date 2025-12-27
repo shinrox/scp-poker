@@ -221,7 +221,7 @@ export class ViewGame extends CoreConsumer {
                 +${joker.bonusChips || 0}
                 <pds-icon
                   sprite="/src/icons/scp-icons.svg"
-                  icon="poker-chip"
+                  icon="poker-chip-fill"
                   size="sm"
                 ></pds-icon>
               </p>
@@ -233,6 +233,7 @@ export class ViewGame extends CoreConsumer {
   }
 
   renderCards() {
+    const { phase } = this.game;
     return html`
       <div
         class="game-table__hand game-table__hand--holding ${this.game.phase}"
@@ -254,6 +255,9 @@ export class ViewGame extends CoreConsumer {
                 ?checked=${card.selected}
                 value=${card.value}
                 card-width="90px"
+                chips=${card.chips}
+                ?scoring=${card.scoring && phase === 'evaluating'}
+                lvl=${card.lvl}
                 phase=${this.game.phase}
                 ?disabled=${!card.selected &&
                 this.table.selectedCards === this.game.maxPlayingHand}

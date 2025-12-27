@@ -28,11 +28,11 @@ const styles = PDS.createStylesheet(css`
     justify-content: space-between;
     align-items: center;
     padding: 10px;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--scp-color-border);
   }
 
   .score__round {
-    border: 2px solid var(--color-border);
+    border: 2px solid var(--scp-color-border);
     padding: 10px;
     border-radius: var(--radius-sm);
     margin: 10px 0;
@@ -206,12 +206,16 @@ class SCPNextRound extends CoreConsumer {
     this.onBuy(ev, 'vouchers');
   }
 
+  buyConsumable(ev) {
+    this.onBuy(ev, 'consumables');
+  }
+
   sellJoker(ev) {
     this.onSell(ev, 'jokers');
   }
 
-  sellVoucher(ev) {
-    this.onSell(ev, 'vouchers');
+  sellConsumable(ev) {
+    this.onSell(ev, 'consumables');
   }
 
   quitGame() {
@@ -223,7 +227,7 @@ class SCPNextRound extends CoreConsumer {
 
   renderHeader() {
     let title = `ROUND ${this.game.round}`;
-    let icon = 'poker-chip';
+    let icon = 'poker-chip-fill';
     let info = this.player.score;
 
     if (this.activeModalTab === 'shop') {
@@ -275,9 +279,13 @@ class SCPNextRound extends CoreConsumer {
   }
 
   sellButton(type, item) {
+    if (type === 'voucher') {
+      return '';
+    }
+
     const method = {
-      voucher: this.sellVoucher,
       joker: this.sellJoker,
+      consumable: this.sellConsumable,
     };
 
     return html`<button

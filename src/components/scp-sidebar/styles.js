@@ -7,7 +7,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     justify-content: space-around;
     align-items: center;
     position: relative;
-    gap: var(--spacing-2);
+    gap: var(--spacing-3);
 
     p,
     h4,
@@ -23,7 +23,6 @@ export const sidebarStyles = PDS.createStylesheet(css`
     flex-direction: column;
     gap: var(--spacing-1);
     padding: var(--spacing-2) 0;
-    flex: 1;
     transform: scale(1);
     transform-origin: center bottom;
     will-change: transform;
@@ -54,12 +53,16 @@ export const sidebarStyles = PDS.createStylesheet(css`
     align-items: center;
     flex-direction: column;
     width: max-content;
-    padding: var(--spacing-2) var(--spacing-4);
+    padding: var(--spacing-2);
     border-radius: var(--radius-sm);
     position: relative;
     gap: var(--spacing-2);
     z-index: 0;
     flex: 1;
+
+    .sidebar__round-score-icon {
+      vertical-align: bottom;
+    }
   }
 
   .sidebar__player-info {
@@ -67,8 +70,6 @@ export const sidebarStyles = PDS.createStylesheet(css`
     flex-direction: column;
     align-items: center;
     gap: var(--spacing-4);
-    flex: 1;
-    padding: 0 var(--spacing-3);
 
     .sidebar__player-status {
       align-items: center;
@@ -105,10 +106,10 @@ export const sidebarStyles = PDS.createStylesheet(css`
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      gap: var(--spacing-3);
 
       .sidebar__round-score {
         width: 100%;
+        padding: var(--spacing-4) var(--spacing-2);
       }
     }
 

@@ -9,19 +9,19 @@ class Deck {
   });
 
   values = [
-    { label: '2', displayValue: '2', points: 2 },
-    { label: '3', displayValue: '3', points: 3 },
-    { label: '4', displayValue: '4', points: 4 },
-    { label: '5', displayValue: '5', points: 5 },
-    { label: '6', displayValue: '6', points: 6 },
-    { label: '7', displayValue: '7', points: 7 },
-    { label: '8', displayValue: '8', points: 8 },
-    { label: '9', displayValue: '9', points: 9 },
-    { label: 'T', displayValue: '10', points: 10 },
-    { label: 'J', displayValue: 'J', points: 10 },
-    { label: 'Q', displayValue: 'Q', points: 10 },
-    { label: 'K', displayValue: 'K', points: 10 },
-    { label: 'A', displayValue: 'A', points: 11 },
+    { label: '2', displayValue: '2', chips: 2 },
+    { label: '3', displayValue: '3', chips: 3 },
+    { label: '4', displayValue: '4', chips: 4 },
+    { label: '5', displayValue: '5', chips: 5 },
+    { label: '6', displayValue: '6', chips: 6 },
+    { label: '7', displayValue: '7', chips: 7 },
+    { label: '8', displayValue: '8', chips: 8 },
+    { label: '9', displayValue: '9', chips: 9 },
+    { label: 'T', displayValue: '10', chips: 10 },
+    { label: 'J', displayValue: 'J', chips: 10 },
+    { label: 'Q', displayValue: 'Q', chips: 10 },
+    { label: 'K', displayValue: 'K', chips: 10 },
+    { label: 'A', displayValue: 'A', chips: 11 },
   ];
 
   _mappedCards = {};
@@ -75,6 +75,10 @@ class Deck {
   }
 
   dealCards(count) {
+    if (count >= this._deck.length) {
+      return this._deck.splice(0, this._deck.length);
+    }
+
     const cards = [];
     let maxIdx = this._deck.length;
 

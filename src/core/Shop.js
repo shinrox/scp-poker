@@ -2,8 +2,6 @@ import { jokers } from './jokers/index.js';
 import { vouchers } from './vouchers/index.js';
 import { getRandom } from './utils/index.js';
 
-console.log(jokers, vouchers);
-
 const getRandomItems = (list, count) => {
   if (list.length - count <= -1) {
     return list;

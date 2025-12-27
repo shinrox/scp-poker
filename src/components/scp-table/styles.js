@@ -98,7 +98,11 @@ export const styles = PDS.createStylesheet(css`
     display: flex;
     align-items: center;
     margin: 0 auto;
-    width: 90%;
+    width: 100%;
+
+    @media only screen and (min-width: 700px) {
+      width: 90%;
+    }
 
     &:not(.holding) {
       cursor: progress;
@@ -129,7 +133,7 @@ export const styles = PDS.createStylesheet(css`
         z-index: 1;
 
         &.scoring {
-          animation: evaluating 1s ease-in-out forwards;
+          animation: evaluating 1.4s ease-in-out forwards;
           transform-origin: center bottom;
           animation-delay: calc(var(--index) * 0.2s);
         }

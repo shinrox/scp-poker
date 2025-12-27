@@ -135,7 +135,6 @@ class Croupier {
     this._deck.updateGraveyard(trash);
 
     this._hand = keep;
-    // this.dealCards();
   }
 }
 

@@ -31,10 +31,11 @@ export class LowestHandRankJoker extends Joker {
 
     const [lowCard] = rankedCards;
 
+    const bonus = this.bonusMultiplier * lowCard.chips;
+
     return {
       ...data,
-      currentMultiplier:
-        data.currentMultiplier + this.bonusMultiplier * lowCard.points,
+      currentMultiplier: data.currentMultiplier + bonus,
     };
   }
 }

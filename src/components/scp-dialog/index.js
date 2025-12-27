@@ -27,7 +27,7 @@ const styles = PDS.createStylesheet(css`
   }
 
   .dialog__header {
-    border-bottom: 1px solid var(--color-accent-100);
+    border-bottom: 1px solid var(--scp-color-border);
     display: grid;
     gap: var(--spacing-3);
     grid-template-columns: 1fr auto;

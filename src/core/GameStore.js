@@ -243,7 +243,7 @@ export class Game {
     const handScore = this.table.hand
       .filter(item => item.scoring)
       .reduce((acc, card) => {
-        const result = acc + card.points;
+        const result = acc + card.chips;
         return result;
       }, 0);
 
@@ -369,7 +369,7 @@ export class Game {
         label: `
           <div class="score__round">
             <span>score at least</span>
-            <b><pds-icon sprite="/src/icons/scp-icons.svg" icon="poker-chip"></pds-icon> ${this.game.score}</b>
+            <b><pds-icon sprite="/src/icons/scp-icons.svg" icon="poker-chip-fill"></pds-icon> ${this.game.score}</b>
 
           </div>
         `,

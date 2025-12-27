@@ -9,15 +9,18 @@ export class SCPCard extends LitElement {
     label: { type: String },
     suit: { type: String },
     value: { type: String },
+    chips: { type: Number },
     phase: { type: String, attribute: true },
     checked: { type: Boolean },
     placeholder: { type: Boolean },
     disabled: { type: Boolean },
     icon: { type: Boolean },
+    lvl: { type: String },
     cardWidth: { type: String, attribute: 'card-width' },
     static: { type: Boolean },
     cardX: { type: String, attribute: 'card-x' },
     cardY: { type: String, attribute: 'card-y' },
+    scoring: { type: Boolean, attribute: true },
   };
 
   constructor() {
@@ -85,8 +88,22 @@ export class SCPCard extends LitElement {
     return this.label;
   }
 
+  renderCardInfo() {
+    return html`
+      <div class="scp-card__info surface-overlay ${this.phase}">
+        <div>
+          <pds-icon
+            sprite="/src/icons/scp-icons.svg"
+            icon="poker-chip-fill"
+            size="1rem"
+          ></pds-icon>
+          +${this.chips}
+        </div>
+      </div>
+    `;
+  }
+
   render() {
-    this.style.setProperty('--scp-card-width', this.cardWidth);
     this.style.setProperty('--scp-card-x', this.cardX);
     this.style.setProperty('--scp-card-y', this.cardY);
 
@@ -112,7 +129,9 @@ export class SCPCard extends LitElement {
         for="${this.id}-${this.value}"
         @mouseleave=${this.handleMouseLeave}
       >
-        ${this.renderLabel()}
+        ${this.renderCardInfo()} ${this.renderLabel()}
+
+        <span class="scp__card-lvl">lvl. ${this.lvl}</span>
       </label>
     `;
   }
