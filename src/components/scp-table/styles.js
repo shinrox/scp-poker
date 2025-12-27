@@ -133,7 +133,7 @@ export const styles = PDS.createStylesheet(css`
         z-index: 1;
 
         &.scoring {
-          animation: evaluating 1.4s ease-in-out forwards;
+          animation: evaluating 1.2s ease-in-out forwards;
           transform-origin: center bottom;
           animation-delay: calc(var(--index) * 0.2s);
         }
@@ -145,7 +145,7 @@ export const styles = PDS.createStylesheet(css`
       opacity: 0;
 
       &.dealing {
-        animation: dealing-effect 0.5s forwards;
+        animation: dealing-effect 0.4s ease-in-out forwards;
         animation-delay: calc(0.1s + var(--index) * 0.1s);
       }
     }

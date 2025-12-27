@@ -107,6 +107,7 @@ export const styles = PDS.createStylesheet(css`
         .scp__card-lvl {
           opacity: 0;
           visibility: hidden;
+          will-change: opacity;
         }
       }
     }
@@ -157,7 +158,7 @@ export const styles = PDS.createStylesheet(css`
     input[type='checkbox']:focus:not(:disabled) + label:not(.icon) {
       transform: scale(1.2) translateY(-10%) translateZ(100px);
       z-index: var(--z-dropdown);
-      border-width: var(--border-width-thick);
+      outline: var(--border-width-thin) solid var(--color-primary-500);
 
       .scp-card__info,
       .scp__card-lvl {
@@ -169,7 +170,7 @@ export const styles = PDS.createStylesheet(css`
 
   input[type='checkbox']:checked:not(:disabled)
     + label:not(.placeholder, .icon, .cover) {
-    transform: scale(1) translateY(-20%) rotate(0deg);
+    transform: scale(1) translateY(-20%);
   }
 
   @media (hover: none) {
@@ -182,7 +183,7 @@ export const styles = PDS.createStylesheet(css`
     }
 
     input[type='checkbox']:hover + label.placeholder:not(.icon) {
-      border-width: var(--border-width-thick);
+      outline: var(--border-width-thin) solid var(--color-primary-500);
       transform: scale(1.2) translateY(-10%) translateZ(100px);
     }
   }

@@ -90,7 +90,7 @@ const styles = PDS.createStylesheet(css`
   }
 
   .shop__item {
-    min-width: 210px;
+    min-width: 200px;
     aspect-ratio: 5 / 7;
     display: grid;
     grid-template-rows: auto 1fr auto;
@@ -98,10 +98,41 @@ const styles = PDS.createStylesheet(css`
     color: var(--color-text-primary);
     border: 1px solid var(--scp-color-border);
     grid-template-columns: 1fr;
+    gap: var(--spacing-2);
+
+    h4 {
+      text-align: center;
+      margin: 0;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .shop__item-desc {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: var(--spacing-2);
+
+      p {
+        margin: 0;
+      }
+    }
 
     .shop__item-footer {
       justify-content: space-between;
       align-items: center;
+    }
+
+    @media only screen and (min-width: 700px) {
+      aspect-ratio: 7 / 5;
+      min-width: 290px;
+      grid-template-columns: auto 1fr;
+      grid-template-rows: 1fr;
+      align-items: center;
+
+      .shop__item-footer {
+        grid-row: 2;
+        grid-column: 1 / span 3;
+      }
     }
   }
 `);
@@ -322,7 +353,7 @@ class SCPNextRound extends CoreConsumer {
               size="3.5em"
             ></pds-icon>
 
-            <div class="flex flex-col align-center shop__item-desc">
+            <div class="shop__item-desc">
               <h4 class="surface-title">${item.name}</h4>
               <p class="surface-description">${unsafeHTML(item.description)}</p>
             </div>
