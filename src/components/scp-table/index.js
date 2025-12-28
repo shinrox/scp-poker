@@ -191,17 +191,13 @@ export class ViewGame extends CoreConsumer {
 
     if (this.jokerInfo?.uuid === uuid) {
       popover.hidePopover({ source: ev.currentTarget });
-      this.jokerInfo.uuid = null;
+      this.jokerInfo = null;
       return;
     }
 
     popover.hidePopover({ source: ev.currentTarget });
 
-    const jokerInfo = this.player.jokers.find(item => item.uuid === uuid);
-
-    this.jokerInfo = {
-      ...jokerInfo,
-    };
+    this.jokerInfo = this.player.jokers.find(item => item.uuid === uuid);
     popover.showPopover({ source: ev.currentTarget });
   }
 
@@ -209,7 +205,7 @@ export class ViewGame extends CoreConsumer {
     const popover = this.renderRoot.querySelector('#joker-info');
 
     if (!popover.matches(':popover-open')) {
-      this.jokerInfo.uuid = null;
+      this.jokerInfo = null;
     }
   }
 
@@ -245,7 +241,7 @@ export class ViewGame extends CoreConsumer {
         <div
           class="flex justify-center items-center align-center gap-sm joker__item-footer"
         >
-          ${this.jokerInfo.powerUps?.map(
+          ${this.jokerInfo.powerUps.map(
             powerUp => html`
               <p class="joker__item-bonus">
                 <pds-icon
@@ -497,6 +493,7 @@ export class ViewGame extends CoreConsumer {
             class="card"
             popover
             @animationend=${this.handleJokerInfoToggle}
+            @toggle=${this.handleJokerInfoToggle}
           >
             ${this.getJokerInfo()}
           </div>
