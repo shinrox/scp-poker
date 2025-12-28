@@ -144,7 +144,7 @@ export const styles = PDS.createStylesheet(css`
       opacity: 0;
 
       &.dealing {
-        animation: dealing-effect 0.4s ease-in-out forwards;
+        animation: dealing-effect 0.5s ease-in-out forwards;
         animation-delay: calc(0.1s + var(--index) * 0.1s);
       }
     }

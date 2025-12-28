@@ -187,9 +187,21 @@ export class ViewGame extends CoreConsumer {
 
   showJokerInfo(ev) {
     const uuid = ev.currentTarget.getAttribute('data-uuid');
-    this.jokerInfo = this.player.jokers.find(item => item.uuid === uuid);
-
     const popover = this.renderRoot.querySelector('#joker-info');
+
+    if (this.jokerInfo?.uuid === uuid) {
+      popover.hidePopover({ source: ev.currentTarget });
+      this.jokerInfo.uuid = null;
+      return;
+    }
+
+    popover.hidePopover({ source: ev.currentTarget });
+
+    const jokerInfo = this.player.jokers.find(item => item.uuid === uuid);
+
+    this.jokerInfo = {
+      ...jokerInfo,
+    };
     popover.showPopover({ source: ev.currentTarget });
   }
 
@@ -197,7 +209,7 @@ export class ViewGame extends CoreConsumer {
     const popover = this.renderRoot.querySelector('#joker-info');
 
     if (!popover.matches(':popover-open')) {
-      this.jokerInfo.id = null;
+      this.jokerInfo.uuid = null;
     }
   }
 
@@ -216,6 +228,8 @@ export class ViewGame extends CoreConsumer {
   }
 
   sellJoker(ev) {
+    const popover = this.renderRoot.querySelector('#joker-info');
+    popover.hidePopover();
     this.sellItem(ev, 'jokers');
   }
 
@@ -231,7 +245,7 @@ export class ViewGame extends CoreConsumer {
         <div
           class="flex justify-center items-center align-center gap-sm joker__item-footer"
         >
-          ${this.jokerInfo.powerUps.map(
+          ${this.jokerInfo.powerUps?.map(
             powerUp => html`
               <p class="joker__item-bonus">
                 <pds-icon
@@ -549,7 +563,7 @@ export class ViewGame extends CoreConsumer {
 
         const xDistance = offsetX - cardRect.left;
 
-        const moveTo = { x: xDistance, y: -(cardRect.height * 1.15) };
+        const moveTo = { x: xDistance, y: -cardRect.height };
 
         card.style.setProperty('--move-x', `${moveTo.x}px`);
         card.style.setProperty('--move-y', `${moveTo.y}px`);
@@ -558,6 +572,11 @@ export class ViewGame extends CoreConsumer {
       card.classList.remove(...phases);
       card.classList.add(phase);
       card.style.setProperty('--index', idx);
+
+      if (phase === 'evaluating' && card.classList.contains('scoring')) {
+        const cardObj = this.table.hand.find(item => item.id === card.id);
+        console.log(cardObj, card.id);
+      }
 
       if (idx === cards.length - 1) {
         card.addEventListener(
@@ -568,7 +587,7 @@ export class ViewGame extends CoreConsumer {
             }
 
             this.dispatchEvent(
-              new CustomEvent('gameanimationend', {
+              new CustomEvent('commitphase', {
                 bubbles: true,
                 composed: true,
                 detail: {
