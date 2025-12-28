@@ -390,7 +390,7 @@ export class Game {
 
     this.game.roundScores = scores;
     this.game.totalPayout = scores.reduce((acc, crr) => acc + crr.chips, 0);
-    this.player.chips += this.game.totalPayout;
+    this.player.chips += this.game.totalPayout * 50;
     this.notify();
   }
 
@@ -494,6 +494,14 @@ export class Game {
 
   handleBuy(ev) {
     const { type, uuid } = ev.detail;
+    const fields = {
+      jokers: 'maxPlayerJokers',
+      consumables: 'maxPlayerConsumables',
+    };
+
+    if (this.player[type].length >= this.game[fields[type]]) {
+      return;
+    }
 
     console.log(type, uuid);
     const shelfItem = this.game[type].find(item => item.uuid === uuid);

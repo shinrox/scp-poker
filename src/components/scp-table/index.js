@@ -201,6 +201,24 @@ export class ViewGame extends CoreConsumer {
     }
   }
 
+  sellItem(ev, type) {
+    this.dispatchEvent(
+      new CustomEvent('sell', {
+        ...ev,
+        bubbles: true,
+        composed: true,
+        detail: {
+          uuid: ev.target.getAttribute('data-uuid'),
+          type,
+        },
+      }),
+    );
+  }
+
+  sellJoker(ev) {
+    this.sellItem(ev, 'jokers');
+  }
+
   getJokerInfo() {
     if (!this.jokerInfo) {
       return '';
@@ -226,7 +244,11 @@ export class ViewGame extends CoreConsumer {
             `,
           )}
 
-          <button class="btn-primary btn-sm">
+          <button
+            data-uuid=${this.jokerInfo.uuid}
+            class="btn-primary btn-sm"
+            @click=${this.sellJoker}
+          >
             SELL
             <pds-icon
               sprite="/src/icons/scp-icons.svg"

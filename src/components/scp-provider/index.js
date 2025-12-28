@@ -118,6 +118,8 @@ class SCPProvider extends PureSPA {
     this.addEventListener('showmodal', this.showModal);
     this.addEventListener('gameanimationend', this.onAnimationEnd);
     this.addEventListener('quitgame', this.quitGame);
+    this.addEventListener('sell', this.onSell);
+    this.addEventListener('buy', this.onBuy);
   }
 
   disconnectedCallback() {
@@ -131,6 +133,8 @@ class SCPProvider extends PureSPA {
     this.removeEventListener('showmodal', this.showModal);
     this.removeEventListener('gameanimationend', this.onAnimationEnd);
     this.removeEventListener('quitgame', this.quitGame);
+    this.removeEventListener('sell', this.onSell);
+    this.removeEventListener('buy', this.onBuy);
   }
 
   onAnimationEnd(ev) {
@@ -216,8 +220,6 @@ class SCPProvider extends PureSPA {
         id="game-next-round"
         @nextround=${this.startNextRound}
         @quitgame=${this.quitGame}
-        @buy=${this.onBuy}
-        @sell=${this.onSell}
       ></scp-next-round>
     `;
   }
