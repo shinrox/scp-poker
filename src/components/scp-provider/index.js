@@ -116,7 +116,10 @@ class SCPProvider extends PureSPA {
     this.addEventListener('discard', this.handleDiscard);
     this.addEventListener('handsortby', this.handleSortBy);
     this.addEventListener('showmodal', this.showModal);
-    this.addEventListener('gameanimationend', this.onAnimationEnd);
+    this.addEventListener('commitphase', this.onCommitPhase);
+    this.addEventListener('quitgame', this.quitGame);
+    this.addEventListener('sell', this.onSell);
+    this.addEventListener('buy', this.onBuy);
   }
 
   disconnectedCallback() {
@@ -128,10 +131,13 @@ class SCPProvider extends PureSPA {
     this.removeEventListener('discard', this.handleDiscard);
     this.removeEventListener('handsortby', this.handleSortBy);
     this.removeEventListener('showmodal', this.showModal);
-    this.removeEventListener('gameanimationend', this.onAnimationEnd);
+    this.removeEventListener('commitphase', this.onCommitPhase);
+    this.removeEventListener('quitgame', this.quitGame);
+    this.removeEventListener('sell', this.onSell);
+    this.removeEventListener('buy', this.onBuy);
   }
 
-  onAnimationEnd(ev) {
+  onCommitPhase(ev) {
     console.log('animation end', ev, this);
     return this.store.commit(ev);
   }
@@ -192,6 +198,20 @@ class SCPProvider extends PureSPA {
     return html` <div class="loading-container">LOADING...</div>`;
   }
 
+  quitGame() {
+    window.history.pushState({}, '', '/');
+    return this;
+  }
+
+  onBuy(ev) {
+    console.log(ev);
+    this.store.handleBuy(ev);
+  }
+
+  onSell(ev) {
+    this.store.handleSell(ev);
+  }
+
   render() {
     return html`
       ${super.render()}
@@ -199,6 +219,7 @@ class SCPProvider extends PureSPA {
       <scp-next-round
         id="game-next-round"
         @nextround=${this.startNextRound}
+        @quitgame=${this.quitGame}
       ></scp-next-round>
     `;
   }

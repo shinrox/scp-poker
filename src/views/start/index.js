@@ -4,8 +4,6 @@ import { css, html, LitElement } from 'lit';
 const styles = PDS.createStylesheet(css`
   :host {
     display: grid;
-    width: 100vw;
-    height: 100vh;
     justify-content: center;
     align-content: center;
     row-gap: var(--spacing-4);

@@ -1,9 +1,9 @@
+import { getJokers, getVouchers } from './Shop.js';
 import Croupier from './Croupier.js';
 import { getNextRound, resetRounds } from './GameRound.js';
 
 import {
   HandRanking,
-  HandRankingNames,
   GamePhase,
   GameState,
   PlayerState,
@@ -12,80 +12,8 @@ import {
   ScoreState,
   UIState,
   gameConfig,
+  getPayoutTable,
 } from './state/index.js';
-
-const getPayoutTable = () => ({
-  [HandRanking.HIGH_CARD]: {
-    name: HandRankingNames.HIGH_CARD,
-    score: 5,
-    multiplier: 1,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.ONE_PAIR]: {
-    name: HandRankingNames.ONE_PAIR,
-    score: 10,
-    multiplier: 2,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.TWO_PAIR]: {
-    name: HandRankingNames.TWO_PAIR,
-    score: 20,
-    multiplier: 2,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.THREE_OF_A_KIND]: {
-    name: HandRankingNames.THREE_OF_A_KIND,
-    score: 30,
-    multiplier: 3,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.STRAIGHT]: {
-    name: HandRankingNames.STRAIGHT,
-    score: 30,
-    multiplier: 4,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.FLUSH]: {
-    name: HandRankingNames.FLUSH,
-    score: 35,
-    multiplier: 4,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.FULL_HOUSE]: {
-    name: HandRankingNames.FULL_HOUSE,
-    score: 40,
-    multiplier: 4,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.FOUR_OF_A_KIND]: {
-    name: HandRankingNames.FOUR_OF_A_KIND,
-    score: 60,
-    multiplier: 7,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.STRAIGHT_FLUSH]: {
-    name: HandRankingNames.STRAIGHT_FLUSH,
-    score: 100,
-    multiplier: 8,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-  [HandRanking.ROYAL_FLUSH]: {
-    name: HandRankingNames.ROYAL_FLUSH,
-    score: 150,
-    multiplier: 9,
-    timesPlayed: 0,
-    lvl: 1,
-  },
-});
 
 export class Game {
   _gameCroupier;
@@ -203,6 +131,7 @@ export class Game {
     this.saveState();
     const shouldCommit = this.croupier.deck.length <= 0;
 
+    this._gameCroupier.setMaxHandSize(this.game.maxHandSize);
     this._gameCroupier.dealCards();
 
     this.game.phase = GamePhase.DEALING;
@@ -314,7 +243,7 @@ export class Game {
     const handScore = this.table.hand
       .filter(item => item.scoring)
       .reduce((acc, card) => {
-        const result = acc + card.points;
+        const result = acc + card.chips;
         return result;
       }, 0);
 
@@ -357,6 +286,7 @@ export class Game {
     this.game.phase = GamePhase.HOLDING;
     this._gameCroupier.setDealtCards();
     this.table.hand = this._gameCroupier.getHand();
+    this.game.status = 'idle';
     this.notify();
   }
 
@@ -411,6 +341,7 @@ export class Game {
       this.game.lastAction = 'Ready for next round';
 
       this.updateGameScores();
+      this.prepareShop();
 
       this.notify();
       this._provider.showModal({
@@ -436,11 +367,13 @@ export class Game {
     const scores = [
       {
         label: `
-          <span>score at least: <b>${this.game.score}</b></span>
-          <pds-icon sprite="/src/icons/scp-icons.svg" icon="poker-chip"></pds-icon>
+          <div class="score__round">
+            <span>score at least</span>
+            <b><pds-icon sprite="/src/icons/scp-icons.svg" icon="poker-chip-fill"></pds-icon> ${this.game.score}</b>
+
+          </div>
         `,
         chips: this.game.chips,
-        icon: 'poker-chip',
       },
       {
         label: `<b>${handsLeft}</b> hands left [$1 per hand]`,
@@ -457,7 +390,7 @@ export class Game {
 
     this.game.roundScores = scores;
     this.game.totalPayout = scores.reduce((acc, crr) => acc + crr.chips, 0);
-    this.player.chips += this.game.totalPayout;
+    this.player.chips += this.game.totalPayout * 50;
     this.notify();
   }
 
@@ -547,10 +480,71 @@ export class Game {
   prepareNextRound() {
     this.game = {
       ...this.game,
+      status: 'round-start',
       ...getNextRound(),
     };
 
     this.dealCards();
+  }
+
+  prepareShop() {
+    this.game.jokers = getJokers(this.game);
+    this.game.vouchers = getVouchers(this.game);
+  }
+
+  handleBuy(ev) {
+    const { type, uuid } = ev.detail;
+    const fields = {
+      jokers: 'maxPlayerJokers',
+      consumables: 'maxPlayerConsumables',
+    };
+
+    if (this.player[type].length >= this.game[fields[type]]) {
+      return;
+    }
+
+    console.log(type, uuid);
+    const shelfItem = this.game[type].find(item => item.uuid === uuid);
+
+    const onBuy = shelfItem.onBuy && shelfItem.onBuy(this);
+
+    if (onBuy) {
+      this.update(onBuy);
+    }
+
+    this.player.chips -= shelfItem.price;
+    this.player[type].push(shelfItem);
+    this.notify();
+  }
+
+  handleSell(ev) {
+    const { type, uuid } = ev.detail;
+
+    console.log(type, uuid);
+    const playerItemIdx = this.player[type].findIndex(
+      item => item.uuid === uuid,
+    );
+
+    const playerItem = this.player[type][playerItemIdx];
+
+    const onSell = playerItem.onSell && playerItem.onSell(this);
+
+    this.player[type].splice(playerItemIdx, 1);
+
+    if (onSell) {
+      this.update(onSell);
+    }
+
+    this.player.chips += playerItem.price;
+    this.notify();
+  }
+
+  update({ base, data }) {
+    console.log('update', this, base, data);
+    this[base] = {
+      ...this[base],
+      ...data,
+    };
   }
 
   resetGame() {

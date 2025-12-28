@@ -2,6 +2,7 @@ import { PDS } from '@pure-ds/core';
 import { html } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { classMap } from 'lit/directives/class-map.js';
+import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import CoreConsumer from '../core-consumer/index.js';
 import { consumerProperties } from '../core-consumer/properties.js';
 
@@ -10,6 +11,7 @@ import { styles } from './styles.js';
 export class ViewGame extends CoreConsumer {
   static properties = {
     ...consumerProperties,
+    jokerInfo: { type: Object, state: true },
   };
 
   _shortcuts = {};
@@ -19,6 +21,7 @@ export class ViewGame extends CoreConsumer {
     this.adoptAllConsumers();
 
     this._shortcuts = {
+      q: this.quitGame,
       t: this.toggleTheme,
       Backspace: this.onDiscard,
       Delete: this.onDiscard,
@@ -145,6 +148,18 @@ export class ViewGame extends CoreConsumer {
     );
   }
 
+  quitGame(ev) {
+    ev.stopPropagation();
+    ev.preventDefault();
+    this.dispatchEvent(
+      new CustomEvent('quitgame', {
+        composed: true,
+        bubbles: true,
+        detail: {},
+      }),
+    );
+  }
+
   async toggleTheme() {
     await PDS.setTheme(PDS.theme !== 'dark' ? 'dark' : 'light');
     return this;
@@ -170,14 +185,136 @@ export class ViewGame extends CoreConsumer {
     this.showModal('deck');
   }
 
-  goBack() {
-    window.history.pushState({}, '', '/');
-    return this;
+  showJokerInfo(ev) {
+    const uuid = ev.currentTarget.getAttribute('data-uuid');
+    const popover = this.renderRoot.querySelector('#joker-info');
+
+    if (this.jokerInfo?.uuid === uuid) {
+      popover.hidePopover({ source: ev.currentTarget });
+      this.jokerInfo = null;
+      return;
+    }
+
+    popover.hidePopover({ source: ev.currentTarget });
+
+    this.jokerInfo = this.player.jokers.find(item => item.uuid === uuid);
+    popover.showPopover({ source: ev.currentTarget });
+  }
+
+  handleJokerInfoToggle() {
+    const popover = this.renderRoot.querySelector('#joker-info');
+
+    if (!popover.matches(':popover-open')) {
+      this.jokerInfo = null;
+    }
+  }
+
+  sellItem(ev, type) {
+    this.dispatchEvent(
+      new CustomEvent('sell', {
+        ...ev,
+        bubbles: true,
+        composed: true,
+        detail: {
+          uuid: ev.target.getAttribute('data-uuid'),
+          type,
+        },
+      }),
+    );
+  }
+
+  sellJoker(ev) {
+    const popover = this.renderRoot.querySelector('#joker-info');
+    popover.hidePopover();
+    this.sellItem(ev, 'jokers');
+  }
+
+  getJokerInfo() {
+    if (!this.jokerInfo) {
+      return '';
+    }
+
+    return html`
+      <div class="game-table__joker-info">
+        <h4>${this.jokerInfo.name}</h4>
+        <p>${unsafeHTML(this.jokerInfo.description)}</p>
+        <div
+          class="flex justify-center items-center align-center gap-sm joker__item-footer"
+        >
+          ${this.jokerInfo.powerUps.map(
+            powerUp => html`
+              <p class="joker__item-bonus">
+                <pds-icon
+                  sprite="/src/icons/scp-icons.svg"
+                  icon=${powerUp.icon}
+                  size="xs"
+                ></pds-icon>
+                ${powerUp.label}
+              </p>
+            `,
+          )}
+
+          <button
+            data-uuid=${this.jokerInfo.uuid}
+            class="btn-primary btn-sm"
+            @click=${this.sellJoker}
+          >
+            SELL
+            <pds-icon
+              sprite="/src/icons/scp-icons.svg"
+              icon="coin-vertical"
+              size="sm"
+            ></pds-icon>
+            ${this.jokerInfo.price}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  renderJokers() {
+    if (this.player.jokers.length === 0) {
+      return html`<div class="joker__placeholder flex items-center">
+        <pds-icon
+          sprite="/src/icons/scp-icons.svg"
+          icon="jester-hat"
+          size="3em"
+        ></pds-icon>
+      </div>`;
+    }
+
+    const classes = {
+      [this.game.phase]: true,
+    };
+
+    return repeat(
+      this.player.jokers,
+      joker => joker.uuid,
+      joker => html`
+        <button
+          data-uuid=${joker.uuid}
+          class="btn-secondary joker__item ${classMap(classes)}"
+          @click=${this.showJokerInfo}
+          title="${joker.name}"
+        >
+          <pds-icon
+            sprite="/src/icons/scp-icons.svg"
+            icon=${joker.icon}
+            rotate=${joker.iconRotate}
+            class=${joker.iconColor}
+            size="2.3em"
+          ></pds-icon>
+        </button>
+      `,
+    );
   }
 
   renderCards() {
+    const { phase } = this.game;
     return html`
-      <div class="game-table__hand game-table__hand--holding">
+      <div
+        class="game-table__hand game-table__hand--holding ${this.game.phase}"
+      >
         ${repeat(
           this.table.hand,
           card => card.id,
@@ -195,6 +332,10 @@ export class ViewGame extends CoreConsumer {
                 ?checked=${card.selected}
                 value=${card.value}
                 card-width="90px"
+                chips=${card.chips}
+                ?scoring=${card.scoring && phase === 'evaluating'}
+                lvl=${card.lvl}
+                phase=${this.game.phase}
                 ?disabled=${!card.selected &&
                 this.table.selectedCards === this.game.maxPlayingHand}
                 @cardselected=${this.onCardSelected}
@@ -292,7 +433,7 @@ export class ViewGame extends CoreConsumer {
               </a>
             </li>
             <li>
-              <a href="/">
+              <a href="#" @click=${this.quitGame}>
                 <pds-icon icon="x-circle" size="sm"> </pds-icon> Quit (Q)
               </a>
             </li>
@@ -319,12 +460,13 @@ export class ViewGame extends CoreConsumer {
           card => card.id,
           (card, idx) =>
             html`<scp-card
-              class=${card.last ? 'deck-cover' : ''}
+              class="${card.last ? 'deck-cover' : ''}"
               ?disabled=${!card.last}
               ?placeholder=${!card.last}
+              suit="back"
               ?icon=${card.last}
               @cardselected=${this.showDeckModal}
-              card-width="65px"
+              card-width="60px"
               card-x="${idx - half}px"
               card-y="${-(idx - half)}px"
             ></scp-card>`,
@@ -336,14 +478,33 @@ export class ViewGame extends CoreConsumer {
 
   render() {
     return html`
-      <div class="game-table__header">
-        <h4>HEADER ${window.innerWidth}x${window.innerHeight}</h4>
-      </div>
+      <div
+        class="game-table__content surface-elevated ${this.game.phase.toLowerCase()}"
+      >
+        <div class="game-table__header ">
+          <div class="game-table__jokers surface-subtle">
+            ${this.renderJokers()}
+          </div>
+          <span>
+            ${this.player.jokers.length || 0}/${this.game.maxPlayerJokers}
+          </span>
+          <div
+            id="joker-info"
+            class="card"
+            popover
+            @animationend=${this.handleJokerInfoToggle}
+            @toggle=${this.handleJokerInfoToggle}
+          >
+            ${this.getJokerInfo()}
+          </div>
+        </div>
 
-      <div class="game-table__content ${this.game.phase.toLowerCase()}">
-        <div class="game-table__hand-area">${this.renderCards()}</div>
-        ${this.renderActions()}
+        <div class="game-table__hand-area">
+          ${this.renderCards()}
+          <span>${this.table.hand?.length}/${this.game.maxHandSize}</span>
+        </div>
       </div>
+      ${this.renderActions()}
     `;
   }
 
@@ -399,7 +560,7 @@ export class ViewGame extends CoreConsumer {
 
         const xDistance = offsetX - cardRect.left;
 
-        const moveTo = { x: xDistance, y: -(cardRect.height * 1.15) };
+        const moveTo = { x: xDistance, y: -cardRect.height };
 
         card.style.setProperty('--move-x', `${moveTo.x}px`);
         card.style.setProperty('--move-y', `${moveTo.y}px`);
@@ -408,6 +569,11 @@ export class ViewGame extends CoreConsumer {
       card.classList.remove(...phases);
       card.classList.add(phase);
       card.style.setProperty('--index', idx);
+
+      if (phase === 'evaluating' && card.classList.contains('scoring')) {
+        const cardObj = this.table.hand.find(item => item.id === card.id);
+        console.log(cardObj, card.id);
+      }
 
       if (idx === cards.length - 1) {
         card.addEventListener(
@@ -418,7 +584,7 @@ export class ViewGame extends CoreConsumer {
             }
 
             this.dispatchEvent(
-              new CustomEvent('gameanimationend', {
+              new CustomEvent('commitphase', {
                 bubbles: true,
                 composed: true,
                 detail: {

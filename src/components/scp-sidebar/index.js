@@ -38,7 +38,7 @@ export class SCPSidebar extends CoreConsumer {
         <span class="sidebar__round-score-value">
           <pds-icon
             sprite="/src/icons/scp-icons.svg"
-            icon="coin-vertical"
+            icon="poker-chip-fill"
           ></pds-icon>
           <span>${this.game.score}</span>
         </span>
@@ -46,11 +46,15 @@ export class SCPSidebar extends CoreConsumer {
 
       <div
         class="sidebar__round-score ${this.game
-          .phase} card border-gradient-soft"
+          .phase} card border-gradient-soft shadow-md"
       >
         <h4 title="Current score">
           score
-          <pds-icon sprite="/src/icons/scp-icons.svg" icon="coins"></pds-icon>
+          <pds-icon
+            class="sidebar__round-score-icon"
+            sprite="/src/icons/scp-icons.svg"
+            icon="poker-chip-fill"
+          ></pds-icon>
           ${this.player.score}
         </h4>
 
@@ -68,7 +72,7 @@ export class SCPSidebar extends CoreConsumer {
           >
             ${this.table.handPayout?.score}
           </span>
-          <pds-icon icon="x"></pds-icon>
+          <pds-icon icon="x" size="sm"></pds-icon>
           <span
             class="badge pad-lg badge-danger badge-lg"
             title="Current hand multiplier"
@@ -81,18 +85,13 @@ export class SCPSidebar extends CoreConsumer {
       <div class="sidebar__player-info ${this.game.phase} ">
         <div class="sidebar__player-status">
           <div class="sidebar__player-hands" title="Hands left">
-            <pds-icon
-              icon="hand"
-              size="lg"
-              sprite="/src/icons/scp-icons.svg"
-            ></pds-icon>
+            <pds-icon icon="hand" sprite="/src/icons/scp-icons.svg"></pds-icon>
             <span class="sidebar__player-hands-value"
               >${this.game.maxHands - this.player.handsPlayed}</span
             >
           </div>
           <div class="sidebar__player-discards" title="Discards left">
             <pds-icon
-              size="lg"
               class="icon-danger"
               icon="trash-simple"
               sprite="/src/icons/scp-icons.svg"
@@ -106,7 +105,7 @@ export class SCPSidebar extends CoreConsumer {
         <p class="sidebar__player-cash surface-elevated">
           <pds-icon
             sprite="/src/icons/scp-icons.svg"
-            icon="currency-dollar"
+            icon="coins"
             size="sm"
           ></pds-icon>
           ${this.player?.chips}

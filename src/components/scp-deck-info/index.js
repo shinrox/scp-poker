@@ -4,23 +4,29 @@ import CoreConsumer from '../core-consumer/index.js';
 
 const styles = PDS.createStylesheet(css`
   :host {
-    margin-top: var(--spacing-8);
-    display: block;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    padding-top: 1em;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    grid-auto-flow: row;
+    max-width: 1110px;
+    margin: 0 auto;
+    row-gap: var(--spacing-2);
+  }
+
+  h3 {
+    padding: var(--spacing-2);
+    text-align: center;
   }
 
   .card-container {
-    display: flex;
+    display: grid;
     align-items: flex-start;
     justify-content: flex-start;
-    flex-wrap: wrap;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: var(--spacing-1);
 
-    .scp-card {
-      margin-top: -1.2em;
+    &:first-child {
+      margin-top: 5em;
     }
   }
 `);
@@ -50,8 +56,10 @@ class SCPDeckInfo extends CoreConsumer {
           suit=${card.suit}
           placeholder
           static
+          chips=${card.chips}
           label=${card.displayValue}
           ?disabled=${card.graveyard}
+          lvl=${card.lvl}
         ></scp-card>
       `,
     );
@@ -68,7 +76,7 @@ class SCPDeckInfo extends CoreConsumer {
   }
 
   render() {
-    return html`${this.renderSuits()}`;
+    return html` ${this.renderSuits()} `;
   }
 }
 

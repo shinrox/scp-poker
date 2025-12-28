@@ -3,7 +3,9 @@ import { css } from 'lit';
 
 export const styles = PDS.createStylesheet(css`
   :host {
-    display: block;
+    display: flex;
+    flex: 1;
+    justify-content: center;
 
     input[type='checkbox'] {
       opacity: 0;
@@ -13,6 +15,30 @@ export const styles = PDS.createStylesheet(css`
       &:not(:disabled) + label {
         will-change: transform;
         cursor: pointer;
+
+        &:not(.holding) {
+          pointer-events: none;
+        }
+
+        &.placeholder,
+        &.suit-back {
+          pointer-events: all;
+        }
+
+        &.placeholder {
+          font-size: 1.7rem;
+          cursor: default;
+        }
+
+        &.suit-back {
+          padding: var(--spacing-2);
+        }
+
+        &.suit-d,
+        &.suit-h {
+          color: var(--color-danger-400);
+          border-color: var(--color-danger-400);
+        }
       }
 
       &:disabled + label.placeholder {
@@ -26,14 +52,6 @@ export const styles = PDS.createStylesheet(css`
         cursor: not-allowed;
         color: var(--color-input-disabled-text);
       }
-
-      &:not(:disabled) + label {
-        &.suit-d,
-        &.suit-h {
-          color: var(--color-danger-400);
-          border-color: var(--color-danger-400);
-        }
-      }
     }
 
     label {
@@ -46,9 +64,10 @@ export const styles = PDS.createStylesheet(css`
         transform 0.2s ease-in-out;
       transform-origin: center bottom;
       aspect-ratio: 5 / 7;
-      width: var(--scp-card-width);
+      flex: 1;
+      max-width: 90px;
       height: auto;
-      border: var(--border-width-thick) solid var(--color-primary-500);
+      border: var(--border-width-medium) solid var(--color-primary-500);
       border-radius: var(--radius-sm);
       margin: 0;
       padding: 0;
@@ -58,10 +77,7 @@ export const styles = PDS.createStylesheet(css`
       transform: translateX(var(--scp-card-x)) translateY(var(--scp-card-y));
 
       &:not(.static) {
-        width: calc(var(--scp-card-width) * 0.8);
-
-        @media only screen and (min-width: 860px) and (min-height: 600px) {
-          width: var(--scp-card-width);
+        @media only screen and (min-width: 860px) and (min-height: 680px) {
           font-size: 1.6rem;
         }
       }
@@ -72,7 +88,7 @@ export const styles = PDS.createStylesheet(css`
         top: 0;
         left: 5px;
         line-height: 1;
-        font-size: 1.1em;
+        font-size: 1.2em;
       }
 
       &.suit-s::after {
@@ -87,26 +103,91 @@ export const styles = PDS.createStylesheet(css`
       &.suit-c::after {
         content: '\\2663';
       }
+
+      &:not(.placeholder) {
+        .scp__card-lvl {
+          opacity: 0;
+          visibility: hidden;
+          will-change: opacity;
+        }
+      }
     }
+  }
+
+  .scp-card__info {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease-in-out;
+    position: absolute;
+    bottom: 110%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-1) var(--spacing-2);
+    width: 100%;
+    margin: 0 auto;
+    color: var(--color-text-primary);
+    border: 1px solid var(--scp-color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    gap: var(--spacing-2);
+
+    div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  :host([scoring]) {
+    .scp-card__info {
+      transition: opacity 0.3s ease-in-out calc(var(--index) * 0.3s);
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  .scp__card-lvl {
+    font-size: 0.75rem;
+    position: absolute;
+    bottom: 0;
+    left: var(--spacing-1);
   }
 
   @media (hover: hover) {
-    input[type='checkbox']:hover:not(:disabled) + label,
-    input[type='checkbox']:focus:not(:disabled) + label {
-      border-style: dotted;
-      transform: scale(1.2) translateZ(100px);
+    input[type='checkbox']:hover:not(:disabled) + label:not(.icon),
+    input[type='checkbox']:focus:not(:disabled) + label:not(.icon) {
+      transform: scale(1.2) translateY(-10%) translateZ(100px);
       z-index: var(--z-dropdown);
+      outline: var(--border-width-thin) solid var(--color-primary-500);
+
+      .scp-card__info,
+      .scp__card-lvl {
+        visibility: visible;
+        opacity: 1;
+      }
     }
   }
 
-  input[type='checkbox']:checked + label:not(.placeholder):not(.icon) {
-    transform: scale(1) translateY(-20%) rotate(0deg);
+  input[type='checkbox']:checked:not(:disabled)
+    + label:not(.placeholder, .icon, .cover) {
+    transform: scale(1) translateY(-20%);
   }
 
   @media (hover: none) {
-    input[type='checkbox']:checked + label.placeholder:not(.icon) {
-      transform: scale(1.2) translateZ(100px);
-      z-index: var(--z-dropdown);
+    input[type='checkbox']:hover + label:not(.icon),
+    input[type='checkbox']:focus + label:not(.icon) {
+      .scp-card__info,
+      .scp__card-lvl {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+
+    input[type='checkbox']:hover + label.placeholder:not(.icon),
+    input[type='checkbox']:focus + label:not(.icon) {
+      outline: var(--border-width-thin) solid var(--color-primary-500);
+      transform: scale(1.2) translateY(-10%) translateZ(100px);
     }
   }
 `);

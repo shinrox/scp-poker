@@ -7,43 +7,12 @@ export const sidebarStyles = PDS.createStylesheet(css`
     justify-content: space-around;
     align-items: center;
     position: relative;
-    gap: var(--spacing-2);
+    gap: var(--spacing-3);
 
     p,
     h4,
     h5 {
       margin: 0;
-    }
-
-    &:before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-
-      background-image: linear-gradient(
-        -120deg,
-        var(--color-gray-200),
-        var(--color-primary-300),
-        var(--color-gray-100)
-      );
-      background-size: 300% 300%;
-      clip-path: polygon(
-        0% 100%,
-        3px 100%,
-        3px 3px,
-        calc(100% - 3px) 3px,
-        calc(100% - 3px) calc(100% - 3px),
-        3px calc(100% - 3px),
-        3px 100%,
-        100% 100%,
-        100% 0%,
-        0% 0%
-      );
-      transform: scale(1);
-      border-radius: var(--radius-xs);
     }
   }
 
@@ -54,7 +23,9 @@ export const sidebarStyles = PDS.createStylesheet(css`
     flex-direction: column;
     gap: var(--spacing-1);
     padding: var(--spacing-2) 0;
-    flex: 1;
+    transform: scale(1);
+    transform-origin: center bottom;
+    will-change: transform;
 
     .sidebar__round-score-value {
       display: grid;
@@ -64,18 +35,34 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
+  @keyframes pulse {
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  :host(.round-start) {
+    .sidebar__round-info {
+      animation: pulse 0.7s ease-in-out 2 both;
+    }
+  }
+
   .sidebar__round-score {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     width: max-content;
-    padding: var(--spacing-2) var(--spacing-4);
+    padding: var(--spacing-2);
     border-radius: var(--radius-sm);
     position: relative;
     gap: var(--spacing-2);
     z-index: 0;
     flex: 1;
+
+    .sidebar__round-score-icon {
+      vertical-align: bottom;
+    }
   }
 
   .sidebar__player-info {
@@ -83,7 +70,6 @@ export const sidebarStyles = PDS.createStylesheet(css`
     flex-direction: column;
     align-items: center;
     gap: var(--spacing-4);
-    flex: 1;
 
     .sidebar__player-status {
       align-items: center;
@@ -110,6 +96,8 @@ export const sidebarStyles = PDS.createStylesheet(css`
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: var(--spacing-2);
+      box-shadow: inset var(--shadow-lg);
     }
   }
 
@@ -118,15 +106,13 @@ export const sidebarStyles = PDS.createStylesheet(css`
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      gap: var(--spacing-3);
 
       .sidebar__round-score {
         width: 100%;
+        padding: var(--spacing-4) var(--spacing-2);
       }
     }
-  }
 
-  @media only screen and (min-height: 500px) and (min-width: 700px) {
     .sidebar__player-info {
       padding-bottom: var(--spacing-4);
     }
@@ -134,40 +120,6 @@ export const sidebarStyles = PDS.createStylesheet(css`
     .sidebar__player-status {
       gap: var(--spacing-2);
       flex-wrap: wrap;
-    }
-  }
-
-  :host(.evaluating),
-  :host(.playing) {
-    &:before {
-      background-image: linear-gradient(
-        120deg,
-        var(--color-success-600),
-        var(--color-success-300),
-        var(--color-success-600)
-      );
-    }
-  }
-
-  :host(.evaluating),
-  :host(.playing) {
-    &:before {
-      transform-origin: center;
-      will-change: transform, background-position;
-      box-shadow: var(--shadow-lg);
-      animation: rotateBorder 2.5s ease-in-out infinite;
-    }
-  }
-
-  @keyframes rotateBorder {
-    0% {
-      background-position: 15% 0%;
-    }
-    50% {
-      background-position: 85% 100%;
-    }
-    100% {
-      background-position: 15% 0%;
     }
   }
 `);

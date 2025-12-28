@@ -4,12 +4,18 @@ import { PDS } from '@pure-ds/core';
 export const styles = PDS.createStylesheet(css`
   :host {
     display: grid;
-    width: 98%;
+    width: 100%;
     height: 100%;
-    grid-template-rows: auto 1fr;
-    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    grid-template-columns: 1fr auto;
     margin: 0 auto;
-    max-width: 900px;
+    max-width: 800px;
+    gap: var(--spacing-2);
+
+    @media only screen and (min-height: 650px) {
+      grid-template-rows: 1fr auto;
+      grid-template-columns: 1fr;
+    }
   }
 
   @keyframes discard-effect {
@@ -74,26 +80,37 @@ export const styles = PDS.createStylesheet(css`
   }
 
   .game-table__hand-area {
-    display: flex;
-    justify-content: flex-end;
-    flex-direction: column;
+    display: grid;
+    justify-content: center;
     gap: var(--spacing-2);
     align-items: flex-end;
+    grid-template-columns: 1fr;
+    align-self: stretch;
+    grid-template-rows: 1fr auto;
 
-    @media only screen and (min-width: 900px) {
-      gap: var(--spacing-2);
+    > span {
+      justify-self: center;
     }
   }
 
   .game-table__hand {
-    order: 0;
     display: flex;
     align-items: center;
     margin: 0 auto;
-    padding-left: 1em;
+    width: 100%;
+
+    @media only screen and (min-width: 700px) {
+      width: 90%;
+    }
+
+    &:not(.holding) {
+      cursor: progress;
+    }
 
     .scp-card {
-      margin-left: -1em;
+      &:not(:first-child) {
+        margin-left: -1em;
+      }
 
       &.discarding {
         animation: discard-effect 0.5s forwards;
@@ -115,7 +132,7 @@ export const styles = PDS.createStylesheet(css`
         z-index: 1;
 
         &.scoring {
-          animation: evaluating 1s ease-in-out forwards;
+          animation: evaluating 1.2s ease-in-out forwards;
           transform-origin: center bottom;
           animation-delay: calc(var(--index) * 0.2s);
         }
@@ -127,7 +144,7 @@ export const styles = PDS.createStylesheet(css`
       opacity: 0;
 
       &.dealing {
-        animation: dealing-effect 0.5s forwards;
+        animation: dealing-effect 0.5s ease-in-out forwards;
         animation-delay: calc(0.1s + var(--index) * 0.1s);
       }
     }
@@ -141,57 +158,24 @@ export const styles = PDS.createStylesheet(css`
     text-align: center;
     flex-direction: column;
 
-    @media only screen and (min-height: 500px) {
+    @media only screen and (min-height: 650px) {
       flex-direction: row;
       justify-content: center;
       align-items: center;
     }
   }
 
-  .table-hand__sort-by {
-    display: none;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: auto 1fr;
-    justify-content: center;
-    justify-items: center;
-    column-gap: var(--spacing-2);
-    row-gap: var(--spacing-2);
-
-    @media only screen and (min-height: 500px) {
-      display: grid;
-    }
-
-    > button {
-      grid-row: 2;
-    }
-
-    > h6 {
-      margin: 0;
-      grid-row: 1;
-      grid-column: 1 / -1;
-    }
-  }
-
-  .game-table__header {
-    grid-column: 1;
-    grid-row: 1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
   .game-table__content {
-    grid-column: 1;
-    grid-row: 2;
     display: flex;
     gap: var(--spacing-2);
-    justify-content: center;
-    align-items: flex-end;
+    justify-content: space-between;
+    flex-direction: column;
+    align-items: center;
+    border-radius: var(--radius-sm);
+    box-shadow: inset var(--shadow-lg);
+    padding: var(--spacing-2);
 
-    @media only screen and (min-height: 500px) {
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
+    @media only screen and (min-height: 650px) {
       gap: var(--spacing-4);
     }
   }
@@ -203,7 +187,7 @@ export const styles = PDS.createStylesheet(css`
     grid-template-rows: 1fr auto;
     grid-template-columns: 1fr;
     padding: 0 var(--spacing-4);
-    row-gap: var(--spacing-2);
+    row-gap: var(--spacing-3);
     margin-top: var(--spacing-2);
 
     @media only screen and (min-width: 900px) {
@@ -224,6 +208,127 @@ export const styles = PDS.createStylesheet(css`
         grid-row: 1;
         grid-column: 1;
       }
+    }
+  }
+
+  .game-table__header {
+    display: grid;
+    justify-content: center;
+    gap: var(--spacing-2);
+    align-items: flex-end;
+    grid-template-columns: 1fr;
+    align-self: stretch;
+    grid-template-rows: 1fr auto;
+
+    > span {
+      justify-self: flex-end;
+    }
+  }
+
+  .joker__placeholder {
+    min-height: 100px;
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .game-table__jokers {
+    display: flex;
+    align-items: center;
+    margin: 0 auto;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .joker__item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+    aspect-ratio: 5 / 7;
+    border: 1px solid var(--scp-color-border);
+    gap: var(--spacing-2);
+    padding: var(--spacing-3);
+    position: relative;
+
+    &:hover,
+    &:focus {
+      z-index: var(--z-dropdown);
+    }
+
+    &:not(:first-child) {
+      margin-left: -0.8rem;
+    }
+
+    h5 {
+      text-align: center;
+      margin: 0;
+    }
+
+    .joker__item-footer {
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8em;
+    }
+  }
+
+  @position-try --bottom-left {
+    left: anchor(left);
+  }
+
+  @position-try --bottom-right {
+    right: anchor(right);
+    left: unset;
+  }
+
+  #joker-info {
+    opacity: 0;
+    margin: 0;
+    inset: auto;
+    position: absolute;
+    top: calc(anchor(bottom) + var(--spacing-2));
+    left: anchor(left);
+    border: 1px solid var(--scp-color-border);
+    width: 200px;
+    position-try:
+      most-width --bottom-right,
+      --bottom-left;
+    transition:
+      opacity 0.3s,
+      overlay 0.3s allow-discrete,
+      display 0.3s allow-discrete;
+    animation: fade-out 0.3s ease-out forwards;
+    transform-origin: center top;
+    will-change: display, opacity, transform;
+
+    &:popover-open {
+      animation: fade-in 0.3s ease-out forwards;
+    }
+  }
+
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes fade-out {
+    0% {
+      opacity: 1;
+      transform: scaleY(1);
+      display: block;
+    }
+
+    100% {
+      opacity: 0;
+      transform: scaleY(0);
+      display: none;
     }
   }
 `);

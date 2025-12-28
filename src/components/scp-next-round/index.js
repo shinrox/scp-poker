@@ -7,12 +7,16 @@ import CoreConsumer from '../core-consumer/index.js';
 const styles = PDS.createStylesheet(css`
   :host {
     display: block;
+    color: var(--color-text-primary);
   }
 
   .next-round__container {
     padding: 0;
     display: grid;
     grid-template-rows: 1fr auto;
+    max-height: 100%;
+    overflow-y: auto;
+    height: 100%;
   }
 
   .next-round__content {
@@ -22,6 +26,20 @@ const styles = PDS.createStylesheet(css`
   .next-round__score-item {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid var(--scp-color-border);
+  }
+
+  .score__round {
+    border: 2px solid var(--scp-color-border);
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    margin: 10px 0;
+    vertical-align: middle;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
   }
 
   .next-round__header {
@@ -31,49 +49,90 @@ const styles = PDS.createStylesheet(css`
     gap: var(--spacing-4);
     text-align: center;
     align-items: center;
-    padding: 0 var(--spacing-4);
+    grid-template-columns: 1fr auto;
+
+    h4 {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
 
     .header__icon {
-      justify-self: start;
+      justify-self: flex-end;
+      grid-column: 2;
+      grid-row: 1;
     }
   }
 
   .next-round__score-footer {
     display: flex;
     justify-content: center;
+    align-items: center;
+  }
+
+  .next-round__shop {
+    display: grid;
+    justify-content: center;
+    align-items: start;
+    grid-template-rows: max-content;
+    grid-auto-rows: max-content;
+    overflow: auto;
   }
 
   .next-round__shop-footer {
     display: flex;
     justify-content: space-between;
+    align-items: center;
   }
 
-  .open {
-    .rotating {
-      will-change: transform;
-    }
+  .shop__container {
+    width: 100%;
+    overflow-x: auto;
   }
 
-  .rotating {
-    animation: spin 4s linear infinite;
-    transform-origin: center;
-  }
+  .shop__item {
+    min-width: 200px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    margin-bottom: 0;
+    color: var(--color-text-primary);
+    border: 1px solid var(--scp-color-border);
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2);
 
-  @keyframes spin {
-    0% {
-      transform: rotate(0deg);
+    h4 {
+      text-align: center;
+      margin: 0;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    25% {
-      transform: rotate(90deg);
+
+    .shop__item-desc {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: var(--spacing-2);
+      align-items: center;
+      justify-content: center;
+
+      p {
+        margin: 0;
+      }
     }
-    50% {
-      transform: rotate(180deg);
+
+    .shop__item-footer {
+      justify-content: space-between;
+      align-items: center;
     }
-    75% {
-      transform: rotate(270deg);
-    }
-    100% {
-      transform: rotate(360deg);
+
+    @media only screen and (min-width: 700px) {
+      min-width: 290px;
+      grid-template-columns: auto 1fr;
+      grid-template-rows: 1fr;
+      align-items: center;
+
+      .shop__item-footer {
+        grid-row: 2;
+        grid-column: 1 / span 3;
+      }
     }
   }
 `);
@@ -122,7 +181,6 @@ class SCPNextRound extends CoreConsumer {
 
   closeModal() {
     this.classList.remove('open');
-    console.log(this.dialog);
     this.dialog.closeModal();
   }
 
@@ -134,24 +192,196 @@ class SCPNextRound extends CoreConsumer {
     this.activeModalTab = 'shop';
   }
 
+  toggleInventory() {
+    if (this.activeModalTab === 'inventory') {
+      this.showShop();
+      return;
+    }
+
+    this.activeModalTab = 'inventory';
+  }
+
+  onBuy(ev, type) {
+    this.dispatchEvent(
+      new CustomEvent('buy', {
+        ...ev,
+        bubbles: true,
+        composed: true,
+        detail: {
+          uuid: ev.target.getAttribute('data-uuid'),
+          type,
+        },
+      }),
+    );
+  }
+
+  onSell(ev, type) {
+    this.dispatchEvent(
+      new CustomEvent('sell', {
+        ...ev,
+        bubbles: true,
+        composed: true,
+        detail: {
+          uuid: ev.target.getAttribute('data-uuid'),
+          type,
+        },
+      }),
+    );
+  }
+
+  buyJoker(ev) {
+    this.onBuy(ev, 'jokers');
+  }
+
+  buyVoucher(ev) {
+    this.onBuy(ev, 'vouchers');
+  }
+
+  buyConsumable(ev) {
+    this.onBuy(ev, 'consumables');
+  }
+
+  sellJoker(ev) {
+    this.onSell(ev, 'jokers');
+  }
+
+  sellConsumable(ev) {
+    this.onSell(ev, 'consumables');
+  }
+
+  quitGame() {
+    this.closeModal();
+    this.dispatchEvent(
+      new CustomEvent('quitgame', { bubbles: true, composed: true }),
+    );
+  }
+
   renderHeader() {
-    let title = 'rewards';
-    let desc = `player score: ${this.player.score}`;
+    let title = `ROUND ${this.game.round}`;
+    let icon = 'poker-chip-fill';
+    let info = this.player.score;
 
     if (this.activeModalTab === 'shop') {
-      title = 'shop';
-      desc = `player chips: ${this.player.chips}`;
+      title = 'SHOP';
+      icon = 'coins';
+      info = this.player.chips;
+    }
+
+    return html`<h4>${title}</h4>
+      <span class="header__icon">
+        <pds-icon
+          sprite="/src/icons/scp-icons.svg"
+          size="30px"
+          icon="${icon}"
+        ></pds-icon>
+        ${info}
+      </span>`;
+  }
+
+  buyButton(type, item, canBuy = true) {
+    const method = {
+      voucher: this.buyVoucher,
+      joker: this.buyJoker,
+    };
+
+    let buyLabel = html`
+      BUY
+      <pds-icon
+        sprite="/src/icons/scp-icons.svg"
+        icon="coin-vertical"
+        size="sm"
+      ></pds-icon>
+      ${item.price}
+    `;
+
+    if (item.sold) {
+      buyLabel = 'SOLD';
+    }
+
+    return html`<button
+      data-uuid=${item.uuid}
+      ?disabled=${!canBuy || item.sold || item.price > this.player.chips}
+      class="btn-primary btn-sm"
+      type="button"
+      @click=${method[type]}
+    >
+      ${buyLabel}
+    </button>`;
+  }
+
+  sellButton(type, item) {
+    if (type === 'voucher') {
+      return '';
+    }
+
+    const method = {
+      joker: this.sellJoker,
+      consumable: this.sellConsumable,
+    };
+
+    return html`<button
+      data-uuid=${item.uuid}
+      class="btn-primary btn-sm"
+      type="button"
+      @click=${method[type]}
+    >
+      SELL
+      <pds-icon
+        sprite="/src/icons/scp-icons.svg"
+        icon="coin-vertical"
+        size="sm"
+      ></pds-icon>
+      ${item.price}
+    </button>`;
+  }
+
+  shopItem(tab, type, items, canBuy) {
+    let buttonMethod = this.buyButton;
+
+    if (tab === 'inventory') {
+      buttonMethod = this.sellButton;
     }
 
     return html`
-      <pds-icon
-        sprite="/src/icons/scp-icons.svg"
-        size="30px"
-        class="header__icon rotating"
-        icon="poker-chip"
-      ></pds-icon>
-      <h4>${title}</h4>
-      <span>${desc}</span>
+      ${items.map(
+        item => html`
+          <article class="card shop__item">
+            <pds-icon
+              rotate=${item.iconRotate}
+              ?data-hidden=${!!item.icon}
+              sprite="/src/icons/scp-icons.svg"
+              icon=${item.icon}
+              class=${item.iconColor}
+              size="3.5em"
+            ></pds-icon>
+
+            <div class="shop__item-desc">
+              <h4 class="surface-title">${item.name}</h4>
+              <p class="surface-description">${unsafeHTML(item.description)}</p>
+            </div>
+
+            <div
+              class="flex justify-center items-center align-center gap-sm shop__item-footer"
+            >
+              <span class="shop__item-bonus">
+                ${item.powerUps.map(
+                  powerUp => html`
+                    <span>
+                      <pds-icon
+                        sprite="/src/icons/scp-icons.svg"
+                        icon=${powerUp.icon}
+                        size="sm"
+                      ></pds-icon>
+                      ${powerUp.label}
+                    </span>
+                  `,
+                )}
+              </span>
+              ${buttonMethod.call(this, type, item, canBuy)}
+            </div>
+          </article>
+        `,
+      )}
     `;
   }
 
@@ -161,25 +391,27 @@ class SCPNextRound extends CoreConsumer {
         <div class="score__wrapper">
           ${this.game.roundScores.map(
             score => html`
-              <div class="next-round__score-item">
-                <span class="score__item-label">
+              <p class="next-round__score-item surface-description">
+                <strong class="score__item-label surface-title">
                   ${unsafeHTML(score.label)}
+                </strong>
+                <span class="score__item-value">
+                  <pds-icon
+                    sprite="/src/icons/scp-icons.svg"
+                    icon="coin-vertical"
+                  ></pds-icon>
+                  ${score.chips}
                 </span>
-                <pds-icon icon="poker-chip" size="lg"></pds-icon>
-                <span class="score__item-value">$${score.chips}</span>
-              </div>
+              </p>
             `,
           )}
-
-          <div class="next-round__score-item">
-            <span class="score__item-label">Total:</span>
-            <span class="score__item-value">$${this.game.totalPayout}</span>
-          </div>
         </div>
       </div>
       <div class="next-round__score-footer">
         <button class="btn-primary" type="button" @click=${this.showShop}>
-          continue
+          CASH OUT
+          <pds-icon sprite="/src/icons/scp-icons.svg" icon="coins"></pds-icon>
+          ${this.game.totalPayout}
         </button>
       </div>
     `;
@@ -187,10 +419,61 @@ class SCPNextRound extends CoreConsumer {
 
   renderShop() {
     return html`
-      <div class="next-round__shop">SHOP CONTENT</div>
+      <div class="next-round__shop">
+        <div class="shop__container">
+          <pds-scrollrow snap="start">
+            ${this.shopItem(
+              'shop',
+              'joker',
+              this.game.jokers,
+              this.player.jokers.length < this.game.maxPlayerJokers,
+            )}
+          </pds-scrollrow>
+        </div>
+
+        <div class="shop__container">
+          <pds-scrollrow snap="start">
+            ${this.shopItem('shop', 'voucher', this.game.vouchers)}
+          </pds-scrollrow>
+        </div>
+      </div>
       <div class="next-round__shop-footer">
-        <button class="btn-outline" type="button" @click=${this.playNextLevel}>
-          quit
+        <button
+          class="btn-outline"
+          type="button"
+          @click=${this.toggleInventory}
+        >
+          ${this.activeModalTab === 'shop' ? 'inventory' : 'shop'}
+        </button>
+        <button class="btn-primary" type="button" @click=${this.playNextLevel}>
+          play next
+        </button>
+      </div>
+    `;
+  }
+
+  renderInventory() {
+    return html`
+      <div class="next-round__shop">
+        <div class="shop__container">
+          <pds-scrollrow snap="start">
+            ${this.shopItem('inventory', 'joker', this.player.jokers)}
+          </pds-scrollrow>
+        </div>
+
+        <div class="shop__container">
+          <pds-scrollrow snap="start">
+            ${this.shopItem('inventory', 'voucher', this.player.vouchers)}
+          </pds-scrollrow>
+        </div>
+      </div>
+      <div class="next-round__shop-footer">
+        <button
+          class="btn-outline"
+          type="button"
+          @click=${this.toggleInventory}
+        >
+          ${this.activeModalTab === 'shop' ? 'inventory' : 'shop'}
         </button>
         <button class="btn-primary" type="button" @click=${this.playNextLevel}>
           play next
@@ -203,6 +486,7 @@ class SCPNextRound extends CoreConsumer {
     const contentTemplate = {
       score: this.renderScore,
       shop: this.renderShop,
+      inventory: this.renderInventory,
     };
 
     const content = contentTemplate[this.activeModalTab];
@@ -220,7 +504,7 @@ class SCPNextRound extends CoreConsumer {
         <div slot="header" class="next-round__header">
           ${this.renderHeader()}
         </div>
-        <div class="next-round__container container">
+        <div class="next-round__container surface-base">
           ${this.renderContent()}
         </div>
       </scp-dialog>
