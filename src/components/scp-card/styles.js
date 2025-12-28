@@ -5,6 +5,7 @@ export const styles = PDS.createStylesheet(css`
   :host {
     display: flex;
     flex: 1;
+    justify-content: center;
 
     input[type='checkbox'] {
       opacity: 0;
@@ -174,7 +175,8 @@ export const styles = PDS.createStylesheet(css`
   }
 
   @media (hover: none) {
-    input[type='checkbox']:hover + label:not(.icon) {
+    input[type='checkbox']:hover + label:not(.icon),
+    input[type='checkbox']:focus + label:not(.icon) {
       .scp-card__info,
       .scp__card-lvl {
         visibility: visible;
@@ -182,7 +184,8 @@ export const styles = PDS.createStylesheet(css`
       }
     }
 
-    input[type='checkbox']:hover + label.placeholder:not(.icon) {
+    input[type='checkbox']:hover + label.placeholder:not(.icon),
+    input[type='checkbox']:focus + label:not(.icon) {
       outline: var(--border-width-thin) solid var(--color-primary-500);
       transform: scale(1.2) translateY(-10%) translateZ(100px);
     }

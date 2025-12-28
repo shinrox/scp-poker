@@ -5,7 +5,23 @@ export class SuitJoker extends Joker {
 
   bonusMultiplier = 3;
 
-  icon = 'buffalo-skull';
+  get icon() {
+    return `suit-${this.suit}`;
+  }
+
+  get descriptionIcon() {
+    return `suit-${this.suit}`;
+  }
+
+  get iconColor() {
+    const redSuits = ['h', 'd'];
+
+    if (redSuits.includes(this.suit)) {
+      return 'icon-danger';
+    }
+
+    return '';
+  }
 
   powerUps = [
     {
@@ -26,8 +42,12 @@ export class SuitJoker extends Joker {
 
   get description() {
     return `
-      Played cards with <pds-icon icon="${this.suit}"></pds-icon> suit give
-      <strong>+${this.bonusMultiplier}</strong> Mult when scored
+      Played cards with
+        <pds-icon sprite="/src/icons/scp-icons.svg"
+        size="xs"
+        class="${this.iconColor}"
+        icon="${this.descriptionIcon}"></pds-icon>
+      suit give <strong>+${this.bonusMultiplier}</strong> Mult when scored
       `;
   }
 

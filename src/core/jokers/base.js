@@ -33,6 +33,10 @@ export class Joker {
   onBuy() {
     this._sold = true;
   }
+
+  onSell() {
+    this._sold = false;
+  }
 }
 
 export default Joker;

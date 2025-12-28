@@ -1,9 +1,9 @@
 import { Voucher } from './base.js';
 
 export class HandSizeUpgrade extends Voucher {
-  name = 'Overhand';
+  name = 'Big hand';
 
-  description = 'Increase +1 max player hand size';
+  description = 'Increase player max hand size +1';
 
   _price = 10;
 

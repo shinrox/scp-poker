@@ -2,6 +2,7 @@ import { PDS } from '@pure-ds/core';
 import { html } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { classMap } from 'lit/directives/class-map.js';
+import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import CoreConsumer from '../core-consumer/index.js';
 import { consumerProperties } from '../core-consumer/properties.js';
 
@@ -10,6 +11,7 @@ import { styles } from './styles.js';
 export class ViewGame extends CoreConsumer {
   static properties = {
     ...consumerProperties,
+    jokerInfo: { type: Object, state: true },
   };
 
   _shortcuts = {};
@@ -183,6 +185,61 @@ export class ViewGame extends CoreConsumer {
     this.showModal('deck');
   }
 
+  showJokerInfo(ev) {
+    const uuid = ev.currentTarget.getAttribute('data-uuid');
+    this.jokerInfo = this.player.jokers.find(item => item.uuid === uuid);
+
+    const popover = this.renderRoot.querySelector('#joker-info');
+    popover.showPopover({ source: ev.currentTarget });
+  }
+
+  handleJokerInfoToggle() {
+    const popover = this.renderRoot.querySelector('#joker-info');
+
+    if (!popover.matches(':popover-open')) {
+      this.jokerInfo.id = null;
+    }
+  }
+
+  getJokerInfo() {
+    if (!this.jokerInfo) {
+      return '';
+    }
+
+    return html`
+      <div class="game-table__joker-info">
+        <h4>${this.jokerInfo.name}</h4>
+        <p>${unsafeHTML(this.jokerInfo.description)}</p>
+        <div
+          class="flex justify-center items-center align-center gap-sm joker__item-footer"
+        >
+          ${this.jokerInfo.powerUps.map(
+            powerUp => html`
+              <p class="joker__item-bonus">
+                <pds-icon
+                  sprite="/src/icons/scp-icons.svg"
+                  icon=${powerUp.icon}
+                  size="xs"
+                ></pds-icon>
+                ${powerUp.label}
+              </p>
+            `,
+          )}
+
+          <button class="btn-primary btn-sm">
+            SELL
+            <pds-icon
+              sprite="/src/icons/scp-icons.svg"
+              icon="coin-vertical"
+              size="sm"
+            ></pds-icon>
+            ${this.jokerInfo.price}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
   renderJokers() {
     if (this.player.jokers.length === 0) {
       return html`<div class="joker__placeholder flex items-center">
@@ -194,41 +251,29 @@ export class ViewGame extends CoreConsumer {
       </div>`;
     }
 
+    const classes = {
+      [this.game.phase]: true,
+    };
+
     return repeat(
       this.player.jokers,
       joker => joker.uuid,
-      joker => {
-        const classes = {
-          [this.game.phase]: true,
-        };
-
-        return html`
-          <section
-            class="joker card surface-overlay ${classMap(
-              classes,
-            )} border-gradient-primary"
-          >
-            <h4>${joker.name}</h4>
-
-            <div class="joker__bonus">
-              <p class="icon-danger">
-                +${joker.bonusMultiplier}<pds-icon
-                  icon="x"
-                  size="sm"
-                ></pds-icon>
-              </p>
-              <p>
-                +${joker.bonusChips || 0}
-                <pds-icon
-                  sprite="/src/icons/scp-icons.svg"
-                  icon="poker-chip-fill"
-                  size="sm"
-                ></pds-icon>
-              </p>
-            </div>
-          </section>
-        `;
-      },
+      joker => html`
+        <button
+          data-uuid=${joker.uuid}
+          class="btn-secondary joker__item ${classMap(classes)}"
+          @click=${this.showJokerInfo}
+          title="${joker.name}"
+        >
+          <pds-icon
+            sprite="/src/icons/scp-icons.svg"
+            icon=${joker.icon}
+            rotate=${joker.iconRotate}
+            class=${joker.iconColor}
+            size="2.3em"
+          ></pds-icon>
+        </button>
+      `,
     );
   }
 
@@ -411,6 +456,14 @@ export class ViewGame extends CoreConsumer {
           <span>
             ${this.player.jokers.length || 0}/${this.game.maxPlayerJokers}
           </span>
+          <div
+            id="joker-info"
+            class="card"
+            popover
+            @animationend=${this.handleJokerInfoToggle}
+          >
+            ${this.getJokerInfo()}
+          </div>
         </div>
 
         <div class="game-table__hand-area">

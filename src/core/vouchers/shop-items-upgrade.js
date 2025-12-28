@@ -1,7 +1,7 @@
 import { Voucher } from './base.js';
 
 export class ShopItemsUpgrade extends Voucher {
-  name = 'Shop Upgrade';
+  name = 'Clown Car';
 
   _price = 10;
 

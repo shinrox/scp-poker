@@ -3,7 +3,7 @@ import { Voucher } from './base.js';
 export class ShopDiscount extends Voucher {
   name = 'Discount';
 
-  description = 'Shop items are 20% cheaper';
+  description = 'Shop items gets 20% cheaper';
 
   _price = 10;
 

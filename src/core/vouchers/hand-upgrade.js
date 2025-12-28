@@ -15,6 +15,10 @@ export class HandUpgrade extends Voucher {
 
   powerUps = [{ icon: 'hand', label: '+1', value: 1, field: 'payoutTable' }];
 
+  get description() {
+    return `Upgrade ${this.handName} hand, +${this.upgrade[0]} chips and +${this.upgrade[1]} mult`;
+  }
+
   constructor(data) {
     super();
     const { rank, name, upgrade } = data;
@@ -27,10 +31,6 @@ export class HandUpgrade extends Voucher {
       this._price = 10;
       this.quality = 2;
     }
-  }
-
-  get description() {
-    return `Upgrade ${this.handName} hand, +${this.upgrade[0]} chips and +${this.upgrade[1]} mult`;
   }
 
   onBuy(data) {

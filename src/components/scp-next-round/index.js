@@ -91,7 +91,6 @@ const styles = PDS.createStylesheet(css`
 
   .shop__item {
     min-width: 200px;
-    aspect-ratio: 5 / 7;
     display: grid;
     grid-template-rows: auto 1fr auto;
     margin-bottom: 0;
@@ -111,6 +110,8 @@ const styles = PDS.createStylesheet(css`
       display: grid;
       grid-template-rows: auto 1fr;
       gap: var(--spacing-2);
+      align-items: center;
+      justify-content: center;
 
       p {
         margin: 0;
@@ -123,7 +124,6 @@ const styles = PDS.createStylesheet(css`
     }
 
     @media only screen and (min-width: 700px) {
-      aspect-ratio: 7 / 5;
       min-width: 290px;
       grid-template-columns: auto 1fr;
       grid-template-rows: 1fr;
@@ -278,7 +278,7 @@ class SCPNextRound extends CoreConsumer {
       </span>`;
   }
 
-  buyButton(type, item) {
+  buyButton(type, item, canBuy = true) {
     const method = {
       voucher: this.buyVoucher,
       joker: this.buyJoker,
@@ -295,12 +295,12 @@ class SCPNextRound extends CoreConsumer {
     `;
 
     if (item.sold) {
-      buyLabel = 'SOLD OUT';
+      buyLabel = 'SOLD';
     }
 
     return html`<button
       data-uuid=${item.uuid}
-      ?disabled=${item.sold || item.price > this.player.chips}
+      ?disabled=${!canBuy || item.sold || item.price > this.player.chips}
       class="btn-primary btn-sm"
       type="button"
       @click=${method[type]}
@@ -335,7 +335,7 @@ class SCPNextRound extends CoreConsumer {
     </button>`;
   }
 
-  shopItem(tab, type, items) {
+  shopItem(tab, type, items, canBuy) {
     let buttonMethod = this.buyButton;
 
     if (tab === 'inventory') {
@@ -347,9 +347,11 @@ class SCPNextRound extends CoreConsumer {
         item => html`
           <article class="card shop__item">
             <pds-icon
+              rotate=${item.iconRotate}
               ?data-hidden=${!!item.icon}
               sprite="/src/icons/scp-icons.svg"
               icon=${item.icon}
+              class=${item.iconColor}
               size="3.5em"
             ></pds-icon>
 
@@ -375,7 +377,7 @@ class SCPNextRound extends CoreConsumer {
                   `,
                 )}
               </span>
-              ${buttonMethod.call(this, type, item)}
+              ${buttonMethod.call(this, type, item, canBuy)}
             </div>
           </article>
         `,
@@ -420,7 +422,12 @@ class SCPNextRound extends CoreConsumer {
       <div class="next-round__shop">
         <div class="shop__container">
           <pds-scrollrow snap="start">
-            ${this.shopItem('shop', 'joker', this.game.jokers)}
+            ${this.shopItem(
+              'shop',
+              'joker',
+              this.game.jokers,
+              this.player.jokers.length < this.game.maxPlayerJokers,
+            )}
           </pds-scrollrow>
         </div>
 

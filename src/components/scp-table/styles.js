@@ -94,7 +94,6 @@ export const styles = PDS.createStylesheet(css`
   }
 
   .game-table__hand {
-    order: 0;
     display: flex;
     align-items: center;
     margin: 0 auto;
@@ -214,12 +213,12 @@ export const styles = PDS.createStylesheet(css`
 
   .game-table__header {
     display: grid;
-    align-items: center;
-    flex-direction: column;
+    justify-content: center;
+    gap: var(--spacing-2);
+    align-items: flex-end;
     grid-template-columns: 1fr;
+    align-self: stretch;
     grid-template-rows: 1fr auto;
-    width: 100%;
-    row-gap: var(--spacing-2);
 
     > span {
       justify-self: flex-end;
@@ -231,42 +230,105 @@ export const styles = PDS.createStylesheet(css`
     display: flex;
     width: 100%;
     justify-content: center;
+    align-items: center;
   }
 
   .game-table__jokers {
     display: flex;
-    padding-left: 1.2em;
-    overflow-x: auto;
-    padding: var(--spacing-4);
+    align-items: center;
+    margin: 0 auto;
+    width: 100%;
+    overflow: hidden;
+  }
 
-    .joker {
-      aspect-ratio: 5 / 7;
-      max-width: 90px;
-      flex: 1;
-      padding: var(--spacing-2);
-      margin-bottom: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+  .joker__item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+    aspect-ratio: 5 / 7;
+    border: 1px solid var(--scp-color-border);
+    gap: var(--spacing-2);
+    padding: var(--spacing-3);
+    position: relative;
 
-      &:not(:first-child) {
-        margin-left: -1.2em;
-      }
-
-      padding,
-      h4 {
-        margin: 0;
-      }
+    &:hover,
+    &:focus {
+      z-index: var(--z-dropdown);
     }
 
-    .joker__bonus {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    &:not(:first-child) {
+      margin-left: -0.8rem;
+    }
 
-      pds-icon {
-        vertical-align: text-bottom;
-      }
+    h5 {
+      text-align: center;
+      margin: 0;
+    }
+
+    .joker__item-footer {
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8em;
+    }
+  }
+
+  @position-try --bottom-left {
+    left: anchor(left);
+  }
+
+  @position-try --bottom-right {
+    right: anchor(right);
+    left: unset;
+  }
+
+  #joker-info {
+    opacity: 0;
+    margin: 0;
+    inset: auto;
+    position: absolute;
+    top: calc(anchor(bottom) + var(--spacing-2));
+    left: anchor(left);
+    border: 1px solid var(--scp-color-border);
+    width: 200px;
+    position-try:
+      most-width --bottom-right,
+      --bottom-left;
+    transition:
+      opacity 0.3s,
+      overlay 0.3s allow-discrete,
+      display 0.3s allow-discrete;
+    animation: fade-out 0.3s ease-out forwards;
+    transform-origin: center top;
+    will-change: display, opacity, transform;
+
+    &:popover-open {
+      animation: fade-in 0.3s ease-out forwards;
+    }
+  }
+
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes fade-out {
+    0% {
+      opacity: 1;
+      transform: scaleY(1);
+      display: block;
+    }
+
+    100% {
+      opacity: 0;
+      transform: scaleY(0);
+      display: none;
     }
   }
 `);
