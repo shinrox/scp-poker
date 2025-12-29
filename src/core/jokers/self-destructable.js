@@ -15,31 +15,55 @@ export class SelfDestructableJoker extends Joker {
         icon: 'x',
         label: `[+${this.growth}]`,
         value: 1,
-        field: 'currentMultiplier',
+        field: 'currentMult',
       },
     ];
   }
 
   get description() {
     return `
-      +${this.growth} Mult. -5 Mult per round
+      +${this.growth} Mult. -5 Mult per round, gains its sell price after last use
     `;
   }
 
-  onRoundEnd(data) {
+  onRoundEnd() {
     this.growth -= 5;
 
     if (this.growth <= 0) {
       this.growth = 0;
-      data.removeJoker(this.uuid);
+
+      return {
+        action: 'handleSell',
+        detail: {
+          type: 'jokers',
+          uuid: this.uuid,
+        },
+      };
     }
+
+    return null;
   }
 
-  onIndependent(data) {
-    const addMult = this.growth;
+  onEvaluated(data) {
+    const bonus = this.growth;
+
+    this._scoring = bonus > 0;
+
+    if (this._scoring) {
+      this.scores = [
+        {
+          icon: 'x',
+          value: `+${bonus}`,
+        },
+      ];
+    }
+
     return {
-      ...data,
-      currentMultiplier: data.currentMultiplier + addMult,
+      action: 'update',
+      base: 'table',
+      data: {
+        currentMult: data.table.currentMult + bonus,
+      },
     };
   }
 }

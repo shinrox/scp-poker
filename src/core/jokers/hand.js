@@ -18,7 +18,7 @@ export class HandJoker extends Joker {
       icon: 'x',
       label: '[+X]',
       value: 1,
-      field: 'currentMultiplier',
+      field: 'currentMult',
     },
   ];
 
@@ -46,7 +46,7 @@ export class HandJoker extends Joker {
     }
   }
 
-  onIndependent(data) {
+  onEvaluated(data) {
     const { rank } = data.table.evaluated;
 
     let hasHand = 0;
@@ -54,10 +54,25 @@ export class HandJoker extends Joker {
       hasHand = 1;
     }
 
+    const bonus = hasHand * this.bonusMultiplier;
+
+    this._scoring = bonus > 0;
+
+    if (this._scoring) {
+      this.scores = [
+        {
+          icon: 'x',
+          value: `+${bonus}`,
+        },
+      ];
+    }
+
     return {
-      ...data,
-      currentMultiplier:
-        data.currentMultiplier + hasHand * this.bonusMultiplier,
+      action: 'update',
+      base: 'table',
+      data: {
+        currentMult: data.table.currentMult + bonus,
+      },
     };
   }
 }

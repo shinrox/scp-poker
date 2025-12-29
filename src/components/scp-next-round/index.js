@@ -14,13 +14,13 @@ const styles = PDS.createStylesheet(css`
     padding: 0;
     display: grid;
     grid-template-rows: 1fr auto;
-    max-height: 100%;
-    overflow-y: auto;
+    overflow: hidden;
     height: 100%;
   }
 
   .next-round__content {
     overflow-y: auto;
+    height: 100%;
   }
 
   .next-round__score-item {
@@ -69,13 +69,23 @@ const styles = PDS.createStylesheet(css`
     align-items: center;
   }
 
-  .next-round__shop {
+  .next-round__shop,
+  .next-round__inventory {
     display: grid;
     justify-content: center;
     align-items: start;
     grid-template-rows: max-content;
     grid-auto-rows: max-content;
     overflow: auto;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out 0.1s;
+
+    &.show {
+      opacity: 1;
+      visibility: visible;
+    }
   }
 
   .next-round__shop-footer {
@@ -87,6 +97,19 @@ const styles = PDS.createStylesheet(css`
   .shop__container {
     width: 100%;
     overflow-x: auto;
+
+    &[empty] {
+      justify-self: stretch;
+    }
+  }
+
+  .shop__placeholder,
+  .inventory__placeholder {
+    min-width: 250px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .shop__item {
@@ -133,6 +156,18 @@ const styles = PDS.createStylesheet(css`
         grid-row: 2;
         grid-column: 1 / span 3;
       }
+    }
+  }
+
+  @starting-style {
+    .next-round__shop.show {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .next-round__inventory.show {
+      opacity: 0;
+      visibility: hidden;
     }
   }
 `);
@@ -267,6 +302,12 @@ class SCPNextRound extends CoreConsumer {
       info = this.player.chips;
     }
 
+    if (this.activeModalTab === 'inventory') {
+      title = 'INVENTORY';
+      icon = 'coins';
+      info = this.player.chips;
+    }
+
     return html`<h4>${title}</h4>
       <span class="header__icon">
         <pds-icon
@@ -340,6 +381,14 @@ class SCPNextRound extends CoreConsumer {
 
     if (tab === 'inventory') {
       buttonMethod = this.sellButton;
+    }
+
+    if (!items.length) {
+      return html`
+        <div class="${tab}__empty ${tab}__placeholder">
+          <span>Empty ${type}</span>
+        </div>
+      `;
     }
 
     return html`
@@ -419,7 +468,7 @@ class SCPNextRound extends CoreConsumer {
 
   renderShop() {
     return html`
-      <div class="next-round__shop">
+      <div class="next-round__shop show">
         <div class="shop__container">
           <pds-scrollrow snap="start">
             ${this.shopItem(
@@ -454,14 +503,14 @@ class SCPNextRound extends CoreConsumer {
 
   renderInventory() {
     return html`
-      <div class="next-round__shop">
-        <div class="shop__container">
+      <div class="next-round__inventory show">
+        <div class="shop__container" ?empty=${!this.player.jokers.length}>
           <pds-scrollrow snap="start">
             ${this.shopItem('inventory', 'joker', this.player.jokers)}
           </pds-scrollrow>
         </div>
 
-        <div class="shop__container">
+        <div class="shop__container" ?empty=${!this.player.vouchers.length}>
           <pds-scrollrow snap="start">
             ${this.shopItem('inventory', 'voucher', this.player.vouchers)}
           </pds-scrollrow>

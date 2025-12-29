@@ -12,7 +12,7 @@ export class FaceJoker extends Joker {
       icon: 'x',
       label: '[+3]',
       value: 1,
-      field: 'currentMultiplier',
+      field: 'currentMult',
     },
   ];
 
@@ -23,16 +23,32 @@ export class FaceJoker extends Joker {
     `;
   }
 
-  onScored(data) {
+  onEvaluated(data) {
     let bonus = 0;
 
-    if (data.card.order > 8) {
-      bonus += this.bonusMultiplier;
+    data.table.hand.forEach(item => {
+      if (item.scoring && item.order > 8) {
+        bonus += this.bonusMultiplier;
+      }
+    });
+
+    this._scoring = bonus > 0;
+
+    if (this._scoring) {
+      this.scores = [
+        {
+          icon: 'x',
+          value: `+${bonus}`,
+        },
+      ];
     }
 
     return {
-      ...data,
-      currentMultiplier: data.currentMultiplier + bonus,
+      action: 'update',
+      base: 'table',
+      data: {
+        currentMult: data.table.currentMult + bonus,
+      },
     };
   }
 }

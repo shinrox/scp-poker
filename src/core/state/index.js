@@ -31,6 +31,7 @@ export const GamePhase = {
   DISCARDING: 'discarding',
   EVALUATING: 'evaluating',
   SCORING: 'scoring',
+  JOKING: 'joking',
   PLAYING: 'playing',
   SHOPPING: 'shopping',
   GAME_OVER: 'game_over',
@@ -85,6 +86,10 @@ export const TableState = {
     score: 0,
     multiplier: 0,
   },
+  currentMult: 0,
+  currentChips: 0,
+  jokerScores: [],
+  handScore: 0,
 };
 
 export const CroupierState = {
@@ -199,6 +204,7 @@ export const getPayoutTable = () => ({
     timesPlayed: 0,
     upgrade: [30, 3],
     description: 'Five cards in consecutive order.',
+    possibleMatches: [HandRanking.STRAIGHT_FLUSH, HandRanking.ROYAL_FLUSH],
     lvl: 1,
   },
   [HandRanking.FLUSH]: {
@@ -207,6 +213,7 @@ export const getPayoutTable = () => ({
     multiplier: 4,
     timesPlayed: 0,
     upgrade: [15, 2],
+    possibleMatches: [HandRanking.STRAIGHT_FLUSH, HandRanking.ROYAL_FLUSH],
     description: 'Five cards of the same suit.',
     lvl: 1,
   },
@@ -235,6 +242,7 @@ export const getPayoutTable = () => ({
     timesPlayed: 0,
     upgrade: [40, 4],
     description: 'Five cards in consecutive order of the same suit.',
+    possibleMatches: [HandRanking.ROYAL_FLUSH],
     lvl: 1,
   },
   [HandRanking.ROYAL_FLUSH]: {

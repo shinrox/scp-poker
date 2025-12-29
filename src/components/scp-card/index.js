@@ -76,6 +76,19 @@ export class SCPCard extends LitElement {
     this.removeEventListener('keyup', this.onKeyUp);
   }
 
+  scoreAnimationEnd(ev) {
+    this.dispatchEvent(
+      new CustomEvent('scoreanimationend', {
+        ...ev,
+        composed: true,
+        bubbles: true,
+        detail: {
+          target: ev.currentTarget,
+        },
+      }),
+    );
+  }
+
   renderLabel() {
     if (this.icon) {
       return html`<pds-icon
@@ -90,7 +103,10 @@ export class SCPCard extends LitElement {
 
   renderCardInfo() {
     return html`
-      <div class="scp-card__info surface-overlay ${this.phase}">
+      <div
+        class="scp-card__info surface-overlay ${this.phase}"
+        @transitionend=${this.scoreAnimationEnd}
+      >
         <div>
           <pds-icon
             sprite="/src/icons/scp-icons.svg"

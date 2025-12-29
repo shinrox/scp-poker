@@ -179,7 +179,8 @@ export class Game {
   discardCards(shouldUpdateDiscard = true) {
     if (
       this.game.phase === GamePhase.HOLDING ||
-      this.game.phase === GamePhase.EVALUATING
+      this.game.phase === GamePhase.EVALUATING ||
+      this.game.phase === GamePhase.SCORING
     ) {
       if (
         shouldUpdateDiscard &&
@@ -247,8 +248,14 @@ export class Game {
         return result;
       }, 0);
 
-    const payout = this.calculatePayout(rank, handScore);
+    const { score } = this.table.handPayout;
+    this.table.handScore = handScore + score;
+
     this._payoutTable[rank].timesPlayed += 1;
+
+    this.evaluateJokers();
+
+    const payout = this.calculatePayout(handScore);
 
     this.player.winnings = payout;
 
@@ -265,9 +272,8 @@ export class Game {
       this.score.currentStreak = 0;
     }
 
-    this.game.phase = GamePhase.PLAYING;
     this.game.lastPayout = payout;
-    this.game.lastAction = `Hand evaluated: ${name}`;
+    this.game.lastAction = `Hand played: ${name}`;
 
     this.table.payoutTable = this._payoutTable;
 
@@ -300,24 +306,26 @@ export class Game {
 
   setScoringCards() {
     const hands = {
-      [HandRanking.HIGH_CARD]: hand => hand.find(item => item.length > 0),
-      [HandRanking.ONE_PAIR]: hand => hand.filter(item => item.length > 1),
-      [HandRanking.TWO_PAIR]: hand => hand.filter(item => item.length > 1),
+      [HandRanking.HIGH_CARD]: hand => hand.find(item => item.length === 1),
+      [HandRanking.ONE_PAIR]: hand => hand.filter(item => item.length === 2),
+      [HandRanking.TWO_PAIR]: hand =>
+        hand.filter(item => item.length === 2).slice(0, 2),
       [HandRanking.THREE_OF_A_KIND]: hand =>
-        hand.filter(item => item.length > 1),
-      [HandRanking.STRAIGHT]: hand => hand.filter(item => item.length > 0),
-      [HandRanking.FLUSH]: hand => hand.filter(item => item.length > 0),
+        hand.filter(item => item.length === 3),
+      [HandRanking.STRAIGHT]: hand => hand.filter(item => item.length === 1),
+      [HandRanking.FLUSH]: hand => hand.filter(item => item.length === 1),
       [HandRanking.FULL_HOUSE]: hand => hand.filter(item => item.length > 1),
       [HandRanking.FOUR_OF_A_KIND]: hand =>
-        hand.filter(item => item.length > 1),
+        hand.filter(item => item.length === 4),
       [HandRanking.STRAIGHT_FLUSH]: hand =>
-        hand.filter(item => item.length > 0),
-      [HandRanking.ROYAL_FLUSH]: hand => hand.filter(item => item.length > 0),
+        hand.filter(item => item.length === 1),
+      [HandRanking.ROYAL_FLUSH]: hand => hand.filter(item => item.length === 1),
     };
 
     const { rank, values } = this.table.evaluated;
 
     const scoringCards = hands[rank](values).flat();
+
     this.table.hand = this.table.hand.map(card => ({
       ...card,
       scoring: !!scoringCards.find(
@@ -326,19 +334,55 @@ export class Game {
     }));
   }
 
-  commitEvaluating() {
-    this.player.score += this.game.lastPayout;
+  evaluateJokers() {
+    const actionsTook = this.handleActions('onEvaluated', this.player.jokers);
 
+    console.log('evaluate jokers', actionsTook);
+    this.table.jokerActions = actionsTook;
+  }
+
+  commitEvaluating() {
+    this.game.phase = GamePhase.JOKING;
+
+    this.table.handPayout.score =
+      this.table.handScore + this.table.currentChips;
+
+    this.table.handPayout.multiplier += this.table.currentMult;
+
+    this.notify();
+  }
+
+  commitJoking() {
+    this.game.phase = GamePhase.SCORING;
+
+    this.game.lastPayout =
+      this.table.handPayout.score * this.table.handPayout.multiplier;
+
+    this.notify();
+  }
+
+  commitScoring() {
+    this.player.score += this.game.lastPayout;
     this.table.handPayout = {
       score: 0,
       multiplier: 0,
     };
+
+    this.game.lastPayout = 0;
+    this.game.handScore = 0;
+
+    this.table.currentChips = 0;
+    this.table.currentMult = 0;
+
+    this.table.jokerScores = [];
 
     if (this.player.score >= this.game.score) {
       this.croupier.isDealing = false;
       this.game.phase = GamePhase.SHOPPING;
 
       this.game.lastAction = 'Ready for next round';
+
+      this.handleActions('onRoundEnd', this.player.jokers);
 
       this.updateGameScores();
       this.prepareShop();
@@ -390,7 +434,7 @@ export class Game {
 
     this.game.roundScores = scores;
     this.game.totalPayout = scores.reduce((acc, crr) => acc + crr.chips, 0);
-    this.player.chips += this.game.totalPayout * 50;
+    this.player.chips += this.game.totalPayout;
     this.notify();
   }
 
@@ -424,13 +468,13 @@ export class Game {
 
     this.table.handRank = rank;
     this.game.lastAction = `Hand evaluated: ${name}`;
-    this.table.handPayout = this._payoutTable[rank];
+    this.table.handPayout = { ...this._payoutTable[rank] };
 
     this.notify();
   }
 
-  calculatePayout(rank, handScore) {
-    const { score, multiplier } = this._payoutTable[rank];
+  calculatePayout(handScore) {
+    const { score, multiplier } = this.table.handPayout;
 
     return (handScore + score) * multiplier;
   }
@@ -487,8 +531,30 @@ export class Game {
     this.dealCards();
   }
 
+  handleActions(actionName, jokers) {
+    const executedActions = [];
+
+    jokers.forEach(item => {
+      const gameAction = item[actionName];
+      const result = gameAction && gameAction.call(item, this);
+
+      if (result) {
+        const { action, ...data } = result;
+        const fn = this[action];
+        if (fn) {
+          executedActions.push(data);
+          fn.call(this, data);
+        }
+      }
+    });
+
+    return executedActions;
+  }
+
   prepareShop() {
     this.game.jokers = getJokers(this.game);
+
+    this.handleActions('onPicked', this.game.jokers);
     this.game.vouchers = getVouchers(this.game);
   }
 
@@ -503,7 +569,6 @@ export class Game {
       return;
     }
 
-    console.log(type, uuid);
     const shelfItem = this.game[type].find(item => item.uuid === uuid);
 
     const onBuy = shelfItem.onBuy && shelfItem.onBuy(this);
@@ -520,7 +585,6 @@ export class Game {
   handleSell(ev) {
     const { type, uuid } = ev.detail;
 
-    console.log(type, uuid);
     const playerItemIdx = this.player[type].findIndex(
       item => item.uuid === uuid,
     );

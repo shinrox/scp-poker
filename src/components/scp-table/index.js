@@ -283,29 +283,50 @@ export class ViewGame extends CoreConsumer {
       </div>`;
     }
 
-    const classes = {
-      [this.game.phase]: true,
-    };
+    const { phase } = this.game;
 
     return repeat(
       this.player.jokers,
       joker => joker.uuid,
-      joker => html`
-        <button
-          data-uuid=${joker.uuid}
-          class="btn-secondary joker__item ${classMap(classes)}"
-          @click=${this.showJokerInfo}
-          title="${joker.name}"
-        >
-          <pds-icon
-            sprite="/src/icons/scp-icons.svg"
-            icon=${joker.icon}
-            rotate=${joker.iconRotate}
-            class=${joker.iconColor}
-            size="2.3em"
-          ></pds-icon>
-        </button>
-      `,
+      joker => {
+        const classes = {
+          scoring: phase === 'joking' && joker.scoring,
+        };
+
+        return html`
+          <div class="joker__item ${classMap(classes)}">
+            <button
+              data-uuid=${joker.uuid}
+              class="btn-secondary "
+              @click=${this.showJokerInfo}
+              title="${joker.name}"
+            >
+              <pds-icon
+                sprite="/src/icons/scp-icons.svg"
+                icon=${joker.icon}
+                rotate=${joker.iconRotate}
+                class=${joker.iconColor}
+                size="2.3em"
+              ></pds-icon>
+            </button>
+
+            <div class="joker__score surface-overlay">
+              ${joker.scores?.map(
+                score => html`
+                  <div class="joker__item-bonus">
+                    <pds-icon
+                      sprite="/src/icons/scp-icons.svg"
+                      icon=${score.icon}
+                      size="xs"
+                    ></pds-icon>
+                    ${score.value}
+                  </div>
+                `,
+              )}
+            </div>
+          </div>
+        `;
+      },
     );
   }
 
@@ -356,9 +377,13 @@ export class ViewGame extends CoreConsumer {
     const canDiscard = hasDiscards && hasSelectedCard;
     const canPlay = hasHands && hasSelectedCard;
 
-    const isWorking = ['playing', 'discarding', 'evaluating'].includes(
-      this.game.phase,
-    );
+    const isWorking = [
+      'playing',
+      'discarding',
+      'evaluating',
+      'joking',
+      'scoring',
+    ].includes(this.game.phase);
     const working = isWorking ? 'btn-working' : '';
 
     return html`
@@ -508,10 +533,24 @@ export class ViewGame extends CoreConsumer {
     `;
   }
 
-  async updated() {
-    const phases = ['discarding', 'playing', 'dealing', 'evaluating'];
+  commitPhase() {
+    this.dispatchEvent(
+      new CustomEvent('commitphase', {
+        bubbles: true,
+        composed: true,
+        detail: {
+          phase: this.game.phase,
+          action: 'commit',
+        },
+      }),
+    );
+  }
+
+  async handleJokerAnimations() {
+    const phases = ['joking'];
     const { phase } = this.game || {};
     if (!phases.includes(phase)) {
+      this.commitPhase();
       return;
     }
 
@@ -520,6 +559,54 @@ export class ViewGame extends CoreConsumer {
     );
 
     await this.getUpdateComplete(deck);
+
+    const querySelectors = {
+      joking: '.game-table__jokers .joker__item.scoring',
+    };
+
+    const jokers = Array.from(
+      this.renderRoot.querySelectorAll(querySelectors[phase]),
+    );
+
+    const count = jokers.length;
+
+    if (count <= 0) {
+      this.commitPhase();
+      return;
+    }
+
+    for (let idx = 0; idx < count; idx += 1) {
+      const joker = jokers[idx];
+
+      joker.classList.remove(...phases);
+      joker.style.setProperty('--index', idx);
+      joker.classList.add(phase);
+
+      if (idx === count - 1) {
+        joker.addEventListener(
+          'animationend',
+          () => {
+            this.commitPhase();
+          },
+          { once: true },
+        );
+      }
+    }
+  }
+
+  async updated() {
+    const phases = ['discarding', 'playing', 'dealing', 'evaluating'];
+    const { phase } = this.game || {};
+    const deck = this.renderRoot.querySelector(
+      '.game-table__deck-container .deck-cover',
+    );
+
+    await this.getUpdateComplete(deck);
+
+    if (!phases.includes(phase)) {
+      this.handleJokerAnimations();
+      return;
+    }
 
     const querySelectors = {
       discarding: '.game-table__hand--holding .scp-card.selected',
@@ -541,7 +628,7 @@ export class ViewGame extends CoreConsumer {
     }
 
     const containerRect = this.renderRoot
-      .querySelector('.game-table__hand')
+      .querySelector('.game-table__content')
       .getBoundingClientRect();
     const screenCenter = containerRect.left + containerRect.width / 2;
 
@@ -549,6 +636,8 @@ export class ViewGame extends CoreConsumer {
     const firstCardRect = first.getBoundingClientRect();
     const centerOffset =
       screenCenter - (cards.length * firstCardRect.width) / 2;
+
+    const margin = (containerRect.height - containerRect.top) / 2;
 
     for (let idx = 0; idx < cards.length; idx += 1) {
       const card = cards[idx];
@@ -560,19 +649,10 @@ export class ViewGame extends CoreConsumer {
 
         const xDistance = offsetX - cardRect.left;
 
-        const moveTo = { x: xDistance, y: -cardRect.height };
+        const moveTo = { x: xDistance, y: -(margin - cardRect.height) };
 
         card.style.setProperty('--move-x', `${moveTo.x}px`);
         card.style.setProperty('--move-y', `${moveTo.y}px`);
-      }
-
-      card.classList.remove(...phases);
-      card.classList.add(phase);
-      card.style.setProperty('--index', idx);
-
-      if (phase === 'evaluating' && card.classList.contains('scoring')) {
-        const cardObj = this.table.hand.find(item => item.id === card.id);
-        console.log(cardObj, card.id);
       }
 
       if (idx === cards.length - 1) {
@@ -583,20 +663,17 @@ export class ViewGame extends CoreConsumer {
               cards.forEach(el => el.classList.add('played'));
             }
 
-            this.dispatchEvent(
-              new CustomEvent('commitphase', {
-                bubbles: true,
-                composed: true,
-                detail: {
-                  phase,
-                  action: 'commit',
-                },
-              }),
-            );
+            setTimeout(() => {
+              this.commitPhase.call(this);
+            }, 300);
           },
           { once: true },
         );
       }
+
+      card.classList.remove(...phases);
+      card.style.setProperty('--index', idx);
+      card.classList.add(phase);
     }
   }
 

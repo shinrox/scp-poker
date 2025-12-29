@@ -14,7 +14,7 @@ export class MultJoker extends Joker {
       icon: 'x',
       label: '[+4]',
       value: 1,
-      field: 'currentMultiplier',
+      field: 'currentMult',
     },
   ];
 
@@ -24,10 +24,22 @@ export class MultJoker extends Joker {
     `;
   }
 
-  onIndependent(data) {
+  onEvaluated(data) {
+    this._scoring = true;
+
+    this.scores = [
+      {
+        icon: 'x',
+        value: `+${this.bonusMultiplier}`,
+      },
+    ];
+
     return {
-      ...data,
-      currentMultiplier: data.currentMultiplier + this.bonusMultiplier,
+      action: 'update',
+      base: 'table',
+      data: {
+        currentMult: data.table.currentMult + this.bonusMultiplier,
+      },
     };
   }
 }

@@ -9,7 +9,15 @@ export class Joker {
 
   _sold;
 
+  _scoring;
+
+  scores = [];
+
   sellRatio = 0.75;
+
+  get scoring() {
+    return this._scoring;
+  }
 
   get price() {
     if (this._sold) {
@@ -36,6 +44,11 @@ export class Joker {
 
   onSell() {
     this._sold = false;
+  }
+
+  onRoundEnd() {
+    this.scores = [];
+    this._scoring = false;
   }
 }
 

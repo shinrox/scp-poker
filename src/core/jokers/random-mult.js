@@ -14,7 +14,7 @@ export class RandomMultJoker extends Joker {
       icon: 'x',
       label: '[+R]',
       value: 1,
-      field: 'currentMultiplier',
+      field: 'currentMult',
     },
   ];
 
@@ -24,11 +24,25 @@ export class RandomMultJoker extends Joker {
     `;
   }
 
-  onIndependent(data) {
+  onEvaluated(data) {
+    const bonus = getRandom({ max: this.maxBonusMultiplier });
+    this._scoring = bonus > 0;
+
+    if (this._scoring) {
+      this.scores = [
+        {
+          icon: 'x',
+          value: `+${bonus}`,
+        },
+      ];
+    }
+
     return {
-      ...data,
-      currentMultiplier:
-        data.currentMultiplier + getRandom({ max: this.maxBonusMultiplier }),
+      action: 'update',
+      base: 'table',
+      data: {
+        currentMult: data.table.currentMult + bonus,
+      },
     };
   }
 }

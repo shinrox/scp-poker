@@ -55,6 +55,22 @@ export const styles = PDS.createStylesheet(css`
     }
   }
 
+  @keyframes joking {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(2deg);
+    }
+    50% {
+      transform: rotate(-2deg);
+    }
+    75% {
+      transform: rotate(2deg);
+    }
+  }
+
   @keyframes playing {
     0% {
       transform: translate3d(0, 0, 0);
@@ -97,7 +113,7 @@ export const styles = PDS.createStylesheet(css`
     display: flex;
     align-items: center;
     margin: 0 auto;
-    width: 100%;
+    width: 98%;
 
     @media only screen and (min-width: 700px) {
       width: 90%;
@@ -134,7 +150,7 @@ export const styles = PDS.createStylesheet(css`
         &.scoring {
           animation: evaluating 1.2s ease-in-out forwards;
           transform-origin: center bottom;
-          animation-delay: calc(var(--index) * 0.2s);
+          animation-delay: calc(var(--index) * 0.3s);
         }
       }
     }
@@ -173,7 +189,6 @@ export const styles = PDS.createStylesheet(css`
     align-items: center;
     border-radius: var(--radius-sm);
     box-shadow: inset var(--shadow-lg);
-    padding: var(--spacing-2);
 
     @media only screen and (min-height: 650px) {
       gap: var(--spacing-4);
@@ -219,6 +234,9 @@ export const styles = PDS.createStylesheet(css`
     grid-template-columns: 1fr;
     align-self: stretch;
     grid-template-rows: 1fr auto;
+    width: calc(100% - (var(--spacing-2) * 2));
+    margin-left: var(--spacing-2);
+    margin-top: var(--spacing-2);
 
     > span {
       justify-self: flex-end;
@@ -236,23 +254,26 @@ export const styles = PDS.createStylesheet(css`
   .game-table__jokers {
     display: flex;
     align-items: center;
-    margin: 0 auto;
     width: 100%;
-    overflow: hidden;
+    border-radius: var(--radius-md);
   }
 
   .joker__item {
-    display: flex;
-    flex-direction: column;
     margin-bottom: 0;
-    aspect-ratio: 5 / 7;
-    border: 1px solid var(--scp-color-border);
-    gap: var(--spacing-2);
-    padding: var(--spacing-3);
     position: relative;
+
+    button {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+      aspect-ratio: 5 / 7;
+      padding: var(--spacing-2) var(--spacing-3);
+      opacity: 1;
+    }
 
     &:hover,
     &:focus {
+      opacity: 1;
       z-index: var(--z-dropdown);
     }
 
@@ -269,6 +290,41 @@ export const styles = PDS.createStylesheet(css`
       justify-content: space-between;
       align-items: center;
       font-size: 0.8em;
+    }
+
+    &.joking.scoring {
+      animation: joking 1s ease-in-out forwards;
+      transform-origin: center bottom;
+      animation-delay: calc(var(--index) * 0.8s);
+      z-index: var(--z-tooltip);
+
+      .joker__score {
+        opacity: 1;
+        visibility: visible;
+        transform: scaleY(1);
+      }
+    }
+
+    .joker__score {
+      opacity: 0;
+      visibility: hidden;
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      padding: var(--spacing-1) var(--spacing-2);
+      width: 100%;
+      margin: 0 auto;
+      color: var(--color-text-primary);
+      border: 1px solid var(--scp-color-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      gap: var(--spacing-2);
+      top: calc(100% +10px);
+      left: 0;
+      transform: scaleY(0);
+      transition:
+        transform,
+        opacity 0.3s ease-in-out calc(var(--index) * 0.4s);
     }
   }
 

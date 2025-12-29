@@ -81,17 +81,14 @@ export class ViewStart extends LitElement {
   }
 
   loadGame() {
-    console.log('load game');
     return this;
   }
 
   showInfo() {
-    console.log('show info');
     return this;
   }
 
   showSettings() {
-    console.log('show settings');
     return this;
   }
 

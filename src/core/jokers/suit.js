@@ -28,7 +28,7 @@ export class SuitJoker extends Joker {
       icon: 'x',
       label: '[+3]',
       value: 1,
-      field: 'currentMultiplier',
+      field: 'currentMult',
     },
   ];
 
@@ -51,16 +51,30 @@ export class SuitJoker extends Joker {
       `;
   }
 
-  onScored(data) {
-    let clubCount = 0;
+  onEvaluated(data) {
+    const validCards = data.table.hand.filter(
+      item => item.scoring && item.suit === this.suit,
+    );
 
-    if (data.card.suit === this.suit) {
-      clubCount += 1;
+    const bonus = validCards.length * this.bonusMultiplier;
+
+    this._scoring = bonus > 0;
+
+    if (this._scoring) {
+      this.scores = [
+        {
+          icon: 'x',
+          value: `+${bonus}`,
+        },
+      ];
     }
 
     return {
-      ...data,
-      currentMultiplier: data.currentMultiplier + clubCount * 3,
+      action: 'update',
+      base: 'table',
+      data: {
+        currentMult: data.table.currentMult + bonus,
+      },
     };
   }
 }

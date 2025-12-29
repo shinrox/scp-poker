@@ -12,7 +12,7 @@ export class NoDiscardsJoker extends Joker {
       icon: 'x',
       label: '[+10]',
       value: 1,
-      field: 'currentMultiplier',
+      field: 'currentMult',
     },
   ];
 
@@ -22,15 +22,29 @@ export class NoDiscardsJoker extends Joker {
     `;
   }
 
-  onIndependent(data) {
-    let qualifies = 0;
-    if (data.player.discards === 0) {
-      qualifies = this.bonusMultiplier;
+  onEvaluated(data) {
+    let bonus = 0;
+    if (data.player.discardsLeft === 0) {
+      bonus = this.bonusMultiplier;
+    }
+
+    this._scoring = bonus > 0;
+
+    if (this._scoring) {
+      this.scores = [
+        {
+          icon: 'x',
+          value: `+${bonus}`,
+        },
+      ];
     }
 
     return {
-      ...data,
-      currentMultiplier: data.currentMultiplier + qualifies,
+      action: 'update',
+      base: 'table',
+      data: {
+        currentMult: data.table.currentMult + bonus,
+      },
     };
   }
 }
