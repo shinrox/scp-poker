@@ -321,8 +321,8 @@ class SCPNextRound extends CoreConsumer {
 
   buyButton(type, item, canBuy = true) {
     const method = {
-      voucher: this.buyVoucher,
-      joker: this.buyJoker,
+      vouchers: this.buyVoucher,
+      jokers: this.buyJoker,
     };
 
     let buyLabel = html`
@@ -351,13 +351,13 @@ class SCPNextRound extends CoreConsumer {
   }
 
   sellButton(type, item) {
-    if (type === 'voucher') {
+    if (!item.canSell) {
       return '';
     }
 
     const method = {
-      joker: this.sellJoker,
-      consumable: this.sellConsumable,
+      jokers: this.sellJoker,
+      consumables: this.sellConsumable,
     };
 
     return html`<button
@@ -386,7 +386,7 @@ class SCPNextRound extends CoreConsumer {
     if (!items.length) {
       return html`
         <div class="${tab}__empty ${tab}__placeholder">
-          <span>Empty ${type}</span>
+          <span>no ${type}</span>
         </div>
       `;
     }
@@ -470,10 +470,11 @@ class SCPNextRound extends CoreConsumer {
     return html`
       <div class="next-round__shop show">
         <div class="shop__container">
+          <h3>Jokers</h3>
           <pds-scrollrow snap="start">
             ${this.shopItem(
               'shop',
-              'joker',
+              'jokers',
               this.game.jokers,
               this.player.jokers.length < this.game.maxPlayerJokers,
             )}
@@ -481,8 +482,9 @@ class SCPNextRound extends CoreConsumer {
         </div>
 
         <div class="shop__container">
+          <h3>Vouchers</h3>
           <pds-scrollrow snap="start">
-            ${this.shopItem('shop', 'voucher', this.game.vouchers)}
+            ${this.shopItem('shop', 'vouchers', this.game.vouchers)}
           </pds-scrollrow>
         </div>
       </div>
@@ -505,14 +507,16 @@ class SCPNextRound extends CoreConsumer {
     return html`
       <div class="next-round__inventory show">
         <div class="shop__container" ?empty=${!this.player.jokers.length}>
+          <h3>Jokers</h3>
           <pds-scrollrow snap="start">
-            ${this.shopItem('inventory', 'joker', this.player.jokers)}
+            ${this.shopItem('inventory', 'jokers', this.player.jokers)}
           </pds-scrollrow>
         </div>
 
         <div class="shop__container" ?empty=${!this.player.vouchers.length}>
+          <h3>Vouchers</h3>
           <pds-scrollrow snap="start">
-            ${this.shopItem('inventory', 'voucher', this.player.vouchers)}
+            ${this.shopItem('inventory', 'vouchers', this.player.vouchers)}
           </pds-scrollrow>
         </div>
       </div>

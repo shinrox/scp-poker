@@ -628,16 +628,20 @@ export class ViewGame extends CoreConsumer {
     }
 
     const containerRect = this.renderRoot
-      .querySelector('.game-table__content')
+      .querySelector('.game-table__hand')
       .getBoundingClientRect();
     const screenCenter = containerRect.left + containerRect.width / 2;
+
+    const jokersRect = this.renderRoot
+      .querySelector('.game-table__jokers')
+      .getBoundingClientRect();
 
     const [first] = cards;
     const firstCardRect = first.getBoundingClientRect();
     const centerOffset =
       screenCenter - (cards.length * firstCardRect.width) / 2;
 
-    const margin = (containerRect.height - containerRect.top) / 2;
+    const margin = (containerRect.bottom - jokersRect.bottom) / 2;
 
     for (let idx = 0; idx < cards.length; idx += 1) {
       const card = cards[idx];
@@ -649,7 +653,9 @@ export class ViewGame extends CoreConsumer {
 
         const xDistance = offsetX - cardRect.left;
 
-        const moveTo = { x: xDistance, y: -(margin - cardRect.height) };
+        const height = cardRect.height / 2;
+
+        const moveTo = { x: xDistance, y: -(margin - height) };
 
         card.style.setProperty('--move-x', `${moveTo.x}px`);
         card.style.setProperty('--move-y', `${moveTo.y}px`);
