@@ -638,24 +638,29 @@ export class ViewGame extends CoreConsumer {
 
     const [first] = cards;
     const firstCardRect = first.getBoundingClientRect();
-    const centerOffset =
-      screenCenter - (cards.length * firstCardRect.width) / 2;
+    const totalCardsWidth = cards.length * firstCardRect.width;
 
-    const margin = (containerRect.bottom - jokersRect.bottom) / 2;
+    let leftSpace = Math.max(0, totalCardsWidth - containerRect.width);
+
+    const centerOffset = screenCenter - (totalCardsWidth - leftSpace) / 2;
+
+    leftSpace /= cards.length;
 
     for (let idx = 0; idx < cards.length; idx += 1) {
       const card = cards[idx];
 
       if (phase === 'playing') {
+        const topOffset = (containerRect.bottom - jokersRect.bottom) / 2;
+
         const cardRect = card.getBoundingClientRect();
 
-        const offsetX = centerOffset + idx * cardRect.width;
+        const offsetX = centerOffset + idx * (cardRect.width - leftSpace);
 
         const xDistance = offsetX - cardRect.left;
 
         const height = cardRect.height / 2;
 
-        const moveTo = { x: xDistance, y: -(margin - height) };
+        const moveTo = { x: xDistance, y: -(topOffset - height) };
 
         card.style.setProperty('--move-x', `${moveTo.x}px`);
         card.style.setProperty('--move-y', `${moveTo.y}px`);
