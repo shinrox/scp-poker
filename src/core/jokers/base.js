@@ -15,6 +15,8 @@ export class Joker {
 
   sellRatio = 0.75;
 
+  canSell = true;
+
   get scoring() {
     return this._scoring;
   }

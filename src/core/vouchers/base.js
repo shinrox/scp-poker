@@ -9,6 +9,8 @@ export class Voucher {
 
   iconRotate = '0';
 
+  canSell = false;
+
   get price() {
     if (this._sold) {
       return Math.floor(this._price * this.sellRatio);

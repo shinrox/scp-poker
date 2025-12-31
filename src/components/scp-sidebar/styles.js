@@ -52,13 +52,12 @@ export const sidebarStyles = PDS.createStylesheet(css`
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    width: max-content;
     padding: var(--spacing-2);
     border-radius: var(--radius-sm);
     position: relative;
     gap: var(--spacing-2);
     z-index: 0;
-    flex: 1;
+    width: 240px;
 
     .sidebar__round-score-icon {
       vertical-align: bottom;
@@ -123,23 +122,27 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
+  .hand__score {
+    min-width: 50px;
+    padding-top: var(--spacing-1);
+    padding-bottom: var(--spacing-1);
+    display: inline-flex;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    font-size: 1em;
+  }
+
   .evaluating,
-  .joking {
+  .scoring {
     .hand__chips,
     .hand__mult {
-      animation: score-animation 0.7s linear infinite;
+      animation: pulse 0.7s linear infinite;
     }
   }
 
   .scoring {
     .player__score {
-      animation: score-animation 0.7s linear 2;
-    }
-  }
-
-  @keyframes score-animation {
-    50% {
-      transform: scale(1.2);
+      animation: pulse 0.7s linear 2;
     }
   }
 `);

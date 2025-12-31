@@ -26,6 +26,11 @@ export class SelfDestructableJoker extends Joker {
     `;
   }
 
+  onSell() {
+    super.onSell();
+    this.growth = 25;
+  }
+
   onRoundEnd() {
     this.growth -= 5;
 
