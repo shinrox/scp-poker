@@ -122,4 +122,24 @@ export const sidebarStyles = PDS.createStylesheet(css`
       flex-wrap: wrap;
     }
   }
+
+  .evaluating,
+  .joking {
+    .hand__chips,
+    .hand__mult {
+      animation: score-animation 0.7s linear infinite;
+    }
+  }
+
+  .scoring {
+    .player__score {
+      animation: score-animation 0.7s linear 2;
+    }
+  }
+
+  @keyframes score-animation {
+    50% {
+      transform: scale(1.2);
+    }
+  }
 `);

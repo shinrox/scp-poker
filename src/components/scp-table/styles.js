@@ -295,7 +295,7 @@ export const styles = PDS.createStylesheet(css`
     &.joking.scoring {
       animation: joking 1s ease-in-out forwards;
       transform-origin: center bottom;
-      animation-delay: calc(var(--index) * 0.8s);
+      animation-delay: calc(var(--index) * 0.7s);
       z-index: var(--z-tooltip);
 
       .joker__score {
@@ -324,7 +324,7 @@ export const styles = PDS.createStylesheet(css`
       transform: scaleY(0);
       transition:
         transform,
-        opacity 0.3s ease-in-out calc(var(--index) * 0.4s);
+        opacity 0.3s ease-in-out calc(var(--index) * 0.7s);
     }
   }
 

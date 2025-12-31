@@ -249,7 +249,10 @@ export class Game {
       }, 0);
 
     const { score } = this.table.handPayout;
-    this.table.handScore = handScore + score;
+    this.table.handScore = handScore;
+    this.table.currentChips = handScore + score;
+
+    this.table.handScore = this.table.currentChips;
 
     this._payoutTable[rank].timesPlayed += 1;
 
@@ -344,16 +347,8 @@ export class Game {
   commitEvaluating() {
     this.game.phase = GamePhase.JOKING;
 
-    this.table.handPayout.score =
-      this.table.handScore + this.table.currentChips;
-
+    this.table.handPayout.score = this.table.currentChips;
     this.table.handPayout.multiplier += this.table.currentMult;
-
-    this.notify();
-  }
-
-  commitJoking() {
-    this.game.phase = GamePhase.SCORING;
 
     this.game.lastPayout =
       this.table.handPayout.score * this.table.handPayout.multiplier;
@@ -361,8 +356,14 @@ export class Game {
     this.notify();
   }
 
-  commitScoring() {
+  commitJoking() {
+    this.game.phase = GamePhase.SCORING;
+
     this.player.score += this.game.lastPayout;
+    this.notify();
+  }
+
+  commitScoring() {
     this.table.handPayout = {
       score: 0,
       multiplier: 0,

@@ -550,7 +550,6 @@ export class ViewGame extends CoreConsumer {
     const phases = ['joking'];
     const { phase } = this.game || {};
     if (!phases.includes(phase)) {
-      this.commitPhase();
       return;
     }
 

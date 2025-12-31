@@ -30,6 +30,19 @@ export class SCPSidebar extends CoreConsumer {
     super.disconnectedCallback();
   }
 
+  commitScoring() {
+    this.dispatchEvent(
+      new CustomEvent('commitphase', {
+        bubbles: true,
+        composed: true,
+        detail: {
+          phase: this.game.phase,
+          action: 'commit',
+        },
+      }),
+    );
+  }
+
   render() {
     return html`
       <div class="sidebar__round-info ${this.game.phase}">
@@ -48,7 +61,11 @@ export class SCPSidebar extends CoreConsumer {
         class="sidebar__round-score ${this.game
           .phase} card border-gradient-soft shadow-md"
       >
-        <h4 title="Current score">
+        <h4
+          title="Current score"
+          class="player__score"
+          @animationend=${this.commitScoring}
+        >
           score
           <pds-icon
             class="sidebar__round-score-icon"
@@ -67,14 +84,14 @@ export class SCPSidebar extends CoreConsumer {
           title="Current hand chips and multipliers"
         >
           <span
-            class="badge pad-lg badge-info badge-lg"
+            class="badge pad-lg badge-info badge-lg hand__chips"
             title="Current hand chips"
           >
             ${this.table.handPayout?.score}
           </span>
           <pds-icon icon="x" size="sm"></pds-icon>
           <span
-            class="badge pad-lg badge-danger badge-lg"
+            class="badge pad-lg badge-danger badge-lg hand__mult"
             title="Current hand multiplier"
           >
             ${this.table.handPayout?.multiplier}
