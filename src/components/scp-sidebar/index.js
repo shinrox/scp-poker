@@ -87,14 +87,14 @@ export class SCPSidebar extends CoreConsumer {
             class="badge pad-lg badge-info badge-lg hand__chips hand__score"
             title="Current hand chips"
           >
-            ${this.table.handPayout?.score}
+            <span> ${this.table.handPayout?.score} </span>
           </span>
           <pds-icon icon="x" size="sm"></pds-icon>
           <span
             class="badge pad-lg badge-danger badge-lg hand__mult hand__score"
             title="Current hand multiplier"
           >
-            ${this.table.handPayout?.multiplier}
+            <span> ${this.table.handPayout?.multiplier} </span>
           </span>
         </div>
       </div>

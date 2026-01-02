@@ -18,7 +18,8 @@ class Croupier {
 
   constructor(maxHandSize) {
     this._maxHandSize = maxHandSize;
-    this.resetDeck();
+    this._deck = new Deck();
+    this.shuffle();
   }
 
   getDeck() {
@@ -39,6 +40,10 @@ class Croupier {
 
   getCardByCode(code) {
     return this._deck.getCardByCode(code);
+  }
+
+  getSelectedCards() {
+    return this._hand.filter(item => item.selected);
   }
 
   setSelectedCard(cardId, selected) {
@@ -75,7 +80,7 @@ class Croupier {
   }
 
   resetDeck() {
-    this._deck = new Deck();
+    this._deck.reset();
     this._graveyard = [];
     this._hand = [];
     return this.shuffle();
@@ -135,6 +140,10 @@ class Croupier {
     this._deck.updateGraveyard(trash);
 
     this._hand = keep;
+  }
+
+  increaseCardChips(value) {
+    this._deck.increaseCardChips(this.getSelectedCards(), value);
   }
 }
 

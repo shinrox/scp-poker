@@ -11,6 +11,8 @@ export class Voucher {
 
   canSell = false;
 
+  quality = 0;
+
   get price() {
     if (this._sold) {
       return Math.floor(this._price * this.sellRatio);

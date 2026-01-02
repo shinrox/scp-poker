@@ -53,7 +53,7 @@ export const GameState = {
   vouchers: [],
   maxShopJokers: 2,
   maxShopVouchers: 1,
-  maxShopQuality: 0,
+  shopLvl: 0,
   maxPlayerJokers: 5,
 };
 

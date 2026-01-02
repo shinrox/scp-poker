@@ -3,9 +3,9 @@ export class Joker {
 
   name;
 
-  quality;
+  quality = 0;
 
-  _price;
+  _price = 5;
 
   _sold;
 
@@ -33,11 +33,9 @@ export class Joker {
     return this._sold;
   }
 
-  constructor({ name, price = 5, quality = 0 } = {}) {
+  constructor({ name } = {}) {
     this.uuid = crypto.randomUUID();
     this.name = name;
-    this._price = price;
-    this.quality = quality;
   }
 
   onBuy() {

@@ -41,6 +41,19 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
+  @keyframes wheel-flip {
+    0% {
+      transform: scale(1) rotateX(0deg);
+    }
+    50% {
+      transform: scale(1.2) rotateX(360deg);
+      box-shadow: var(--shadow-lg);
+    }
+    100% {
+      transform: scale(1) rotateX(720deg);
+    }
+  }
+
   :host(.round-start) {
     .sidebar__round-info {
       animation: pulse 0.7s ease-in-out 2 both;
@@ -57,7 +70,11 @@ export const sidebarStyles = PDS.createStylesheet(css`
     position: relative;
     gap: var(--spacing-2);
     z-index: 0;
-    width: 240px;
+    width: 168px;
+
+    @media only screen and (min-width: 500px) {
+      width: 240px;
+    }
 
     .sidebar__round-score-icon {
       vertical-align: bottom;
@@ -122,6 +139,10 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
+  .sidebar__hand-score {
+    perspective: 600px;
+  }
+
   .hand__score {
     min-width: 50px;
     padding-top: var(--spacing-1);
@@ -130,13 +151,35 @@ export const sidebarStyles = PDS.createStylesheet(css`
     height: 40px;
     border-radius: var(--radius-sm);
     font-size: 1em;
+    transform-style: preserve-3d;
+    position: relative;
+    will-change: transform, box-shadow;
+    box-shadow: var(--shadow-sm);
+
+    &:before,
+    span {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      align-items: center;
+      backface-visibility: hidden;
+    }
+
+    &:before {
+      content: '';
+      transform: rotateY(180deg);
+      background-color: inherit;
+    }
   }
 
   .evaluating,
   .scoring {
     .hand__chips,
     .hand__mult {
-      animation: pulse 0.7s linear infinite;
+      animation: wheel-flip 0.7s ease-in-out 1;
     }
   }
 

@@ -35,20 +35,23 @@ export class HandUpgrade extends Voucher {
 
   onBuy(data) {
     super.onBuy();
-    const { payoutTable } = data.game;
+    const { payoutTable } = data.table;
     const [bonusChips, bonusMult] = this.upgrade;
 
-    const { score, multiplier } = payoutTable[this.rank];
+    const hand = payoutTable[this.rank];
+
+    const { score, multiplier, lvl } = hand;
 
     return {
-      base: 'game',
+      base: 'table',
       data: {
         payoutTable: {
           ...payoutTable,
           [this.rank]: {
-            ...payoutTable[this.rank],
+            ...hand,
             score: score + bonusChips,
             multiplier: multiplier + bonusMult,
+            lvl: lvl + 1,
           },
         },
       },

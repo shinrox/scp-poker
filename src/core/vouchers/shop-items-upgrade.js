@@ -5,8 +5,6 @@ export class ShopItemsUpgrade extends Voucher {
 
   _price = 10;
 
-  quality = 0;
-
   bonusItems = 1;
 
   icon = 'upgrade-shop-items';

@@ -18,8 +18,6 @@ import {
 export class Game {
   _gameCroupier;
 
-  _payoutTable = getPayoutTable();
-
   _provider;
 
   constructor(provider) {
@@ -35,7 +33,7 @@ export class Game {
     this.subscribers = new Set();
     this.undoStack = [];
     this.redoStack = [];
-    this.table.payoutTable = this._payoutTable;
+    this.table.payoutTable = getPayoutTable();
   }
 
   subscribe(callback) {
@@ -252,7 +250,7 @@ export class Game {
     this.table.currentChips = handScore + score;
     this.table.currentMult = multiplier;
 
-    this._payoutTable[rank].timesPlayed += 1;
+    this.table.payoutTable[rank].timesPlayed += 1;
 
     const payout = this.calculatePayout(handScore);
 
@@ -273,8 +271,6 @@ export class Game {
 
     this.game.lastPayout = payout;
     this.game.lastAction = `Hand played: ${name}`;
-
-    this.table.payoutTable = this._payoutTable;
 
     this.game.gameHistory.push({
       round: this.game.round,
@@ -343,20 +339,29 @@ export class Game {
     this.table.jokerActions = actionsTook;
   }
 
+  onScoredJokers() {
+    const actionsTook = this.handleActions('onScored', this.player.jokers);
+
+    console.log('scored jokers', actionsTook);
+    this.table.jokerScoredActions = actionsTook;
+  }
+
   commitEvaluating() {
     this.game.phase = GamePhase.JOKING;
-
+    this.onScoredJokers();
     this.notify();
   }
 
   commitJoking() {
     this.game.phase = GamePhase.SCORING;
 
+    this.table.handPayout.score = this.table.currentChips;
     this.table.handPayout.multiplier = this.table.currentMult;
     this.game.lastPayout =
       this.table.handPayout.score * this.table.handPayout.multiplier;
 
     this.player.score += this.game.lastPayout;
+
     this.notify();
   }
 
@@ -465,7 +470,7 @@ export class Game {
 
     this.table.handRank = rank;
     this.game.lastAction = `Hand evaluated: ${name}`;
-    this.table.handPayout = { ...this._payoutTable[rank] };
+    this.table.handPayout = { ...this.table.payoutTable[rank] };
 
     this.notify();
   }
@@ -608,6 +613,11 @@ export class Game {
     };
   }
 
+  updateCards({ data }) {
+    console.log('update', this, data);
+    this._gameCroupier.increaseCardChips(data.chips);
+  }
+
   resetGame() {
     this.player = { ...PlayerState };
     this.game = { ...GameState };
@@ -618,12 +628,11 @@ export class Game {
 
     this.game.phase = GamePhase.HOLDING;
     this.game.lastAction = 'Game reset';
-    this._gameCroupier = new Croupier(gameConfig.maxHandSize);
-
+    // this._gameCroupier = new Croupier(gameConfig.maxHandSize);
+    this._gameCroupier.resetDeck();
     this.croupier.deck = this._gameCroupier.getDeck();
 
-    this._payoutTable = getPayoutTable();
-    this.table.payoutTable = this._payoutTable;
+    this.table.payoutTable = getPayoutTable();
     this.undoStack = [];
 
     resetRounds();

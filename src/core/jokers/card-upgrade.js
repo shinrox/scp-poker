@@ -7,7 +7,7 @@ export class CardUpgradeJoker extends Joker {
 
   quality = 1;
 
-  icon = 'upgrade-up-out';
+  icon = 'up-out';
 
   powerUps = [{ icon: 'poker-chip', label: '+5', value: 1, field: 'chips' }];
 
@@ -15,31 +15,21 @@ export class CardUpgradeJoker extends Joker {
     return `Every played card permanently gains +${this.bonusChips} chips when scored`;
   }
 
-  onScored(data) {
-    const updatedCards = data.table.hand.map(item => {
-      if (item.scoring) {
-        this._scoring = true;
-        return {
-          ...item,
-          chips: item.chips + this.bonusChips,
-        };
-      }
+  onScored() {
+    this._scoring = true;
 
-      return item;
-    });
-
-    if (this._scoring) {
-      this.scores = [
-        {
-          icon: 'poker-chip-fill',
-          value: `+${this.bonusChips}`,
-        },
-      ];
-    }
+    this.scores = [
+      {
+        icon: 'poker-chip-fill',
+        value: `+${this.bonusChips}`,
+      },
+    ];
 
     return {
       action: 'updateCards',
-      data: updatedCards,
+      data: {
+        chips: this.bonusChips,
+      },
     };
   }
 }

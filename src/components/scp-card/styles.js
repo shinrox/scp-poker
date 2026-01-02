@@ -154,7 +154,7 @@ export const styles = PDS.createStylesheet(css`
     left: var(--spacing-1);
   }
 
-  @media (hover: hover) {
+  @media (pointer: fine) {
     input[type='checkbox']:hover:not(:disabled) + label:not(.icon),
     input[type='checkbox']:focus:not(:disabled) + label:not(.icon) {
       transform: scale(1.2) translateY(-10%) translateZ(100px);
@@ -174,7 +174,8 @@ export const styles = PDS.createStylesheet(css`
     transform: scale(1) translateY(-20%);
   }
 
-  @media (hover: none) {
+
+  @media (pointer: coarse) {
     input[type='checkbox']:hover + label:not(.icon),
     input[type='checkbox']:focus + label:not(.icon) {
       .scp-card__info,
@@ -184,10 +185,4 @@ export const styles = PDS.createStylesheet(css`
       }
     }
 
-    input[type='checkbox']:hover + label.placeholder:not(.icon),
-    input[type='checkbox']:focus + label:not(.icon) {
-      outline: var(--border-width-thin) solid var(--color-primary-500);
-      transform: scale(1.2) translateY(-10%) translateZ(100px);
-    }
-  }
 `);

@@ -1,44 +1,52 @@
 const rules = {
   scoreMultiplier: 1,
   score: 300,
+  shopLvl: 0,
   chips: 3,
 };
 
-const roundState = {
+const state = {
   score: 0,
   round: 0,
+  shopLvl: 0,
   chips: 0,
 };
 
 export const resetRounds = () => {
   rules.score = 300;
   rules.scoreMultiplier = 1;
-  rules.chips = 3;
+  rules.shopLvl = 0;
+  rules.shopLvl = 3;
 
-  roundState.score = 0;
-  roundState.round = 0;
-  roundState.chips = 0;
+  state.score = 0;
+  state.round = 0;
+  state.shopLvl = 0;
+  rules.shopLvl = 0;
 };
 
 export function getNextRound() {
-  if (roundState.round) {
-    if (roundState.round % 3 === 0) {
-      rules.score = roundState.score + 300;
+  if (state.round) {
+    if (state.round % 3 === 0) {
+      rules.score = state.score + 300;
       rules.scoreMultiplier = 1;
     }
 
-    if (roundState.round % 5 === 0 && rules.chips < 7) {
-      rules.chips += 1;
+    if (state.round % 7 === 0) {
+      rules.shopLvl += 1;
+    }
+
+    if (state.round % 10 === 0 && rules.chips < 7) {
+      state.chips += 1;
     }
   }
 
-  roundState.score = rules.score * rules.scoreMultiplier;
-  roundState.round += 1;
-  roundState.chips = rules.chips;
-
+  state.score = rules.score * rules.scoreMultiplier;
+  state.round += 1;
+  state.shopLvl = rules.shopLvl;
+  state.chips = rules.chips;
   rules.scoreMultiplier += 1;
 
   return {
-    ...roundState,
+    ...state,
   };
 }

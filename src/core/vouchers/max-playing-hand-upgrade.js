@@ -9,8 +9,6 @@ export class MaxPlayingHandUpgrade extends Voucher {
 
   bonusHand = 1;
 
-  quality = 0;
-
   icon = 'card-stack';
 
   iconRotate = '90';

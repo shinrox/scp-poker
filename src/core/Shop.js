@@ -18,21 +18,20 @@ const getRandomItems = (list, count) => {
   return result;
 };
 
-export const getJokers = game => {
-  const { maxShopJokers = 2, maxShopQuality = 0 } = game;
+export const filterValidItems = (items, shopLvl, count) => {
+  const filtered = items.filter(item => !item.sold && item.quality <= shopLvl);
 
-  const filtered = jokers.filter(
-    item => !item.sold && item.quality <= maxShopQuality,
-  );
-  return getRandomItems(filtered, maxShopJokers);
+  return getRandomItems(filtered, count);
+};
+
+export const getJokers = game => {
+  const { maxShopJokers = 2, shopLvl = 0 } = game;
+
+  return filterValidItems(jokers, shopLvl, maxShopJokers);
 };
 
 export const getVouchers = game => {
-  const { maxShopVouchers = 1, maxShopQuality = 0 } = game;
+  const { maxShopVouchers = 1, shopLvl = 0 } = game;
 
-  const filtered = vouchers.filter(
-    item => !item.sold && item.quality <= maxShopQuality,
-  );
-
-  return getRandomItems(filtered, maxShopVouchers);
+  return filterValidItems(vouchers, shopLvl, maxShopVouchers);
 };

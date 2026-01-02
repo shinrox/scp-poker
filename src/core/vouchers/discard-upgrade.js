@@ -9,8 +9,6 @@ export class DiscardUpgrade extends Voucher {
 
   bonusDiscards = 1;
 
-  quality = 0;
-
   icon = 'trash-simple';
 
   powerUps = [
