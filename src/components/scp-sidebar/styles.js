@@ -13,6 +13,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     h4,
     h5 {
       margin: 0;
+      line-height: 1.5;
     }
   }
 
@@ -44,6 +45,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
   @keyframes wheel-flip {
     0% {
       transform: scale(1) rotateX(0deg);
+      box-shadow: var(--shadow-sm);
     }
     50% {
       transform: scale(1.2) rotateX(360deg);
@@ -51,6 +53,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
     100% {
       transform: scale(1) rotateX(720deg);
+      box-shadow: var(--shadow-sm);
     }
   }
 
@@ -175,15 +178,20 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
-  .evaluating,
-  .scoring {
+  :host(.evaluating) {
+    .hand__chips,
+    .hand__mult {
+      animation: wheel-flip 0.7s ease-in-out 1;
+    }
+  }
+  :host(.scoring) {
     .hand__chips,
     .hand__mult {
       animation: wheel-flip 0.7s ease-in-out 1;
     }
   }
 
-  .scoring {
+  :host(.scoring) {
     .player__score {
       animation: pulse 0.7s linear 2;
     }

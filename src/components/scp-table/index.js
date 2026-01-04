@@ -237,20 +237,20 @@ export class ViewGame extends CoreConsumer {
     return html`
       <div class="game-table__joker-info">
         <h4>${this.jokerInfo.name}</h4>
-        <p>${unsafeHTML(this.jokerInfo.description)}</p>
+        <div>${unsafeHTML(this.jokerInfo.description)}</div>
         <div
           class="flex justify-center items-center align-center gap-sm joker__item-footer"
         >
           ${this.jokerInfo.powerUps.map(
             powerUp => html`
-              <p class="joker__item-bonus">
+              <div class="joker__item-bonus">
                 <pds-icon
                   sprite="/src/icons/scp-icons.svg"
                   icon=${powerUp.icon}
                   size="xs"
                 ></pds-icon>
                 ${powerUp.label}
-              </p>
+              </div>
             `,
           )}
 
@@ -263,7 +263,7 @@ export class ViewGame extends CoreConsumer {
             <pds-icon
               sprite="/src/icons/scp-icons.svg"
               icon="coin-vertical"
-              size="sm"
+              size="xs"
             ></pds-icon>
             ${this.jokerInfo.price}
           </button>

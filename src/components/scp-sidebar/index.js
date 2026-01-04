@@ -45,7 +45,7 @@ export class SCPSidebar extends CoreConsumer {
 
   render() {
     return html`
-      <div class="sidebar__round-info ${this.game.phase}">
+      <div class="sidebar__round-info">
         <h4>ROUND ${this.game.round}</h4>
         <spam>score at least</spam>
         <span class="sidebar__round-score-value">
@@ -57,13 +57,10 @@ export class SCPSidebar extends CoreConsumer {
         </span>
       </div>
 
-      <div
-        class="sidebar__round-score ${this.game
-          .phase} card border-gradient-soft shadow-md"
-      >
+      <div class="sidebar__round-score card border-gradient-soft shadow-md">
         <h4
-          title="Current score"
           class="player__score"
+          title="Current score"
           @animationend=${this.commitScoring}
         >
           score
@@ -72,7 +69,7 @@ export class SCPSidebar extends CoreConsumer {
             sprite="/src/icons/scp-icons.svg"
             icon="poker-chip-fill"
           ></pds-icon>
-          ${this.player.score}
+          <scp-counter value=${this.player.score}></scp-counter>
         </h4>
 
         <p class="game-table__hand-name">
@@ -87,19 +84,19 @@ export class SCPSidebar extends CoreConsumer {
             class="badge pad-lg badge-info badge-lg hand__chips hand__score"
             title="Current hand chips"
           >
-            <span> ${this.table.handPayout?.score} </span>
+            ${this.table.handPayout?.score}
           </span>
           <pds-icon icon="x" size="sm"></pds-icon>
           <span
             class="badge pad-lg badge-danger badge-lg hand__mult hand__score"
             title="Current hand multiplier"
           >
-            <span> ${this.table.handPayout?.multiplier} </span>
+            ${this.table.handPayout?.multiplier}
           </span>
         </div>
       </div>
 
-      <div class="sidebar__player-info ${this.game.phase} ">
+      <div class="sidebar__player-info">
         <div class="sidebar__player-status">
           <div class="sidebar__player-hands" title="Hands left">
             <pds-icon icon="hand" sprite="/src/icons/scp-icons.svg"></pds-icon>

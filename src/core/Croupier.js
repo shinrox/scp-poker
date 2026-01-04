@@ -142,8 +142,8 @@ class Croupier {
     this._hand = keep;
   }
 
-  increaseCardChips(value) {
-    this._deck.increaseCardChips(this.getSelectedCards(), value);
+  increaseCardChips(validCards, value) {
+    this._deck.increaseCardChips(validCards, value);
   }
 }
 

@@ -360,6 +360,10 @@ export const styles = PDS.createStylesheet(css`
     &:popover-open {
       animation: fade-in 0.3s ease-out forwards;
     }
+
+    p {
+      margin: 0;
+    }
   }
 
   @keyframes fade-in {

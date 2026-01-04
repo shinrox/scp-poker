@@ -155,17 +155,20 @@ export const styles = PDS.createStylesheet(css`
   }
 
   @media (pointer: fine) {
-    input[type='checkbox']:hover:not(:disabled) + label:not(.icon),
-    input[type='checkbox']:focus:not(:disabled) + label:not(.icon) {
-      transform: scale(1.2) translateY(-10%) translateZ(100px);
-      z-index: var(--z-dropdown);
-      outline: var(--border-width-thin) solid var(--color-primary-500);
-
+    input[type='checkbox']:hover + label:not(.icon),
+    input[type='checkbox']:focus + label:not(.icon) {
       .scp-card__info,
       .scp__card-lvl {
         visibility: visible;
         opacity: 1;
       }
+    }
+
+    input[type='checkbox']:hover:not(:disabled) + label:not(.icon, .static),
+    input[type='checkbox']:focus:not(:disabled) + label:not(.icon, .static) {
+      transform: scale(1.2) translateY(-10%) translateZ(100px);
+      z-index: var(--z-dropdown);
+      outline: var(--border-width-thin) solid var(--color-primary-500);
     }
   }
 

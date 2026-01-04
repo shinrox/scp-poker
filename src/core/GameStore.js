@@ -614,8 +614,8 @@ export class Game {
   }
 
   updateCards({ data }) {
-    console.log('update', this, data);
     this._gameCroupier.increaseCardChips(data.chips);
+    this._gameCroupier.increaseCardChips(data.validCards, data.chips);
   }
 
   resetGame() {
@@ -628,8 +628,7 @@ export class Game {
 
     this.game.phase = GamePhase.HOLDING;
     this.game.lastAction = 'Game reset';
-    // this._gameCroupier = new Croupier(gameConfig.maxHandSize);
-    this._gameCroupier.resetDeck();
+    this._gameCroupier = new Croupier(gameConfig.maxHandSize);
     this.croupier.deck = this._gameCroupier.getDeck();
 
     this.table.payoutTable = getPayoutTable();
