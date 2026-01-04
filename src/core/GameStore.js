@@ -614,7 +614,6 @@ export class Game {
   }
 
   updateCards({ data }) {
-    this._gameCroupier.increaseCardChips(data.chips);
     this._gameCroupier.increaseCardChips(data.validCards, data.chips);
   }
 
