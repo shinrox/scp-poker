@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@lit/context": "^1.1.6",
-    "@pure-ds/core": "^0.3.19",
+    "@pure-ds/core": "^0.4.12",
     "@virtualstate/navigation": "^1.0.1-alpha.212",
     "lit": "^3.3.1",
     "poker-extval": "^3.2.1",
@@ -82,7 +82,11 @@
           "peerDependencies": false
         }
       ],
-      "no-restricted-globals": ["error", "event", "fdescribe"]
+      "no-restricted-globals": [
+        "error",
+        "event",
+        "fdescribe"
+      ]
     }
   },
   "prettier": {

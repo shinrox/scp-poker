@@ -50,7 +50,7 @@ export class SCPSidebar extends CoreConsumer {
         <spam>score at least</spam>
         <span class="sidebar__round-score-value">
           <pds-icon
-            sprite="/src/icons/scp-icons.svg"
+            sprite="/icons/scp-icons.svg"
             icon="poker-chip-fill"
           ></pds-icon>
           <span>${this.game.score}</span>
@@ -66,7 +66,7 @@ export class SCPSidebar extends CoreConsumer {
           score
           <pds-icon
             class="sidebar__round-score-icon"
-            sprite="/src/icons/scp-icons.svg"
+            sprite="/icons/scp-icons.svg"
             icon="poker-chip-fill"
           ></pds-icon>
           <scp-counter value=${this.player.score}></scp-counter>
@@ -99,7 +99,7 @@ export class SCPSidebar extends CoreConsumer {
       <div class="sidebar__player-info">
         <div class="sidebar__player-status">
           <div class="sidebar__player-hands" title="Hands left">
-            <pds-icon icon="hand" sprite="/src/icons/scp-icons.svg"></pds-icon>
+            <pds-icon icon="hand" sprite="/icons/scp-icons.svg"></pds-icon>
             <span class="sidebar__player-hands-value"
               >${this.game.maxHands - this.player.handsPlayed}</span
             >
@@ -108,7 +108,7 @@ export class SCPSidebar extends CoreConsumer {
             <pds-icon
               class="icon-danger"
               icon="trash-simple"
-              sprite="/src/icons/scp-icons.svg"
+              sprite="/icons/scp-icons.svg"
             ></pds-icon>
             <span class="sidebar__player-discards-value"
               >${this.game.maxDiscards - this.player.discards}</span
@@ -118,7 +118,7 @@ export class SCPSidebar extends CoreConsumer {
 
         <p class="sidebar__player-cash surface-elevated">
           <pds-icon
-            sprite="/src/icons/scp-icons.svg"
+            sprite="/icons/scp-icons.svg"
             icon="coins"
             size="sm"
           ></pds-icon>

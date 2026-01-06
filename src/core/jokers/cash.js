@@ -24,7 +24,7 @@ export class CashJoker extends Joker {
       <pds-icon
         size="sm"
         icon="currency-dollar"
-        sprite="/src/icons/scp-icons.svg">
+        sprite="/icons/scp-icons.svg">
       </pds-icon>
       ${this.cashRatio} you have
     `;

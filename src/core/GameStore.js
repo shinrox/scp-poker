@@ -415,7 +415,7 @@ export class Game {
         label: `
           <div class="score__round">
             <span>score at least</span>
-            <b><pds-icon sprite="/src/icons/scp-icons.svg" icon="poker-chip-fill"></pds-icon> ${this.game.score}</b>
+            <b><pds-icon sprite="/icons/scp-icons.svg" icon="poker-chip-fill"></pds-icon> ${this.game.score}</b>
 
           </div>
         `,

@@ -78,7 +78,7 @@ export class SCPCounter extends LitElement {
     if (icon) {
       return html`<pds-icon
         class="power__icon"
-        sprite="/src/icons/scp-icons.svg"
+        sprite="/icons/scp-icons.svg"
         rotate=${this.iconRotate}
         icon=${icon}
         size=${iconSize}

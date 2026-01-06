@@ -258,7 +258,7 @@ export class ViewGame extends CoreConsumer {
         >
           SELL
           <pds-icon
-            sprite="/src/icons/scp-icons.svg"
+            sprite="/icons/scp-icons.svg"
             icon="coin-vertical"
             size="xs"
           ></pds-icon>
@@ -272,7 +272,7 @@ export class ViewGame extends CoreConsumer {
     if (this.player.jokers.length === 0) {
       return html`<div class="joker__placeholder flex items-center">
         <pds-icon
-          sprite="/src/icons/scp-icons.svg"
+          sprite="/icons/scp-icons.svg"
           icon="jester-hat"
           size="3em"
         ></pds-icon>
@@ -298,7 +298,7 @@ export class ViewGame extends CoreConsumer {
               title="${joker.name}"
             >
               <pds-icon
-                sprite="/src/icons/scp-icons.svg"
+                sprite="/icons/scp-icons.svg"
                 icon=${joker.icon}
                 rotate=${joker.iconRotate}
                 class=${joker.iconColor}
@@ -390,7 +390,7 @@ export class ViewGame extends CoreConsumer {
         >
           <pds-icon
             class="icon-danger"
-            sprite="/src/icons/scp-icons.svg"
+            sprite="/icons/scp-icons.svg"
             icon="trash-simple"
           ></pds-icon>
         </button>
@@ -407,7 +407,7 @@ export class ViewGame extends CoreConsumer {
         <nav data-dropdown="" class="align-right" data-mode="up">
           <button class="btn-outline btn-sm icon-only" title="Sort hand">
             <pds-icon
-              sprite="/src/icons/scp-icons.svg"
+              sprite="/icons/scp-icons.svg"
               icon="arrows-down-up"
               size="sm"
             ></pds-icon>
@@ -417,7 +417,7 @@ export class ViewGame extends CoreConsumer {
               <a href="#" @click=${this.sortByRank}>
                 <pds-icon
                   icon="number-square-two"
-                  sprite="/src/icons/scp-icons.svg"
+                  sprite="/icons/scp-icons.svg"
                   size="sm"
                 >
                 </pds-icon>
@@ -428,7 +428,7 @@ export class ViewGame extends CoreConsumer {
               <a href="#" @click=${this.sortBySuit}>
                 <pds-icon
                   icon="spade"
-                  sprite="/src/icons/scp-icons.svg"
+                  sprite="/icons/scp-icons.svg"
                   size="sm"
                 ></pds-icon>
                 Suit (S)
@@ -440,7 +440,7 @@ export class ViewGame extends CoreConsumer {
         <nav data-dropdown="" class="align-right" data-mode="up">
           <button class="btn-outline icon-only btn-sm" title="More options">
             <pds-icon
-              sprite="/src/icons/scp-icons.svg"
+              sprite="/icons/scp-icons.svg"
               icon="dots-three-outline-vertical"
               size="sm"
             ></pds-icon>

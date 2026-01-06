@@ -16,8 +16,5 @@ export default {
         primary: '#737373',
       },
     },
-    icons: {
-      set: 'phosphor',
-    },
   },
 };
