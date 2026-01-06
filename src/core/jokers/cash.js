@@ -13,10 +13,8 @@ export class CashJoker extends Joker {
 
   powerUps = [
     {
-      icon: 'x',
-      label: '[+2]',
-      value: 2,
-      field: 'currentMultiplier',
+      type: 'mult',
+      value: '[+2]',
     },
   ];
 
@@ -32,13 +30,27 @@ export class CashJoker extends Joker {
     `;
   }
 
-  onIndependent(data) {
-    const multAdd =
-      this.bonusMultiplier * Math.floor(data.player.chips / this.cashRatio);
+  onEvaluated(data) {
+    const cashMult = Math.floor(data.player.chips / this.cashRatio);
+    const bonus = this.bonusMultiplier * cashMult;
+
+    this._scoring = bonus > 0;
+
+    if (this._scoring) {
+      this.scores = [
+        {
+          type: 'mult',
+          value: `+${bonus}`,
+        },
+      ];
+    }
 
     return {
-      ...data,
-      currentMultiplier: data.currentMultiplier + multAdd,
+      action: 'update',
+      base: 'table',
+      data: {
+        currentMult: data.table.currentMult + bonus,
+      },
     };
   }
 }

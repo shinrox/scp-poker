@@ -1,7 +1,7 @@
 import { Voucher } from './base.js';
 
 export class MaxPlayingHandUpgrade extends Voucher {
-  name = 'Big Hand';
+  name = 'Plus Hand';
 
   description = 'Increase playing hand size +1';
 
@@ -9,13 +9,11 @@ export class MaxPlayingHandUpgrade extends Voucher {
 
   bonusHand = 1;
 
-  quality = 0;
-
   icon = 'card-stack';
 
   iconRotate = '90';
 
-  powerUps = [{ icon: 'plus', label: '+1', value: 1, field: 'maxPlayingHand' }];
+  powerUps = [{ type: 'card', value: '+1', icon: true, iconRotate: '90' }];
 
   onBuy(data) {
     super.onBuy();

@@ -235,39 +235,35 @@ export class ViewGame extends CoreConsumer {
     }
 
     return html`
-      <div class="game-table__joker-info">
-        <h4>${this.jokerInfo.name}</h4>
-        <p>${unsafeHTML(this.jokerInfo.description)}</p>
-        <div
-          class="flex justify-center items-center align-center gap-sm joker__item-footer"
-        >
-          ${this.jokerInfo.powerUps.map(
-            powerUp => html`
-              <p class="joker__item-bonus">
-                <pds-icon
-                  sprite="/src/icons/scp-icons.svg"
-                  icon=${powerUp.icon}
-                  size="xs"
-                ></pds-icon>
-                ${powerUp.label}
-              </p>
-            `,
-          )}
+      <h4>${this.jokerInfo.name}</h4>
+      <div>${unsafeHTML(this.jokerInfo.description)}</div>
+      <div
+        class="flex justify-center items-center align-center gap-sm joker__item-footer"
+      >
+        ${this.jokerInfo.powerUps.map(
+          powerUp => html`
+            <div class="joker__item-bonus">
+              <scp-power-up
+                type=${powerUp.type}
+                value="${powerUp.value}"
+              ></scp-power-up>
+            </div>
+          `,
+        )}
 
-          <button
-            data-uuid=${this.jokerInfo.uuid}
-            class="btn-primary btn-sm"
-            @click=${this.sellJoker}
-          >
-            SELL
-            <pds-icon
-              sprite="/src/icons/scp-icons.svg"
-              icon="coin-vertical"
-              size="sm"
-            ></pds-icon>
-            ${this.jokerInfo.price}
-          </button>
-        </div>
+        <button
+          data-uuid=${this.jokerInfo.uuid}
+          class="btn-primary btn-sm"
+          @click=${this.sellJoker}
+        >
+          SELL
+          <pds-icon
+            sprite="/src/icons/scp-icons.svg"
+            icon="coin-vertical"
+            size="xs"
+          ></pds-icon>
+          ${this.jokerInfo.price}
+        </button>
       </div>
     `;
   }
@@ -283,29 +279,48 @@ export class ViewGame extends CoreConsumer {
       </div>`;
     }
 
-    const classes = {
-      [this.game.phase]: true,
-    };
+    const { phase } = this.game;
 
     return repeat(
       this.player.jokers,
       joker => joker.uuid,
-      joker => html`
-        <button
-          data-uuid=${joker.uuid}
-          class="btn-secondary joker__item ${classMap(classes)}"
-          @click=${this.showJokerInfo}
-          title="${joker.name}"
-        >
-          <pds-icon
-            sprite="/src/icons/scp-icons.svg"
-            icon=${joker.icon}
-            rotate=${joker.iconRotate}
-            class=${joker.iconColor}
-            size="2.3em"
-          ></pds-icon>
-        </button>
-      `,
+      joker => {
+        const classes = {
+          scoring: phase === 'joking' && joker.scoring,
+        };
+
+        return html`
+          <div class="joker__item ${classMap(classes)}">
+            <button
+              data-uuid=${joker.uuid}
+              class="btn-secondary "
+              @click=${this.showJokerInfo}
+              title="${joker.name}"
+            >
+              <pds-icon
+                sprite="/src/icons/scp-icons.svg"
+                icon=${joker.icon}
+                rotate=${joker.iconRotate}
+                class=${joker.iconColor}
+                size="2.3em"
+              ></pds-icon>
+            </button>
+
+            <div class="joker__score surface-overlay">
+              ${joker.scores?.map(
+                score => html`
+                  <div class="joker__item-bonus">
+                    <scp-power-up
+                      type=${score.type}
+                      value="${score.value}"
+                    ></scp-power-up>
+                  </div>
+                `,
+              )}
+            </div>
+          </div>
+        `;
+      },
     );
   }
 
@@ -356,9 +371,13 @@ export class ViewGame extends CoreConsumer {
     const canDiscard = hasDiscards && hasSelectedCard;
     const canPlay = hasHands && hasSelectedCard;
 
-    const isWorking = ['playing', 'discarding', 'evaluating'].includes(
-      this.game.phase,
-    );
+    const isWorking = [
+      'playing',
+      'discarding',
+      'evaluating',
+      'joking',
+      'scoring',
+    ].includes(this.game.phase);
     const working = isWorking ? 'btn-working' : '';
 
     return html`
@@ -477,6 +496,8 @@ export class ViewGame extends CoreConsumer {
   }
 
   render() {
+    const tipClass = this.table.selectedCards ? 'hide' : 'show';
+
     return html`
       <div
         class="game-table__content surface-elevated ${this.game.phase.toLowerCase()}"
@@ -500,6 +521,9 @@ export class ViewGame extends CoreConsumer {
         </div>
 
         <div class="game-table__hand-area">
+          <span class="none-selected ${tipClass}"
+            ><span>select cards</span></span
+          >
           ${this.renderCards()}
           <span>${this.table.hand?.length}/${this.game.maxHandSize}</span>
         </div>
@@ -508,8 +532,21 @@ export class ViewGame extends CoreConsumer {
     `;
   }
 
-  async updated() {
-    const phases = ['discarding', 'playing', 'dealing', 'evaluating'];
+  commitPhase() {
+    this.dispatchEvent(
+      new CustomEvent('commitphase', {
+        bubbles: true,
+        composed: true,
+        detail: {
+          phase: this.game.phase,
+          action: 'commit',
+        },
+      }),
+    );
+  }
+
+  async handleJokerAnimations() {
+    const phases = ['joking'];
     const { phase } = this.game || {};
     if (!phases.includes(phase)) {
       return;
@@ -520,6 +557,54 @@ export class ViewGame extends CoreConsumer {
     );
 
     await this.getUpdateComplete(deck);
+
+    const querySelectors = {
+      joking: '.game-table__jokers .joker__item.scoring',
+    };
+
+    const jokers = Array.from(
+      this.renderRoot.querySelectorAll(querySelectors[phase]),
+    );
+
+    const count = jokers.length;
+
+    if (count <= 0) {
+      this.commitPhase();
+      return;
+    }
+
+    for (let idx = 0; idx < count; idx += 1) {
+      const joker = jokers[idx];
+
+      joker.classList.remove(...phases);
+      joker.style.setProperty('--index', idx);
+      joker.classList.add(phase);
+
+      if (idx === count - 1) {
+        joker.addEventListener(
+          'animationend',
+          () => {
+            this.commitPhase();
+          },
+          { once: true },
+        );
+      }
+    }
+  }
+
+  async updated() {
+    const phases = ['discarding', 'playing', 'dealing', 'evaluating'];
+    const { phase } = this.game || {};
+    const deck = this.renderRoot.querySelector(
+      '.game-table__deck-container .deck-cover',
+    );
+
+    await this.getUpdateComplete(deck);
+
+    if (!phases.includes(phase)) {
+      this.handleJokerAnimations();
+      return;
+    }
 
     const querySelectors = {
       discarding: '.game-table__hand--holding .scp-card.selected',
@@ -545,34 +630,38 @@ export class ViewGame extends CoreConsumer {
       .getBoundingClientRect();
     const screenCenter = containerRect.left + containerRect.width / 2;
 
+    const jokersRect = this.renderRoot
+      .querySelector('.game-table__jokers')
+      .getBoundingClientRect();
+
     const [first] = cards;
     const firstCardRect = first.getBoundingClientRect();
-    const centerOffset =
-      screenCenter - (cards.length * firstCardRect.width) / 2;
+    const totalCardsWidth = cards.length * firstCardRect.width;
+
+    let leftSpace = Math.max(0, totalCardsWidth - containerRect.width);
+
+    const centerOffset = screenCenter - (totalCardsWidth - leftSpace) / 2;
+
+    leftSpace /= cards.length;
 
     for (let idx = 0; idx < cards.length; idx += 1) {
       const card = cards[idx];
 
       if (phase === 'playing') {
+        const topOffset = (containerRect.bottom - jokersRect.bottom) / 2;
+
         const cardRect = card.getBoundingClientRect();
 
-        const offsetX = centerOffset + idx * cardRect.width;
+        const offsetX = centerOffset + idx * (cardRect.width - leftSpace);
 
         const xDistance = offsetX - cardRect.left;
 
-        const moveTo = { x: xDistance, y: -cardRect.height };
+        const height = cardRect.height / 2;
+
+        const moveTo = { x: xDistance, y: -(topOffset - height) };
 
         card.style.setProperty('--move-x', `${moveTo.x}px`);
         card.style.setProperty('--move-y', `${moveTo.y}px`);
-      }
-
-      card.classList.remove(...phases);
-      card.classList.add(phase);
-      card.style.setProperty('--index', idx);
-
-      if (phase === 'evaluating' && card.classList.contains('scoring')) {
-        const cardObj = this.table.hand.find(item => item.id === card.id);
-        console.log(cardObj, card.id);
       }
 
       if (idx === cards.length - 1) {
@@ -583,20 +672,17 @@ export class ViewGame extends CoreConsumer {
               cards.forEach(el => el.classList.add('played'));
             }
 
-            this.dispatchEvent(
-              new CustomEvent('commitphase', {
-                bubbles: true,
-                composed: true,
-                detail: {
-                  phase,
-                  action: 'commit',
-                },
-              }),
-            );
+            setTimeout(() => {
+              this.commitPhase.call(this);
+            }, 300);
           },
           { once: true },
         );
       }
+
+      card.classList.remove(...phases);
+      card.style.setProperty('--index', idx);
+      card.classList.add(phase);
     }
   }
 

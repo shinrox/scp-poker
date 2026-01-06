@@ -9,33 +9,45 @@ export class LowestHandRankJoker extends Joker {
 
   powerUps = [
     {
-      icon: 'x',
-      label: '[+2]',
-      value: 1,
-      field: 'currentMultiplier',
+      type: 'mult',
+      value: '[+2]',
     },
   ];
 
   get description() {
-    return `Adds <u>${this.bonusMultiplier} times</u> the rank of the <u>lowest</u> ranked card held in hand to Mult`;
+    return `Adds <u>${this.bonusMultiplier} times</u> the chips of the <u>lowest</u> ranked card held in hand to Mult`;
   }
 
-  onIndependent(data) {
-    if (data.stationaryHand.length < 1) {
-      return data;
+  onEvaluated(data) {
+    const rankedCards = data.table.hand.filter(item => !item.selected);
+
+    if (rankedCards.length < 1) {
+      return null;
     }
 
-    const rankedCards = [...data.table.hand]
-      .filter(item => !item.selected)
-      .sort((a, b) => a.order - b.order);
+    rankedCards.sort((a, b) => a.order - b.order);
 
     const [lowCard] = rankedCards;
 
     const bonus = this.bonusMultiplier * lowCard.chips;
 
+    this._scoring = bonus > 0;
+
+    if (this._scoring) {
+      this.scores = [
+        {
+          type: 'mult',
+          value: `+${bonus}`,
+        },
+      ];
+    }
+
     return {
-      ...data,
-      currentMultiplier: data.currentMultiplier + bonus,
+      action: 'update',
+      base: 'table',
+      data: {
+        currentMult: data.table.currentMult + bonus,
+      },
     };
   }
 }

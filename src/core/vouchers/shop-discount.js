@@ -13,9 +13,7 @@ export class ShopDiscount extends Voucher {
 
   icon = 'coin-vertical';
 
-  powerUps = [
-    { icon: 'coin-vertical', label: '+1', value: 0.8, field: 'priceRatio' },
-  ];
+  powerUps = [{ type: 'price', value: '-20%', icon: true }];
 
   onBuy() {
     super.onBuy();

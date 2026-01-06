@@ -7,6 +7,7 @@ const styles = PDS.createStylesheet(css`
     justify-content: center;
     align-content: center;
     row-gap: var(--spacing-4);
+    position: relative;
 
     > .game-title {
       text-align: center;
@@ -34,6 +35,15 @@ const styles = PDS.createStylesheet(css`
       > .game-info {
         flex: 1;
       }
+    }
+
+    .game-footer {
+      text-align: center;
+      font-size: 0.8rem;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
     }
   }
 `);
@@ -81,17 +91,14 @@ export class ViewStart extends LitElement {
   }
 
   loadGame() {
-    console.log('load game');
     return this;
   }
 
   showInfo() {
-    console.log('show info');
     return this;
   }
 
   showSettings() {
-    console.log('show settings');
     return this;
   }
 
@@ -150,6 +157,13 @@ export class ViewStart extends LitElement {
         >
           <pds-icon icon="gear" aria-label="Game Settings"></pds-icon> (S)
         </button>
+      </div>
+
+      <div class="game-footer">
+        <p>
+          &copy; ${new Date().getFullYear()} JS.G | All rights reserved |
+          <a href="/license.html" target="_blank" rel="noopener">license</a>
+        </p>
       </div>
     `;
   }

@@ -13,7 +13,12 @@ export class HandUpgrade extends Voucher {
 
   icon = 'upgrade-poker-hand';
 
-  powerUps = [{ icon: 'hand', label: '+1', value: 1, field: 'payoutTable' }];
+  get powerUps() {
+    return [
+      { type: 'chips', value: `+${this.upgrade[0]}` },
+      { type: 'mult', value: `+${this.upgrade[1]}` },
+    ];
+  }
 
   get description() {
     return `Upgrade ${this.handName} hand, +${this.upgrade[0]} chips and +${this.upgrade[1]} mult`;
@@ -35,20 +40,23 @@ export class HandUpgrade extends Voucher {
 
   onBuy(data) {
     super.onBuy();
-    const { payoutTable } = data.game;
+    const { payoutTable } = data.table;
     const [bonusChips, bonusMult] = this.upgrade;
 
-    const { score, multiplier } = payoutTable[this.rank];
+    const hand = payoutTable[this.rank];
+
+    const { score, multiplier, lvl } = hand;
 
     return {
-      base: 'game',
+      base: 'table',
       data: {
         payoutTable: {
           ...payoutTable,
           [this.rank]: {
-            ...payoutTable[this.rank],
+            ...hand,
             score: score + bonusChips,
             multiplier: multiplier + bonusMult,
+            lvl: lvl + 1,
           },
         },
       },

@@ -107,7 +107,6 @@ class SCPProvider extends PureSPA {
 
   connectedCallback() {
     super.connectedCallback();
-    console.log('Hero PokerGame connected');
 
     this.addEventListener('start', this.handleStart);
     this.addEventListener('card-toggle', this.handleCardToggle);
@@ -138,42 +137,34 @@ class SCPProvider extends PureSPA {
   }
 
   onCommitPhase(ev) {
-    console.log('animation end', ev, this);
     return this.store.commit(ev);
   }
 
   handleStart() {
-    console.log('Hero handle start');
     this.store.startGame();
   }
 
   playCards() {
-    console.log('Hero play cards');
     this.store.playCards();
   }
 
   handleDiscard() {
-    console.log('Hero handleDiscard');
     this.store.discardCards();
   }
 
   handleCardToggle(ev) {
-    console.log('Hero handle card toggle event:', ev.detail);
     this.store.toggleHoldCard(ev.detail);
   }
 
   handleSortBy(ev) {
-    console.log('Hero handle card sort by:', ev.detail);
     this.store.handleSortBy(ev.detail);
   }
 
   handleReset() {
-    console.log('Hero handle reset event');
     this.store.resetGame();
   }
 
   showModal(ev) {
-    console.log('Hero handle reset event');
     this.store.showModal(ev.detail);
 
     const querySelectors = {
@@ -204,7 +195,6 @@ class SCPProvider extends PureSPA {
   }
 
   onBuy(ev) {
-    console.log(ev);
     this.store.handleBuy(ev);
   }
 

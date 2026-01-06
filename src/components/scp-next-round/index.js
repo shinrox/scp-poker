@@ -14,13 +14,13 @@ const styles = PDS.createStylesheet(css`
     padding: 0;
     display: grid;
     grid-template-rows: 1fr auto;
-    max-height: 100%;
-    overflow-y: auto;
+    overflow: hidden;
     height: 100%;
   }
 
   .next-round__content {
     overflow-y: auto;
+    height: 100%;
   }
 
   .next-round__score-item {
@@ -69,13 +69,23 @@ const styles = PDS.createStylesheet(css`
     align-items: center;
   }
 
-  .next-round__shop {
+  .next-round__shop,
+  .next-round__inventory {
     display: grid;
     justify-content: center;
     align-items: start;
     grid-template-rows: max-content;
     grid-auto-rows: max-content;
     overflow: auto;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out 0.1s;
+
+    &.show {
+      opacity: 1;
+      visibility: visible;
+    }
   }
 
   .next-round__shop-footer {
@@ -87,6 +97,19 @@ const styles = PDS.createStylesheet(css`
   .shop__container {
     width: 100%;
     overflow-x: auto;
+
+    &[empty] {
+      justify-self: stretch;
+    }
+  }
+
+  .shop__placeholder,
+  .inventory__placeholder {
+    min-width: 250px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .shop__item {
@@ -104,6 +127,7 @@ const styles = PDS.createStylesheet(css`
       margin: 0;
       text-overflow: ellipsis;
       white-space: nowrap;
+      overflow: hidden;
     }
 
     .shop__item-desc {
@@ -112,6 +136,7 @@ const styles = PDS.createStylesheet(css`
       gap: var(--spacing-2);
       align-items: center;
       justify-content: center;
+      align-self: stretch;
 
       p {
         margin: 0;
@@ -133,6 +158,18 @@ const styles = PDS.createStylesheet(css`
         grid-row: 2;
         grid-column: 1 / span 3;
       }
+    }
+  }
+
+  @starting-style {
+    .next-round__shop.show {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .next-round__inventory.show {
+      opacity: 0;
+      visibility: hidden;
     }
   }
 `);
@@ -267,6 +304,12 @@ class SCPNextRound extends CoreConsumer {
       info = this.player.chips;
     }
 
+    if (this.activeModalTab === 'inventory') {
+      title = 'INVENTORY';
+      icon = 'coins';
+      info = this.player.chips;
+    }
+
     return html`<h4>${title}</h4>
       <span class="header__icon">
         <pds-icon
@@ -280,8 +323,8 @@ class SCPNextRound extends CoreConsumer {
 
   buyButton(type, item, canBuy = true) {
     const method = {
-      voucher: this.buyVoucher,
-      joker: this.buyJoker,
+      vouchers: this.buyVoucher,
+      jokers: this.buyJoker,
     };
 
     let buyLabel = html`
@@ -310,13 +353,13 @@ class SCPNextRound extends CoreConsumer {
   }
 
   sellButton(type, item) {
-    if (type === 'voucher') {
+    if (!item.canSell) {
       return '';
     }
 
     const method = {
-      joker: this.sellJoker,
-      consumable: this.sellConsumable,
+      jokers: this.sellJoker,
+      consumables: this.sellConsumable,
     };
 
     return html`<button
@@ -340,6 +383,14 @@ class SCPNextRound extends CoreConsumer {
 
     if (tab === 'inventory') {
       buttonMethod = this.sellButton;
+    }
+
+    if (!items.length) {
+      return html`
+        <div class="${tab}__empty ${tab}__placeholder">
+          <span>no ${type}</span>
+        </div>
+      `;
     }
 
     return html`
@@ -366,14 +417,12 @@ class SCPNextRound extends CoreConsumer {
               <span class="shop__item-bonus">
                 ${item.powerUps.map(
                   powerUp => html`
-                    <span>
-                      <pds-icon
-                        sprite="/src/icons/scp-icons.svg"
-                        icon=${powerUp.icon}
-                        size="sm"
-                      ></pds-icon>
-                      ${powerUp.label}
-                    </span>
+                    <scp-power-up
+                      ?show-icon=${powerUp.icon}
+                      icon-rotate=${powerUp.iconRotate}
+                      type=${powerUp.type}
+                      value="${powerUp.value}"
+                    ></scp-power-up>
                   `,
                 )}
               </span>
@@ -419,12 +468,13 @@ class SCPNextRound extends CoreConsumer {
 
   renderShop() {
     return html`
-      <div class="next-round__shop">
+      <div class="next-round__shop show">
         <div class="shop__container">
+          <h3>Jokers</h3>
           <pds-scrollrow snap="start">
             ${this.shopItem(
               'shop',
-              'joker',
+              'jokers',
               this.game.jokers,
               this.player.jokers.length < this.game.maxPlayerJokers,
             )}
@@ -432,8 +482,9 @@ class SCPNextRound extends CoreConsumer {
         </div>
 
         <div class="shop__container">
+          <h3>Vouchers</h3>
           <pds-scrollrow snap="start">
-            ${this.shopItem('shop', 'voucher', this.game.vouchers)}
+            ${this.shopItem('shop', 'vouchers', this.game.vouchers)}
           </pds-scrollrow>
         </div>
       </div>
@@ -454,16 +505,18 @@ class SCPNextRound extends CoreConsumer {
 
   renderInventory() {
     return html`
-      <div class="next-round__shop">
-        <div class="shop__container">
+      <div class="next-round__inventory show">
+        <div class="shop__container" ?empty=${!this.player.jokers.length}>
+          <h3>Jokers</h3>
           <pds-scrollrow snap="start">
-            ${this.shopItem('inventory', 'joker', this.player.jokers)}
+            ${this.shopItem('inventory', 'jokers', this.player.jokers)}
           </pds-scrollrow>
         </div>
 
-        <div class="shop__container">
+        <div class="shop__container" ?empty=${!this.player.vouchers.length}>
+          <h3>Vouchers</h3>
           <pds-scrollrow snap="start">
-            ${this.shopItem('inventory', 'voucher', this.player.vouchers)}
+            ${this.shopItem('inventory', 'vouchers', this.player.vouchers)}
           </pds-scrollrow>
         </div>
       </div>

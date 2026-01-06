@@ -63,7 +63,7 @@ export class SCPCard extends LitElement {
 
     await PDS.adoptLayers(
       this.shadowRoot,
-      ['tokens', 'primitives', 'utilities'],
+      ['tokens', 'primitives', 'components', 'utilities'],
       [styles],
     );
 
@@ -74,6 +74,19 @@ export class SCPCard extends LitElement {
     super.disconnectedCallback();
 
     this.removeEventListener('keyup', this.onKeyUp);
+  }
+
+  scoreAnimationEnd(ev) {
+    this.dispatchEvent(
+      new CustomEvent('scoreanimationend', {
+        ...ev,
+        composed: true,
+        bubbles: true,
+        detail: {
+          target: ev.currentTarget,
+        },
+      }),
+    );
   }
 
   renderLabel() {
@@ -90,15 +103,11 @@ export class SCPCard extends LitElement {
 
   renderCardInfo() {
     return html`
-      <div class="scp-card__info surface-overlay ${this.phase}">
-        <div>
-          <pds-icon
-            sprite="/src/icons/scp-icons.svg"
-            icon="poker-chip-fill"
-            size="1rem"
-          ></pds-icon>
-          +${this.chips}
-        </div>
+      <div
+        class="scp-card__info surface-overlay ${this.phase}"
+        @transitionend=${this.scoreAnimationEnd}
+      >
+        <scp-power-up type="chips" value="+${this.chips}"></scp-power-up>
       </div>
     `;
   }

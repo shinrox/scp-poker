@@ -1,15 +1,25 @@
-export class Joker {
+class Joker {
   uuid;
 
   name;
 
-  quality;
+  quality = 0;
 
-  _price;
+  _price = 5;
 
   _sold;
 
+  _scoring;
+
+  scores = [];
+
   sellRatio = 0.75;
+
+  canSell = true;
+
+  get scoring() {
+    return this._scoring;
+  }
 
   get price() {
     if (this._sold) {
@@ -23,11 +33,9 @@ export class Joker {
     return this._sold;
   }
 
-  constructor({ name, price = 5, quality = 0 } = {}) {
+  constructor({ name } = {}) {
     this.uuid = crypto.randomUUID();
     this.name = name;
-    this._price = price;
-    this.quality = quality;
   }
 
   onBuy() {
@@ -36,6 +44,11 @@ export class Joker {
 
   onSell() {
     this._sold = false;
+  }
+
+  onRoundEnd() {
+    this.scores = [];
+    this._scoring = false;
   }
 }
 

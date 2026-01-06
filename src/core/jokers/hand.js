@@ -13,14 +13,14 @@ export class HandJoker extends Joker {
 
   icon = 'tracker';
 
-  powerUps = [
-    {
-      icon: 'x',
-      label: '[+X]',
-      value: 1,
-      field: 'currentMultiplier',
-    },
-  ];
+  get powerUps() {
+    return [
+      {
+        type: 'mult',
+        value: `[+${this.bonusMultiplier}]`,
+      },
+    ];
+  }
 
   get description() {
     const prefix = this.possibleMatches.length > 1 ? 'contains a' : 'is a';
@@ -46,7 +46,7 @@ export class HandJoker extends Joker {
     }
   }
 
-  onIndependent(data) {
+  onEvaluated(data) {
     const { rank } = data.table.evaluated;
 
     let hasHand = 0;
@@ -54,10 +54,25 @@ export class HandJoker extends Joker {
       hasHand = 1;
     }
 
+    const bonus = hasHand * this.bonusMultiplier;
+
+    this._scoring = bonus > 0;
+
+    if (this._scoring) {
+      this.scores = [
+        {
+          type: 'mult',
+          value: `+${bonus}`,
+        },
+      ];
+    }
+
     return {
-      ...data,
-      currentMultiplier:
-        data.currentMultiplier + hasHand * this.bonusMultiplier,
+      action: 'update',
+      base: 'table',
+      data: {
+        currentMult: data.table.currentMult + bonus,
+      },
     };
   }
 }

@@ -9,10 +9,8 @@ export class ChipsJoker extends Joker {
 
   powerUps = [
     {
-      icon: 'poker-chip',
-      label: '+30',
-      value: 30,
-      field: 'currentChips',
+      type: 'chips',
+      value: '+30',
     },
   ];
 
@@ -20,10 +18,26 @@ export class ChipsJoker extends Joker {
     return `<chips>+${this.bonusChips}</chips> Chips for each remaining <u>discard</u>`;
   }
 
-  onIndependent(data) {
+  onEvaluated(data) {
+    const bonus =
+      this.bonusChips * (data.game.maxDiscards - data.player.discards);
+    this._scoring = bonus > 0;
+
+    if (this._scoring) {
+      this.scores = [
+        {
+          type: 'chips',
+          value: `+${bonus}`,
+        },
+      ];
+    }
+
     return {
-      ...data,
-      currentChips: data.currentChips + this.bonusChips * data.player.discards,
+      action: 'update',
+      base: 'table',
+      data: {
+        currentChips: data.table.currentChips + bonus,
+      },
     };
   }
 }

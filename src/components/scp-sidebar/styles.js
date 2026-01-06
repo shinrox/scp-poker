@@ -13,6 +13,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     h4,
     h5 {
       margin: 0;
+      line-height: 1.5;
     }
   }
 
@@ -41,6 +42,21 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
+  @keyframes wheel-flip {
+    0% {
+      transform: scale(1) rotateX(0deg);
+      box-shadow: var(--shadow-sm);
+    }
+    50% {
+      transform: scale(1.2) rotateX(360deg);
+      box-shadow: var(--shadow-lg);
+    }
+    100% {
+      transform: scale(1) rotateX(720deg);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+
   :host(.round-start) {
     .sidebar__round-info {
       animation: pulse 0.7s ease-in-out 2 both;
@@ -52,13 +68,16 @@ export const sidebarStyles = PDS.createStylesheet(css`
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    width: max-content;
     padding: var(--spacing-2);
     border-radius: var(--radius-sm);
     position: relative;
     gap: var(--spacing-2);
     z-index: 0;
-    flex: 1;
+    width: 168px;
+
+    @media only screen and (min-width: 500px) {
+      width: 240px;
+    }
 
     .sidebar__round-score-icon {
       vertical-align: bottom;
@@ -120,6 +139,56 @@ export const sidebarStyles = PDS.createStylesheet(css`
     .sidebar__player-status {
       gap: var(--spacing-2);
       flex-wrap: wrap;
+    }
+  }
+
+  .sidebar__hand-score {
+    perspective: 600px;
+  }
+
+  .hand__score {
+    min-width: 50px;
+    padding-top: var(--spacing-1);
+    padding-bottom: var(--spacing-1);
+    display: inline-flex;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    font-size: 1em;
+    transform-style: preserve-3d;
+    position: relative;
+    will-change: transform, box-shadow;
+    box-shadow: var(--shadow-sm);
+
+    &:before,
+    span {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      align-items: center;
+      backface-visibility: hidden;
+    }
+
+    &:before {
+      content: '';
+      transform: rotateY(180deg);
+      background-color: inherit;
+    }
+  }
+
+  :host(.evaluating),
+  :host(.scoring) {
+    .hand__chips,
+    .hand__mult {
+      animation: wheel-flip 0.7s ease-in-out 1;
+    }
+  }
+
+  :host(.scoring) {
+    .player__score {
+      animation: pulse 0.7s linear 2;
     }
   }
 `);

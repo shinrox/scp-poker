@@ -9,19 +9,19 @@ class Deck {
   });
 
   values = [
-    { label: '2', displayValue: '2', chips: 2 },
-    { label: '3', displayValue: '3', chips: 3 },
-    { label: '4', displayValue: '4', chips: 4 },
-    { label: '5', displayValue: '5', chips: 5 },
-    { label: '6', displayValue: '6', chips: 6 },
-    { label: '7', displayValue: '7', chips: 7 },
-    { label: '8', displayValue: '8', chips: 8 },
-    { label: '9', displayValue: '9', chips: 9 },
-    { label: 'T', displayValue: '10', chips: 10 },
-    { label: 'J', displayValue: 'J', chips: 10 },
-    { label: 'Q', displayValue: 'Q', chips: 10 },
-    { label: 'K', displayValue: 'K', chips: 10 },
-    { label: 'A', displayValue: 'A', chips: 11 },
+    { lvl: 1, label: '2', displayValue: '2', chips: 2 },
+    { lvl: 1, label: '3', displayValue: '3', chips: 3 },
+    { lvl: 1, label: '4', displayValue: '4', chips: 4 },
+    { lvl: 1, label: '5', displayValue: '5', chips: 5 },
+    { lvl: 1, label: '6', displayValue: '6', chips: 6 },
+    { lvl: 1, label: '7', displayValue: '7', chips: 7 },
+    { lvl: 1, label: '8', displayValue: '8', chips: 8 },
+    { lvl: 1, label: '9', displayValue: '9', chips: 9 },
+    { lvl: 1, label: 'T', displayValue: '10', chips: 10 },
+    { lvl: 1, label: 'J', displayValue: 'J', chips: 10 },
+    { lvl: 1, label: 'Q', displayValue: 'Q', chips: 10 },
+    { lvl: 1, label: 'K', displayValue: 'K', chips: 10 },
+    { lvl: 1, label: 'A', displayValue: 'A', chips: 11 },
   ];
 
   _mappedCards = {};
@@ -32,38 +32,38 @@ class Deck {
     this.createDeck();
   }
 
-  createCards(suit, deck) {
-    this.values.forEach((card, order) => {
+  createCards(suit) {
+    this._mappedCards[suit] = this._mappedCards[suit] || {};
+
+    return this.values.map((card, order) => {
       this._mappedCards[suit] = {
         ...this._mappedCards[suit],
         [card.label]: {
           ...card,
+          ...this._mappedCards[suit][card.label],
           id: crypto.randomUUID(),
           value: `${card.label}${suit}`,
           graveyard: false,
+          selected: false,
           suit,
           order,
-          lvl: 1,
-          selected: false,
         },
       };
 
-      deck.push(this._mappedCards[suit][card.label]);
+      return this._mappedCards[suit][card.label];
     });
   }
 
   createDeck() {
     const suits = Object.values(this.suits);
-    const deck = [];
 
-    suits.forEach(suit => {
-      this._mappedCards[suit] = this._mappedCards[suit] || {};
-      this.createCards(suit, deck);
-    });
-
-    this._deck = deck;
+    this._deck = suits.flatMap(suit => this.createCards(suit));
 
     return this._deck;
+  }
+
+  reset() {
+    return this.createDeck();
   }
 
   getDeck() {
@@ -99,6 +99,15 @@ class Deck {
     cards.forEach(card => {
       const { label, suit } = card;
       this._mappedCards[suit][label].graveyard = true;
+      this._mappedCards[suit][label].selected = false;
+    });
+  }
+
+  increaseCardChips(cards, chips) {
+    cards.forEach(card => {
+      const { label, suit } = card;
+      this._mappedCards[suit][label].chips += chips;
+      this._mappedCards[suit][label].lvl += 1;
     });
   }
 

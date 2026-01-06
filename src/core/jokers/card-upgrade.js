@@ -7,17 +7,41 @@ export class CardUpgradeJoker extends Joker {
 
   quality = 1;
 
-  icon = 'upgrade-up-out';
+  icon = 'up-out';
 
-  powerUps = [{ icon: 'poker-chip', label: '+1', value: 1, field: 'chips' }];
-
-  get description() {
-    return `Every played card permanently gains +${this.bonusChips} chips when scored`;
+  get powerUps() {
+    return [{ type: 'chips', value: `+${this.bonusChips}` }];
   }
 
-  onPlayed(data) {
-    data.game.upgradeCards({
-      chips: this.bonusChips,
-    });
+  get description() {
+    return `Upgrade played card when scored.
+      <p>+${this.bonusChips} chips per lvl</p>
+      <p>máx lvl. 10</p>
+      `;
+  }
+
+  onScored(data) {
+    const validCards = data.table.hand.filter(
+      item => item.selected && item.lvl < 10,
+    );
+
+    this._scoring = validCards.length > 0;
+
+    if (this._scoring) {
+      this.scores = [
+        {
+          type: 'chips',
+          value: `+${this.bonusChips}`,
+        },
+      ];
+    }
+
+    return {
+      action: 'updateCards',
+      data: {
+        validCards,
+        chips: this.bonusChips,
+      },
+    };
   }
 }

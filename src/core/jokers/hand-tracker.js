@@ -11,20 +11,20 @@ export class HandTrackerJoker extends Joker {
 
   icon = 'detective-simple';
 
-  powerUps = [
-    {
-      icon: 'x',
-      label: '[+X]',
-      value: 1,
-      field: 'currentMultiplier',
-    },
-  ];
-
   get description() {
     return `
-      Adds the number of times that <u>${this.handName}</u> has been played
-       this round to Mult, currently ${this.bonusMultiplier}
+      Adds the number of times that <u>${this.handName}</u>
+      has been played to Mult, currently +${this.bonusMultiplier}
     `;
+  }
+
+  get powerUps() {
+    return [
+      {
+        type: 'mult',
+        value: `[+${this.bonusMultiplier}]`,
+      },
+    ];
   }
 
   constructor(data) {
@@ -44,7 +44,12 @@ export class HandTrackerJoker extends Joker {
     }
   }
 
-  onIndependent(data) {
+  onPicked(data) {
+    const played = data.table.payoutTable[this.rank].timesPlayed;
+    this.bonusMultiplier = played;
+  }
+
+  onEvaluated(data) {
     const { rank } = data.table.evaluated;
     let mult = 0;
 
@@ -53,9 +58,25 @@ export class HandTrackerJoker extends Joker {
       mult = 1;
     }
 
+    const bonus = this.bonusMultiplier * mult;
+
+    this._scoring = bonus > 0;
+
+    if (this._scoring) {
+      this.scores = [
+        {
+          type: 'mult',
+          value: `+${bonus}`,
+        },
+      ];
+    }
+
     return {
-      ...data,
-      currentMultiplier: data.currentMultiplier + this.bonusMultiplier * mult,
+      action: 'update',
+      base: 'table',
+      data: {
+        currentMult: data.table.currentMult + bonus,
+      },
     };
   }
 }
