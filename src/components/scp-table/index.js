@@ -235,39 +235,35 @@ export class ViewGame extends CoreConsumer {
     }
 
     return html`
-      <div class="game-table__joker-info">
-        <h4>${this.jokerInfo.name}</h4>
-        <div>${unsafeHTML(this.jokerInfo.description)}</div>
-        <div
-          class="flex justify-center items-center align-center gap-sm joker__item-footer"
-        >
-          ${this.jokerInfo.powerUps.map(
-            powerUp => html`
-              <div class="joker__item-bonus">
-                <pds-icon
-                  sprite="/src/icons/scp-icons.svg"
-                  icon=${powerUp.icon}
-                  size="xs"
-                ></pds-icon>
-                ${powerUp.label}
-              </div>
-            `,
-          )}
+      <h4>${this.jokerInfo.name}</h4>
+      <div>${unsafeHTML(this.jokerInfo.description)}</div>
+      <div
+        class="flex justify-center items-center align-center gap-sm joker__item-footer"
+      >
+        ${this.jokerInfo.powerUps.map(
+          powerUp => html`
+            <div class="joker__item-bonus">
+              <scp-power-up
+                type=${powerUp.type}
+                value="${powerUp.value}"
+              ></scp-power-up>
+            </div>
+          `,
+        )}
 
-          <button
-            data-uuid=${this.jokerInfo.uuid}
-            class="btn-primary btn-sm"
-            @click=${this.sellJoker}
-          >
-            SELL
-            <pds-icon
-              sprite="/src/icons/scp-icons.svg"
-              icon="coin-vertical"
-              size="xs"
-            ></pds-icon>
-            ${this.jokerInfo.price}
-          </button>
-        </div>
+        <button
+          data-uuid=${this.jokerInfo.uuid}
+          class="btn-primary btn-sm"
+          @click=${this.sellJoker}
+        >
+          SELL
+          <pds-icon
+            sprite="/src/icons/scp-icons.svg"
+            icon="coin-vertical"
+            size="xs"
+          ></pds-icon>
+          ${this.jokerInfo.price}
+        </button>
       </div>
     `;
   }
@@ -314,12 +310,10 @@ export class ViewGame extends CoreConsumer {
               ${joker.scores?.map(
                 score => html`
                   <div class="joker__item-bonus">
-                    <pds-icon
-                      sprite="/src/icons/scp-icons.svg"
-                      icon=${score.icon}
-                      size="xs"
-                    ></pds-icon>
-                    ${score.value}
+                    <scp-power-up
+                      type=${score.type}
+                      value="${score.value}"
+                    ></scp-power-up>
                   </div>
                 `,
               )}
@@ -502,6 +496,8 @@ export class ViewGame extends CoreConsumer {
   }
 
   render() {
+    const tipClass = this.table.selectedCards ? 'hide' : 'show';
+
     return html`
       <div
         class="game-table__content surface-elevated ${this.game.phase.toLowerCase()}"
@@ -525,6 +521,9 @@ export class ViewGame extends CoreConsumer {
         </div>
 
         <div class="game-table__hand-area">
+          <span class="none-selected ${tipClass}"
+            ><span>select cards</span></span
+          >
           ${this.renderCards()}
           <span>${this.table.hand?.length}/${this.game.maxHandSize}</span>
         </div>

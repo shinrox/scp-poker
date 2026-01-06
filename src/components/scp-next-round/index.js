@@ -127,6 +127,7 @@ const styles = PDS.createStylesheet(css`
       margin: 0;
       text-overflow: ellipsis;
       white-space: nowrap;
+      overflow: hidden;
     }
 
     .shop__item-desc {
@@ -135,6 +136,7 @@ const styles = PDS.createStylesheet(css`
       gap: var(--spacing-2);
       align-items: center;
       justify-content: center;
+      align-self: stretch;
 
       p {
         margin: 0;
@@ -415,14 +417,12 @@ class SCPNextRound extends CoreConsumer {
               <span class="shop__item-bonus">
                 ${item.powerUps.map(
                   powerUp => html`
-                    <span>
-                      <pds-icon
-                        sprite="/src/icons/scp-icons.svg"
-                        icon=${powerUp.icon}
-                        size="sm"
-                      ></pds-icon>
-                      ${powerUp.label}
-                    </span>
+                    <scp-power-up
+                      ?show-icon=${powerUp.icon}
+                      icon-rotate=${powerUp.iconRotate}
+                      type=${powerUp.type}
+                      value="${powerUp.value}"
+                    ></scp-power-up>
                   `,
                 )}
               </span>

@@ -11,9 +11,7 @@ export class DiscardUpgrade extends Voucher {
 
   icon = 'trash-simple';
 
-  powerUps = [
-    { icon: 'trash-simple', label: '+1', value: 1, field: 'maxDiscards' },
-  ];
+  powerUps = [{ type: 'discard', value: '+1', icon: true }];
 
   onBuy(data) {
     super.onBuy();

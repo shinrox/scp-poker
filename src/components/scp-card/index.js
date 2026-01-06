@@ -63,7 +63,7 @@ export class SCPCard extends LitElement {
 
     await PDS.adoptLayers(
       this.shadowRoot,
-      ['tokens', 'primitives', 'utilities'],
+      ['tokens', 'primitives', 'components', 'utilities'],
       [styles],
     );
 
@@ -107,14 +107,7 @@ export class SCPCard extends LitElement {
         class="scp-card__info surface-overlay ${this.phase}"
         @transitionend=${this.scoreAnimationEnd}
       >
-        <div>
-          <pds-icon
-            sprite="/src/icons/scp-icons.svg"
-            icon="poker-chip-fill"
-            size="1rem"
-          ></pds-icon>
-          +${this.chips}
-        </div>
+        <scp-power-up type="chips" value="+${this.chips}"></scp-power-up>
       </div>
     `;
   }

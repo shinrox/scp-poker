@@ -25,10 +25,8 @@ export class SuitJoker extends Joker {
 
   powerUps = [
     {
-      icon: 'x',
-      label: '[+3]',
-      value: 1,
-      field: 'currentMult',
+      type: 'mult',
+      value: '[+3]',
     },
   ];
 
@@ -63,7 +61,7 @@ export class SuitJoker extends Joker {
     if (this._scoring) {
       this.scores = [
         {
-          icon: 'x',
+          type: 'mult',
           value: `+${bonus}`,
         },
       ];

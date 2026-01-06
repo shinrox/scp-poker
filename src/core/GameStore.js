@@ -573,13 +573,13 @@ export class Game {
 
     const shelfItem = this.game[type].find(item => item.uuid === uuid);
 
+    this.player.chips -= shelfItem.price;
     const onBuy = shelfItem.onBuy && shelfItem.onBuy(this);
 
     if (onBuy) {
       this.update(onBuy);
     }
 
-    this.player.chips -= shelfItem.price;
     this.player[type].push(shelfItem);
     this.notify();
   }

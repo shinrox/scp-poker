@@ -13,14 +13,14 @@ export class HandJoker extends Joker {
 
   icon = 'tracker';
 
-  powerUps = [
-    {
-      icon: 'x',
-      label: '[+X]',
-      value: 1,
-      field: 'currentMult',
-    },
-  ];
+  get powerUps() {
+    return [
+      {
+        type: 'mult',
+        value: `[+${this.bonusMultiplier}]`,
+      },
+    ];
+  }
 
   get description() {
     const prefix = this.possibleMatches.length > 1 ? 'contains a' : 'is a';
@@ -61,7 +61,7 @@ export class HandJoker extends Joker {
     if (this._scoring) {
       this.scores = [
         {
-          icon: 'x',
+          type: 'mult',
           value: `+${bonus}`,
         },
       ];

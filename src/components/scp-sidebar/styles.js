@@ -178,12 +178,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
-  :host(.evaluating) {
-    .hand__chips,
-    .hand__mult {
-      animation: wheel-flip 0.7s ease-in-out 1;
-    }
-  }
+  :host(.evaluating),
   :host(.scoring) {
     .hand__chips,
     .hand__mult {

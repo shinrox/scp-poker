@@ -1,4 +1,4 @@
-export class Joker {
+class Joker {
   uuid;
 
   name;

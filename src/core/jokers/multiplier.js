@@ -11,10 +11,8 @@ export class MultJoker extends Joker {
 
   powerUps = [
     {
-      icon: 'x',
-      label: '[+4]',
-      value: 1,
-      field: 'currentMult',
+      type: 'mult',
+      value: '[+4]',
     },
   ];
 
@@ -29,7 +27,7 @@ export class MultJoker extends Joker {
 
     this.scores = [
       {
-        icon: 'x',
+        type: 'mult',
         value: `+${this.bonusMultiplier}`,
       },
     ];

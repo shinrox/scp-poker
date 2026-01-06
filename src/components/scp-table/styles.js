@@ -59,6 +59,7 @@ export const styles = PDS.createStylesheet(css`
     0%,
     100% {
       transform: rotate(0deg);
+      z-index: var(--z-tooltip);
     }
     25% {
       transform: rotate(2deg);
@@ -95,6 +96,18 @@ export const styles = PDS.createStylesheet(css`
     }
   }
 
+  @keyframes bounce {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+
   .game-table__hand-area {
     display: grid;
     justify-content: center;
@@ -107,13 +120,38 @@ export const styles = PDS.createStylesheet(css`
     > span {
       justify-self: center;
     }
+
+    .none-selected {
+      text-align: center;
+      transition:
+        color 0.2s linear,
+        opacity 0.5s ease-in-out 0.3s,
+        visibility 0.2s allow-discrete;
+      color: var(--color-text-tips);
+    }
+  }
+
+  .none-selected.hide {
+    visibility: hidden;
+    opacity: 0;
+    color: transparent;
+  }
+
+  .none-selected.show {
+    opacity: 1;
+    visibility: visible;
+    span {
+      display: inline-block;
+      will-change: transform;
+      animation: bounce 2s ease-in-out infinite;
+    }
   }
 
   .game-table__hand {
     display: flex;
     align-items: center;
     margin: 0 auto;
-    width: 98%;
+    width: 95%;
 
     @media only screen and (min-width: 700px) {
       width: 90%;
@@ -296,7 +334,6 @@ export const styles = PDS.createStylesheet(css`
       animation: joking 1s ease-in-out forwards;
       transform-origin: center bottom;
       animation-delay: calc(var(--index) * 0.7s);
-      z-index: var(--z-tooltip);
 
       .joker__score {
         opacity: 1;
@@ -312,14 +349,14 @@ export const styles = PDS.createStylesheet(css`
       display: flex;
       flex-direction: column;
       padding: var(--spacing-1) var(--spacing-2);
-      width: 100%;
+      min-width: 100%;
       margin: 0 auto;
       color: var(--color-text-primary);
       border: 1px solid var(--scp-color-border);
       border-radius: var(--radius-sm);
       font-size: 0.8rem;
       gap: var(--spacing-2);
-      top: calc(100% +10px);
+      top: calc(100% + 10px);
       left: 0;
       transform: scaleY(0);
       transition:
@@ -356,11 +393,16 @@ export const styles = PDS.createStylesheet(css`
     animation: fade-out 0.3s ease-out forwards;
     transform-origin: center top;
     will-change: display, opacity, transform;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    flex-flow: column;
 
     &:popover-open {
       animation: fade-in 0.3s ease-out forwards;
     }
 
+    h4,
     p {
       margin: 0;
     }
@@ -382,7 +424,7 @@ export const styles = PDS.createStylesheet(css`
     0% {
       opacity: 1;
       transform: scaleY(1);
-      display: block;
+      display: flex;
     }
 
     100% {

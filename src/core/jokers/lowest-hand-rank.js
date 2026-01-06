@@ -9,10 +9,8 @@ export class LowestHandRankJoker extends Joker {
 
   powerUps = [
     {
-      icon: 'x',
-      label: '[+2]',
-      value: 1,
-      field: 'currentMult',
+      type: 'mult',
+      value: '[+2]',
     },
   ];
 
@@ -38,7 +36,7 @@ export class LowestHandRankJoker extends Joker {
     if (this._scoring) {
       this.scores = [
         {
-          icon: 'x',
+          type: 'mult',
           value: `+${bonus}`,
         },
       ];

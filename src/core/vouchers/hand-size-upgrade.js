@@ -11,7 +11,7 @@ export class HandSizeUpgrade extends Voucher {
 
   icon = 'upgrade-max-hand-size';
 
-  powerUps = [{ icon: 'hand', label: '+1', value: 1, field: 'maxHandSize' }];
+  powerUps = [{ type: 'hand', value: '+1', icon: true }];
 
   onBuy(data) {
     super.onBuy();

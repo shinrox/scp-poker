@@ -21,10 +21,8 @@ export class HandTrackerJoker extends Joker {
   get powerUps() {
     return [
       {
-        icon: 'x',
-        label: `[+${this.bonusMultiplier}]`,
-        value: 1,
-        field: 'currentMult',
+        type: 'mult',
+        value: `[+${this.bonusMultiplier}]`,
       },
     ];
   }
@@ -67,7 +65,7 @@ export class HandTrackerJoker extends Joker {
     if (this._scoring) {
       this.scores = [
         {
-          icon: 'x',
+          type: 'mult',
           value: `+${bonus}`,
         },
       ];

@@ -9,9 +9,7 @@ export class ShopItemsUpgrade extends Voucher {
 
   icon = 'upgrade-shop-items';
 
-  powerUps = [
-    { icon: 'jester-hat', label: '+1', value: 1, field: 'maxShopJokers' },
-  ];
+  powerUps = [{ type: 'joker', value: '+1', icon: true }];
 
   get description() {
     return `Add ${this.bonusItems} joker slots at shop`;

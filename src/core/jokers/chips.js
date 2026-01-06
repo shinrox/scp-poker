@@ -9,10 +9,8 @@ export class ChipsJoker extends Joker {
 
   powerUps = [
     {
-      icon: 'poker-chip',
-      label: '+30',
-      value: 30,
-      field: 'currentChips',
+      type: 'chips',
+      value: '+30',
     },
   ];
 
@@ -28,7 +26,7 @@ export class ChipsJoker extends Joker {
     if (this._scoring) {
       this.scores = [
         {
-          icon: 'poker-chip-fill',
+          type: 'chips',
           value: `+${bonus}`,
         },
       ];

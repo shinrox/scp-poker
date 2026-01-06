@@ -13,7 +13,12 @@ export class HandUpgrade extends Voucher {
 
   icon = 'upgrade-poker-hand';
 
-  powerUps = [{ icon: 'hand', label: '+1', value: 1, field: 'payoutTable' }];
+  get powerUps() {
+    return [
+      { type: 'chips', value: `+${this.upgrade[0]}` },
+      { type: 'mult', value: `+${this.upgrade[1]}` },
+    ];
+  }
 
   get description() {
     return `Upgrade ${this.handName} hand, +${this.upgrade[0]} chips and +${this.upgrade[1]} mult`;

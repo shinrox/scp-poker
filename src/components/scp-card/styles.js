@@ -75,6 +75,8 @@ export const styles = PDS.createStylesheet(css`
       font-size: 1.5rem;
       background-color: var(--color-surface-base);
       transform: translateX(var(--scp-card-x)) translateY(var(--scp-card-y));
+      font-weight: var(--font-weight-medium);
+      opacity: 1;
 
       &:not(.static) {
         @media only screen and (min-width: 860px) and (min-height: 680px) {
@@ -124,7 +126,7 @@ export const styles = PDS.createStylesheet(css`
     display: flex;
     flex-direction: column;
     padding: var(--spacing-1) var(--spacing-2);
-    width: 100%;
+    min-width: 100%;
     margin: 0 auto;
     color: var(--color-text-primary);
     border: 1px solid var(--scp-color-border);
@@ -166,7 +168,7 @@ export const styles = PDS.createStylesheet(css`
 
     input[type='checkbox']:hover:not(:disabled) + label:not(.icon, .static),
     input[type='checkbox']:focus:not(:disabled) + label:not(.icon, .static) {
-      transform: scale(1.2) translateY(-10%) translateZ(100px);
+      transform: scale(1.1) translateZ(100px);
       z-index: var(--z-dropdown);
       outline: var(--border-width-thin) solid var(--color-primary-500);
     }

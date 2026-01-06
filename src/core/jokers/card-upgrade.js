@@ -9,7 +9,9 @@ export class CardUpgradeJoker extends Joker {
 
   icon = 'up-out';
 
-  powerUps = [{ icon: 'poker-chip', label: '+5', value: 1, field: 'chips' }];
+  get powerUps() {
+    return [{ type: 'chips', value: `+${this.bonusChips}` }];
+  }
 
   get description() {
     return `Upgrade played card when scored.
@@ -28,7 +30,7 @@ export class CardUpgradeJoker extends Joker {
     if (this._scoring) {
       this.scores = [
         {
-          icon: 'poker-chip-fill',
+          type: 'chips',
           value: `+${this.bonusChips}`,
         },
       ];

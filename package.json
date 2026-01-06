@@ -81,7 +81,8 @@
           "optionalDependencies": false,
           "peerDependencies": false
         }
-      ]
+      ],
+      "no-restricted-globals": ["error", "event", "fdescribe"]
     }
   },
   "prettier": {
