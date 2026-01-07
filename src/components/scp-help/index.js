@@ -36,6 +36,8 @@ class SCPHelp extends CoreConsumer {
   constructor() {
     super();
     this.adoptConsumer('ui');
+    this.activeModal = null;
+    this.activeModalTab = null;
 
     if (this.ui) {
       this.activeModal = this.ui.activeModal;

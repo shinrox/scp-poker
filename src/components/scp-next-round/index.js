@@ -178,20 +178,18 @@ class SCPNextRound extends CoreConsumer {
   static properties = {
     activeModal: { type: String, state: true },
     activeModalTab: { type: String, state: true },
-    buttons: { type: Array, state: true },
   };
 
   constructor() {
     super();
     this.adoptConsumers(['ui', 'game', 'player']);
+    this.activeModal = 'next-round';
     this.activeModalTab = 'score';
 
     if (this.ui) {
       this.activeModal = this.ui.activeModal;
       this.activeModalTab = this.ui.activeModalTab;
     }
-
-    this.buttons = [{ label: 'Next round (Enter)' }, { label: 'Quit (Q)' }];
   }
 
   async connectedCallback() {

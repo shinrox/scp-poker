@@ -19,6 +19,7 @@ export class ViewGame extends CoreConsumer {
   constructor() {
     super();
     this.adoptAllConsumers();
+    this.jokerInfo = null;
 
     this._shortcuts = {
       q: this.quitGame,
@@ -595,6 +596,7 @@ export class ViewGame extends CoreConsumer {
   async updated() {
     const phases = ['discarding', 'playing', 'dealing', 'evaluating'];
     const { phase } = this.game || {};
+
     const deck = this.renderRoot.querySelector(
       '.game-table__deck-container .deck-cover',
     );
@@ -674,7 +676,7 @@ export class ViewGame extends CoreConsumer {
 
             setTimeout(() => {
               this.commitPhase.call(this);
-            }, 300);
+            }, 200);
           },
           { once: true },
         );
