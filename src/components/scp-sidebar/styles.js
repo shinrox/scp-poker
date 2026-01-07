@@ -26,7 +26,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     padding: var(--spacing-2) 0;
     transform: scale(1);
     transform-origin: center bottom;
-    will-change: transform;
+    will-change: scale;
 
     .sidebar__round-score-value {
       display: grid;
@@ -142,10 +142,6 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
-  .sidebar__hand-score {
-    perspective: 600px;
-  }
-
   .hand__score {
     min-width: 50px;
     padding-top: var(--spacing-1);
@@ -154,9 +150,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     height: 40px;
     border-radius: var(--radius-sm);
     font-size: 1em;
-    transform-style: preserve-3d;
     position: relative;
-    will-change: transform, box-shadow;
     box-shadow: var(--shadow-sm);
 
     &:before,
@@ -175,6 +169,13 @@ export const sidebarStyles = PDS.createStylesheet(css`
       content: '';
       transform: rotateY(180deg);
       background-color: inherit;
+    }
+  }
+
+  :host:not(.holding) {
+    .hand__score {
+      transform-style: preserve-3d;
+      will-change: scale, rotate, box-shadow;
     }
   }
 

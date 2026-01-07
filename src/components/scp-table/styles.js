@@ -142,7 +142,7 @@ export const styles = PDS.createStylesheet(css`
     visibility: visible;
     span {
       display: inline-block;
-      will-change: transform;
+      will-change: translate;
       animation: bounce 2s ease-in-out infinite;
     }
   }
@@ -159,6 +159,7 @@ export const styles = PDS.createStylesheet(css`
 
     &:not(.holding) {
       cursor: progress;
+      will-change: translate, rotate;
     }
 
     .scp-card {
@@ -392,7 +393,7 @@ export const styles = PDS.createStylesheet(css`
       display 0.3s allow-discrete;
     animation: fade-out 0.3s ease-out forwards;
     transform-origin: center top;
-    will-change: display, opacity, transform;
+    will-change: display, opacity, scale;
     display: flex;
     align-items: center;
     gap: var(--spacing-2);

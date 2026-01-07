@@ -11,10 +11,14 @@ export const styles = PDS.createStylesheet(css`
       opacity: 0;
       position: absolute;
       appearance: none;
+      z-index: -1;
 
       &:not(:disabled) + label {
-        will-change: transform;
         cursor: pointer;
+
+        &:not(.suit-back, .placeholder) {
+          will-change: translate, scale;
+        }
 
         &:not(.holding) {
           pointer-events: none;
@@ -157,13 +161,18 @@ export const styles = PDS.createStylesheet(css`
   }
 
   @media (pointer: fine) {
-    input[type='checkbox']:hover + label:not(.icon),
-    input[type='checkbox']:focus + label:not(.icon) {
+    input[type='checkbox']:hover + label:not(.icon, .suit-back),
+    input[type='checkbox']:focus + label:not(.icon, .suit-back) {
       .scp-card__info,
       .scp__card-lvl {
         visibility: visible;
         opacity: 1;
       }
+    }
+
+    input[type='checkbox']:not(:disabled):hover + label.suit-back,
+    input[type='checkbox']:not(:disabled):focus + label.suit-back {
+      border-style: dashed;
     }
 
     input[type='checkbox']:hover:not(:disabled) + label:not(.icon, .static),
@@ -175,14 +184,14 @@ export const styles = PDS.createStylesheet(css`
   }
 
   input[type='checkbox']:checked:not(:disabled)
-    + label:not(.placeholder, .icon, .cover) {
+    + label:not(.placeholder, .icon) {
     transform: scale(1) translateY(-20%);
   }
 
 
   @media (pointer: coarse) {
-    input[type='checkbox']:hover + label:not(.icon),
-    input[type='checkbox']:focus + label:not(.icon) {
+    input[type='checkbox']:hover + label:not(.icon, .suit-back),
+    input[type='checkbox']:focus + label:not(.icon, .suit-back) {
       .scp-card__info,
       .scp__card-lvl {
         visibility: visible;
