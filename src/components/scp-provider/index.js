@@ -190,6 +190,7 @@ class SCPProvider extends PureSPA {
   }
 
   quitGame() {
+    this.store.resetGame({ notify: true });
     window.history.pushState({}, '', '/');
     return this;
   }

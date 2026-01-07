@@ -538,10 +538,6 @@ export class ViewGame extends CoreConsumer {
       new CustomEvent('commitphase', {
         bubbles: true,
         composed: true,
-        detail: {
-          phase: this.game.phase,
-          action: 'commit',
-        },
       }),
     );
   }

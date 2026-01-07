@@ -12,12 +12,14 @@ export class SCPCounter extends LitElement {
     value: { type: Number },
     _currentValue: { type: Number, state: true },
     duration: { type: Number },
+    delay: { type: Number },
   };
 
   constructor() {
     super();
     this.value = 0;
     this._currentValue = 0;
+    this.delay = 0;
     this.duration = 400;
     this._animationFrameId = null;
   }
@@ -42,13 +44,23 @@ export class SCPCounter extends LitElement {
 
     const startTime = performance.now();
     const step = currentTime => {
-      const progress = Math.min((currentTime - startTime) / this.duration, 1);
-      this._currentValue = Math.floor(progress * (end - start) + start);
+      const progress = Math.min(
+        (currentTime - (startTime + this.delay)) / this.duration,
+        1,
+      );
+
+      this._currentValue = Math.max(
+        start,
+        Math.floor(progress * (end - start) + start),
+      );
 
       if (progress < 1) {
         this._animationFrameId = requestAnimationFrame(step);
       } else {
         this._currentValue = end;
+        this.dispatchEvent(
+          new CustomEvent('counterend', { detail: { message: 'counter end' } }),
+        );
       }
     };
 

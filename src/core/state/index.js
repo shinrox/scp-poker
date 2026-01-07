@@ -37,9 +37,9 @@ export const GamePhase = {
   GAME_OVER: 'game_over',
 };
 
-export const GameState = {
+export const getGameState = () => ({
   phase: GamePhase.INITIAL,
-  round: 1,
+  round: 0,
   chips: 0,
   lastAction: null,
   lastPayout: 0,
@@ -55,9 +55,10 @@ export const GameState = {
   maxShopVouchers: 1,
   shopLvl: 0,
   maxPlayerJokers: 5,
-};
+  score: 0,
+});
 
-export const PlayerState = {
+export const getPlayerState = () => ({
   id: 'player_1',
   name: 'Player',
   chips: 0,
@@ -71,9 +72,9 @@ export const PlayerState = {
   score: 0,
   jokers: [],
   vouchers: [],
-};
+});
 
-export const TableState = {
+export const getTableState = () => ({
   id: 'table_1',
   name: 'Main Table',
   evaluated: {},
@@ -90,9 +91,9 @@ export const TableState = {
   currentChips: 0,
   jokerScores: [],
   handScore: 0,
-};
+});
 
-export const CroupierState = {
+export const getCroupierState = () => ({
   id: 'croupier_1',
   name: 'Croupier',
   deck: [],
@@ -101,17 +102,17 @@ export const CroupierState = {
   shuffleCount: 0,
   graveyard: [],
   deckSize: 52,
-};
+});
 
-export const ScoreState = {
+export const getScoreState = () => ({
   totalWins: 0,
   totalLosses: 0,
   highestWin: 0,
   currentStreak: 0,
   bestStreak: 0,
-};
+});
 
-export const UIState = {
+export const getUIState = () => ({
   theme: 'classic',
   notifications: [],
   loading: false,
@@ -123,33 +124,7 @@ export const UIState = {
   activeModal: null,
   activeModalTab: '',
   mappedCards: {},
-};
-
-export const roundsConfig = [
-  { score: 300, playedHands: [] },
-  { score: 600, playedHands: [] },
-  { score: 900, playedHands: [] },
-  { score: 1900, playedHands: [] },
-];
-
-export const matchesConfig = [
-  { rounds: roundsConfig },
-  {
-    rounds: roundsConfig.map(item => ({ ...item, score: item.score * 4 })),
-  },
-  {
-    rounds: roundsConfig.map(item => ({ ...item, score: item.score * 8 })),
-  },
-];
-
-export const gameConfig = {
-  maxRounds: 5,
-  maxHands: 5,
-  maxHandSize: 7,
-  maxPlayingHand: 5,
-  maxDiscards: 5,
-  matches: matchesConfig,
-};
+});
 
 export const getPayoutTable = () => ({
   [HandRanking.HIGH_CARD]: {

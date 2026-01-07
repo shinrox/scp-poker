@@ -188,7 +188,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
 
   :host(.scoring) {
     .player__score {
-      animation: pulse 0.7s linear 2;
+      animation: pulse 0.7s linear 0.5s 2;
     }
   }
 `);

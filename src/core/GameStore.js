@@ -5,13 +5,12 @@ import { getNextRound, resetRounds } from './GameRound.js';
 import {
   HandRanking,
   GamePhase,
-  GameState,
-  PlayerState,
-  TableState,
-  CroupierState,
-  ScoreState,
-  UIState,
-  gameConfig,
+  getGameState,
+  getPlayerState,
+  getTableState,
+  getCroupierState,
+  getScoreState,
+  getUIState,
   getPayoutTable,
 } from './state/index.js';
 
@@ -22,18 +21,19 @@ export class Game {
 
   constructor(provider) {
     this._provider = provider;
-    this._gameCroupier = new Croupier(gameConfig.maxHandSize);
 
-    this.game = { ...GameState };
-    this.player = { ...PlayerState };
-    this.table = { ...TableState };
-    this.croupier = { ...CroupierState };
-    this.score = { ...ScoreState };
-    this.ui = { ...UIState };
+    this.game = getGameState();
+    this.player = getPlayerState();
+    this.table = getTableState();
+    this.croupier = getCroupierState();
+    this.score = getScoreState();
+    this.ui = getUIState();
     this.subscribers = new Set();
     this.undoStack = [];
     this.redoStack = [];
     this.table.payoutTable = getPayoutTable();
+
+    this._gameCroupier = new Croupier(this.game.maxHandSize);
   }
 
   subscribe(callback) {
@@ -115,10 +115,10 @@ export class Game {
   }
 
   commit(ev) {
-    const { phase, action } = ev.detail;
+    const { phase } = this.game;
 
     const method = phase.charAt(0).toUpperCase() + phase.slice(1);
-    const fn = this[`${action}${method}`];
+    const fn = this[`commit${method}`];
 
     if (fn) {
       fn.call(this, ev);
@@ -127,7 +127,6 @@ export class Game {
 
   dealCards() {
     this.saveState();
-    const shouldCommit = this.croupier.deck.length <= 0;
 
     this._gameCroupier.setMaxHandSize(this.game.maxHandSize);
     this._gameCroupier.dealCards();
@@ -150,11 +149,6 @@ export class Game {
     this.table.selectedCards = 0;
     this.table.hand = this._gameCroupier.getHand();
 
-    if (shouldCommit) {
-      this.commitDealing();
-      return;
-    }
-
     this.notify();
   }
 
@@ -169,17 +163,17 @@ export class Game {
 
       this.game.lastAction = `Toggled hold for card ${id}`;
       this.evaluateHand();
-
-      this.notify();
     }
   }
 
   discardCards(shouldUpdateDiscard = true) {
-    if (
-      this.game.phase === GamePhase.HOLDING ||
-      this.game.phase === GamePhase.EVALUATING ||
-      this.game.phase === GamePhase.SCORING
-    ) {
+    const allowedPhases = {
+      [GamePhase.INITIAL]: true,
+      [GamePhase.HOLDING]: true,
+      [GamePhase.EVALUATING]: true,
+      [GamePhase.SCORING]: true,
+    };
+    if (allowedPhases[this.game.phase]) {
       if (
         shouldUpdateDiscard &&
         this.player.discards >= this.game.maxDiscards
@@ -218,7 +212,7 @@ export class Game {
   playCards() {
     if (this.game.phase === GamePhase.HOLDING) {
       this.saveState();
-      this.evaluateHand();
+      // this.evaluateHand();
 
       if (!this.table.evaluated) {
         this.game.phase = GamePhase.HOLDING;
@@ -335,14 +329,12 @@ export class Game {
   evaluateJokers() {
     const actionsTook = this.handleActions('onEvaluated', this.player.jokers);
 
-    console.log('evaluate jokers', actionsTook);
     this.table.jokerActions = actionsTook;
   }
 
   onScoredJokers() {
     const actionsTook = this.handleActions('onScored', this.player.jokers);
 
-    console.log('scored jokers', actionsTook);
     this.table.jokerScoredActions = actionsTook;
   }
 
@@ -389,7 +381,6 @@ export class Game {
       this.updateGameScores();
       this.prepareShop();
 
-      this.notify();
       this._provider.showModal({
         detail: { modal: 'next-round', tab: 'score' },
       });
@@ -437,7 +428,6 @@ export class Game {
     this.game.roundScores = scores;
     this.game.totalPayout = scores.reduce((acc, crr) => acc + crr.chips, 0);
     this.player.chips += this.game.totalPayout;
-    this.notify();
   }
 
   startNextRound() {
@@ -606,7 +596,6 @@ export class Game {
   }
 
   update({ base, data }) {
-    console.log('update', this, base, data);
     this[base] = {
       ...this[base],
       ...data,
@@ -617,17 +606,15 @@ export class Game {
     this._gameCroupier.increaseCardChips(data.validCards, data.chips);
   }
 
-  resetGame() {
-    this.player = { ...PlayerState };
-    this.game = { ...GameState };
-    this.table = { ...TableState };
+  resetGame({ notify } = {}) {
+    this.game = getGameState();
+    this.player = getPlayerState();
+    this.table = getTableState();
+    this.croupier = getCroupierState();
+    this.score = getScoreState();
 
-    this.croupier = { ...CroupierState };
-    this.score = { ...ScoreState };
-
-    this.game.phase = GamePhase.HOLDING;
     this.game.lastAction = 'Game reset';
-    this._gameCroupier = new Croupier(gameConfig.maxHandSize);
+    this._gameCroupier = new Croupier(this.game.maxHandSize);
     this.croupier.deck = this._gameCroupier.getDeck();
 
     this.table.payoutTable = getPayoutTable();
@@ -635,7 +622,9 @@ export class Game {
 
     resetRounds();
     this.saveState();
-    this.notify();
+    if (notify) {
+      this.notify();
+    }
   }
 
   saveToLocalStorage() {
