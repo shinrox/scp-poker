@@ -11,6 +11,7 @@ await PDS.start({
   criticalLayers: ['tokens', 'primitives'],
   mode: 'live',
   autoDefine: {
+    predefine: ['pds-icon', 'scp-dialog'],
     // eslint-disable-next-line consistent-return
     mapper(tag) {
       if (tag.startsWith('scp-')) {
@@ -48,5 +49,5 @@ await PDS.start({
 
 customElements.define('scp-provider', SCPProvider);
 const container = document.createElement('scp-provider');
-
-document.body.replaceChildren(container);
+container.setAttribute('id', 'scp-provider');
+document.body.prepend(container);

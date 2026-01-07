@@ -1,5 +1,5 @@
 import { PDS } from '@pure-ds/core';
-import { html } from 'lit';
+import { html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
@@ -210,14 +210,13 @@ export class ViewGame extends CoreConsumer {
     }
   }
 
-  sellItem(ev, type) {
+  sellItem(type, uuid) {
     this.dispatchEvent(
       new CustomEvent('sell', {
-        ...ev,
         bubbles: true,
         composed: true,
         detail: {
-          uuid: ev.target.getAttribute('data-uuid'),
+          uuid,
           type,
         },
       }),
@@ -225,14 +224,25 @@ export class ViewGame extends CoreConsumer {
   }
 
   sellJoker(ev) {
+    const uuid = ev.currentTarget.getAttribute('data-uuid');
     const popover = this.renderRoot.querySelector('#joker-info');
-    popover.hidePopover();
-    this.sellItem(ev, 'jokers');
+
+    popover.addEventListener(
+      'animationend',
+      () => {
+        popover.hidePopover();
+        popover.classList.remove('selling');
+        this.sellItem('jokers', uuid);
+      },
+      { once: true },
+    );
+
+    popover.classList.add('selling');
   }
 
   getJokerInfo() {
     if (!this.jokerInfo) {
-      return '';
+      return nothing;
     }
 
     return html`
@@ -516,6 +526,7 @@ export class ViewGame extends CoreConsumer {
             popover
             @animationend=${this.handleJokerInfoToggle}
             @toggle=${this.handleJokerInfoToggle}
+            ?hidden=${!this.jokerInfo}
           >
             ${this.getJokerInfo()}
           </div>

@@ -9,7 +9,6 @@ export const styles = PDS.createStylesheet(css`
     grid-template-rows: 1fr;
     grid-template-columns: 1fr auto;
     margin: 0 auto;
-    max-width: 800px;
     gap: var(--spacing-2);
 
     @media only screen and (min-height: 650px) {
@@ -387,20 +386,20 @@ export const styles = PDS.createStylesheet(css`
     position-try:
       most-width --bottom-right,
       --bottom-left;
-    transition:
-      opacity 0.3s,
-      overlay 0.3s allow-discrete,
-      display 0.3s allow-discrete;
     animation: fade-out 0.3s ease-out forwards;
     transform-origin: center top;
-    will-change: display, opacity, scale;
-    display: flex;
+    will-change: visibility, opacity, scale;
     align-items: center;
     gap: var(--spacing-2);
     flex-flow: column;
+    display: flex;
 
     &:popover-open {
       animation: fade-in 0.3s ease-out forwards;
+    }
+
+    &.selling {
+      animation: fade-out 0.3s ease-out forwards;
     }
 
     h4,
@@ -413,11 +412,13 @@ export const styles = PDS.createStylesheet(css`
     0% {
       opacity: 0;
       transform: scaleY(0);
+      visibility: hidden;
     }
 
     100% {
       opacity: 1;
       transform: scaleY(1);
+      visibility: visbile;
     }
   }
 
@@ -425,13 +426,13 @@ export const styles = PDS.createStylesheet(css`
     0% {
       opacity: 1;
       transform: scaleY(1);
-      display: flex;
+      visibility: visbile;
     }
 
     100% {
       opacity: 0;
       transform: scaleY(0);
-      display: none;
+      visibility: hidden;
     }
   }
 `);

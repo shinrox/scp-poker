@@ -5,9 +5,9 @@ const styles = PDS.createStylesheet(css`
   dialog {
     border: 0;
     padding: var(--spacing-3);
-    max-width: 95vw;
+    max-width: 1200px;
     max-height: 85vh;
-    width: 100%;
+    width: 95vw;
     height: 100%;
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-lg);

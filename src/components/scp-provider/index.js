@@ -185,7 +185,7 @@ class SCPProvider extends PureSPA {
   }
 
   // eslint-disable-next-line class-methods-use-this
-  loadingPage() {
+  get loadingPage() {
     return html` <div class="loading-container">LOADING...</div>`;
   }
 
