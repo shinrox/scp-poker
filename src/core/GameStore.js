@@ -1,4 +1,4 @@
-import { getJokers, getVouchers } from './Shop.js';
+import { getJokers, getVouchers, resetShopItems } from './Shop.js';
 import Croupier from './Croupier.js';
 import { getNextRound, resetRounds } from './GameRound.js';
 
@@ -620,6 +620,7 @@ export class Game {
     this.table.payoutTable = getPayoutTable();
     this.undoStack = [];
 
+    resetShopItems();
     resetRounds();
     this.saveState();
     if (notify) {

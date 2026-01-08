@@ -49,7 +49,7 @@ export const getSuitJokers = () => {
   return result;
 };
 
-export const jokers = [
+export const createJokers = () => [
   new CardUpgradeJoker({}),
   new CashJoker({}),
   new ChipsJoker({}),

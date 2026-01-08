@@ -340,6 +340,7 @@ export class ViewGame extends CoreConsumer {
     return html`
       <div
         class="game-table__hand game-table__hand--holding ${this.game.phase}"
+        @cardselected=${this.onCardSelected}
       >
         ${repeat(
           this.table.hand,
@@ -364,7 +365,6 @@ export class ViewGame extends CoreConsumer {
                 phase=${this.game.phase}
                 ?disabled=${!card.selected &&
                 this.table.selectedCards === this.game.maxPlayingHand}
-                @cardselected=${this.onCardSelected}
                 label=${card.displayValue}
                 suit=${card.suit}
               ></scp-card>
@@ -477,29 +477,37 @@ export class ViewGame extends CoreConsumer {
 
   renderDeck() {
     const { deck = [], deckSize } = this.croupier || {};
-    const sliced = [
-      ...deck.slice(0, Math.ceil(deck.length * 0.25)),
-      { last: true },
-    ];
-    const half = Math.floor(sliced.length / 2);
+    const sliced = deck.slice(0, Math.ceil(deck.length * 0.25));
+    const count = sliced.length;
+    const half = Math.floor(count / 2);
 
     return html`
       <div class="game-table__deck-container">
         ${repeat(
           sliced,
           card => card.id,
-          (card, idx) =>
+          (_, idx) =>
             html`<scp-card
-              class="${card.last ? 'deck-cover' : ''}"
-              ?disabled=${!card.last}
-              ?placeholder=${!card.last}
+              disabled
+              placeholder
               suit="back"
-              ?icon=${card.last}
-              @cardselected=${this.showDeckModal}
+              id="deck-${idx}"
+              value=${idx}
               card-x="${idx - half}px"
               card-y="${-(idx - half)}px"
             ></scp-card>`,
         )}
+
+        <scp-card
+          class="deck-cover"
+          suit="back"
+          id="deck-cover"
+          value="cover"
+          icon
+          @cardselected=${this.showDeckModal}
+          card-x="${count - half}px"
+          card-y="${-(count - half)}px"
+        ></scp-card>
       </div>
       <div class="game-table__deck-cards">${deck.length}/${deckSize}</div>
     `;
@@ -509,7 +517,7 @@ export class ViewGame extends CoreConsumer {
     const tipClass = this.table.selectedCards ? 'hide' : 'show';
 
     return html`
-      <div
+      <main
         class="game-table__content surface-elevated ${this.game.phase.toLowerCase()}"
       >
         <div class="game-table__header ">
@@ -536,7 +544,7 @@ export class ViewGame extends CoreConsumer {
           ${this.renderCards()}
           <span>${this.table.hand?.length}/${this.game.maxHandSize}</span>
         </div>
-      </div>
+      </main>
       ${this.renderActions()}
     `;
   }

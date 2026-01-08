@@ -25,7 +25,7 @@ export const getHandVouchers = () => {
   return result;
 };
 
-export const vouchers = [
+export const createVouchers = () => [
   new MaxHandUpgrade({}),
   new MaxPlayingHandUpgrade({}),
   new DiscardUpgrade({}),

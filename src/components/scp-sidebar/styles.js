@@ -178,8 +178,8 @@ export const sidebarStyles = PDS.createStylesheet(css`
 
     &:before {
       content: '';
-      transform: rotateY(180deg);
       background-color: inherit;
+      transform: rotateY(180deg);
     }
   }
 

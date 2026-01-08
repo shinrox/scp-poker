@@ -1,6 +1,11 @@
-import { jokers } from './jokers/index.js';
-import { vouchers } from './vouchers/index.js';
+import { createJokers } from './jokers/index.js';
+import { createVouchers } from './vouchers/index.js';
 import { getRandom } from './utils/index.js';
+
+const pool = {
+  jokers: null,
+  vouchers: null,
+};
 
 const getRandomItems = (list, count) => {
   if (list.length - count <= -1) {
@@ -27,11 +32,16 @@ export const filterValidItems = (items, shopLvl, count) => {
 export const getJokers = game => {
   const { maxShopJokers = 2, shopLvl = 0 } = game;
 
-  return filterValidItems(jokers, shopLvl, maxShopJokers);
+  return filterValidItems(pool.jokers, shopLvl, maxShopJokers);
 };
 
 export const getVouchers = game => {
   const { maxShopVouchers = 1, shopLvl = 0 } = game;
 
-  return filterValidItems(vouchers, shopLvl, maxShopVouchers);
+  return filterValidItems(pool.vouchers, shopLvl, maxShopVouchers);
+};
+
+export const resetShopItems = () => {
+  pool.jokers = createJokers();
+  pool.vouchers = createVouchers();
 };
