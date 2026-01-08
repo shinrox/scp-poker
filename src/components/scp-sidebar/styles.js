@@ -124,7 +124,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
-  @media only screen and (min-width: 650px) and (max-height: 600px) {
+  @media only screen and (min-width: 650px) and (max-height: 800px) {
     :host {
       flex-flow: column;
       justify-content: space-between;
