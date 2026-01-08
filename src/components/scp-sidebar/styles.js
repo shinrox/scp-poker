@@ -153,6 +153,15 @@ export const sidebarStyles = PDS.createStylesheet(css`
     position: relative;
     box-shadow: var(--shadow-sm);
 
+    .fire-icon {
+      position: absolute;
+      bottom: 0;
+      visibility: hidden;
+      transform: translateY(0px);
+      transition: transform 1.3s ease-in-out 0.3s;
+      z-index: -1;
+    }
+
     &:before,
     span {
       position: absolute;
@@ -163,12 +172,20 @@ export const sidebarStyles = PDS.createStylesheet(css`
       border-radius: var(--radius-sm);
       align-items: center;
       backface-visibility: hidden;
+      z-index: 0;
     }
 
     &:before {
       content: '';
       transform: rotateY(180deg);
       background-color: inherit;
+    }
+  }
+
+  .on-fire {
+    .fire-icon {
+      transform: translateY(-35px);
+      visibility: visible;
     }
   }
 
@@ -183,13 +200,13 @@ export const sidebarStyles = PDS.createStylesheet(css`
   :host(.scoring) {
     .hand__chips,
     .hand__mult {
-      animation: wheel-flip 0.7s ease-in-out 1;
+      animation: wheel-flip 0.6s ease-in-out 1;
     }
   }
 
   :host(.scoring) {
     .player__score {
-      animation: pulse 0.7s linear 0.5s 2;
+      animation: pulse 0.8s linear 0.8s 2;
     }
   }
 `);

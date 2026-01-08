@@ -207,7 +207,6 @@ class SCPNextRound extends CoreConsumer {
   }
 
   showModal() {
-    this.classList.add('open');
     this.activeModal = this.ui?.activeModal;
     this.activeModalTab = this.ui?.activeModalTab;
 
@@ -215,7 +214,6 @@ class SCPNextRound extends CoreConsumer {
   }
 
   closeModal() {
-    this.classList.remove('open');
     this.dialog.closeModal();
   }
 

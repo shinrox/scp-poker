@@ -144,4 +144,25 @@
     <path d="M168,40.58V32A24,24,0,0,0,144,8H112A24,24,0,0,0,88,32v8.58A56.09,56.09,0,0,0,40,96V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V96A56.09,56.09,0,0,0,168,40.58ZM112,24h32a8,8,0,0,1,8,8v8H104V32A8,8,0,0,1,112,24Zm56,136H88v-8a8,8,0,0,1,8-8h64a8,8,0,0,1,8,8ZM88,176h48v8a8,8,0,0,0,16,0v-8h16v40H88Zm112,40H184V152a24,24,0,0,0-24-24H96a24,24,0,0,0-24,24v64H56V96A40,40,0,0,1,96,56h64a40,40,0,0,1,40,40V216ZM152,88a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h32A8,8,0,0,1,152,88Z"></path>
   </symbol>
 
+  <symbol id="animated-fire" viewBox="70 110 60 90">
+    <defs>
+      <radialGradient id="b" cx="50%" cy="100%">
+        <stop offset="0%" stop-color="#fff" stop-opacity=".5"></stop>
+        <stop offset="20%" stop-color="currentColor"></stop>
+        <stop offset="60%" stop-color="gray" stop-opacity=".5"></stop>
+        <stop offset="100%" stop-color="currentColor"></stop>
+      </radialGradient>
+      <filter id="a" width="300%" height="300%" x="-100%" y="-100%">
+        <feTurbulence baseFrequency=".06" numOctaves="2.5" result="turbulence" seed="69"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="35"></feDisplacementMap>
+      </filter>
+    </defs>
+    <g>
+      <path fill="url(#b)" d="M70 200h60l-30-90z" filter="url(#a)">
+        <animate attributeName="d" begin="0s" dur="100s" repeatCount="indefinite" values="M62 200 h62 l-30 -90z; M60 7200 h62 l-30 -90z"></animate>
+      </path>
+      <animateTransform attributeName="transform" attributeType="XML" begin="0s" dur="100s" repeatCount="indefinite" type="translate" values="0 0; 0 -7000"></animateTransform>
+    </g>
+  </symbol>
+
 </svg>

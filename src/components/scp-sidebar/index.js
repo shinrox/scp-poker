@@ -44,6 +44,9 @@ export class SCPSidebar extends CoreConsumer {
   }
 
   render() {
+    const extraScore = this.player.score / this.game.score;
+    const onFireClass = extraScore > 1.5 ? 'on-fire' : '';
+
     return html`
       <div class="sidebar__round-info">
         <h4>ROUND ${this.game.round}</h4>
@@ -57,7 +60,9 @@ export class SCPSidebar extends CoreConsumer {
         </span>
       </div>
 
-      <div class="sidebar__round-score card border-gradient-soft shadow-md">
+      <div
+        class="sidebar__round-score card border-gradient-soft shadow-md ${onFireClass}"
+      >
         <h4
           class="player__score"
           title="Current score"
@@ -84,6 +89,12 @@ export class SCPSidebar extends CoreConsumer {
             class="badge pad-lg badge-info badge-lg hand__chips hand__score"
             title="Current hand chips"
           >
+            <pds-icon
+              class="info fire-icon"
+              icon="animated-fire"
+              sprite="/icons/scp-icons.svg"
+              size="3em"
+            ></pds-icon>
             ${this.table.handPayout?.score}
           </span>
           <pds-icon icon="x" size="sm"></pds-icon>
@@ -91,6 +102,12 @@ export class SCPSidebar extends CoreConsumer {
             class="badge pad-lg badge-danger badge-lg hand__mult hand__score"
             title="Current hand multiplier"
           >
+            <pds-icon
+              class="danger fire-icon"
+              icon="animated-fire"
+              size="3em"
+              sprite="/icons/scp-icons.svg"
+            ></pds-icon>
             ${this.table.handPayout?.multiplier}
           </span>
         </div>
