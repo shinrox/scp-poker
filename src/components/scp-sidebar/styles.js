@@ -159,7 +159,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
       visibility: hidden;
       translate: 0 0;
       transition: translate 1.3s ease-in-out 0.2s;
-      z-index: 0;
+      z-index: -1;
     }
 
     &.hand__chips {
@@ -178,7 +178,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
       border-radius: var(--radius-sm);
       align-items: center;
       backface-visibility: hidden;
-      z-index: 1;
+      z-index: 0;
     }
 
     &:before {
@@ -192,6 +192,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     .fire-icon {
       translate: 0 -35px;
       visibility: visible;
+      z-index: -1;
     }
   }
 
