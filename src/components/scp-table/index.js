@@ -533,9 +533,7 @@ export class ViewGame extends CoreConsumer {
         </div>
 
         <div class="game-table__hand-area">
-          <span class="none-selected ${tipClass}"
-            ><span>select cards</span></span
-          >
+          <div class="none-selected ${tipClass}"><span>select cards</span></div>
           ${this.renderCards()}
           <span>${this.table.hand?.length}/${this.game.maxHandSize}</span>
         </div>

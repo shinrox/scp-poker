@@ -14,6 +14,7 @@ const styles = PDS.createStylesheet(css`
       font-size: 4rem;
       font-weight: 100;
       margin: 0;
+      white-space: nowrap;
 
       svg {
         margin: 0 -15px;

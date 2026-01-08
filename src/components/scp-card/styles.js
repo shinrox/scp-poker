@@ -16,10 +16,6 @@ export const styles = PDS.createStylesheet(css`
       &:not(:disabled) + label {
         cursor: pointer;
 
-        &:not(.suit-back, .placeholder) {
-          will-change: translate, scale;
-        }
-
         &:not(.holding) {
           pointer-events: none;
         }
@@ -69,7 +65,7 @@ export const styles = PDS.createStylesheet(css`
       transform-origin: center bottom;
       aspect-ratio: 5 / 7;
       flex: 1;
-      max-width: 90px;
+      max-width: 100px;
       height: auto;
       border: var(--border-width-medium) solid var(--color-primary-500);
       border-radius: var(--radius-sm);
@@ -114,7 +110,6 @@ export const styles = PDS.createStylesheet(css`
         .scp__card-lvl {
           opacity: 0;
           visibility: hidden;
-          will-change: opacity;
         }
       }
     }

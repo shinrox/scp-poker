@@ -21,12 +21,12 @@ export const sidebarStyles = PDS.createStylesheet(css`
     display: flex;
     justify-content: center;
     align-items: center;
+    text-align: center;
     flex-direction: column;
     gap: var(--spacing-1);
     padding: var(--spacing-2) 0;
     transform: scale(1);
     transform-origin: center bottom;
-    will-change: scale;
 
     .sidebar__round-score-value {
       display: grid;
@@ -46,6 +46,10 @@ export const sidebarStyles = PDS.createStylesheet(css`
     0% {
       transform: scale(1) rotateX(0deg);
       box-shadow: var(--shadow-sm);
+      color: transparent;
+    }
+    40% {
+      color: transparent;
     }
     50% {
       transform: scale(1.2) rotateX(360deg);
@@ -97,7 +101,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
       gap: var(--spacing-2);
       justify-content: space-around;
       flex-wrap: wrap;
-      flex-direction: row;
+      flex-flow: row;
 
       .sidebar__player-cash,
       .sidebar__player-hands,
@@ -120,25 +124,32 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
-  @media only screen and (min-width: 700px) {
+  @media only screen and (min-width: 650px) and (max-height: 600px) {
     :host {
-      flex-direction: column;
+      flex-flow: column;
       justify-content: space-between;
       align-items: center;
 
+      .sidebar__round-info {
+        padding: var(--spacing-1) 0;
+      }
+
       .sidebar__round-score {
         width: 100%;
-        padding: var(--spacing-4) var(--spacing-2);
+        padding: var(--spacing-3) var(--spacing-2);
       }
     }
 
     .sidebar__player-info {
-      padding-bottom: var(--spacing-4);
-    }
+      padding-top: var(--spacing-1);
+      flex-flow: row;
+      width: 100%;
 
-    .sidebar__player-status {
-      gap: var(--spacing-2);
-      flex-wrap: wrap;
+      .sidebar__player-status {
+        gap: var(--spacing-2);
+        flex-wrap: wrap;
+        flex-flow: row;
+      }
     }
   }
 
@@ -152,8 +163,6 @@ export const sidebarStyles = PDS.createStylesheet(css`
     font-size: 1em;
     position: relative;
     box-shadow: var(--shadow-sm);
-    transform-style: preserve-3d;
-    will-change: scale, rotate, box-shadow;
 
     &:before,
     span {
@@ -178,6 +187,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
   :host(.scoring) {
     .hand__chips,
     .hand__mult {
+      transform-style: preserve-3d;
       animation: wheel-flip 0.7s ease-in-out;
     }
   }

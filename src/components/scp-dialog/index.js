@@ -1,5 +1,5 @@
 import { PDS } from '@pure-ds/core';
-import { LitElement, html, css } from 'lit';
+import { LitElement, html, css, nothing } from 'lit';
 
 const styles = PDS.createStylesheet(css`
   dialog {
@@ -71,7 +71,7 @@ class SCPModal extends LitElement {
         >
           <pds-icon icon="x" size="md"></pds-icon>
         </button>`
-      : null;
+      : nothing;
   }
 
   firstUpdated() {

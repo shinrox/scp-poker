@@ -116,14 +116,14 @@ export class SCPSidebar extends CoreConsumer {
           </div>
         </div>
 
-        <p class="sidebar__player-cash surface-elevated">
+        <div class="sidebar__player-cash surface-elevated">
           <pds-icon
             sprite="/icons/scp-icons.svg"
             icon="coins"
             size="sm"
           ></pds-icon>
-          ${this.player?.chips}
-        </p>
+          <p>${this.player?.chips}</p>
+        </div>
       </div>
     `;
   }

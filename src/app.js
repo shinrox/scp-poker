@@ -11,7 +11,13 @@ await PDS.start({
   criticalLayers: ['tokens', 'primitives'],
   mode: 'live',
   autoDefine: {
-    predefine: ['pds-icon', 'scp-dialog'],
+    predefine: [
+      'pds-icon',
+      'scp-dialog',
+      'scp-table',
+      'scp-card',
+      'scp-sidebar',
+    ],
     // eslint-disable-next-line consistent-return
     mapper(tag) {
       if (tag.startsWith('scp-')) {

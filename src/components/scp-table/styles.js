@@ -11,7 +11,7 @@ export const styles = PDS.createStylesheet(css`
     margin: 0 auto;
     gap: var(--spacing-2);
 
-    @media only screen and (min-height: 650px) {
+    @media only screen and (min-height: 540px) {
       grid-template-rows: 1fr auto;
       grid-template-columns: 1fr;
     }
@@ -114,7 +114,7 @@ export const styles = PDS.createStylesheet(css`
     align-items: flex-end;
     grid-template-columns: 1fr;
     align-self: stretch;
-    grid-template-rows: 1fr auto;
+    grid-template-rows: auto 1fr auto;
 
     > span {
       justify-self: center;
@@ -141,7 +141,6 @@ export const styles = PDS.createStylesheet(css`
     visibility: visible;
     span {
       display: inline-block;
-      will-change: translate;
       animation: bounce 2s ease-in-out infinite;
     }
   }
@@ -158,7 +157,6 @@ export const styles = PDS.createStylesheet(css`
 
     &:not(.holding) {
       cursor: progress;
-      will-change: translate, rotate;
     }
 
     .scp-card {
@@ -212,7 +210,7 @@ export const styles = PDS.createStylesheet(css`
     text-align: center;
     flex-direction: column;
 
-    @media only screen and (min-height: 650px) {
+    @media only screen and (min-height: 540px) {
       flex-direction: row;
       justify-content: center;
       align-items: center;
@@ -228,7 +226,7 @@ export const styles = PDS.createStylesheet(css`
     border-radius: var(--radius-sm);
     box-shadow: inset var(--shadow-lg);
 
-    @media only screen and (min-height: 650px) {
+    @media only screen and (min-height: 540px) {
       gap: var(--spacing-4);
     }
   }
@@ -388,7 +386,6 @@ export const styles = PDS.createStylesheet(css`
       --bottom-left;
     animation: fade-out 0.3s ease-out forwards;
     transform-origin: center top;
-    will-change: visibility, opacity, scale;
     align-items: center;
     gap: var(--spacing-2);
     flex-flow: column;
