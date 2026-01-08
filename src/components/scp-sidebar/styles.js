@@ -152,21 +152,8 @@ export const sidebarStyles = PDS.createStylesheet(css`
     font-size: 1em;
     position: relative;
     box-shadow: var(--shadow-sm);
-
-    .fire-icon {
-      position: absolute;
-      bottom: 0;
-      visibility: hidden;
-      translate: 0 0;
-      transition: translate 1.3s ease-in-out 0.2s;
-      z-index: -1;
-    }
-
-    &.hand__chips {
-      .fire-icon {
-        rotate: y 180deg;
-      }
-    }
+    transform-style: preserve-3d;
+    will-change: scale, rotate, box-shadow;
 
     &:before,
     span {
@@ -178,7 +165,6 @@ export const sidebarStyles = PDS.createStylesheet(css`
       border-radius: var(--radius-sm);
       align-items: center;
       backface-visibility: hidden;
-      z-index: 0;
     }
 
     &:before {
@@ -188,32 +174,17 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
   }
 
-  .on-fire {
-    .fire-icon {
-      translate: 0 -35px;
-      visibility: visible;
-      z-index: -1;
-    }
-  }
-
-  :host:not(.holding) {
-    .hand__score {
-      transform-style: preserve-3d;
-      will-change: scale, rotate, box-shadow;
-    }
-  }
-
   :host(.evaluating),
   :host(.scoring) {
     .hand__chips,
     .hand__mult {
-      animation: wheel-flip 0.6s ease-in-out 1;
+      animation: wheel-flip 0.7s ease-in-out;
     }
   }
 
   :host(.scoring) {
     .player__score {
-      animation: pulse 0.8s linear 0.5s 2;
+      animation: pulse 0.8s ease-in-out 0.3s 2;
     }
   }
 `);
