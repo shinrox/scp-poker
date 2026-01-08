@@ -496,7 +496,6 @@ export class ViewGame extends CoreConsumer {
               suit="back"
               ?icon=${card.last}
               @cardselected=${this.showDeckModal}
-              card-width="60px"
               card-x="${idx - half}px"
               card-y="${-(idx - half)}px"
             ></scp-card>`,

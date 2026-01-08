@@ -60,7 +60,6 @@ export const styles = PDS.createStylesheet(css`
       justify-content: center;
       align-items: center;
       transition:
-        box-shadow 0.2s ease-in-out,
         transform 0.2s ease-in-out;
       transform-origin: center bottom;
       aspect-ratio: 5 / 7;
