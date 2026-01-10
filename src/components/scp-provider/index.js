@@ -43,6 +43,7 @@ class SCPProvider extends PureSPA {
       _playerProvider: { state: true },
       _tableProvider: { state: true },
       _croupierProvider: { state: true },
+      _scoreProvider: { state: true },
       _uiProvider: { state: true },
     };
   }

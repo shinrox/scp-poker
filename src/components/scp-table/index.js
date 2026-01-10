@@ -269,7 +269,7 @@ export class ViewGame extends CoreConsumer {
         >
           SELL
           <pds-icon
-            sprite="/icons/scp-icons.svg"
+            sprite="/public/icons/scp-icons.svg"
             icon="coin-vertical"
             size="xs"
           ></pds-icon>
@@ -283,7 +283,7 @@ export class ViewGame extends CoreConsumer {
     if (this.player.jokers.length === 0) {
       return html`<div class="joker__placeholder flex items-center">
         <pds-icon
-          sprite="/icons/scp-icons.svg"
+          sprite="/public/icons/scp-icons.svg"
           icon="jester-hat"
           size="3em"
         ></pds-icon>
@@ -309,7 +309,7 @@ export class ViewGame extends CoreConsumer {
               title="${joker.name}"
             >
               <pds-icon
-                sprite="/icons/scp-icons.svg"
+                sprite="/public/icons/scp-icons.svg"
                 icon=${joker.icon}
                 rotate=${joker.iconRotate}
                 class=${joker.iconColor}
@@ -401,7 +401,7 @@ export class ViewGame extends CoreConsumer {
         >
           <pds-icon
             class="icon-danger"
-            sprite="/icons/scp-icons.svg"
+            sprite="/public/icons/scp-icons.svg"
             icon="trash-simple"
           ></pds-icon>
         </button>
@@ -412,13 +412,13 @@ export class ViewGame extends CoreConsumer {
           title="Play selected"
           @click=${this.onPlay}
         >
-          <pds-icon icon="play"></pds-icon>
+          <pds-icon sprite="/public/icons/scp-icons.svg" icon="play"></pds-icon>
         </button>
 
         <nav data-dropdown="" class="align-right" data-mode="up">
           <button class="btn-outline btn-sm icon-only" title="Sort hand">
             <pds-icon
-              sprite="/icons/scp-icons.svg"
+              sprite="/public/icons/scp-icons.svg"
               icon="arrows-down-up"
               size="sm"
             ></pds-icon>
@@ -428,7 +428,7 @@ export class ViewGame extends CoreConsumer {
               <a href="#" @click=${this.sortByRank}>
                 <pds-icon
                   icon="number-square-two"
-                  sprite="/icons/scp-icons.svg"
+                  sprite="/public/icons/scp-icons.svg"
                   size="sm"
                 >
                 </pds-icon>
@@ -439,7 +439,7 @@ export class ViewGame extends CoreConsumer {
               <a href="#" @click=${this.sortBySuit}>
                 <pds-icon
                   icon="spade"
-                  sprite="/icons/scp-icons.svg"
+                  sprite="/public/icons/scp-icons.svg"
                   size="sm"
                 ></pds-icon>
                 Suit (S)
@@ -451,7 +451,7 @@ export class ViewGame extends CoreConsumer {
         <nav data-dropdown="" class="align-right" data-mode="up">
           <button class="btn-outline icon-only btn-sm" title="More options">
             <pds-icon
-              sprite="/icons/scp-icons.svg"
+              sprite="/public/icons/scp-icons.svg"
               icon="dots-three-outline-vertical"
               size="sm"
             ></pds-icon>
@@ -459,12 +459,24 @@ export class ViewGame extends CoreConsumer {
           <menu>
             <li>
               <a href="#" @click=${this.showInfoModal}>
-                <pds-icon icon="info" size="sm"> </pds-icon> Info (I)
+                <pds-icon
+                  sprite="/public/icons/scp-icons.svg"
+                  icon="info"
+                  size="sm"
+                >
+                </pds-icon>
+                Info (I)
               </a>
             </li>
             <li>
               <a href="#" @click=${this.quitGame}>
-                <pds-icon icon="x-circle" size="sm"> </pds-icon> Quit (Q)
+                <pds-icon
+                  sprite="/public/icons/scp-icons.svg"
+                  icon="x-circle"
+                  size="sm"
+                >
+                </pds-icon>
+                Quit (Q)
               </a>
             </li>
           </menu>
@@ -477,25 +489,30 @@ export class ViewGame extends CoreConsumer {
 
   renderDeck() {
     const { deck = [], deckSize } = this.croupier || {};
-    const sliced = deck.slice(0, Math.ceil(deck.length * 0.25));
+    const currSize = deck.length;
+    const sliced = deck.slice(0, Math.ceil(currSize * 0.2));
     const count = sliced.length;
     const half = Math.floor(count / 2);
+    const coverOffset = count - half;
 
     return html`
       <div class="game-table__deck-container">
         ${repeat(
           sliced,
           card => card.id,
-          (_, idx) =>
-            html`<scp-card
+          (_, idx) => {
+            const offset = idx - half;
+
+            return html`<scp-card
               disabled
               placeholder
               suit="back"
               id="deck-${idx}"
               value=${idx}
-              card-x="${idx - half}px"
-              card-y="${-(idx - half)}px"
-            ></scp-card>`,
+              card-x="${offset}px"
+              card-y="-${offset}px"
+            ></scp-card>`;
+          },
         )}
 
         <scp-card
@@ -505,11 +522,11 @@ export class ViewGame extends CoreConsumer {
           value="cover"
           icon
           @cardselected=${this.showDeckModal}
-          card-x="${count - half}px"
-          card-y="${-(count - half)}px"
+          card-x="${coverOffset}px"
+          card-y="-${coverOffset}px"
         ></scp-card>
       </div>
-      <div class="game-table__deck-cards">${deck.length}/${deckSize}</div>
+      <div class="game-table__deck-cards">${currSize}/${deckSize}</div>
     `;
   }
 

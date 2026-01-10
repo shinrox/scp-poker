@@ -45,16 +45,16 @@ export const styles = PDS.createStylesheet(css`
   @keyframes shake {
     0%,
     100% {
-      transform: translate3d(var(--move-x), var(--move-y), 0) rotate(0deg);
+      rotate: 0deg;
     }
     25% {
-      transform: translate3d(var(--move-x), var(--move-y), 0) rotate(2deg);
+      rotate: 2deg;
     }
     50% {
-      transform: translate3d(var(--move-x), var(--move-y), 0) rotate(-2deg);
+      rotate: -2deg;
     }
     75% {
-      transform: translate3d(var(--move-x), var(--move-y), 0) rotate(2deg);
+      rotate: 2deg;
     }
   }
 
@@ -77,37 +77,23 @@ export const styles = PDS.createStylesheet(css`
 
   @keyframes playing {
     0% {
-      transform: translate3d(0, 0, 0);
+      translate: 0 0 0;
     }
 
     100% {
-      transform: translate3d(var(--move-x), var(--move-y), 0);
+      translate: var(--move-x) var(--move-y) 0;
     }
   }
 
   @keyframes evaluating {
-    0% {
-      transform: translate3d(var(--move-x), var(--move-y), 0);
-    }
-
     50% {
-      transform: translate3d(var(--move-x), calc(-30px + var(--move-y)), 0);
-    }
-
-    100% {
-      transform: translate3d(var(--move-x), var(--move-y), 0);
+      translate: var(--move-x) calc(-30px + var(--move-y)) 0;
     }
   }
 
   @keyframes bounce {
-    0% {
-      transform: translateY(0px);
-    }
     50% {
-      transform: translateY(-20px);
-    }
-    100% {
-      transform: translateY(0px);
+      translate: 0 -20px;
     }
   }
 
@@ -181,15 +167,15 @@ export const styles = PDS.createStylesheet(css`
 
       &.played {
         z-index: 1;
-        transform: translate3d(var(--move-x), var(--move-y), 0);
+        translate: var(--move-x) var(--move-y) 0;
       }
 
       &.evaluating {
         z-index: 1;
 
         &.scoring {
+          transform-origin: center;
           animation: evaluating 1.2s ease-in-out forwards;
-          transform-origin: center bottom;
           animation-delay: calc(var(--index) * 0.3s);
         }
       }

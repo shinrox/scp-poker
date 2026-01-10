@@ -117,7 +117,7 @@ export class ViewStart extends LitElement {
       <h4 class="game-title">
         <span>S.C.P</span>
         <pds-icon
-          sprite="/icons/scp-icons.svg"
+          sprite="/public/icons/scp-icons.svg"
           icon="scp"
           size="1em"
         ></pds-icon>
@@ -156,7 +156,12 @@ export class ViewStart extends LitElement {
           data-shortchut="s"
           @click=${this.showSettings}
         >
-          <pds-icon icon="gear" aria-label="Game Settings"></pds-icon> (S)
+          <pds-icon
+            sprite="/public/icons/scp-icons.svg"
+            icon="gear"
+            aria-label="Game Settings"
+          ></pds-icon>
+          (S)
         </button>
       </div>
 

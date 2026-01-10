@@ -42,7 +42,7 @@ export class SuitJoker extends Joker {
     return `
       <p>
         Played cards with
-          <pds-icon sprite="/icons/scp-icons.svg"
+          <pds-icon sprite="/public/icons/scp-icons.svg"
           size="xs"
           class="${this.iconColor}"
           icon="${this.descriptionIcon}"></pds-icon>

@@ -313,7 +313,7 @@ class SCPNextRound extends CoreConsumer {
     return html`<h4>${title}</h4>
       <span class="header__icon">
         <pds-icon
-          sprite="/icons/scp-icons.svg"
+          sprite="/public/icons/scp-icons.svg"
           size="30px"
           icon="${icon}"
         ></pds-icon>
@@ -330,7 +330,7 @@ class SCPNextRound extends CoreConsumer {
     let buyLabel = html`
       BUY
       <pds-icon
-        sprite="/icons/scp-icons.svg"
+        sprite="/public/icons/scp-icons.svg"
         icon="coin-vertical"
         size="sm"
       ></pds-icon>
@@ -370,7 +370,7 @@ class SCPNextRound extends CoreConsumer {
     >
       SELL
       <pds-icon
-        sprite="/icons/scp-icons.svg"
+        sprite="/public/icons/scp-icons.svg"
         icon="coin-vertical"
         size="sm"
       ></pds-icon>
@@ -400,7 +400,7 @@ class SCPNextRound extends CoreConsumer {
             <pds-icon
               rotate=${item.iconRotate}
               ?data-hidden=${!!item.icon}
-              sprite="/icons/scp-icons.svg"
+              sprite="/public/icons/scp-icons.svg"
               icon=${item.icon}
               class=${item.iconColor}
               size="3.5em"
@@ -446,7 +446,7 @@ class SCPNextRound extends CoreConsumer {
                 </strong>
                 <span class="score__item-value">
                   <pds-icon
-                    sprite="/icons/scp-icons.svg"
+                    sprite="/public/icons/scp-icons.svg"
                     icon="coin-vertical"
                   ></pds-icon>
                   ${score.chips}
@@ -459,7 +459,10 @@ class SCPNextRound extends CoreConsumer {
       <div class="next-round__score-footer">
         <button class="btn-primary" type="button" @click=${this.showShop}>
           CASH OUT
-          <pds-icon sprite="/icons/scp-icons.svg" icon="coins"></pds-icon>
+          <pds-icon
+            sprite="/public/icons/scp-icons.svg"
+            icon="coins"
+          ></pds-icon>
           ${this.game.totalPayout}
         </button>
       </div>

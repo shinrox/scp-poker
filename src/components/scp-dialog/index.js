@@ -69,7 +69,11 @@ class SCPModal extends LitElement {
           class="btn-outline icon-only close-button btn-sm"
           @click="${this.closeModal}"
         >
-          <pds-icon icon="x" size="md"></pds-icon>
+          <pds-icon
+            sprite="/public/icons/scp-icons.svg"
+            icon="x"
+            size="md"
+          ></pds-icon>
         </button>`
       : nothing;
   }

@@ -92,8 +92,8 @@ export class SCPCard extends LitElement {
   renderLabel() {
     if (this.icon) {
       return html`<pds-icon
+        sprite="/public/icons/scp-icons.svg"
         size="lg"
-        sprite="/icons/scp-icons.svg"
         icon="scp"
       ></pds-icon>`;
     }
