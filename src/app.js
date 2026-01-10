@@ -61,17 +61,27 @@ const container = document.createElement('scp-provider');
 container.setAttribute('id', 'scp-provider');
 document.body.prepend(container);
 
-document.addEventListener('consentshow', () => {
-  customElements.define('scp-consent', SCPConsent);
-  const consent = document.createElement('scp-consent');
-  container.setAttribute('id', 'scp-consent');
+document.addEventListener(
+  'consentshow',
+  () => {
+    customElements.define('scp-consent', SCPConsent);
+    const consent = document.createElement('scp-consent');
+    container.setAttribute('id', 'scp-consent');
 
-  consent.addEventListener('saveconsent', ev => {
-    saveConsent(ev.detail.type);
-    checkConsent();
-  });
+    consent.addEventListener(
+      'saveconsent',
+      ev => {
+        saveConsent(ev.detail.type);
+        checkConsent();
 
-  document.body.append(consent);
-});
+        consent.remove();
+      },
+      { once: true },
+    );
+
+    document.body.append(consent);
+  },
+  { once: true },
+);
 
 checkConsent();
