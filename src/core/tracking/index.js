@@ -1,0 +1,42 @@
+export const CONSENT = {
+  granted: 'GRANTED',
+  denied: 'DENIED',
+};
+
+export const loadGTM = gtmId => {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    'gtm.start': new Date().getTime(),
+    event: 'gtm.js',
+  });
+
+  const f = document.getElementsByTagName('script')[0];
+  const j = document.createElement('script');
+  const dl = '&l=dataLayer';
+
+  j.async = true;
+  j.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}${dl}`;
+
+  f.parentNode.insertBefore(j, f);
+};
+
+export const saveConsent = consentType => {
+  localStorage.setItem('SCPoker_Consent', consentType);
+};
+
+export const checkConsent = () => {
+  const savedConsent = localStorage.getItem('SCPoker_Consent');
+
+  if (savedConsent === CONSENT.denied) {
+    return;
+  }
+
+  if (savedConsent === CONSENT.granted) {
+    loadGTM('GTM-TLMPLWN9');
+    return;
+  }
+
+  document.body.dispatchEvent(
+    new CustomEvent('consentshow', { bubbles: true }),
+  );
+};

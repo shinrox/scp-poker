@@ -1,6 +1,9 @@
 import '@virtualstate/navigation/polyfill';
 import { PDS } from '@pure-ds/core';
 import SCPProvider from './components/scp-provider/index.js';
+import SCPConsent from './components/scp-consent/index.js';
+
+import { checkConsent, saveConsent } from './core/tracking/index.js';
 
 if (!window.URLPattern) {
   await import('urlpattern-polyfill');
@@ -57,3 +60,18 @@ customElements.define('scp-provider', SCPProvider);
 const container = document.createElement('scp-provider');
 container.setAttribute('id', 'scp-provider');
 document.body.prepend(container);
+
+document.addEventListener('consentshow', () => {
+  customElements.define('scp-consent', SCPConsent);
+  const consent = document.createElement('scp-consent');
+  container.setAttribute('id', 'scp-consent');
+
+  consent.addEventListener('saveconsent', ev => {
+    saveConsent(ev.detail.type);
+    checkConsent();
+  });
+
+  document.body.append(consent);
+});
+
+checkConsent();

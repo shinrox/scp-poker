@@ -1,0 +1,70 @@
+import { PDS } from '@pure-ds/core';
+import { LitElement, html, css } from 'lit';
+import { CONSENT } from '../../core/tracking/index.js';
+
+const styles = PDS.createStylesheet(css`
+  :host {
+    display: block;
+    position: fixed;
+    bottom: var(--spacing-2);
+    right: var(--spacing-2);
+    border: var(--border-width-thin) solid var(--scp-color-border);
+    border-radius: var(--radius-sm);
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      line-height: 1.5;
+    }
+  }
+`);
+
+class SCPConsent extends LitElement {
+  async connectedCallback() {
+    super.connectedCallback();
+    await PDS.adoptLayers(
+      this.shadowRoot,
+      ['tokens', 'primitives', 'components', 'utilities'],
+      [styles],
+    );
+  }
+
+  dispatchConsent(type) {
+    this.dispatchEvent(new CustomEvent('saveconsent', { detail: { type } }));
+  }
+
+  denyCookies() {
+    this.dispatchConsent(CONSENT.denied);
+  }
+
+  allowCookies() {
+    this.dispatchConsent(CONSENT.granted);
+  }
+
+  render() {
+    return html`
+      <div class="consent card surface-overlay flex flex-col gap-sm">
+        <p><small>This site use cookies for usage improvements</small></p>
+
+        <div class="consent__links flex justify-around">
+          <a href="/license.html"><small>license</small></a>
+          <a href="/privacy.html"><small>privacy</small></a>
+          <a href="/terms.html"><small>terms of use</small></a>
+        </div>
+
+        <div class="btn-group flex justify-around">
+          <button class="btn-outline btn-sm" @click=${this.denyCookies}>
+            deny
+          </button>
+          <button class="btn-primary btn-sm" @click=${this.allowCookies}>
+            allow
+          </button>
+        </div>
+      </div>
+    `;
+  }
+}
+
+export default SCPConsent;
