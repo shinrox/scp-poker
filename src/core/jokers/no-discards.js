@@ -16,7 +16,9 @@ export class NoDiscardsJoker extends Joker {
 
   get description() {
     return `
-      <mult>+${this.bonusMultiplier}</mult> Mult when <u>0</u> discards remaining
+      <p>
+        <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> when <u>0</u> discards remaining
+      </p>
     `;
   }
 

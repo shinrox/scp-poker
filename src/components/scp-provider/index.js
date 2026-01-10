@@ -186,13 +186,12 @@ class SCPProvider extends PureSPA {
 
   // eslint-disable-next-line class-methods-use-this
   get loadingPage() {
-    return html` <div class="loading-container">LOADING...</div>`;
+    return html` <div class="loading container">LOADING...</div>`;
   }
 
   quitGame() {
-    this.store.resetGame({ notify: true });
     window.history.pushState({}, '', '/');
-    return this;
+    this.store.resetGame({ notify: true });
   }
 
   onBuy(ev) {

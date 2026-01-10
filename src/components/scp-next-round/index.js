@@ -146,6 +146,10 @@ const styles = PDS.createStylesheet(css`
     .shop__item-footer {
       justify-content: space-between;
       align-items: center;
+
+      scp-power-up {
+        display: flex;
+      }
     }
 
     @media only screen and (min-width: 700px) {

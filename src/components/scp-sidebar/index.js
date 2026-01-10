@@ -57,7 +57,7 @@ export class SCPSidebar extends CoreConsumer {
         </span>
       </div>
 
-      <div class="sidebar__round-score card border-gradient-soft shadow-md">
+      <div class="sidebar__round-score card border-gradient shadow-md">
         <h4
           class="player__score"
           title="Current score"

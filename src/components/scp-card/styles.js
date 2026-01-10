@@ -15,6 +15,7 @@ export const styles = PDS.createStylesheet(css`
 
       &:not(:disabled) + label {
         cursor: pointer;
+        border-color: currentColor;
 
         &:not(.holding) {
           pointer-events: none;
@@ -36,14 +37,27 @@ export const styles = PDS.createStylesheet(css`
 
         &.suit-d,
         &.suit-h {
-          color: var(--color-danger-400);
-          border-color: var(--color-danger-400);
+          color: var(--color-red-suits);
+        }
+
+        &.suit-c,
+        &.suit-s {
+          color: var(--color-black-suits);
+        }
+
+        &.suit-back {
+          color: var(--scp-color-border);
         }
       }
 
       &:disabled + label.placeholder {
         color: var(--color-input-disabled-text);
         background-color: var(--color-input-disabled-bg);
+      }
+
+      &:disabled + label.suit-back {
+        pointer-events: none;
+        color: var(--scp-color-border);
       }
 
       &:disabled + label:not(.placeholder) {
@@ -66,7 +80,7 @@ export const styles = PDS.createStylesheet(css`
       flex: 1;
       max-width: 100px;
       height: auto;
-      border: var(--border-width-medium) solid var(--color-primary-500);
+      border: var(--border-width-medium) solid;
       border-radius: var(--radius-sm);
       margin: 0;
       padding: 0;
@@ -173,7 +187,7 @@ export const styles = PDS.createStylesheet(css`
     input[type='checkbox']:focus:not(:disabled) + label:not(.icon, .static) {
       transform: scale(1.1) translateZ(100px);
       z-index: var(--z-dropdown);
-      outline: var(--border-width-thin) solid var(--color-primary-500);
+      outline: var(--border-width-medium) solid currentColor;
     }
   }
 

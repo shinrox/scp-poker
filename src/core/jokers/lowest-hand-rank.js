@@ -15,7 +15,11 @@ export class LowestHandRankJoker extends Joker {
   ];
 
   get description() {
-    return `Adds <u>${this.bonusMultiplier} times</u> the chips of the <u>lowest</u> ranked card held in hand to Mult`;
+    return `
+      <p>
+        Adds <u>${this.bonusMultiplier} times</u> the chips of the <u>lowest</u> ranked card held in hand to mult
+      </p>
+    `;
   }
 
   onEvaluated(data) {

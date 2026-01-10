@@ -18,7 +18,9 @@ export class RandomMultJoker extends Joker {
 
   get description() {
     return `
-      <mult>+RANDOM</mult> Mult (0 to ${this.maxBonusMultiplier})
+      <p>
+        <scp-power-up type="mult" value="+RANDOM"></scp-power-up> (0 to ${this.maxBonusMultiplier})
+      </p>
     `;
   }
 

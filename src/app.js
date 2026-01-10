@@ -43,9 +43,9 @@ await PDS.start({
       background: '#fafafa',
       info: '#1a73e8',
       darkMode: {
-        primary: '#121212',
+        primary: '#c0c0c0',
         secondary: '#a3a3a3',
-        background: '#a2a2a2',
+        background: '#3B3B3B',
         info: '#1a73e8',
       },
     },

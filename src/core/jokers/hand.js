@@ -23,8 +23,14 @@ export class HandJoker extends Joker {
   }
 
   get description() {
-    const prefix = this.possibleMatches.length > 1 ? 'contains a' : 'is a';
-    return `<mult>+${this.bonusMultiplier}</mult> Mult if played hand ${prefix} <u>${this.handName}</u>`;
+    const prefix = this.possibleMatches.length > 1 ? 'contains' : 'is';
+
+    return `
+      <p>
+        <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up>
+        if played hand ${prefix} <u>${this.handName}</u>
+      </p>
+    `;
   }
 
   constructor(data) {

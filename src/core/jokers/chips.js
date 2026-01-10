@@ -15,7 +15,11 @@ export class ChipsJoker extends Joker {
   ];
 
   get description() {
-    return `<chips>+${this.bonusChips}</chips> Chips for each remaining <u>discard</u>`;
+    return `
+      <p>
+        <scp-power-up type="chips" value="+${this.bonusChips}"></scp-power-up> for each remaining <u>discard</u>
+      </p>
+    `;
   }
 
   onEvaluated(data) {

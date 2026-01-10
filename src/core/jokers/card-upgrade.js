@@ -14,8 +14,9 @@ export class CardUpgradeJoker extends Joker {
   }
 
   get description() {
-    return `Upgrade played card when scored.
-      <p>+${this.bonusChips} chips per lvl</p>
+    return `
+      <p>Upgrade played card when scored.</p>
+      <p><scp-power-up type="chips" value="+${this.bonusChips}"></scp-power-up> chips per lvl</p>
       <p>máx lvl. 10</p>
       `;
   }

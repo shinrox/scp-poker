@@ -15,6 +15,10 @@ export const styles = PDS.createStylesheet(css`
       grid-template-rows: 1fr auto;
       grid-template-columns: 1fr;
     }
+
+    [popover] {
+      color: var(--color-text-primary);
+    }
   }
 
   @keyframes discard-effect {

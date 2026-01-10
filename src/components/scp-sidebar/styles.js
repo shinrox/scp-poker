@@ -181,6 +181,14 @@ export const sidebarStyles = PDS.createStylesheet(css`
       background-color: inherit;
       transform: rotateY(180deg);
     }
+
+    &.hand__mult {
+      background-color: var(--color-mult);
+    }
+
+    &.hand__chips {
+      background-color: var(--color-chips);
+    }
   }
 
   :host(.evaluating),

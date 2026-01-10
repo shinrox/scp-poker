@@ -16,8 +16,9 @@ export class FaceJoker extends Joker {
 
   get description() {
     return `
-      Played <u>face cards</u> give <mult>+${this.bonusMultiplier}</mult>
-       Mult when scored
+      <p>
+        Played <u>face cards</u> give <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> when scored
+      </p>
     `;
   }
 

@@ -13,8 +13,11 @@ export class HandTrackerJoker extends Joker {
 
   get description() {
     return `
-      Adds the number of times that <u>${this.handName}</u>
-      has been played to Mult, currently +${this.bonusMultiplier}
+      <p>
+        Adds the number of times that <u>${this.handName}</u>
+        has been played to Mult.
+        Curr. <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up>
+      </p>
     `;
   }
 

@@ -61,7 +61,7 @@ export const getGameState = () => ({
 export const getPlayerState = () => ({
   id: 'player_1',
   name: 'Player',
-  chips: 0,
+  chips: 3,
   winnings: 0,
   actions: [],
   isActive: true,

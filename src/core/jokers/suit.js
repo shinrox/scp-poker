@@ -40,12 +40,14 @@ export class SuitJoker extends Joker {
 
   get description() {
     return `
-      Played cards with
-        <pds-icon sprite="/icons/scp-icons.svg"
-        size="xs"
-        class="${this.iconColor}"
-        icon="${this.descriptionIcon}"></pds-icon>
-      suit give <strong>+${this.bonusMultiplier}</strong> Mult when scored
+      <p>
+        Played cards with
+          <pds-icon sprite="/icons/scp-icons.svg"
+          size="xs"
+          class="${this.iconColor}"
+          icon="${this.descriptionIcon}"></pds-icon>
+        suit give <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> when scored
+      </p>
       `;
   }
 

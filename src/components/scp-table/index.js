@@ -559,9 +559,9 @@ export class ViewGame extends CoreConsumer {
   }
 
   async handleJokerAnimations() {
-    const phases = ['joking'];
+    const phases = { joking: true };
     const { phase } = this.game || {};
-    if (!phases.includes(phase)) {
+    if (!phases[phase]) {
       return;
     }
 
@@ -589,7 +589,7 @@ export class ViewGame extends CoreConsumer {
     for (let idx = 0; idx < count; idx += 1) {
       const joker = jokers[idx];
 
-      joker.classList.remove(...phases);
+      joker.classList.remove(...Object.keys(phases));
       joker.style.setProperty('--index', idx);
       joker.classList.add(phase);
 
@@ -606,7 +606,12 @@ export class ViewGame extends CoreConsumer {
   }
 
   async updated() {
-    const phases = ['discarding', 'playing', 'dealing', 'evaluating'];
+    const phases = {
+      discarding: true,
+      playing: true,
+      dealing: true,
+      evaluating: true,
+    };
     const { phase } = this.game || {};
 
     const deck = this.renderRoot.querySelector(
@@ -615,7 +620,7 @@ export class ViewGame extends CoreConsumer {
 
     await this.getUpdateComplete(deck);
 
-    if (!phases.includes(phase)) {
+    if (!phases[phase]) {
       this.handleJokerAnimations();
       return;
     }
@@ -694,7 +699,7 @@ export class ViewGame extends CoreConsumer {
         );
       }
 
-      card.classList.remove(...phases);
+      card.classList.remove(...Object.keys(phases));
       card.style.setProperty('--index', idx);
       card.classList.add(phase);
     }

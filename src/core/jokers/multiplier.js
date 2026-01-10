@@ -18,7 +18,9 @@ export class MultJoker extends Joker {
 
   get description() {
     return `
-      <mult>+${this.bonusMultiplier}</mult> Mult
+      <p>
+        <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up>
+      </p>
     `;
   }
 

@@ -3,7 +3,7 @@ import { PDS } from '@pure-ds/core';
 
 const styles = PDS.createStylesheet(css`
   :host {
-    display: flex;
+    display: inline-flex;
     transition: color 0.3s ease;
     align-items: center;
     justify-content: space-between;
@@ -22,13 +22,13 @@ const styles = PDS.createStylesheet(css`
 
   :host([type='mult']) {
     .power__value {
-      color: var(--color-danger-500);
+      color: var(--color-mult);
     }
   }
 
   :host([type='chips']) {
     .power__value {
-      color: var(--color-info-500);
+      color: var(--color-chips);
     }
   }
 `);

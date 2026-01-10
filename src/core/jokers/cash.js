@@ -20,13 +20,15 @@ export class CashJoker extends Joker {
 
   get description() {
     return `
-      <strong>+${this.bonusMultiplier}</strong> Mult for every
-      <pds-icon
-        size="sm"
-        icon="currency-dollar"
-        sprite="/icons/scp-icons.svg">
-      </pds-icon>
-      ${this.cashRatio} you have
+      <p>
+        <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> for every
+        <pds-icon
+          size="sm"
+          icon="coins"
+          sprite="/icons/scp-icons.svg">
+        </pds-icon>
+        ${this.cashRatio} you have
+      </p>
     `;
   }
 
