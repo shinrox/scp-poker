@@ -110,6 +110,7 @@ export class Game {
   }
 
   startGame() {
+    this.resetGame();
     this.prepareNextRound();
   }
 
@@ -331,16 +332,16 @@ export class Game {
     this.table.jokerActions = actionsTook;
   }
 
-  onScoredJokers() {
-    const actionsTook = this.handleActions('onScored', this.player.jokers);
-
-    this.table.jokerScoredActions = actionsTook;
-  }
-
   commitEvaluating() {
-    this.game.phase = GamePhase.JOKING;
-    this.onScoredJokers();
-    this.notify();
+    if (this.player.jokers.length) {
+      this.game.phase = GamePhase.JOKING;
+      const actionsTook = this.handleActions('onScored', this.player.jokers);
+
+      this.table.jokerScoredActions = actionsTook;
+      this.notify();
+    } else {
+      this.commitJoking();
+    }
   }
 
   commitJoking() {

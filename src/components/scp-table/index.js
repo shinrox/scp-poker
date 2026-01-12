@@ -598,11 +598,6 @@ export class ViewGame extends CoreConsumer {
 
     const count = jokers.length;
 
-    if (count <= 0) {
-      this.commitPhase();
-      return;
-    }
-
     for (let idx = 0; idx < count; idx += 1) {
       const joker = jokers[idx];
 

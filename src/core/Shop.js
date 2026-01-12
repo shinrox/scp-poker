@@ -3,8 +3,8 @@ import { createVouchers } from './vouchers/index.js';
 import { getRandom } from './utils/index.js';
 
 const pool = {
-  jokers: null,
-  vouchers: null,
+  jokers: createJokers(),
+  vouchers: createVouchers(),
 };
 
 const getRandomItems = (list, count) => {
