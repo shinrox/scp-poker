@@ -3,7 +3,7 @@ import { PDS } from '@pure-ds/core';
 import SCPProvider from './components/scp-provider/index.js';
 import SCPConsent from './components/scp-consent/index.js';
 
-import { checkConsent, saveConsent } from './core/tracking/index.js';
+import { checkConsent } from './core/tracking/index.js';
 
 if (!window.URLPattern) {
   await import('urlpattern-polyfill');
@@ -17,9 +17,9 @@ await PDS.start({
     predefine: [
       'pds-icon',
       'scp-dialog',
+      'scp-sidebar',
       'scp-table',
       'scp-card',
-      'scp-sidebar',
     ],
     // eslint-disable-next-line consistent-return
     mapper(tag) {
@@ -56,32 +56,11 @@ await PDS.start({
   scanExisting: true,
 });
 
+customElements.define('scp-consent', SCPConsent);
 customElements.define('scp-provider', SCPProvider);
+
 const container = document.createElement('scp-provider');
 container.setAttribute('id', 'scp-provider');
 document.body.prepend(container);
-
-document.addEventListener(
-  'consentshow',
-  () => {
-    customElements.define('scp-consent', SCPConsent);
-    const consent = document.createElement('scp-consent');
-    container.setAttribute('id', 'scp-consent');
-
-    consent.addEventListener(
-      'saveconsent',
-      ev => {
-        saveConsent(ev.detail.type);
-        checkConsent();
-
-        consent.remove();
-      },
-      { once: true },
-    );
-
-    document.body.append(consent);
-  },
-  { once: true },
-);
 
 checkConsent();

@@ -110,7 +110,6 @@ export class Game {
   }
 
   startGame() {
-    this.resetGame();
     this.prepareNextRound();
   }
 
@@ -606,7 +605,7 @@ export class Game {
     this._gameCroupier.increaseCardChips(data.validCards, data.chips);
   }
 
-  resetGame({ notify } = {}) {
+  resetGame() {
     this.game = getGameState();
     this.player = getPlayerState();
     this.table = getTableState();
@@ -623,9 +622,7 @@ export class Game {
     resetShopItems();
     resetRounds();
     this.saveState();
-    if (notify) {
-      this.notify();
-    }
+    this.notify();
   }
 
   saveToLocalStorage() {

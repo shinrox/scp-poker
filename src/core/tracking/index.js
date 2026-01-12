@@ -36,7 +36,18 @@ export const checkConsent = () => {
     return;
   }
 
-  document.body.dispatchEvent(
-    new CustomEvent('consentshow', { bubbles: true }),
+  const consent = document.createElement('scp-consent');
+
+  consent.addEventListener(
+    'saveconsent',
+    ev => {
+      saveConsent(ev.detail.type);
+      checkConsent();
+
+      consent.remove();
+    },
+    { once: true },
   );
+
+  document.body.append(consent);
 };

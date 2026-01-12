@@ -31,7 +31,7 @@ scp-provider {
   --color-joker-placeholder-min: rgba(0, 0, 0, 0.1);
   --color-joker-placeholder-max: rgba(0, 0, 0, 0.3);
   --scp-color-border: var(--color-gray-700);
-  --color-text-tips: var(--color-gray-500);
+  --color-text-tips: var(--color-gray-700);
   --color-red-suits: var(--color-danger-600);
   --color-black-suits: var(--color-text-primary);
   --color-mult: var(--color-danger-600);

@@ -508,7 +508,7 @@ export class ViewGame extends CoreConsumer {
               placeholder
               suit="back"
               id="deck-${idx}"
-              value=${idx}
+              value="back"
               card-x="${offset}px"
               card-y="-${offset}px"
             ></scp-card>`;
@@ -518,7 +518,7 @@ export class ViewGame extends CoreConsumer {
         <scp-card
           class="deck-cover"
           suit="back"
-          id="deck-cover"
+          id="deck"
           value="cover"
           icon
           @cardselected=${this.showDeckModal}

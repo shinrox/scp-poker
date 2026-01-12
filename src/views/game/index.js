@@ -8,7 +8,7 @@ const styles = PDS.createStylesheet(css`
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
     align-items: center;
-    justify-content: center;
+    justify-items: center;
     gap: var(--spacing-3);
 
     @media only screen and (min-width: 650px) and (max-height: 800px) {
@@ -19,6 +19,11 @@ const styles = PDS.createStylesheet(css`
         margin-top: 0;
         margin-left: 0;
       }
+    }
+
+    scp-sidebar {
+      max-width: 600px;
+      width: 100%;
     }
   }
 `);

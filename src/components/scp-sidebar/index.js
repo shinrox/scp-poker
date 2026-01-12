@@ -47,7 +47,7 @@ export class SCPSidebar extends CoreConsumer {
     return html`
       <div class="sidebar__round-info">
         <h4>ROUND ${this.game.round}</h4>
-        <spam>score at least</spam>
+        <span>score at least</span>
         <span class="sidebar__round-score-value">
           <pds-icon
             sprite="/public/icons/scp-icons.svg"

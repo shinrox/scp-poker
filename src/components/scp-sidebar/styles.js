@@ -129,6 +129,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
       flex-flow: column;
       justify-content: space-between;
       align-items: center;
+      gap: var(--spacing-5);
 
       .sidebar__round-info {
         padding: var(--spacing-1) 0;
