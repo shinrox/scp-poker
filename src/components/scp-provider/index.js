@@ -111,7 +111,7 @@ class SCPProvider extends PureSPA {
 
     this.addEventListener('start', this.handleStart);
     this.addEventListener('card-toggle', this.handleCardToggle);
-    this.addEventListener('reset', this.handleReset);
+    this.addEventListener('reset', this.resetGame);
     this.addEventListener('play', this.playCards);
     this.addEventListener('discard', this.handleDiscard);
     this.addEventListener('handsortby', this.handleSortBy);
@@ -126,7 +126,7 @@ class SCPProvider extends PureSPA {
     super.disconnectedCallback();
     this.removeEventListener('start', this.handleStart);
     this.removeEventListener('card-toggle', this.handleCardToggle);
-    this.removeEventListener('reset', this.handleReset);
+    this.removeEventListener('reset', this.resetGame);
     this.removeEventListener('play', this.playCards);
     this.removeEventListener('discard', this.handleDiscard);
     this.removeEventListener('handsortby', this.handleSortBy);
@@ -161,7 +161,7 @@ class SCPProvider extends PureSPA {
     this.store.handleSortBy(ev.detail);
   }
 
-  handleReset() {
+  resetGame() {
     this.store.resetGame();
   }
 
@@ -192,7 +192,7 @@ class SCPProvider extends PureSPA {
 
   quitGame() {
     window.history.pushState({}, '', '/');
-    this.store.resetGame();
+    this.resetGame();
   }
 
   onBuy(ev) {

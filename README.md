@@ -4,12 +4,6 @@
 npm i
 ```
 
-if peer resolution fails, use `--legacy-peer-deps` flag:
-
-```bash
-npm i --legacy-peer-deps
-```
-
 ## Usage
 
 To build the project, run
@@ -44,20 +38,6 @@ To run the tests in interactive watch mode run:
 
 ```bash
 npm run test:watch
-```
-
-## Demoing with Storybook
-
-To run a local instance of Storybook for your component, run
-
-```bash
-npm run storybook
-```
-
-To build a production version of Storybook, run
-
-```bash
-npm run storybook:build
 ```
 
 ## Tooling configs
