@@ -22,6 +22,11 @@ const styles = PDS.createStylesheet(css`
     top: 50%;
   }
 
+  dialog:not([open]) {
+    pointer-events: none;
+    opacity: 0;
+  }
+
   dialog::backdrop {
     background-color: rgba(0, 0, 0, 0.5);
   }
