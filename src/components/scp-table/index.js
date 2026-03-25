@@ -166,7 +166,8 @@ export class ViewGame extends CoreConsumer {
     return this;
   }
 
-  showInfoModal() {
+  showInfoModal(ev) {
+    ev.preventDefault();
     this.showModal('info');
   }
 
