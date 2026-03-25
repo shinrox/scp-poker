@@ -390,7 +390,12 @@ export class Game {
     if (this.player.handsPlayed === this.game.maxHands) {
       this.game.phase = GamePhase.GAME_OVER;
       this.game.lastAction = 'Game Over - Insufficient chips';
-      this.notify();
+
+      this.updateGameScores();
+
+      this._provider.showModal({
+        detail: { modal: 'game-over' },
+      });
       return;
     }
 
@@ -406,8 +411,13 @@ export class Game {
         label: `
           <div class="score__round">
             <span>score at least</span>
-            <b><pds-icon sprite="/public/icons/scp-icons.svg" icon="poker-chip-fill"></pds-icon> ${this.game.score}</b>
-
+            <b
+              ><pds-icon
+                sprite="/public/icons/scp-icons.svg"
+                icon="poker-chip-fill"
+              ></pds-icon>
+              ${this.game.score}</b
+            >
           </div>
         `,
         chips: this.game.chips,
@@ -420,7 +430,7 @@ export class Game {
 
     if (noDiscardUsed) {
       scores.push({
-        label: 'no discard used',
+        label: `<p>no discard used</p>`,
         chips: 2,
       });
     }

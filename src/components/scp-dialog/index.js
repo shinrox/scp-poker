@@ -3,6 +3,12 @@ import { LitElement, html, css, nothing } from 'lit';
 
 const styles = PDS.createStylesheet(css`
   dialog {
+    --animation-in-settings: 500ms cubic-bezier(0.25, 0, 0.3, 1) normal;
+    --animation-out-settings: 500ms cubic-bezier(0.5, -0.5, 0.1, 1.5) normal;
+
+    max-inline-size: min(90vw, 45ch);
+    max-block-size: min(80vh, 100%);
+    max-block-size: min(80dvb, 100%);
     border: 0;
     padding: var(--spacing-3);
     max-width: 1200px;
@@ -10,25 +16,47 @@ const styles = PDS.createStylesheet(css`
     width: 95vw;
     height: 100%;
     border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-lg);
     margin: 0 auto;
-  }
-
-  dialog[open] {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    grid-template-columns: 1fr;
-    transform: translateY(-50%);
+    display: none;
     top: 50%;
-  }
+    transform: translateY(-50%);
 
-  dialog:not([open]) {
-    pointer-events: none;
-    opacity: 0;
+    &[open] {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      grid-template-columns: 1fr;
+      animation: slidein var(--animation-in-settings);
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: fadein var(--animation-in-settings);
+      }
+    }
+
+    &.is-hidden {
+      animation: minimize var(--animation-out-settings);
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: fadeout var(--animation-out-settings);
+      }
+    }
   }
 
   dialog::backdrop {
-    background-color: rgba(0, 0, 0, 0.5);
+    animation: none;
+  }
+
+  dialog[open]::backdrop {
+    animation: fadein var(--animation-in-settings);
+  }
+
+  dialog.is-hidden::backdrop {
+    animation: fadeout var(--animation-out-settings);
+  }
+
+  @starting-style {
+    dialog {
+      opacity: 0;
+    }
   }
 
   .dialog__header {
@@ -48,11 +76,44 @@ const styles = PDS.createStylesheet(css`
       outline: none;
     }
   }
+
+  @keyframes slidein {
+    from {
+      opacity: 0;
+      transform: translateY(50%);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(-50%);
+    }
+  }
+
+  @keyframes fadein {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeout {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes minimize {
+    to {
+      opacity: 0;
+      transform: scale(0);
+    }
+  }
 `);
 
 class SCPModal extends LitElement {
-  static renderMode = 'light';
-
   static properties = {
     hideClose: { type: Boolean, attribute: 'hide-close' },
     noCancel: { type: Boolean, attribute: 'no-cancel' },
@@ -92,21 +153,23 @@ class SCPModal extends LitElement {
   }
 
   closeModal() {
-    this.dialog.close();
-    this.dispatchEvent(new CustomEvent('close', { detail: 'close' }));
-  }
+    this.dialog.classList.add('is-hidden');
 
-  handleEsc(ev) {
-    if (ev.key === 'Escape' && this.noCancel) {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
-      ev.stopPropagation();
-    }
+    this.dialog.addEventListener(
+      'animationend',
+      () => {
+        this.dialog.classList.remove('is-hidden');
+        this.dialog.close();
+        this.dispatchEvent(new CustomEvent('close', { detail: 'close' }));
+      },
+      { once: true },
+    );
   }
 
   render() {
+    const closedby = this.noCancel ? 'none' : 'any';
     return html`
-      <dialog class="surface-overlay" id="dialog" @keydown=${this.handleEsc}>
+      <dialog class="surface-overlay" closedby="${closedby}" id="dialog">
         <div class="dialog__header">
           <div class="dialog__header-content">
             <slot name="header" class="dialog__header--slot"></slot>

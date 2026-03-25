@@ -169,8 +169,9 @@ class SCPProvider extends PureSPA {
     this.store.showModal(ev.detail);
 
     const querySelectors = {
-      help: '#game-help',
-      'next-round': '#game-next-round',
+      help: '#help',
+      'next-round': '#next-round',
+      'game-over': '#game-over',
     };
 
     const modal = this.querySelector(querySelectors[ev.detail.modal]);
@@ -182,7 +183,7 @@ class SCPProvider extends PureSPA {
 
   startNextRound() {
     this.store.startNextRound();
-    this.querySelector('#game-next-round').closeModal();
+    this.querySelector('#next-round').closeModal();
   }
 
   // eslint-disable-next-line class-methods-use-this
@@ -206,12 +207,17 @@ class SCPProvider extends PureSPA {
   render() {
     return html`
       ${super.render()}
-      <scp-help id="game-help"></scp-help>
+      <scp-help id="help"></scp-help>
       <scp-next-round
-        id="game-next-round"
+        id="next-round"
         @nextround=${this.startNextRound}
         @quitgame=${this.quitGame}
       ></scp-next-round>
+      <scp-game-over
+        id="game-over"
+        @quitgame=${this.quitGame}
+        @restart=${this.handleStart}
+      ></scp-game-over>
     `;
   }
 }
