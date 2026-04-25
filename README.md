@@ -12,6 +12,12 @@ To build the project, run
 npm run build
 ```
 
+## Developing
+
+```bash
+npm run dev
+```
+
 ## Linting and formatting
 
 To scan the project for linting and formatting errors, run
