@@ -21,81 +21,19 @@ export const styles = PDS.createStylesheet(css`
     }
   }
 
-  @keyframes discard-effect {
-    0% {
-      opacity: 1;
-    }
-    100% {
-      transform: translateX(100vw) rotate(-80deg);
-      opacity: 0;
-    }
-  }
-
-  @keyframes dealing-effect {
-    0% {
-      transform: translateX(50vw) rotate(-80deg);
-      opacity: 0;
-    }
-    100% {
-      transform: translateX(0) rotate(0deg);
-      opacity: 1;
-    }
-  }
-
-  @keyframes shake {
-    0%,
-    100% {
-      rotate: 0deg;
-    }
-    25% {
-      rotate: 2deg;
-    }
-    50% {
-      rotate: -2deg;
-    }
-    75% {
-      rotate: 2deg;
-    }
-  }
-
-  @keyframes joking {
-    0%,
-    100% {
-      transform: rotate(0deg);
-      z-index: var(--z-tooltip);
-    }
-    25% {
-      transform: rotate(2deg);
-    }
-    50% {
-      transform: rotate(-2deg);
-    }
-    75% {
-      transform: rotate(2deg);
-    }
-  }
-
-  @keyframes playing {
-    0% {
-      translate: 0 0 0;
-    }
-
-    100% {
-      translate: var(--move-x) var(--move-y) 0;
-    }
-  }
-
-  @keyframes evaluating {
-    50% {
-      translate: var(--move-x) calc(-30px + var(--move-y)) 0;
-    }
-  }
+  /* -------------------------------------------------------------------------
+   * CSS-only animations
+   * deal and discard are handled by @lit-labs/motion in JS.
+   * playing, evaluating, and joking are handled by GSAP in animations.js.
+   * ------------------------------------------------------------------------ */
 
   @keyframes bounce {
-    50% {
-      translate: 0 -20px;
-    }
+    50% { translate: 0 -20px; }
   }
+
+  /* -------------------------------------------------------------------------
+   * Hand area layout
+   * ------------------------------------------------------------------------ */
 
   .game-table__hand-area {
     display: grid;
@@ -154,43 +92,16 @@ export const styles = PDS.createStylesheet(css`
         margin-left: -1em;
       }
 
-      &.discarding {
-        animation: discard-effect 0.5s forwards;
-        animation-delay: calc(0.05s + var(--index) * 0.1s);
-      }
-
-      &.playing {
-        z-index: 1;
-        animation: playing 0.5s ease-in-out forwards;
-        animation-delay: calc(var(--index) * 0.25s);
-      }
-
+      /* .played preserves GSAP's final inline transform until next deal */
       &.played {
         z-index: 1;
-        translate: var(--move-x) var(--move-y) 0;
-      }
-
-      &.evaluating {
-        z-index: 1;
-
-        &.scoring {
-          transform-origin: center;
-          animation: evaluating 1.2s ease-in-out forwards;
-          animation-delay: calc(var(--index) * 0.3s);
-        }
-      }
-    }
-
-    .scp-card--dealing {
-      transform: translateX(50vw) rotate(-80deg);
-      opacity: 0;
-
-      &.dealing {
-        animation: dealing-effect 0.5s ease-in-out forwards;
-        animation-delay: calc(0.1s + var(--index) * 0.1s);
       }
     }
   }
+
+  /* -------------------------------------------------------------------------
+   * Actions bar
+   * ------------------------------------------------------------------------ */
 
   .table-hand__actions {
     display: flex;
@@ -207,6 +118,10 @@ export const styles = PDS.createStylesheet(css`
     }
   }
 
+  /* -------------------------------------------------------------------------
+   * Game table content
+   * ------------------------------------------------------------------------ */
+
   .game-table__content {
     display: flex;
     gap: var(--spacing-2);
@@ -220,6 +135,10 @@ export const styles = PDS.createStylesheet(css`
       gap: var(--spacing-4);
     }
   }
+
+  /* -------------------------------------------------------------------------
+   * Deck info panel
+   * ------------------------------------------------------------------------ */
 
   .game-table__deck-info {
     display: grid;
@@ -251,6 +170,10 @@ export const styles = PDS.createStylesheet(css`
       }
     }
   }
+
+  /* -------------------------------------------------------------------------
+   * Header / joker row
+   * ------------------------------------------------------------------------ */
 
   .game-table__header {
     display: grid;
@@ -318,11 +241,8 @@ export const styles = PDS.createStylesheet(css`
       font-size: 0.8em;
     }
 
-    &.joking.scoring {
-      animation: joking 1s ease-in-out forwards;
-      transform-origin: center bottom;
-      animation-delay: calc(var(--index) * 0.7s);
-
+    /* Score badge reveals via CSS transition when joker is scoring */
+    &.scoring {
       .joker__score {
         opacity: 1;
         visibility: visible;
@@ -348,10 +268,14 @@ export const styles = PDS.createStylesheet(css`
       left: 0;
       transform: scaleY(0);
       transition:
-        transform,
-        opacity 0.3s ease-in-out calc(var(--index) * 0.7s);
+        transform 0.3s ease-in-out,
+        opacity 0.3s ease-in-out;
     }
   }
+
+  /* -------------------------------------------------------------------------
+   * Joker popover
+   * ------------------------------------------------------------------------ */
 
   @position-try --bottom-left {
     left: anchor(left);
@@ -401,11 +325,10 @@ export const styles = PDS.createStylesheet(css`
       transform: scaleY(0);
       visibility: hidden;
     }
-
     100% {
       opacity: 1;
       transform: scaleY(1);
-      visibility: visbile;
+      visibility: visible;
     }
   }
 
@@ -413,9 +336,8 @@ export const styles = PDS.createStylesheet(css`
     0% {
       opacity: 1;
       transform: scaleY(1);
-      visibility: visbile;
+      visibility: visible;
     }
-
     100% {
       opacity: 0;
       transform: scaleY(0);

@@ -1,5 +1,6 @@
 import { PDS } from '@pure-ds/core';
 import { html } from 'lit';
+import gsap from 'gsap';
 
 import { sidebarStyles } from './styles.js';
 import CoreConsumer from '../core-consumer/index.js';
@@ -29,33 +30,19 @@ export class SCPSidebar extends CoreConsumer {
     super.disconnectedCallback();
   }
 
-  /**
-   * Dispatches commitphase to advance from SCORING.
-   *
-   * Previously this was wired directly to @animationend on the score counter,
-   * which meant the phase machine would stall if the animation never fired
-   * (CSS disabled, reduced-motion, slow paint, hidden element).
-   *
-   * Now called from updated() with a reliable fallback timer, and respects
-   * ui.animationsEnabled — when animations are off the commit fires immediately.
-   */
   commitScoring() {
     this.dispatchEvent(
       new CustomEvent('commitphase', {
         bubbles: true,
         composed: true,
-        detail: {
-          phase: this.game.phase,
-          action: 'commit',
-        },
+        detail: { phase: this.game.phase, action: 'commit' },
       }),
     );
   }
 
-  updated(changedProps) {
+  async updated(changedProps) {
     super.updated(changedProps);
 
-    // Only act when the game phase has just become 'scoring'
     if (!changedProps.has('game')) return;
 
     const prev = changedProps.get('game');
@@ -64,32 +51,21 @@ export class SCPSidebar extends CoreConsumer {
 
     if (!isNowScoring || wasAlreadyScoring) return;
 
-    if (!this.ui?.animationsEnabled) {
-      // Animations disabled — commit synchronously
-      this.commitScoring();
-      return;
-    }
-
-    // Animations enabled — commit when the score counter animation ends,
-    // with a 1 s fallback so a missed animationend never stalls the game.
     const scoreEl = this.renderRoot?.querySelector('.player__score');
+    const enabled = this.ui?.animationsEnabled !== false;
 
-    if (!scoreEl) {
-      this.commitScoring();
-      return;
+    if (enabled && scoreEl) {
+      await gsap.to(scoreEl, {
+        scale: 1.1,
+        duration: 0.4,
+        delay: 0.3,
+        ease: 'power2.out',
+        yoyo: true,
+        repeat: 1,
+      });
     }
 
-    let committed = false;
-
-    const commit = () => {
-      if (committed) return;
-      committed = true;
-      this.commitScoring();
-    };
-
-    scoreEl.addEventListener('animationend', commit, { once: true });
-    // Fallback: if animation never fires (e.g. prefers-reduced-motion, element hidden)
-    setTimeout(commit, 1000);
+    this.commitScoring();
   }
 
   render() {
