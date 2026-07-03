@@ -67,6 +67,77 @@ const styles = PDS.createStylesheet(css`
     justify-content: space-between;
     align-items: center;
   }
+
+  .game-over__stats {
+    display: grid;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-6);
+  }
+
+  .game-over__stat-item {
+    display: grid;
+    gap: var(--spacing-2);
+    padding: var(--spacing-4);
+    border: 1px solid var(--scp-color-border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-emphasis);
+  }
+
+  .game-over__stat-key {
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary);
+  }
+
+  .game-over__stat-value {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+  }
+
+  .game-over__history {
+    display: grid;
+    gap: var(--spacing-4);
+  }
+
+  .summary__card-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+    margin: 0.5rem 0 0;
+  }
+
+  .summary__card {
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--scp-color-border);
+    background: var(--surface-secondary);
+    font-feature-settings: 'tnum';
+  }
+
+  .summary__card--scoring {
+    background: var(--surface-emphasis);
+    border-color: var(--color-success-500);
+  }
+
+  .score__round-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-3);
+    margin-bottom: var(--spacing-3);
+  }
+
+  .score__round-footer {
+    display: flex;
+    justify-content: flex-end;
+    font-weight: 700;
+    gap: var(--spacing-2);
+  }
 `);
 
 class SCPGameOver extends CoreConsumer {
@@ -77,7 +148,7 @@ class SCPGameOver extends CoreConsumer {
 
   constructor() {
     super();
-    this.adoptConsumers(['ui', 'game', 'player']);
+    this.adoptConsumers(['ui', 'game', 'player', 'table']);
     this.activeModal = 'game-over';
     this.activeModalTab = 'score';
 
@@ -110,6 +181,87 @@ class SCPGameOver extends CoreConsumer {
 
   closeModal() {
     this.dialog.closeModal();
+  }
+
+  getGameHistory() {
+    return Array.isArray(this.game?.gameHistory) ? this.game.gameHistory : [];
+  }
+
+  getMaxRoundScore() {
+    const history = this.getGameHistory();
+    if (!history.length) {
+      return 0;
+    }
+
+    return history.reduce((max, entry) => Math.max(max, entry.payout || 0), 0);
+  }
+
+  getLastRoundScore() {
+    const history = this.getGameHistory();
+    if (!history.length) {
+      return 0;
+    }
+
+    return history[history.length - 1].payout || 0;
+  }
+
+  static formatCard(card) {
+    return `${card.label}${card.suit.toUpperCase()}`;
+  }
+
+  getHandName(rank) {
+    return this.table?.payoutTable?.[rank]?.name || 'Unknown hand';
+  }
+
+  renderHistory() {
+    const history = this.getGameHistory();
+
+    if (!history.length) {
+      return html`<p class="surface-description">
+        No hands were played this game.
+      </p>`;
+    }
+
+    return html`
+      <div class="game-over__history">
+        ${history.map(
+          entry => html`
+            <article class="score__round surface-card">
+              <div class="score__round-header">
+                <span>Round ${entry.round}</span>
+                <span class="badge badge-info"
+                  >${this.getHandName(entry.rank)}</span
+                >
+              </div>
+
+              <div class="summary__card-list">
+                ${entry.hand.map(
+                  card => html`
+                    <span
+                      class="summary__card ${card.scoring
+                        ? 'summary__card--scoring'
+                        : ''}"
+                      >${SCPGameOver.formatCard(card)}</span
+                    >
+                  `,
+                )}
+              </div>
+
+              <div class="score__round-footer">
+                <span>Round score</span>
+                <span>
+                  <pds-icon
+                    sprite="/public/icons/scp-icons.svg"
+                    icon="coin-vertical"
+                  ></pds-icon>
+                  ${entry.payout}
+                </span>
+              </div>
+            </article>
+          `,
+        )}
+      </div>
+    `;
   }
 
   playNextLevel(ev) {
@@ -204,32 +356,48 @@ class SCPGameOver extends CoreConsumer {
   }
 
   renderScore() {
+    const history = this.getGameHistory();
+
     return html`
       <div class="game-over__content">
-        <div class="score__wrapper">
-          <p class="game-over__score-item surface-description">
-            <strong class="score__item-label surface-title">ROUND</strong>
-            ROUND ${this.game.round}
-            <span class="score__item-value"> ${this.game.round} </span>
-          </p>
-
-          ${this.game.roundScores.map(
-            score => html`
-              <p class="next-round__score-item surface-description">
-                <strong class="score__item-label surface-title">
-                  ${score.label}
-                </strong>
-                <span class="score__item-value">
-                  <pds-icon
-                    sprite="/public/icons/scp-icons.svg"
-                    icon="coin-vertical"
-                  ></pds-icon>
-                  ${score.chips}
-                </span>
-              </p>
-            `,
-          )}
+        <div class="game-over__stats">
+          <div class="game-over__stat-item surface-description">
+            <span class="game-over__stat-key">Played hands</span>
+            <span class="game-over__stat-value">${history.length}</span>
+          </div>
+          <div class="game-over__stat-item surface-description">
+            <span class="game-over__stat-key">Max round score</span>
+            <span class="game-over__stat-value">
+              <pds-icon
+                sprite="/public/icons/scp-icons.svg"
+                icon="coin-vertical"
+              ></pds-icon>
+              ${this.getMaxRoundScore()}
+            </span>
+          </div>
+          <div class="game-over__stat-item surface-description">
+            <span class="game-over__stat-key">Last round score</span>
+            <span class="game-over__stat-value">
+              <pds-icon
+                sprite="/public/icons/scp-icons.svg"
+                icon="coin-vertical"
+              ></pds-icon>
+              ${this.getLastRoundScore()}
+            </span>
+          </div>
+          <div class="game-over__stat-item surface-description">
+            <span class="game-over__stat-key">Final player score</span>
+            <span class="game-over__stat-value">
+              <pds-icon
+                sprite="/public/icons/scp-icons.svg"
+                icon="poker-chip-fill"
+              ></pds-icon>
+              ${this.player.score}
+            </span>
+          </div>
         </div>
+
+        ${this.renderHistory()}
       </div>
     `;
   }

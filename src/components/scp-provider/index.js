@@ -50,37 +50,36 @@ class SCPProvider extends PureSPA {
 
   constructor() {
     super();
-    this.store = new GameStore(this);
+
+    // Store no longer receives a provider reference — circular dependency removed.
+    this.store = new GameStore();
+
     this._gameProvider = new ContextProvider(this, {
       context: gameContext,
       initialValue: this.store.game,
     });
-
     this._playerProvider = new ContextProvider(this, {
       context: playerContext,
       initialValue: this.store.player,
     });
-
     this._tableProvider = new ContextProvider(this, {
       context: tableContext,
       initialValue: this.store.table,
     });
-
     this._croupierProvider = new ContextProvider(this, {
       context: croupierContext,
       initialValue: this.store.croupier,
     });
-
     this._scoreProvider = new ContextProvider(this, {
       context: scoreContext,
       initialValue: this.store.score,
     });
-
     this._uiProvider = new ContextProvider(this, {
       context: uiContext,
       initialValue: this.store.ui,
     });
 
+    // Push new context values whenever the store notifies
     this.store.subscribe(storeState => {
       Object.assign(this.store.game, storeState.game);
       Object.assign(this.store.player, storeState.player);
@@ -99,11 +98,28 @@ class SCPProvider extends PureSPA {
       this.requestUpdate();
     });
 
-    setTimeout(() => this.store.loadFromLocalStorage(), 0);
+    // Persist on every state change
+    this.store.subscribe(() => this.store.saveToLocalStorage());
 
-    this.store.subscribe(() => {
-      this.store.saveToLocalStorage();
+    // Subscribe to store lifecycle events instead of the store calling us directly.
+    // This breaks the previous circular dependency (store → provider → store).
+    this.store.on('roundWon', ({ modal, tab }) => {
+      this._openModal(modal, tab);
     });
+
+    this.store.on('gameOver', ({ modal }) => {
+      this._openModal(modal);
+    });
+
+    this.store.on('scoreOverflow', ({ round }) => {
+      // Notify player that the score has exceeded calculable limits
+      this.store.addNotification(
+        `Round ${round}: score too high to calculate — you win!`,
+        'info',
+      );
+    });
+
+    setTimeout(() => this.store.loadFromLocalStorage(), 0);
   }
 
   connectedCallback() {
@@ -165,8 +181,12 @@ class SCPProvider extends PureSPA {
     this.store.resetGame();
   }
 
-  showModal(ev) {
-    this.store.showModal(ev.detail);
+  /**
+   * Opens a modal by name. Called both from DOM events (showmodal) and from
+   * store lifecycle events (roundWon / gameOver).
+   */
+  _openModal(modalName, tab) {
+    this.store.showModal({ modal: modalName, tab });
 
     const querySelectors = {
       help: '#help',
@@ -174,11 +194,12 @@ class SCPProvider extends PureSPA {
       'game-over': '#game-over',
     };
 
-    const modal = this.querySelector(querySelectors[ev.detail.modal]);
+    const modal = this.querySelector(querySelectors[modalName]);
+    if (modal) modal.showModal();
+  }
 
-    if (modal) {
-      modal.showModal();
-    }
+  showModal(ev) {
+    this._openModal(ev.detail.modal, ev.detail.tab);
   }
 
   startNextRound() {
@@ -188,7 +209,7 @@ class SCPProvider extends PureSPA {
 
   // eslint-disable-next-line class-methods-use-this
   get loadingPage() {
-    return html` <div class="loading container">LOADING...</div>`;
+    return html`<div class="loading container">LOADING...</div>`;
   }
 
   quitGame() {

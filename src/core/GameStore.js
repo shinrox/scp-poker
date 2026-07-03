@@ -1,10 +1,18 @@
-import { getJokers, getVouchers, resetShopItems } from './Shop.js';
+import { ShopManager } from './Shop.js';
+import { RoundManager } from './GameRound.js';
 import Croupier from './Croupier.js';
-import { getNextRound, resetRounds } from './GameRound.js';
+import { dispatchModifiers } from './ModifierDispatcher.js';
+import {
+  resolveScoringCards,
+  computeHandChips,
+  computePayout,
+  buildRoundScores,
+  buildRoundReset,
+} from './ScoringEngine.js';
 
 import {
-  HandRanking,
   GamePhase,
+  canTransition,
   getGameState,
   getPlayerState,
   getTableState,
@@ -17,11 +25,22 @@ import {
 export class Game {
   _gameCroupier;
 
-  _provider;
+  /** @type {RoundManager} */
+  _roundManager;
 
-  constructor(provider) {
-    this._provider = provider;
+  /** @type {ShopManager} */
+  _shopManager;
 
+  /**
+   * Lifecycle event callbacks — subscribe via on() / off().
+   * Replaces the direct _provider reference so the store never calls back
+   * into the view layer.
+   *
+   * Supported events: 'roundWon' | 'gameOver' | 'scoreOverflow'
+   */
+  _lifecycleListeners = {};
+
+  constructor() {
     this.game = getGameState();
     this.player = getPlayerState();
     this.table = getTableState();
@@ -34,7 +53,41 @@ export class Game {
     this.table.payoutTable = getPayoutTable();
 
     this._gameCroupier = new Croupier(this.game.maxHandSize);
+    this._roundManager = new RoundManager();
+    this._shopManager = new ShopManager();
   }
+
+  // ---------------------------------------------------------------------------
+  // Lifecycle event bus (replaces _provider circular dependency)
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Subscribe to a store lifecycle event.
+   * @param {'roundWon'|'gameOver'|'scoreOverflow'} event
+   * @param {Function} handler
+   */
+  on(event, handler) {
+    if (!this._lifecycleListeners[event]) {
+      this._lifecycleListeners[event] = new Set();
+    }
+    this._lifecycleListeners[event].add(handler);
+    return () => this.off(event, handler);
+  }
+
+  /**
+   * Unsubscribe from a store lifecycle event.
+   */
+  off(event, handler) {
+    this._lifecycleListeners[event]?.delete(handler);
+  }
+
+  _emit(event, detail) {
+    this._lifecycleListeners[event]?.forEach(handler => handler(detail));
+  }
+
+  // ---------------------------------------------------------------------------
+  // State subscription (used by scp-provider to push context values)
+  // ---------------------------------------------------------------------------
 
   subscribe(callback) {
     this.subscribers.add(callback);
@@ -54,16 +107,16 @@ export class Game {
 
   notify() {
     const clonedStore = this.getClonedStore();
-
-    console.log('notify', clonedStore);
-
     this.subscribers.forEach(callback => callback(clonedStore));
   }
+
+  // ---------------------------------------------------------------------------
+  // Undo / redo
+  // ---------------------------------------------------------------------------
 
   saveState() {
     const { ui, ...store } = this.getClonedStore();
     this.undoStack.push(JSON.stringify(store));
-
     this.redoStack = [];
   }
 
@@ -105,6 +158,45 @@ export class Game {
     return false;
   }
 
+  // ---------------------------------------------------------------------------
+  // Phase machine
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Transitions game.phase after validating the move against PhaseTransitions.
+   * Logs a warning and no-ops on invalid transitions instead of silently
+   * corrupting state.
+   */
+  _setPhase(nextPhase) {
+    if (!canTransition(this.game.phase, nextPhase)) {
+      // eslint-disable-next-line no-console
+      console.warn(
+        `[GameStore] Invalid phase transition: ${this.game.phase} → ${nextPhase}`,
+      );
+      return false;
+    }
+    this.game.phase = nextPhase;
+    return true;
+  }
+
+  /**
+   * Dispatches to the matching commit* method for the current phase.
+   * Called by scp-provider when it receives a 'commitphase' event.
+   */
+  commit(ev) {
+    const { phase } = this.game;
+    const method = `commit${phase.charAt(0).toUpperCase()}${phase.slice(1)}`;
+    const fn = this[method];
+
+    if (typeof fn === 'function') {
+      fn.call(this, ev);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Game lifecycle
+  // ---------------------------------------------------------------------------
+
   shuffle() {
     this._gameCroupier.shuffle();
   }
@@ -114,16 +206,62 @@ export class Game {
     this.prepareNextRound();
   }
 
-  commit(ev) {
-    const { phase } = this.game;
+  resetGame({ notify = true } = {}) {
+    this.game = getGameState();
+    this.player = getPlayerState();
+    this.table = getTableState();
+    this.croupier = getCroupierState();
+    this.score = getScoreState();
 
-    const method = phase.charAt(0).toUpperCase() + phase.slice(1);
-    const fn = this[`commit${method}`];
+    this.game.lastAction = 'Game reset';
+    this._gameCroupier = new Croupier(this.game.maxHandSize);
+    this.croupier.deck = this._gameCroupier.getDeck();
 
-    if (fn) {
-      fn.call(this, ev);
+    this.table.payoutTable = getPayoutTable();
+    this.undoStack = [];
+
+    // Reset per-instance managers — no more global singleton state to worry about
+    this._shopManager.reset();
+    this._roundManager.reset();
+
+    this.saveState();
+    if (notify) {
+      this.notify();
     }
   }
+
+  prepareNextRound() {
+    const roundData = this._roundManager.next();
+
+    if (roundData.score === Number.POSITIVE_INFINITY) {
+      this._emit('scoreOverflow', { round: roundData.round });
+    }
+
+    this.game = {
+      ...this.game,
+      status: 'round-start',
+      ...roundData,
+    };
+
+    this.dealCards();
+  }
+
+  startNextRound() {
+    const { playerReset, tableReset, gameReset } = buildRoundReset();
+
+    Object.assign(this.player, playerReset);
+    Object.assign(this.table, tableReset);
+    Object.assign(this.game, gameReset);
+
+    this.croupier.deck = this._gameCroupier.resetDeck();
+    this.croupier.graveyard = this._gameCroupier.getGraveyard();
+
+    this.prepareNextRound();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Dealing
+  // ---------------------------------------------------------------------------
 
   dealCards() {
     this.saveState();
@@ -139,10 +277,7 @@ export class Game {
     this.croupier.graveyard = this._gameCroupier.getGraveyard();
     this.ui.mappedCards = this._gameCroupier.getMappedCards();
     this.table.handRank = null;
-    this.table.handPayout = {
-      score: 0,
-      multiplier: 0,
-    };
+    this.table.handPayout = { score: 0, multiplier: 0 };
 
     this.player.handsLeft = this.game.maxHands - this.player.handsPlayed;
     this.player.discardsLeft = this.game.maxDiscards - this.player.discards;
@@ -152,54 +287,50 @@ export class Game {
     this.notify();
   }
 
+  commitDealing() {
+    if (!this._setPhase(GamePhase.HOLDING)) return;
+    this._gameCroupier.setDealtCards();
+    this.table.hand = this._gameCroupier.getHand();
+    this.game.status = 'idle';
+    this.notify();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Card selection & hand evaluation
+  // ---------------------------------------------------------------------------
+
   toggleHoldCard({ id, selected }) {
-    if (this.game.phase === GamePhase.HOLDING) {
-      this.saveState();
+    if (this.game.phase !== GamePhase.HOLDING) return;
 
-      this._gameCroupier.setSelectedCard(id, selected);
-      this.table.hand = this._gameCroupier.getHand();
-      const value = selected ? 1 : -1;
-      this.table.selectedCards += value;
+    this.saveState();
 
-      this.game.lastAction = `Toggled hold for card ${id}`;
-      this.evaluateHand();
-    }
+    this._gameCroupier.setSelectedCard(id, selected);
+    this.table.hand = this._gameCroupier.getHand();
+    this.table.selectedCards += selected ? 1 : -1;
+
+    this.game.lastAction = `Toggled hold for card ${id}`;
+    this.evaluateHand();
   }
 
-  discardCards(shouldUpdateDiscard = true) {
-    const allowedPhases = {
-      [GamePhase.INITIAL]: true,
-      [GamePhase.HOLDING]: true,
-      [GamePhase.EVALUATING]: true,
-      [GamePhase.SCORING]: true,
-    };
-    if (allowedPhases[this.game.phase]) {
-      if (
-        shouldUpdateDiscard &&
-        this.player.discards >= this.game.maxDiscards
-      ) {
-        return;
-      }
+  evaluateHand() {
+    this.saveState();
 
-      this.game.phase = GamePhase.DISCARDING;
-      this.game.lastAction = `Discard selected cards`;
+    this.table.evaluated = this._gameCroupier.evaluateHand();
+    const { rank, name, handPlayed } = this.table.evaluated;
 
-      this.saveState();
-
-      if (shouldUpdateDiscard) {
-        this.player.discards += 1;
-        this.player.discardsLeft = this.game.maxDiscards - this.player.discards;
-      }
-
+    if (handPlayed.length === 0) {
       this.table.evaluated = null;
-
+      this.table.handRank = null;
+      this.table.handPayout = { score: 0, multiplier: 0 };
       this.notify();
+      return;
     }
-  }
 
-  commitDiscarding() {
-    this._gameCroupier.handleDiscard();
-    this.dealCards();
+    this.table.handRank = rank;
+    this.game.lastAction = `Hand evaluated: ${name}`;
+    this.table.handPayout = { ...this.table.payoutTable[rank] };
+
+    this.notify();
   }
 
   handleSortBy({ sortBy }) {
@@ -209,54 +340,79 @@ export class Game {
     this.notify();
   }
 
-  playCards() {
-    if (this.game.phase === GamePhase.HOLDING) {
-      this.saveState();
-      // this.evaluateHand();
+  // ---------------------------------------------------------------------------
+  // Discard
+  // ---------------------------------------------------------------------------
 
-      if (!this.table.evaluated) {
-        this.game.phase = GamePhase.HOLDING;
-        this.notify();
-        return;
-      }
+  discardCards(shouldUpdateDiscard = true) {
+    const allowedFromPhases = new Set([
+      GamePhase.INITIAL,
+      GamePhase.HOLDING,
+      GamePhase.EVALUATING,
+      GamePhase.SCORING,
+    ]);
 
-      this.player.handsPlayed += 1;
+    if (!allowedFromPhases.has(this.game.phase)) return;
 
-      this.game.lastAction = `Play selected cards`;
-      this.game.phase = GamePhase.PLAYING;
-      this.handlePlay();
+    if (shouldUpdateDiscard && this.player.discards >= this.game.maxDiscards) {
+      return;
     }
+
+    if (!this._setPhase(GamePhase.DISCARDING)) return;
+
+    this.game.lastAction = 'Discard selected cards';
+    this.saveState();
+
+    if (shouldUpdateDiscard) {
+      this.player.discards += 1;
+      this.player.discardsLeft = this.game.maxDiscards - this.player.discards;
+    }
+
+    this.table.evaluated = null;
+    this.notify();
   }
 
-  handlePlay() {
+  commitDiscarding() {
+    this._gameCroupier.handleDiscard();
+    this.dealCards();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Play
+  // ---------------------------------------------------------------------------
+
+  playCards() {
+    if (this.game.phase !== GamePhase.HOLDING) return;
+    if (!this.table.evaluated) return;
+
+    this.saveState();
+    this.player.handsPlayed += 1;
+    this.game.lastAction = 'Play selected cards';
+
+    if (!this._setPhase(GamePhase.PLAYING)) return;
+
+    this._handlePlay();
+  }
+
+  _handlePlay() {
     const { rank, name } = this.table.evaluated;
 
-    this.setScoringCards();
+    // Use ScoringEngine — no more inline card-scoring logic in the store
+    this.table.hand = resolveScoringCards(this.table.hand, this.table.evaluated);
+    const handChips = computeHandChips(this.table.hand);
 
-    const handScore = this.table.hand
-      .filter(item => item.scoring)
-      .reduce((acc, card) => {
-        const result = acc + card.chips;
-        return result;
-      }, 0);
-
-    const { score, multiplier } = this.table.handPayout;
-    this.table.currentChips = handScore + score;
-    this.table.currentMult = multiplier;
+    this.table.currentChips = handChips + this.table.handPayout.score;
+    this.table.currentMult = this.table.handPayout.multiplier;
 
     this.table.payoutTable[rank].timesPlayed += 1;
 
-    const payout = this.calculatePayout(handScore);
-
+    const payout = computePayout(handChips, this.table.handPayout);
     this.player.winnings = payout;
 
     if (payout > 0) {
       this.score.totalWins += 1;
       this.score.currentStreak += 1;
-      this.score.bestStreak = Math.max(
-        this.score.bestStreak,
-        this.score.currentStreak,
-      );
+      this.score.bestStreak = Math.max(this.score.bestStreak, this.score.currentStreak);
       this.score.highestWin = Math.max(this.score.highestWin, payout);
     } else {
       this.score.totalLosses += 1;
@@ -277,67 +433,48 @@ export class Game {
     this.notify();
   }
 
-  commitDealing() {
-    this.game.phase = GamePhase.HOLDING;
-    this._gameCroupier.setDealtCards();
-    this.table.hand = this._gameCroupier.getHand();
-    this.game.status = 'idle';
-    this.notify();
-  }
-
   commitPlaying() {
     this.croupier.isDealing = false;
-    this.game.phase = GamePhase.EVALUATING;
+    if (!this._setPhase(GamePhase.EVALUATING)) return;
 
     this.table.handPayout.score = this.table.currentChips;
-    this.evaluateJokers();
+    this._evaluateJokers();
 
     this.game.lastAction = 'Ready for evaluate';
     this.notify();
   }
 
-  setScoringCards() {
-    const hands = {
-      [HandRanking.HIGH_CARD]: hand => hand.find(item => item.length === 1),
-      [HandRanking.ONE_PAIR]: hand => hand.filter(item => item.length === 2),
-      [HandRanking.TWO_PAIR]: hand =>
-        hand.filter(item => item.length === 2).slice(0, 2),
-      [HandRanking.THREE_OF_A_KIND]: hand =>
-        hand.filter(item => item.length === 3),
-      [HandRanking.STRAIGHT]: hand => hand.filter(item => item.length === 1),
-      [HandRanking.FLUSH]: hand => hand.filter(item => item.length === 1),
-      [HandRanking.FULL_HOUSE]: hand => hand.filter(item => item.length > 1),
-      [HandRanking.FOUR_OF_A_KIND]: hand =>
-        hand.filter(item => item.length === 4),
-      [HandRanking.STRAIGHT_FLUSH]: hand =>
-        hand.filter(item => item.length === 1),
-      [HandRanking.ROYAL_FLUSH]: hand => hand.filter(item => item.length === 1),
-    };
+  // ---------------------------------------------------------------------------
+  // Joker evaluation
+  // ---------------------------------------------------------------------------
 
-    const { rank, values } = this.table.evaluated;
-
-    const scoringCards = hands[rank](values).flat();
-
-    this.table.hand = this.table.hand.map(card => ({
-      ...card,
-      scoring: !!scoringCards.find(
-        item => item.suit === card.suit && item.value === card.label,
-      ),
-    }));
-  }
-
-  evaluateJokers() {
-    const actionsTook = this.handleActions('onEvaluated', this.player.jokers);
-
-    this.table.jokerActions = actionsTook;
+  _evaluateJokers() {
+    const actions = dispatchModifiers(
+      'onEvaluated',
+      this.player.jokers,
+      this,
+      (action, data) => {
+        const fn = this[action];
+        if (typeof fn === 'function') fn.call(this, data);
+      },
+    );
+    this.table.jokerActions = actions;
   }
 
   commitEvaluating() {
     if (this.player.jokers.length) {
-      this.game.phase = GamePhase.JOKING;
-      const actionsTook = this.handleActions('onScored', this.player.jokers);
+      if (!this._setPhase(GamePhase.JOKING)) return;
 
-      this.table.jokerScoredActions = actionsTook;
+      const actions = dispatchModifiers(
+        'onScored',
+        this.player.jokers,
+        this,
+        (action, data) => {
+          const fn = this[action];
+          if (typeof fn === 'function') fn.call(this, data);
+        },
+      );
+      this.table.jokerScoredActions = actions;
       this.notify();
     } else {
       this.commitJoking();
@@ -345,7 +482,7 @@ export class Game {
   }
 
   commitJoking() {
-    this.game.phase = GamePhase.SCORING;
+    if (!this._setPhase(GamePhase.SCORING)) return;
 
     this.table.handPayout.score = this.table.currentChips;
     this.table.handPayout.multiplier = this.table.currentMult;
@@ -353,133 +490,130 @@ export class Game {
       this.table.handPayout.score * this.table.handPayout.multiplier;
 
     this.player.score += this.game.lastPayout;
-
     this.notify();
   }
 
+  // ---------------------------------------------------------------------------
+  // Scoring & round resolution
+  // ---------------------------------------------------------------------------
+
   commitScoring() {
-    this.table.handPayout = {
-      score: 0,
-      multiplier: 0,
-    };
-
+    this.table.handPayout = { score: 0, multiplier: 0 };
     this.game.lastPayout = 0;
-
     this.table.currentChips = 0;
     this.table.currentMult = 0;
-
     this.table.jokerScores = [];
 
+    // Round won
     if (this.player.score >= this.game.score) {
       this.croupier.isDealing = false;
-      this.game.phase = GamePhase.SHOPPING;
+      if (!this._setPhase(GamePhase.SHOPPING)) return;
 
       this.game.lastAction = 'Ready for next round';
 
-      this.handleActions('onRoundEnd', this.player.jokers);
-
-      this.updateGameScores();
-      this.prepareShop();
-
-      this._provider.showModal({
-        detail: { modal: 'next-round', tab: 'score' },
+      dispatchModifiers('onRoundEnd', this.player.jokers, this, (action, data) => {
+        const fn = this[action];
+        if (typeof fn === 'function') fn.call(this, data);
       });
+
+      this._updateGameScores();
+      this._prepareShop();
+
+      // Notify view layer via lifecycle event — no direct provider call
+      this._emit('roundWon', { modal: 'next-round', tab: 'score' });
       return;
     }
 
+    // Game over
     if (this.player.handsPlayed === this.game.maxHands) {
-      this.game.phase = GamePhase.GAME_OVER;
+      if (!this._setPhase(GamePhase.GAME_OVER)) return;
       this.game.lastAction = 'Game Over - Insufficient chips';
 
-      this.updateGameScores();
+      this._updateGameScores();
 
-      this._provider.showModal({
-        detail: { modal: 'game-over' },
-      });
+      this._emit('gameOver', { modal: 'game-over' });
       return;
     }
 
+    // Still hands remaining — deal again
     this.discardCards(false);
   }
 
-  updateGameScores() {
-    const handsLeft = Math.max(0, this.game.maxHands - this.player.handsPlayed);
-    const noDiscardUsed = !this.player.discards;
-
-    const scores = [
-      {
-        label: `
-          <div class="score__round">
-            <span>score at least</span>
-            <b
-              ><pds-icon
-                sprite="/public/icons/scp-icons.svg"
-                icon="poker-chip-fill"
-              ></pds-icon>
-              ${this.game.score}</b
-            >
-          </div>
-        `,
-        chips: this.game.chips,
-      },
-      {
-        label: `<b>${handsLeft}</b> hands left [$1 per hand]`,
-        chips: Math.max(0, this.game.maxHands - this.player.handsPlayed),
-      },
-    ];
-
-    if (noDiscardUsed) {
-      scores.push({
-        label: `<p>no discard used</p>`,
-        chips: 2,
-      });
-    }
-
-    this.game.roundScores = scores;
-    this.game.totalPayout = scores.reduce((acc, crr) => acc + crr.chips, 0);
-    this.player.chips += this.game.totalPayout;
+  _updateGameScores() {
+    const { roundScores, totalPayout } = buildRoundScores(this.game, this.player);
+    this.game.roundScores = roundScores;
+    this.game.totalPayout = totalPayout;
+    this.player.chips += totalPayout;
   }
 
-  startNextRound() {
-    this.game.totalPayout = 0;
-    this.player.handsPlayed = 0;
-    this.player.score = 0;
-    this.player.discards = 0;
-    this.table.hand = [];
-    this.croupier.deck = this._gameCroupier.resetDeck();
-    this.croupier.graveyard = this._gameCroupier.getGraveyard();
-    this.prepareNextRound();
+  // ---------------------------------------------------------------------------
+  // Shop
+  // ---------------------------------------------------------------------------
+
+  _prepareShop() {
+    this.game.jokers = this._shopManager.getJokers(this.game);
+
+    dispatchModifiers('onPicked', this.game.jokers, this, (action, data) => {
+      const fn = this[action];
+      if (typeof fn === 'function') fn.call(this, data);
+    });
+
+    this.game.vouchers = this._shopManager.getVouchers(this.game);
   }
 
-  evaluateHand() {
-    this.saveState();
+  handleBuy(ev) {
+    const { type, uuid } = ev.detail;
+    const capacityKey = {
+      jokers: 'maxPlayerJokers',
+      consumables: 'maxPlayerConsumables',
+    };
 
-    this.table.evaluated = this._gameCroupier.evaluateHand();
-    const { rank, name, handPlayed } = this.table.evaluated;
-
-    if (handPlayed.length === 0) {
-      this.table.evaluated = null;
-      this.table.handRank = null;
-      this.table.handPayout = {
-        score: 0,
-        multiplier: 0,
-      };
-      this.notify();
+    if (this.player[type].length >= this.game[capacityKey[type]]) {
       return;
     }
 
-    this.table.handRank = rank;
-    this.game.lastAction = `Hand evaluated: ${name}`;
-    this.table.handPayout = { ...this.table.payoutTable[rank] };
+    const shelfItem = this.game[type].find(item => item.uuid === uuid);
+    if (!shelfItem) return;
 
+    this.player.chips -= shelfItem.price;
+    const onBuy = shelfItem.onBuy && shelfItem.onBuy(this);
+    if (onBuy) this.update(onBuy);
+
+    this.player[type].push(shelfItem);
     this.notify();
   }
 
-  calculatePayout(handScore) {
-    const { score, multiplier } = this.table.handPayout;
+  handleSell(ev) {
+    const { type, uuid } = ev.detail;
 
-    return (handScore + score) * multiplier;
+    const idx = this.player[type].findIndex(item => item.uuid === uuid);
+    if (idx === -1) return;
+
+    const item = this.player[type][idx];
+    const onSell = item.onSell && item.onSell(this);
+
+    this.player[type].splice(idx, 1);
+    if (onSell) this.update(onSell);
+
+    this.player.chips += item.price;
+    this.notify();
   }
+
+  // ---------------------------------------------------------------------------
+  // Generic state updaters (called by joker/voucher action results)
+  // ---------------------------------------------------------------------------
+
+  update({ base, data }) {
+    this[base] = { ...this[base], ...data };
+  }
+
+  updateCards({ data }) {
+    this._gameCroupier.increaseCardChips(data.validCards, data.chips);
+  }
+
+  // ---------------------------------------------------------------------------
+  // UI helpers
+  // ---------------------------------------------------------------------------
 
   toggleSound() {
     this.ui.soundEnabled = !this.ui.soundEnabled;
@@ -523,130 +657,14 @@ export class Game {
     this.notify();
   }
 
-  prepareNextRound() {
-    this.game = {
-      ...this.game,
-      status: 'round-start',
-      ...getNextRound(),
-    };
-
-    this.dealCards();
-  }
-
-  handleActions(actionName, jokers) {
-    const executedActions = [];
-
-    jokers.forEach(item => {
-      const gameAction = item[actionName];
-      const result = gameAction && gameAction.call(item, this);
-
-      if (result) {
-        const { action, ...data } = result;
-        const fn = this[action];
-        if (fn) {
-          executedActions.push(data);
-          fn.call(this, data);
-        }
-      }
-    });
-
-    return executedActions;
-  }
-
-  prepareShop() {
-    this.game.jokers = getJokers(this.game);
-
-    this.handleActions('onPicked', this.game.jokers);
-    this.game.vouchers = getVouchers(this.game);
-  }
-
-  handleBuy(ev) {
-    const { type, uuid } = ev.detail;
-    const fields = {
-      jokers: 'maxPlayerJokers',
-      consumables: 'maxPlayerConsumables',
-    };
-
-    if (this.player[type].length >= this.game[fields[type]]) {
-      return;
-    }
-
-    const shelfItem = this.game[type].find(item => item.uuid === uuid);
-
-    this.player.chips -= shelfItem.price;
-    const onBuy = shelfItem.onBuy && shelfItem.onBuy(this);
-
-    if (onBuy) {
-      this.update(onBuy);
-    }
-
-    this.player[type].push(shelfItem);
-    this.notify();
-  }
-
-  handleSell(ev) {
-    const { type, uuid } = ev.detail;
-
-    const playerItemIdx = this.player[type].findIndex(
-      item => item.uuid === uuid,
-    );
-
-    const playerItem = this.player[type][playerItemIdx];
-
-    const onSell = playerItem.onSell && playerItem.onSell(this);
-
-    this.player[type].splice(playerItemIdx, 1);
-
-    if (onSell) {
-      this.update(onSell);
-    }
-
-    this.player.chips += playerItem.price;
-    this.notify();
-  }
-
-  update({ base, data }) {
-    this[base] = {
-      ...this[base],
-      ...data,
-    };
-  }
-
-  updateCards({ data }) {
-    this._gameCroupier.increaseCardChips(data.validCards, data.chips);
-  }
-
-  resetGame({ notify = true } = {}) {
-    this.game = getGameState();
-    this.player = getPlayerState();
-    this.table = getTableState();
-    this.croupier = getCroupierState();
-    this.score = getScoreState();
-
-    this.game.lastAction = 'Game reset';
-    this._gameCroupier = new Croupier(this.game.maxHandSize);
-    this.croupier.deck = this._gameCroupier.getDeck();
-
-    this.table.payoutTable = getPayoutTable();
-    this.undoStack = [];
-
-    resetShopItems();
-    resetRounds();
-    this.saveState();
-    if (notify) {
-      this.notify();
-    }
-  }
+  // ---------------------------------------------------------------------------
+  // Persistence
+  // ---------------------------------------------------------------------------
 
   saveToLocalStorage() {
     const saveData = {
-      player: {
-        chips: this.player.chips,
-      },
-      game: {
-        score: this.score,
-        round: this.game.round,
-      },
+      player: { chips: this.player.chips },
+      game: { score: this.score, round: this.game.round },
       ui: {
         theme: this.ui.theme,
         soundEnabled: this.ui.soundEnabled,
@@ -662,7 +680,7 @@ export class Game {
     if (saved) {
       Object.assign(this.player, saved.player);
       Object.assign(this.score, saved.score);
-      this.game.round = saved.game.round || 1;
+      this.game.round = saved.game?.round || 1;
       Object.assign(this.ui, saved.ui);
       this.notify();
     }

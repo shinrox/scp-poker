@@ -16,5 +16,8 @@ export default {
         primary: '#737373',
       },
     },
+    // icons: {
+    //   spritePath: '/icons/scp-icons.svg',
+    // },
   },
 };

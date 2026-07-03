@@ -576,65 +576,89 @@ export class ViewGame extends CoreConsumer {
     );
   }
 
-  async handleJokerAnimations() {
-    const phases = { joking: true };
-    const { phase } = this.game || {};
-    if (!phases[phase]) {
-      return;
+  /**
+   * Fires commitPhase after a delay, guarded by a `committed` flag so it can
+   * safely be called from both an animationend listener and a fallback timer
+   * without double-firing.
+   *
+   * @param {(commit: () => void) => void} [setup] - optional callback to attach
+   *   the animationend listener to one or more elements.
+   *   If omitted, commitPhase fires after `delay` ms with no animation wait.
+   * @param {number} delay - ms to wait before the fallback fires (default 800)
+   */
+  _scheduleCommit(setup, delay = 800) {
+    let committed = false;
+
+    const commit = () => {
+      if (committed) return;
+      committed = true;
+      setTimeout(() => this.commitPhase(), 0);
+    };
+
+    if (typeof setup === 'function') {
+      setup(commit);
     }
+
+    // Fallback — fires even if the animation never fires (reduced-motion,
+    // hidden element, CSS disabled, etc.)
+    setTimeout(commit, delay);
+  }
+
+  async _handleJokerAnimations() {
+    const { phase } = this.game || {};
+    if (phase !== 'joking') return;
 
     const deck = this.renderRoot.querySelector(
       '.game-table__deck-container .deck-cover',
     );
-
     await this.getUpdateComplete(deck);
 
-    const querySelectors = {
-      joking: '.game-table__jokers .joker__item.scoring',
-    };
-
     const jokers = Array.from(
-      this.renderRoot.querySelectorAll(querySelectors[phase]),
+      this.renderRoot.querySelectorAll(
+        '.game-table__jokers .joker__item.scoring',
+      ),
     );
 
     const count = jokers.length;
 
-    for (let idx = 0; idx < count; idx += 1) {
-      const joker = jokers[idx];
-
-      joker.classList.remove(...Object.keys(phases));
-      joker.style.setProperty('--index', idx);
-      joker.classList.add(phase);
-
-      if (idx === count - 1) {
-        joker.addEventListener(
-          'animationend',
-          () => {
-            this.commitPhase();
-          },
-          { once: true },
-        );
-      }
+    if (count === 0) {
+      // No scoring jokers — still need to advance the phase
+      this._scheduleCommit(null, 0);
+      return;
     }
+
+    // Animations disabled — skip visual step, commit immediately
+    if (!this.ui?.animationsEnabled) {
+      jokers.forEach(j => j.classList.add('joking'));
+      this._scheduleCommit(null, 0);
+      return;
+    }
+
+    this._scheduleCommit(commit => {
+      for (let idx = 0; idx < count; idx += 1) {
+        const joker = jokers[idx];
+        joker.classList.remove('joking');
+        joker.style.setProperty('--index', idx);
+        joker.classList.add('joking');
+
+        if (idx === count - 1) {
+          joker.addEventListener('animationend', commit, { once: true });
+        }
+      }
+    }, count * 400 + 600);
   }
 
   async updated() {
-    const phases = {
-      discarding: true,
-      playing: true,
-      dealing: true,
-      evaluating: true,
-    };
+    const animatedPhases = new Set(['discarding', 'playing', 'dealing', 'evaluating']);
     const { phase } = this.game || {};
 
     const deck = this.renderRoot.querySelector(
       '.game-table__deck-container .deck-cover',
     );
-
     await this.getUpdateComplete(deck);
 
-    if (!phases[phase]) {
-      this.handleJokerAnimations();
+    if (!animatedPhases.has(phase)) {
+      this._handleJokerAnimations();
       return;
     }
 
@@ -649,14 +673,27 @@ export class ViewGame extends CoreConsumer {
       this.renderRoot.querySelectorAll(querySelectors[phase]),
     );
 
-    if (cards.length <= 0) {
+    if (cards.length <= 0) return;
+
+    if (phase === 'discarding') cards.reverse();
+
+    // Animations disabled — add phase class but commit without waiting
+    if (!this.ui?.animationsEnabled) {
+      cards.forEach((card, idx) => {
+        card.classList.remove(...animatedPhases);
+        card.style.setProperty('--index', idx);
+        card.classList.add(phase);
+      });
+
+      if (phase === 'playing') {
+        cards.forEach(el => el.classList.add('played'));
+      }
+
+      this._scheduleCommit(null, 0);
       return;
     }
 
-    if (phase === 'discarding') {
-      cards.reverse();
-    }
-
+    // Compute layout values needed for the 'playing' animation
     const containerRect = this.renderRoot
       .querySelector('.game-table__hand')
       .getBoundingClientRect();
@@ -671,51 +708,46 @@ export class ViewGame extends CoreConsumer {
     const totalCardsWidth = cards.length * firstCardRect.width;
 
     let leftSpace = Math.max(0, totalCardsWidth - containerRect.width);
-
     const centerOffset = screenCenter - (totalCardsWidth - leftSpace) / 2;
-
     leftSpace /= cards.length;
 
-    for (let idx = 0; idx < cards.length; idx += 1) {
-      const card = cards[idx];
+    // Fallback delay: last-card animation duration + generous buffer
+    const fallbackMs = cards.length * 200 + 600;
 
-      if (phase === 'playing') {
-        const topOffset = (containerRect.bottom - jokersRect.bottom) / 2;
+    this._scheduleCommit(commit => {
+      for (let idx = 0; idx < cards.length; idx += 1) {
+        const card = cards[idx];
 
-        const cardRect = card.getBoundingClientRect();
+        if (phase === 'playing') {
+          const topOffset = (containerRect.bottom - jokersRect.bottom) / 2;
+          const cardRect = card.getBoundingClientRect();
+          const offsetX = centerOffset + idx * (cardRect.width - leftSpace);
+          const xDistance = offsetX - cardRect.left;
+          const height = cardRect.height / 2;
 
-        const offsetX = centerOffset + idx * (cardRect.width - leftSpace);
+          card.style.setProperty('--move-x', `${xDistance}px`);
+          card.style.setProperty('--move-y', `${-(topOffset - height)}px`);
+        }
 
-        const xDistance = offsetX - cardRect.left;
+        card.classList.remove(...animatedPhases);
+        card.style.setProperty('--index', idx);
+        card.classList.add(phase);
 
-        const height = cardRect.height / 2;
-
-        const moveTo = { x: xDistance, y: -(topOffset - height) };
-
-        card.style.setProperty('--move-x', `${moveTo.x}px`);
-        card.style.setProperty('--move-y', `${moveTo.y}px`);
+        if (idx === cards.length - 1) {
+          card.addEventListener(
+            'animationend',
+            () => {
+              if (phase === 'playing') {
+                cards.forEach(el => el.classList.add('played'));
+              }
+              // Small visual pause before advancing — keeps feel of original
+              setTimeout(commit, 200);
+            },
+            { once: true },
+          );
+        }
       }
-
-      if (idx === cards.length - 1) {
-        card.addEventListener(
-          'animationend',
-          () => {
-            if (phase === 'playing') {
-              cards.forEach(el => el.classList.add('played'));
-            }
-
-            setTimeout(() => {
-              this.commitPhase.call(this);
-            }, 200);
-          },
-          { once: true },
-        );
-      }
-
-      card.classList.remove(...Object.keys(phases));
-      card.style.setProperty('--index', idx);
-      card.classList.add(phase);
-    }
+    }, fallbackMs);
   }
 
   async getUpdateComplete(child) {

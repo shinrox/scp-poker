@@ -12,7 +12,6 @@ export class SCPSidebar extends CoreConsumer {
 
   constructor() {
     super();
-
     this.adoptAllConsumers();
   }
 
@@ -30,6 +29,16 @@ export class SCPSidebar extends CoreConsumer {
     super.disconnectedCallback();
   }
 
+  /**
+   * Dispatches commitphase to advance from SCORING.
+   *
+   * Previously this was wired directly to @animationend on the score counter,
+   * which meant the phase machine would stall if the animation never fired
+   * (CSS disabled, reduced-motion, slow paint, hidden element).
+   *
+   * Now called from updated() with a reliable fallback timer, and respects
+   * ui.animationsEnabled — when animations are off the commit fires immediately.
+   */
   commitScoring() {
     this.dispatchEvent(
       new CustomEvent('commitphase', {
@@ -41,6 +50,46 @@ export class SCPSidebar extends CoreConsumer {
         },
       }),
     );
+  }
+
+  updated(changedProps) {
+    super.updated(changedProps);
+
+    // Only act when the game phase has just become 'scoring'
+    if (!changedProps.has('game')) return;
+
+    const prev = changedProps.get('game');
+    const isNowScoring = this.game?.phase === 'scoring';
+    const wasAlreadyScoring = prev?.phase === 'scoring';
+
+    if (!isNowScoring || wasAlreadyScoring) return;
+
+    if (!this.ui?.animationsEnabled) {
+      // Animations disabled — commit synchronously
+      this.commitScoring();
+      return;
+    }
+
+    // Animations enabled — commit when the score counter animation ends,
+    // with a 1 s fallback so a missed animationend never stalls the game.
+    const scoreEl = this.renderRoot?.querySelector('.player__score');
+
+    if (!scoreEl) {
+      this.commitScoring();
+      return;
+    }
+
+    let committed = false;
+
+    const commit = () => {
+      if (committed) return;
+      committed = true;
+      this.commitScoring();
+    };
+
+    scoreEl.addEventListener('animationend', commit, { once: true });
+    // Fallback: if animation never fires (e.g. prefers-reduced-motion, element hidden)
+    setTimeout(commit, 1000);
   }
 
   render() {
@@ -61,7 +110,6 @@ export class SCPSidebar extends CoreConsumer {
         <h4
           class="player__score"
           title="Current score"
-          @animationend=${this.commitScoring}
         >
           score
           <pds-icon

@@ -117,7 +117,7 @@ export class ViewStart extends LitElement {
       <h4 class="game-title">
         <span>S.C.P</span>
         <pds-icon
-          sprite="/public/icons/scp-icons.svg"
+          sprite="/icons/scp-icons.svg"
           icon="scp"
           size="1em"
         ></pds-icon>

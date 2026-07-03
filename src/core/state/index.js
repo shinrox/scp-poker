@@ -1,4 +1,5 @@
 export const HandRanking = {
+  // Standard 5-card hands (available with maxPlayingHand = 5)
   HIGH_CARD: 0,
   ONE_PAIR: 1,
   TWO_PAIR: 2,
@@ -9,6 +10,13 @@ export const HandRanking = {
   FOUR_OF_A_KIND: 7,
   STRAIGHT_FLUSH: 8,
   ROYAL_FLUSH: 9,
+
+  // Extended Pai Gow hands (unlocked when maxPlayingHand >= 6 or 7)
+  // These map directly to pokersolver's paigowpokerfull ranks (rank - 1 offset)
+  THREE_PAIR: 10,              // Three pairs in 6+ cards  (solver rank 4)
+  THREE_OF_A_KIND_TWO_PAIR: 11,// Trips + two pair (solver rank 7)
+  TWO_THREE_OF_A_KIND: 12,     // Two separate trips      (solver rank 8)
+  FOUR_OF_A_KIND_PAIR: 13,     // Four of a kind + pair+  (solver rank 13)
 };
 
 export const HandRankingNames = {
@@ -22,6 +30,11 @@ export const HandRankingNames = {
   FOUR_OF_A_KIND: 'Four of a Kind',
   STRAIGHT_FLUSH: 'Straight Flush',
   ROYAL_FLUSH: 'Royal Straight Flush',
+
+  THREE_PAIR: 'Three Pair',
+  THREE_OF_A_KIND_TWO_PAIR: 'Three of a Kind with Two Pair',
+  TWO_THREE_OF_A_KIND: 'Two Three of a Kind',
+  FOUR_OF_A_KIND_PAIR: 'Four of a Kind + Pair',
 };
 
 export const GamePhase = {
@@ -37,6 +50,45 @@ export const GamePhase = {
   GAME_OVER: 'game_over',
 };
 
+/**
+ * Explicit phase transition table.
+ * Maps each phase to the set of phases it is allowed to transition into.
+ * Use canTransition() to validate before changing game.phase.
+ */
+export const PhaseTransitions = {
+  [GamePhase.INITIAL]: new Set([GamePhase.DEALING]),
+  [GamePhase.DEALING]: new Set([GamePhase.HOLDING]),
+  [GamePhase.HOLDING]: new Set([
+    GamePhase.PLAYING,
+    GamePhase.DISCARDING,
+    // re-evaluating after a card toggle stays in HOLDING
+    GamePhase.HOLDING,
+  ]),
+  [GamePhase.DISCARDING]: new Set([GamePhase.DEALING]),
+  [GamePhase.PLAYING]: new Set([GamePhase.EVALUATING]),
+  [GamePhase.EVALUATING]: new Set([GamePhase.JOKING, GamePhase.SCORING]),
+  [GamePhase.JOKING]: new Set([GamePhase.SCORING]),
+  [GamePhase.SCORING]: new Set([
+    GamePhase.DISCARDING,
+    GamePhase.SHOPPING,
+    GamePhase.GAME_OVER,
+  ]),
+  [GamePhase.SHOPPING]: new Set([GamePhase.DEALING]),
+  [GamePhase.GAME_OVER]: new Set([GamePhase.INITIAL]),
+};
+
+/**
+ * Returns true if transitioning from `from` to `to` is a declared valid move.
+ *
+ * @param {string} from - current GamePhase value
+ * @param {string} to   - target GamePhase value
+ * @returns {boolean}
+ */
+export function canTransition(from, to) {
+  const allowed = PhaseTransitions[from];
+  return allowed ? allowed.has(to) : false;
+}
+
 export const getGameState = () => ({
   phase: GamePhase.INITIAL,
   round: 0,
@@ -45,8 +97,8 @@ export const getGameState = () => ({
   lastPayout: 0,
   gameHistory: [],
   maxHandSize: 7,
-  maxHands: 4,
-  maxPlayingHand: 5,
+  maxHands: 1,
+  maxPlayingHand: 7,
   maxDiscards: 4,
   roundScores: [],
   jokers: [],
@@ -227,6 +279,47 @@ export const getPayoutTable = () => ({
     timesPlayed: 0,
     upgrade: [50, 5],
     description: 'Highest Five cards in consecutive order of the same suit.',
+    lvl: 1,
+  },
+
+  // -------------------------------------------------------------------------
+  // Pai Gow extended hands — available when maxPlayingHand >= 6 or 7
+  // -------------------------------------------------------------------------
+
+  [HandRanking.THREE_PAIR]: {
+    name: HandRankingNames.THREE_PAIR,
+    score: 55,
+    multiplier: 3,
+    timesPlayed: 0,
+    upgrade: [20, 2],
+    description: 'Three pairs in one hand. Requires 6+ cards played.',
+    lvl: 1,
+  },
+  [HandRanking.THREE_OF_A_KIND_TWO_PAIR]: {
+    name: HandRankingNames.THREE_OF_A_KIND_TWO_PAIR,
+    score: 90,
+    multiplier: 5,
+    timesPlayed: 0,
+    upgrade: [30, 3],
+    description: 'Three of a kind plus two pair. Requires 7 cards played.',
+    lvl: 1,
+  },
+  [HandRanking.TWO_THREE_OF_A_KIND]: {
+    name: HandRankingNames.TWO_THREE_OF_A_KIND,
+    score: 120,
+    multiplier: 6,
+    timesPlayed: 0,
+    upgrade: [35, 4],
+    description: 'Two separate three of a kinds. Requires 6+ cards played.',
+    lvl: 1,
+  },
+  [HandRanking.FOUR_OF_A_KIND_PAIR]: {
+    name: HandRankingNames.FOUR_OF_A_KIND_PAIR,
+    score: 160,
+    multiplier: 10,
+    timesPlayed: 0,
+    upgrade: [40, 5],
+    description: 'Four of a kind with a pair or better. Requires 6+ cards played.',
     lvl: 1,
   },
 });

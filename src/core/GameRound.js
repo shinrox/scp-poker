@@ -1,74 +1,82 @@
-const scales = [1, 1.5, 2];
-//   https://www.desmos.com/calculator/rlvef810pn
-const baseScores = [300, 800, 2000, 5000, 11000, 20000, 35000, 50000];
+const SCALES = [1, 1.5, 2];
+// score curve: https://www.desmos.com/calculator/rlvef810pn
+const BASE_SCORES = [20, 800, 2000, 5000, 11000, 20000, 35000, 50000];
 
-const rules = {
-  scoreMultiplier: 0,
-  shopLvl: 0,
-  chips: 3,
-  baseScore: 0,
-};
+/**
+ * RoundManager encapsulates all round-progression state as an instance,
+ * eliminating the previous module-level mutable singletons.
+ * One instance per game — reset via reset() or by creating a new instance.
+ */
+export class RoundManager {
+  _scoreMultiplier = 0;
 
-const state = {
-  score: 0,
-  round: 0,
-  shopLvl: 0,
-  chips: 0,
-};
+  _shopLvl = 0;
 
-export const resetRounds = () => {
-  rules.scoreMultiplier = 0;
-  rules.shopLvl = 0;
-  rules.chips = 3;
-  rules.baseScore = 0;
+  _chips = 3;
 
-  state.score = 0;
-  state.round = 0;
-  state.shopLvl = 0;
-  state.chips = 0;
-};
+  _baseScore = 0;
 
-export function getNextRound() {
-  if (state.round) {
-    if (state.round % 3 === 0) {
-      rules.scoreMultiplier = 0;
-      rules.baseScore += 1;
-    }
+  _round = 0;
 
-    if (state.round % 7 === 0) {
-      rules.shopLvl += 1;
-    }
-
-    if (state.round % 10 === 0 && rules.chips < 7) {
-      state.chips += 1;
-    }
+  reset() {
+    this._scoreMultiplier = 0;
+    this._shopLvl = 0;
+    this._chips = 3;
+    this._baseScore = 0;
+    this._round = 0;
   }
 
-  const scale = scales[rules.scoreMultiplier];
-  state.score = baseScores[rules.baseScore] * scale;
+  /**
+   * Advances to the next round and returns the round descriptor.
+   * @returns {{ score: number, round: number, shopLvl: number, chips: number }}
+   */
+  next() {
+    if (this._round > 0) {
+      if (this._round % 3 === 0) {
+        this._scoreMultiplier = 0;
+        this._baseScore += 1;
+      }
 
-  if (isNaN(state.score)) {
-    const curr = Math.round(rules.baseScore) - 7;
-    const growth = 1 + 0.2 * curr;
-    const amount = Math.floor(
-      baseScores[baseScores.length - 1] *
-        (1.6 + (0.75 * curr) ** growth) ** curr,
-    );
-    const total = amount - (amount % 10 ** Math.floor(Math.log10(amount) - 1));
-    state.score = Math.ceil(total * scale);
+      if (this._round % 7 === 0) {
+        this._shopLvl += 1;
+      }
 
-    if (isNaN(state.score)) {
-      alert("You've reached a score too high to calculate!");
-      state.score = Number.POSITIVE_INFINITY;
+      if (this._round % 10 === 0 && this._chips < 7) {
+        this._chips += 1;
+      }
     }
+
+    const scale = SCALES[this._scoreMultiplier];
+    let score = BASE_SCORES[this._baseScore] * scale;
+
+    if (Number.isNaN(score)) {
+      const curr = Math.round(this._baseScore) - 7;
+      const growth = 1 + 0.2 * curr;
+      const amount = Math.floor(
+        BASE_SCORES[BASE_SCORES.length - 1] *
+          (1.6 + (0.75 * curr) ** growth) ** curr,
+      );
+      const total =
+        amount - (amount % 10 ** Math.floor(Math.log10(amount) - 1));
+      score = Math.ceil(total * scale);
+
+      if (Number.isNaN(score)) {
+        // Score overflow — use Infinity so the game can handle it gracefully
+        // without blocking via alert(). The provider may show a PDS.ask toast.
+        score = Number.POSITIVE_INFINITY;
+      }
+    }
+
+    this._round += 1;
+    this._scoreMultiplier += 1;
+
+    return {
+      score,
+      round: this._round,
+      shopLvl: this._shopLvl,
+      chips: this._chips,
+    };
   }
-
-  state.round += 1;
-  state.shopLvl = rules.shopLvl;
-  state.chips = rules.chips;
-  rules.scoreMultiplier += 1;
-
-  return {
-    ...state,
-  };
 }
+
+

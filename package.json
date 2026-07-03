@@ -25,12 +25,16 @@
     "pds:build-icons": "pds-build-icons",
     "pds:bootstrap": "pds-bootstrap",
     "pds:export": "pds-export",
-    "generate-pwa-assets": "pwa-assets-generator"
+    "generate-pwa-assets": "pwa-assets-generator",
+    "pds:import": "pds-import",
+    "pds:mcp:server": "pds-mcp-server",
+    "pds:mcp:health": "pds-mcp-health",
+    "pds:mcp:eval": "pds-mcp-eval"
   },
   "dependencies": {
     "@lit-labs/router": "^0.1.4",
     "@lit/context": "^1.1.6",
-    "@pure-ds/core": "^0.4.16",
+    "@pure-ds/core": "^0.7.69",
     "@virtualstate/navigation": "^1.0.1-alpha.212",
     "lit": "^3.3.1",
     "pokersolver": "^2.1.4",
@@ -98,5 +102,9 @@
     "defaults",
     "not IE 11",
     "safari >= 13"
-  ]
+  ],
+  "imports": {
+    "#pds": "@pure-ds/core",
+    "#pds/lit": "@pure-ds/core/lit"
+  }
 }
