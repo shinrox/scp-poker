@@ -36,7 +36,7 @@ export class ViewGame extends CoreConsumer {
       Backspace: this.onDiscard,
       Delete: this.onDiscard,
       Enter: this.onPlay,
-      c: this.showSettingsModal,
+      m: this.showSettingsModal,
       d: this.showDeckModal,
       h: this.showHandsModal,
       i: this.showInfoModal,

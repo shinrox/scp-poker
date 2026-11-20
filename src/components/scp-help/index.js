@@ -51,7 +51,7 @@ class SCPHelp extends CoreConsumer {
       { label: msg('Deck (D)'), tab: 'deck' },
       { label: msg('Hands (H)'), tab: 'hands' },
       { label: msg('Jokers (J)'), tab: 'jokers' },
-      { label: msg('Settings (S)'), tab: 'settings' },
+      { label: msg('Settings (M)'), tab: 'settings' },
     ];
   }
 

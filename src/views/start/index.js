@@ -66,7 +66,7 @@ export class ViewStart extends LitElement {
       n: this.startGame,
       l: this.loadGame,
       i: this.showInfo,
-      s: this.showSettings,
+      m: this.showSettings,
     };
   }
 
@@ -155,7 +155,7 @@ export class ViewStart extends LitElement {
         <button
           class="game-settings btn-outline"
           title=${msg('Game settings')}
-          data-shortchut="s"
+          data-shortchut="m"
           @click=${this.showSettings}
         >
           <pds-icon
@@ -163,7 +163,7 @@ export class ViewStart extends LitElement {
             icon="gear"
             aria-label=${msg('Game Settings')}
           ></pds-icon>
-          (S)
+          (M)
         </button>
       </div>
 

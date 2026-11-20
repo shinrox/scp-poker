@@ -124,7 +124,7 @@
 'sf59c31a99721d66b': str`Adiciona ${0} espaço(s) de coringa na loja`,
 'sf6ba048367c140ff': `INVENTÁRIO`,
 'sf7c77893c04a6fff': `Pontuação da última rodada`,
-'sf9ddc910fc2ff630': `Configurações (S)`,
+'sfa363510fc7b238a': `Configurações (M)`,
 'sfaceaa479d77aca7': `Adiciona o número de vezes que`,
 'sfc7030cbf2dcdba2': `Descartar selecionadas`,
 'sfca6631fe12ab35c': `Mult Aleatório`,

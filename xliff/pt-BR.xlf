@@ -98,10 +98,6 @@
   <source>Jokers (J)</source>
   <target>Coringas (J)</target>
 </trans-unit>
-<trans-unit id="sf9ddc910fc2ff630">
-  <source>Settings (S)</source>
-  <target>Configurações (S)</target>
-</trans-unit>
 <trans-unit id="s0d418503f33e848d">
   <source>ROUND <x id="0" equiv-text="${this.game.round}"/></source>
   <target>RODADA <x id="0" equiv-text="${this.game.round}"/></target>
@@ -489,6 +485,10 @@
 <trans-unit id="saab875d8cfcfe712">
   <source>Theme</source>
   <target>Tema</target>
+</trans-unit>
+<trans-unit id="sfa363510fc7b238a">
+  <source>Settings (M)</source>
+  <target>Configurações (M)</target>
 </trans-unit>
 </body>
 </file>
