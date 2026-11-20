@@ -19,7 +19,7 @@ export default defineConfig({
   plugins: [
     basicSsl(),
     babel({
-      filter: /src\/(?!app\.js).+\.js$/,
+      filter: /src\/(?!app\.js|core\/locale\.js).+\.js$/,
       babelConfig: {
         plugins: [
           ['@babel/plugin-proposal-decorators', { legacy: true }],
@@ -30,6 +30,7 @@ export default defineConfig({
     commonjs({
       filter(id) {
         if (id.includes('src/app.js')) return false;
+        if (id.includes('src/core/locale.js')) return false;
         if (id.includes('@lit/localize')) return false;
         return true;
       },

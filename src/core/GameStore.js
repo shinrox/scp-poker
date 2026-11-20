@@ -625,6 +625,16 @@ export class Game {
     this.notify();
   }
 
+  setTheme(theme) {
+    this.ui.theme = theme;
+    this.notify();
+  }
+
+  setLocale(locale) {
+    this.ui.locale = locale;
+    this.notify();
+  }
+
   showModal({ modal, tab }) {
     this.ui.activeModal = modal;
     this.ui.activeModalTab = tab;
@@ -667,6 +677,7 @@ export class Game {
       game: { score: this.score, round: this.game.round },
       ui: {
         theme: this.ui.theme,
+        locale: this.ui.locale,
         soundEnabled: this.ui.soundEnabled,
         animationsEnabled: this.ui.animationsEnabled,
       },
@@ -682,6 +693,9 @@ export class Game {
       Object.assign(this.score, saved.score);
       this.game.round = saved.game?.round || 1;
       Object.assign(this.ui, saved.ui);
+      if (saved.ui?.locale) {
+        this._emit('localeRestored', { locale: saved.ui.locale });
+      }
       this.notify();
     }
   }

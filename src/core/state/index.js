@@ -165,7 +165,7 @@ export const getScoreState = () => ({
 });
 
 export const getUIState = () => ({
-  theme: 'classic',
+  theme: 'system',
   notifications: [],
   loading: false,
   soundEnabled: true,
@@ -176,6 +176,7 @@ export const getUIState = () => ({
   activeModal: null,
   activeModalTab: '',
   mappedCards: {},
+  locale: 'en',
 });
 
 export const getPayoutTable = () => ({

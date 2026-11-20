@@ -93,6 +93,9 @@ class SCPHelp extends CoreConsumer {
       hands() {
         return html`<scp-hands-info></scp-hands-info>`;
       },
+      settings() {
+        return html`<scp-settings></scp-settings>`;
+      },
     };
 
     const content = contentTemplate[this.activeModalTab];

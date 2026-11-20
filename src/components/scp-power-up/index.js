@@ -1,5 +1,5 @@
 import { LitElement, html, css, nothing } from 'lit';
-import { msg } from '@lit/localize';
+import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { PDS } from '@pure-ds/core';
 
 const styles = PDS.createStylesheet(css`
@@ -60,6 +60,7 @@ export class SCPCounter extends LitElement {
 
   async connectedCallback() {
     super.connectedCallback();
+    updateWhenLocaleChanges(this);
 
     await PDS.adoptLayers(
       this.shadowRoot,

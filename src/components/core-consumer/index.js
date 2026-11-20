@@ -1,5 +1,6 @@
 import { ContextConsumer } from '@lit/context';
 import { LitElement } from 'lit';
+import { updateWhenLocaleChanges } from '@lit/localize';
 
 import {
   gameContext,
@@ -46,6 +47,11 @@ class CoreConsumer extends LitElement {
     score: getConsumer('score', scoreContext),
     ui: getConsumer('ui', uiContext),
   };
+
+  constructor() {
+    super();
+    updateWhenLocaleChanges(this);
+  }
 
   registerConsumer(name, context) {
     this.registeredConsumers[name] = getConsumer(name, context);

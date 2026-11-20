@@ -1,6 +1,6 @@
 import { PDS } from '@pure-ds/core';
 import { LitElement, html, css } from 'lit';
-import { msg } from '@lit/localize';
+import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { CONSENT } from '../../core/tracking/index.js';
 
 const styles = PDS.createStylesheet(css`
@@ -25,6 +25,7 @@ const styles = PDS.createStylesheet(css`
 class SCPConsent extends LitElement {
   async connectedCallback() {
     super.connectedCallback();
+    updateWhenLocaleChanges(this);
     await PDS.adoptLayers(
       this.shadowRoot,
       ['tokens', 'primitives', 'components', 'utilities'],

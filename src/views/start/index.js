@@ -1,6 +1,6 @@
 import { PDS } from '@pure-ds/core';
 import { css, html, LitElement } from 'lit';
-import { msg } from '@lit/localize';
+import { msg, updateWhenLocaleChanges } from '@lit/localize';
 
 const styles = PDS.createStylesheet(css`
   :host {
@@ -60,6 +60,7 @@ export class ViewStart extends LitElement {
 
   constructor() {
     super();
+    updateWhenLocaleChanges(this);
 
     this._shortcuts = {
       n: this.startGame,

@@ -1,7 +1,7 @@
 import { PureSPA } from 'pure-web/spa';
 import { html, css } from 'lit';
 import { ContextProvider } from '@lit/context';
-
+import { setLocale } from '../../core/locale.js';
 import GameStore from '../../core/GameStore.js';
 import { config } from '../../views/config.js';
 
@@ -119,6 +119,10 @@ class SCPProvider extends PureSPA {
       );
     });
 
+    this.store.on('localeRestored', ({ locale }) => {
+      setLocale(locale);
+    });
+
     setTimeout(() => this.store.loadFromLocalStorage(), 0);
   }
 
@@ -136,6 +140,7 @@ class SCPProvider extends PureSPA {
     this.addEventListener('quitgame', this.quitGame);
     this.addEventListener('sell', this.onSell);
     this.addEventListener('buy', this.onBuy);
+    this.addEventListener('savesettings', this.onSaveSettings);
   }
 
   disconnectedCallback() {
@@ -151,6 +156,7 @@ class SCPProvider extends PureSPA {
     this.removeEventListener('quitgame', this.quitGame);
     this.removeEventListener('sell', this.onSell);
     this.removeEventListener('buy', this.onBuy);
+    this.removeEventListener('savesettings', this.onSaveSettings);
   }
 
   onCommitPhase(ev) {
@@ -223,6 +229,14 @@ class SCPProvider extends PureSPA {
 
   onSell(ev) {
     this.store.handleSell(ev);
+  }
+
+  onSaveSettings(ev) {
+    const { locale } = ev.detail;
+    if (locale) {
+      this.store.setLocale(locale);
+      setLocale(locale);
+    }
   }
 
   render() {
