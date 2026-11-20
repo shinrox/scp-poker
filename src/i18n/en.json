@@ -1,0 +1,268 @@
+{
+  "consent": {
+    "message": "This site use cookies for usage improvements",
+    "links": {
+      "license": "license",
+      "privacy": "privacy",
+      "terms": "terms of use"
+    },
+    "actions": {
+      "deny": "deny",
+      "allow": "allow"
+    }
+  },
+
+  "start": {
+    "title": "S.C.P",
+    "actions": {
+      "newGame": "NEW GAME (N)",
+      "loadGame": "LOAD GAME (L)",
+      "info": "INFO (I)"
+    },
+    "footer": {
+      "allRightsReserved": "All rights reserved",
+      "license": "license"
+    }
+  },
+
+  "sidebar": {
+    "round": "ROUND {{round}}",
+    "scoreAtLeast": "score at least",
+    "score": "score",
+    "handsLeft": "Hands left",
+    "discardsLeft": "Discards left"
+  },
+
+  "table": {
+    "selectCards": "select cards",
+    "jokerInfo": {
+      "sell": "SELL"
+    },
+    "actions": {
+      "discardSelected": "Discard selected",
+      "playSelected": "Play selected",
+      "sortHand": "Sort hand",
+      "sortByRank": "Rank (R)",
+      "sortBySuit": "Suit (S)",
+      "moreOptions": "More options",
+      "info": "Info (I)",
+      "quit": "Quit (Q)"
+    }
+  },
+
+  "help": {
+    "tabs": {
+      "info": "Info (I)",
+      "deck": "Deck (D)",
+      "hands": "Hands (H)",
+      "jokers": "Jokers (J)",
+      "settings": "Settings (S)"
+    }
+  },
+
+  "handsInfo": {
+    "columns": {
+      "level": "Lvl",
+      "name": "Name",
+      "score": "Score",
+      "timesPlayed": "# Played"
+    }
+  },
+
+  "gameOver": {
+    "title": "GAME OVER",
+    "stats": {
+      "playedHands": "Played hands",
+      "maxRoundScore": "Max round score",
+      "lastRoundScore": "Last round score",
+      "finalPlayerScore": "Final player score"
+    },
+    "history": {
+      "empty": "No hands were played this game.",
+      "roundLabel": "Round {{round}}",
+      "roundScore": "Round score",
+      "unknownHand": "Unknown hand"
+    },
+    "actions": {
+      "quit": "QUIT",
+      "restart": "RESTART"
+    }
+  },
+
+  "nextRound": {
+    "headers": {
+      "round": "ROUND {{round}}",
+      "shop": "SHOP",
+      "inventory": "INVENTORY"
+    },
+    "score": {
+      "cashOut": "CASH OUT"
+    },
+    "shop": {
+      "jokersTitle": "Jokers",
+      "vouchersTitle": "Vouchers",
+      "emptyJokers": "no jokers",
+      "emptyVouchers": "no vouchers",
+      "buyButton": "BUY",
+      "soldLabel": "SOLD",
+      "sellButton": "SELL",
+      "inventoryToggle": "inventory",
+      "shopToggle": "shop",
+      "playNext": "play next"
+    },
+    "inventory": {
+      "jokersTitle": "Jokers",
+      "vouchersTitle": "Vouchers",
+      "emptyJokers": "no jokers",
+      "emptyVouchers": "no vouchers"
+    }
+  },
+
+  "powerUp": {
+    "labels": {
+      "chips": "chips",
+      "mult": "mult"
+    }
+  },
+
+  "hands": {
+    "HIGH_CARD": {
+      "name": "High Card",
+      "description": "Nothing else matches. Highest card scores, and no others."
+    },
+    "ONE_PAIR": {
+      "name": "One Pair",
+      "description": "Two cards of the same rank. (xx)"
+    },
+    "TWO_PAIR": {
+      "name": "Two Pairs",
+      "description": "Two pairs in one hand. (xxzz)"
+    },
+    "THREE_OF_A_KIND": {
+      "name": "Three of a Kind",
+      "description": "Three cards of the same rank."
+    },
+    "STRAIGHT": {
+      "name": "Straight",
+      "description": "Five cards in consecutive order."
+    },
+    "FLUSH": {
+      "name": "Flush",
+      "description": "Five cards of the same suit."
+    },
+    "FULL_HOUSE": {
+      "name": "Full House",
+      "description": "A three pair and a two pair combined. (xxxzz)"
+    },
+    "FOUR_OF_A_KIND": {
+      "name": "Four of a Kind",
+      "description": "Four cards of the same rank. (xxxx)"
+    },
+    "STRAIGHT_FLUSH": {
+      "name": "Straight Flush",
+      "description": "Five cards in consecutive order of the same suit."
+    },
+    "ROYAL_FLUSH": {
+      "name": "Royal Straight Flush",
+      "description": "Highest Five cards in consecutive order of the same suit."
+    },
+    "THREE_PAIR": {
+      "name": "Three Pair",
+      "description": "Three pairs in one hand. Requires 6+ cards played."
+    },
+    "THREE_OF_A_KIND_TWO_PAIR": {
+      "name": "Three of a Kind with Two Pair",
+      "description": "Three of a kind plus two pair. Requires 7 cards played."
+    },
+    "TWO_THREE_OF_A_KIND": {
+      "name": "Two Three of a Kind",
+      "description": "Two separate three of a kinds. Requires 6+ cards played."
+    },
+    "FOUR_OF_A_KIND_PAIR": {
+      "name": "Four of a Kind + Pair",
+      "description": "Four of a kind with a pair or better. Requires 6+ cards played."
+    }
+  },
+
+  "jokers": {
+    "Chips": {
+      "name": "Chips",
+      "description": "+{{bonusChips}} chips for each remaining discard"
+    },
+    "Mult": {
+      "name": "Mult",
+      "description": "+{{bonusMultiplier}} mult"
+    },
+    "TrashBank": {
+      "name": "Trash Bank",
+      "description": "+{{bonusMultiplier}} mult for every {{cashRatio}} coins you have"
+    },
+    "FaceJoker": {
+      "name": "Face Joker",
+      "description": "Played face cards give +{{bonusMultiplier}} mult when scored"
+    },
+    "HandTracker": {
+      "name": "{{handName}} Tracker",
+      "description": "Adds the number of times that {{handName}} has been played to Mult. Curr. +{{bonusMultiplier}} mult"
+    },
+    "HandMult": {
+      "name": "{{handName}} Mult",
+      "description": "+{{bonusMultiplier}} mult if played hand is/contains {{handName}}"
+    },
+    "MinorityPower": {
+      "name": "Minority power",
+      "description": "Adds {{bonusMultiplier}} times the chips of the lowest ranked card held in hand to mult"
+    },
+    "TicTac": {
+      "name": "Tic Tac",
+      "description": "+{{bonusMultiplier}} mult. -5 mult per round, gains its sell price after last use"
+    },
+    "NoDiscardsLeft": {
+      "name": "No discards left",
+      "description": "+{{bonusMultiplier}} mult when 0 discards remaining"
+    },
+    "RandomMult": {
+      "name": "Random Mult",
+      "description": "+RANDOM mult (0 to {{maxBonusMultiplier}})"
+    },
+    "CardUpgrade": {
+      "name": "Card upgrade",
+      "description": "Upgrade played card when scored. +{{bonusChips}} chips per lvl. Max lvl. 10"
+    },
+    "SuitMult": {
+      "name": "Suit {{suit}} Mult",
+      "description": "Played cards with {{suit}} suit give +{{bonusMultiplier}} mult when scored"
+    }
+  },
+
+  "vouchers": {
+    "HandsUp": {
+      "name": "Hands Up",
+      "description": "Increase player max hands +1"
+    },
+    "PlusHand": {
+      "name": "Plus Hand",
+      "description": "Increase playing hand size +1"
+    },
+    "TrashPile": {
+      "name": "Trash pile",
+      "description": "Increase player max discards"
+    },
+    "Discount": {
+      "name": "Discount",
+      "description": "Shop items gets 20% cheaper"
+    },
+    "ClownCar": {
+      "name": "Clown Car",
+      "description": "Add {{bonusItems}} joker slots at shop"
+    },
+    "BigHand": {
+      "name": "Big hand",
+      "description": "Increase player max hand size +1"
+    },
+    "HandLvlUp": {
+      "name": "{{handName}} lvl up",
+      "description": "Upgrade {{handName}} hand, +{{bonusChips}} chips and +{{bonusMult}} mult"
+    }
+  }
+}

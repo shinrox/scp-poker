@@ -1,5 +1,6 @@
 import { PDS } from '@pure-ds/core';
 import { html, css } from 'lit';
+import { msg, str } from '@lit/localize';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 
 import CoreConsumer from '../core-consumer/index.js';
@@ -294,18 +295,18 @@ class SCPNextRound extends CoreConsumer {
   }
 
   renderHeader() {
-    let title = `ROUND ${this.game.round}`;
+    let title = msg(str`ROUND ${this.game.round}`);
     let icon = 'poker-chip-fill';
     let info = this.player.score;
 
     if (this.activeModalTab === 'shop') {
-      title = 'SHOP';
+      title = msg('SHOP');
       icon = 'coins';
       info = this.player.chips;
     }
 
     if (this.activeModalTab === 'inventory') {
-      title = 'INVENTORY';
+      title = msg('INVENTORY');
       icon = 'coins';
       info = this.player.chips;
     }
@@ -328,7 +329,7 @@ class SCPNextRound extends CoreConsumer {
     };
 
     let buyLabel = html`
-      BUY
+      ${msg('BUY')}
       <pds-icon
         sprite="/public/icons/scp-icons.svg"
         icon="coin-vertical"
@@ -338,7 +339,7 @@ class SCPNextRound extends CoreConsumer {
     `;
 
     if (item.sold) {
-      buyLabel = 'SOLD';
+      buyLabel = msg('SOLD');
     }
 
     return html`<button
@@ -368,7 +369,7 @@ class SCPNextRound extends CoreConsumer {
       type="button"
       @click=${method[type]}
     >
-      SELL
+      ${msg('SELL')}
       <pds-icon
         sprite="/public/icons/scp-icons.svg"
         icon="coin-vertical"
@@ -388,7 +389,7 @@ class SCPNextRound extends CoreConsumer {
     if (!items.length) {
       return html`
         <div class="${tab}__empty ${tab}__placeholder">
-          <span>no ${type}</span>
+          <span>${msg('no')} ${type}</span>
         </div>
       `;
     }
@@ -458,7 +459,7 @@ class SCPNextRound extends CoreConsumer {
       </div>
       <div class="next-round__score-footer">
         <button class="btn-primary" type="button" @click=${this.showShop}>
-          CASH OUT
+          ${msg('CASH OUT')}
           <pds-icon
             sprite="/public/icons/scp-icons.svg"
             icon="coins"
@@ -473,7 +474,7 @@ class SCPNextRound extends CoreConsumer {
     return html`
       <div class="next-round__shop show">
         <div class="shop__container">
-          <h3>Jokers</h3>
+          <h3>${msg('Jokers')}</h3>
           <pds-scrollrow snap="start">
             ${this.shopItem(
               'shop',
@@ -485,7 +486,7 @@ class SCPNextRound extends CoreConsumer {
         </div>
 
         <div class="shop__container">
-          <h3>Vouchers</h3>
+          <h3>${msg('Vouchers')}</h3>
           <pds-scrollrow snap="start">
             ${this.shopItem('shop', 'vouchers', this.game.vouchers)}
           </pds-scrollrow>
@@ -497,10 +498,10 @@ class SCPNextRound extends CoreConsumer {
           type="button"
           @click=${this.toggleInventory}
         >
-          ${this.activeModalTab === 'shop' ? 'inventory' : 'shop'}
+          ${this.activeModalTab === 'shop' ? msg('inventory') : msg('shop')}
         </button>
         <button class="btn-primary" type="button" @click=${this.playNextLevel}>
-          play next
+          ${msg('play next')}
         </button>
       </div>
     `;
@@ -510,14 +511,14 @@ class SCPNextRound extends CoreConsumer {
     return html`
       <div class="next-round__inventory show">
         <div class="shop__container" ?empty=${!this.player.jokers.length}>
-          <h3>Jokers</h3>
+          <h3>${msg('Jokers')}</h3>
           <pds-scrollrow snap="start">
             ${this.shopItem('inventory', 'jokers', this.player.jokers)}
           </pds-scrollrow>
         </div>
 
         <div class="shop__container" ?empty=${!this.player.vouchers.length}>
-          <h3>Vouchers</h3>
+          <h3>${msg('Vouchers')}</h3>
           <pds-scrollrow snap="start">
             ${this.shopItem('inventory', 'vouchers', this.player.vouchers)}
           </pds-scrollrow>
@@ -529,10 +530,10 @@ class SCPNextRound extends CoreConsumer {
           type="button"
           @click=${this.toggleInventory}
         >
-          ${this.activeModalTab === 'shop' ? 'inventory' : 'shop'}
+          ${this.activeModalTab === 'shop' ? msg('inventory') : msg('shop')}
         </button>
         <button class="btn-primary" type="button" @click=${this.playNextLevel}>
-          play next
+          ${msg('play next')}
         </button>
       </div>
     `;

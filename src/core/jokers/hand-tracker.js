@@ -1,3 +1,4 @@
+import { msg, str } from '@lit/localize';
 import Joker from './base.js';
 
 export class HandTrackerJoker extends Joker {
@@ -11,12 +12,16 @@ export class HandTrackerJoker extends Joker {
 
   icon = 'detective-simple';
 
+  get name() {
+    return msg(str`${this.handName} Tracker`);
+  }
+
   get description() {
     return `
       <p>
-        Adds the number of times that <u>${this.handName}</u>
-        has been played to Mult.
-        Curr. <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up>
+        ${msg('Adds the number of times that')} <u>${this.handName}</u>
+        ${msg('has been played to Mult.')}
+        ${msg('Curr.')} <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up>
       </p>
     `;
   }
@@ -31,11 +36,10 @@ export class HandTrackerJoker extends Joker {
   }
 
   constructor(data) {
-    super(data);
+    super();
 
     this.rank = data.rank;
     this.handName = data.name;
-    this.name = `${data.name} Tracker`;
     this.bonusMultiplier = 0;
 
     if (this.rank === 3) {

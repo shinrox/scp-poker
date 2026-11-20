@@ -1,8 +1,7 @@
+import { msg, str } from '@lit/localize';
 import Joker from './base.js';
 
 export class CashJoker extends Joker {
-  name = 'Trash Bank';
-
   bonusMultiplier = 2;
 
   cashRatio = 5;
@@ -10,6 +9,10 @@ export class CashJoker extends Joker {
   quality = 1;
 
   icon = 'piggy-bank';
+
+  get name() {
+    return msg('Trash Bank');
+  }
 
   powerUps = [
     {
@@ -21,13 +24,13 @@ export class CashJoker extends Joker {
   get description() {
     return `
       <p>
-        <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> for every
+        <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> ${msg(str`for every`)}
         <pds-icon
           size="sm"
           icon="coins"
           sprite="/public/icons/scp-icons.svg">
         </pds-icon>
-        ${this.cashRatio} you have
+        ${this.cashRatio} ${msg('you have')}
       </p>
     `;
   }

@@ -1,8 +1,6 @@
 class Joker {
   uuid;
 
-  name;
-
   quality = 0;
 
   _price = 5;
@@ -33,9 +31,8 @@ class Joker {
     return this._sold;
   }
 
-  constructor({ name } = {}) {
+  constructor() {
     this.uuid = crypto.randomUUID();
-    this.name = name;
   }
 
   onBuy() {

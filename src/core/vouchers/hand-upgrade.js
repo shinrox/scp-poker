@@ -1,8 +1,7 @@
+import { msg, str } from '@lit/localize';
 import { Voucher } from './base.js';
 
 export class HandUpgrade extends Voucher {
-  name = 'Overstock';
-
   _price = 6;
 
   rank;
@@ -13,6 +12,10 @@ export class HandUpgrade extends Voucher {
 
   icon = 'upgrade-poker-hand';
 
+  get name() {
+    return msg(str`${this.handName} lvl up`);
+  }
+
   get powerUps() {
     return [
       { type: 'chips', value: `+${this.upgrade[0]}` },
@@ -21,7 +24,7 @@ export class HandUpgrade extends Voucher {
   }
 
   get description() {
-    return `Upgrade ${this.handName} hand, +${this.upgrade[0]} chips and +${this.upgrade[1]} mult`;
+    return msg(str`Upgrade ${this.handName} hand, +${this.upgrade[0]} chips and +${this.upgrade[1]} mult`);
   }
 
   constructor(data) {
@@ -29,7 +32,6 @@ export class HandUpgrade extends Voucher {
     const { rank, name, upgrade } = data;
     this.rank = rank;
     this.handName = name;
-    this.name = `${name} lvl up`;
     this.upgrade = upgrade;
 
     if (rank > 4) {

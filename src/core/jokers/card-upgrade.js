@@ -1,13 +1,16 @@
+import { msg, str } from '@lit/localize';
 import Joker from './base.js';
 
 export class CardUpgradeJoker extends Joker {
-  name = 'Card upgrade';
-
   bonusChips = 5;
 
   quality = 1;
 
   icon = 'up-out';
+
+  get name() {
+    return msg('Card upgrade');
+  }
 
   get powerUps() {
     return [{ type: 'chips', value: `+${this.bonusChips}` }];
@@ -15,9 +18,9 @@ export class CardUpgradeJoker extends Joker {
 
   get description() {
     return `
-      <p>Upgrade played card when scored.</p>
-      <p><scp-power-up type="chips" value="+${this.bonusChips}"></scp-power-up> chips per lvl</p>
-      <p>máx lvl. 10</p>
+      <p>${msg('Upgrade played card when scored.')}</p>
+      <p><scp-power-up type="chips" value="+${this.bonusChips}"></scp-power-up> ${msg('chips per lvl')}</p>
+      <p>${msg('Max lvl. 10')}</p>
       `;
   }
 

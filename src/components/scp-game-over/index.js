@@ -1,5 +1,6 @@
 import { PDS } from '@pure-ds/core';
 import { html, css } from 'lit';
+import { msg } from '@lit/localize';
 
 import CoreConsumer from '../core-consumer/index.js';
 
@@ -210,7 +211,7 @@ class SCPGameOver extends CoreConsumer {
   }
 
   getHandName(rank) {
-    return this.table?.payoutTable?.[rank]?.name || 'Unknown hand';
+    return this.table?.payoutTable?.[rank]?.name || msg('Unknown hand');
   }
 
   renderHistory() {
@@ -218,7 +219,7 @@ class SCPGameOver extends CoreConsumer {
 
     if (!history.length) {
       return html`<p class="surface-description">
-        No hands were played this game.
+        ${msg('No hands were played this game.')}
       </p>`;
     }
 
@@ -228,7 +229,7 @@ class SCPGameOver extends CoreConsumer {
           entry => html`
             <article class="score__round surface-card">
               <div class="score__round-header">
-                <span>Round ${entry.round}</span>
+                <span>${msg('Round')} ${entry.round}</span>
                 <span class="badge badge-info"
                   >${this.getHandName(entry.rank)}</span
                 >
@@ -248,7 +249,7 @@ class SCPGameOver extends CoreConsumer {
               </div>
 
               <div class="score__round-footer">
-                <span>Round score</span>
+                <span>${msg('Round score')}</span>
                 <span>
                   <pds-icon
                     sprite="/public/icons/scp-icons.svg"
@@ -344,7 +345,7 @@ class SCPGameOver extends CoreConsumer {
   }
 
   renderHeader() {
-    return html`<h4>GAME OVER</h4>
+    return html`<h4>${msg('GAME OVER')}</h4>
       <span class="header__icon">
         <pds-icon
           sprite="/public/icons/scp-icons.svg"
@@ -362,11 +363,11 @@ class SCPGameOver extends CoreConsumer {
       <div class="game-over__content">
         <div class="game-over__stats">
           <div class="game-over__stat-item surface-description">
-            <span class="game-over__stat-key">Played hands</span>
+            <span class="game-over__stat-key">${msg('Played hands')}</span>
             <span class="game-over__stat-value">${history.length}</span>
           </div>
           <div class="game-over__stat-item surface-description">
-            <span class="game-over__stat-key">Max round score</span>
+            <span class="game-over__stat-key">${msg('Max round score')}</span>
             <span class="game-over__stat-value">
               <pds-icon
                 sprite="/public/icons/scp-icons.svg"
@@ -376,7 +377,7 @@ class SCPGameOver extends CoreConsumer {
             </span>
           </div>
           <div class="game-over__stat-item surface-description">
-            <span class="game-over__stat-key">Last round score</span>
+            <span class="game-over__stat-key">${msg('Last round score')}</span>
             <span class="game-over__stat-value">
               <pds-icon
                 sprite="/public/icons/scp-icons.svg"
@@ -386,7 +387,7 @@ class SCPGameOver extends CoreConsumer {
             </span>
           </div>
           <div class="game-over__stat-item surface-description">
-            <span class="game-over__stat-key">Final player score</span>
+            <span class="game-over__stat-key">${msg('Final player score')}</span>
             <span class="game-over__stat-value">
               <pds-icon
                 sprite="/public/icons/scp-icons.svg"
@@ -413,11 +414,11 @@ class SCPGameOver extends CoreConsumer {
         </div>
         <div class="game-over__footer">
           <button class="btn-secondary" type="button" @click=${this.quitGame}>
-            QUIT
+            ${msg('QUIT')}
           </button>
 
           <button class="btn-primary" type="button" @click=${this.restart}>
-            RESTART
+            ${msg('RESTART')}
           </button>
         </div>
       </scp-dialog>

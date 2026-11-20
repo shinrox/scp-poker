@@ -1,13 +1,21 @@
 import '@virtualstate/navigation/polyfill';
+import { configureLocalization } from '@lit/localize';
 import { PDS } from '@pure-ds/core';
 import SCPProvider from './components/scp-provider/index.js';
 import SCPConsent from './components/scp-consent/index.js';
 
 import { checkConsent } from './core/tracking/index.js';
+import { sourceLocale, targetLocales } from './generated/locale-codes.js';
 
 if (!window.URLPattern) {
   await import('urlpattern-polyfill');
 }
+
+export const { getLocale, setLocale } = configureLocalization({
+  sourceLocale,
+  targetLocales,
+  loadLocale: locale => import(/* @vite-ignore */ `./generated/locales/${locale}.js`),
+});
 
 await PDS.start({
   preloadStyles: true,

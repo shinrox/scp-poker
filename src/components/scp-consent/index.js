@@ -1,5 +1,6 @@
 import { PDS } from '@pure-ds/core';
 import { LitElement, html, css } from 'lit';
+import { msg } from '@lit/localize';
 import { CONSENT } from '../../core/tracking/index.js';
 
 const styles = PDS.createStylesheet(css`
@@ -46,20 +47,20 @@ class SCPConsent extends LitElement {
   render() {
     return html`
       <div class="consent card surface-overlay flex flex-col gap-sm">
-        <p><small>This site use cookies for usage improvements</small></p>
+        <p><small>${msg('This site use cookies for usage improvements')}</small></p>
 
         <div class="consent__links flex justify-around">
-          <a href="/license.html"><small>license</small></a>
-          <a href="/privacy.html"><small>privacy</small></a>
-          <a href="/terms.html"><small>terms of use</small></a>
+          <a href="/license.html"><small>${msg('license')}</small></a>
+          <a href="/privacy.html"><small>${msg('privacy')}</small></a>
+          <a href="/terms.html"><small>${msg('terms of use')}</small></a>
         </div>
 
         <div class="btn-group flex justify-around">
           <button class="btn-outline btn-sm" @click=${this.denyCookies}>
-            deny
+            ${msg('deny')}
           </button>
           <button class="btn-primary btn-sm" @click=${this.allowCookies}>
-            allow
+            ${msg('allow')}
           </button>
         </div>
       </div>

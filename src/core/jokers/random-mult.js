@@ -1,13 +1,15 @@
+import { msg } from '@lit/localize';
 import Joker from './base.js';
-
 import { getRandom } from '../utils/index.js';
 
 export class RandomMultJoker extends Joker {
-  name = 'Random Mult';
-
   maxBonusMultiplier = 25;
 
   icon = 'clown-makeup';
+
+  get name() {
+    return msg('Random Mult');
+  }
 
   powerUps = [
     {
@@ -19,7 +21,7 @@ export class RandomMultJoker extends Joker {
   get description() {
     return `
       <p>
-        <scp-power-up type="mult" value="+RANDOM"></scp-power-up> (0 to ${this.maxBonusMultiplier})
+        <scp-power-up type="mult" value="+RANDOM"></scp-power-up> (0 ${msg('to')} ${this.maxBonusMultiplier})
       </p>
     `;
   }

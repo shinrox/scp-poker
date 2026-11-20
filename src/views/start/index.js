@@ -1,5 +1,6 @@
 import { PDS } from '@pure-ds/core';
 import { css, html, LitElement } from 'lit';
+import { msg } from '@lit/localize';
 
 const styles = PDS.createStylesheet(css`
   :host {
@@ -125,41 +126,41 @@ export class ViewStart extends LitElement {
       </h4>
       <button
         class="btn-outline"
-        title="New game"
+        title=${msg('New game')}
         data-shortchut="n"
         @click=${this.startGame}
       >
-        NEW GAME (N)
+        ${msg('NEW GAME (N)')}
       </button>
       <button
         class="btn-outline"
-        title="Load game"
+        title=${msg('Load game')}
         data-shortchut="l"
         @click=${this.loadGame}
       >
-        LOAD GAME (L)
+        ${msg('LOAD GAME (L)')}
       </button>
 
       <div class="game-options">
         <button
           class="game-info btn-outline"
-          title="Game info"
+          title=${msg('Game info')}
           data-shortchut="i"
           @click=${this.showInfo}
         >
-          INFO (I)
+          ${msg('INFO (I)')}
         </button>
 
         <button
           class="game-settings btn-outline"
-          title="Game settings"
+          title=${msg('Game settings')}
           data-shortchut="s"
           @click=${this.showSettings}
         >
           <pds-icon
             sprite="/public/icons/scp-icons.svg"
             icon="gear"
-            aria-label="Game Settings"
+            aria-label=${msg('Game Settings')}
           ></pds-icon>
           (S)
         </button>
@@ -167,8 +168,8 @@ export class ViewStart extends LitElement {
 
       <div class="game-footer">
         <p>
-          &copy; ${new Date().getFullYear()} JS.G | All rights reserved |
-          <a href="/license.html" target="_blank" rel="noopener">license</a>
+          &copy; ${new Date().getFullYear()} JS.G | ${msg('All rights reserved')} |
+          <a href="/license.html" target="_blank" rel="noopener">${msg('license')}</a>
         </p>
       </div>
     `;

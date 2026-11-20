@@ -1,11 +1,14 @@
+import { msg } from '@lit/localize';
 import Joker from './base.js';
 
 export class LowestHandRankJoker extends Joker {
-  name = 'Minority power';
-
   bonusMultiplier = 2;
 
   icon = 'raised-fist';
+
+  get name() {
+    return msg('Minority power');
+  }
 
   powerUps = [
     {
@@ -17,7 +20,7 @@ export class LowestHandRankJoker extends Joker {
   get description() {
     return `
       <p>
-        Adds <u>${this.bonusMultiplier} times</u> the chips of the <u>lowest</u> ranked card held in hand to mult
+        ${msg('Adds')} <u>${this.bonusMultiplier} ${msg('times')}</u> ${msg('the chips of the')} <u>${msg('lowest')}</u> ${msg('ranked card held in hand to mult')}
       </p>
     `;
   }

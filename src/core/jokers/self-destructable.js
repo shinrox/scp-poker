@@ -1,13 +1,16 @@
+import { msg } from '@lit/localize';
 import Joker from './base.js';
 
 export class SelfDestructableJoker extends Joker {
-  name = 'Tic Tac';
-
   _price = 4;
 
   growth = 25;
 
   icon = 'gas-mask';
+
+  get name() {
+    return msg('Tic Tac');
+  }
 
   get powerUps() {
     return [
@@ -24,7 +27,7 @@ export class SelfDestructableJoker extends Joker {
         <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up>
       </p>
       <p>
-        <scp-power-up type="mult" value="-5"></scp-power-up> per round, gains its sell price after last use
+        <scp-power-up type="mult" value="-5"></scp-power-up> ${msg('per round, gains its sell price after last use')}
       </p>
     `;
   }

@@ -1,5 +1,6 @@
 import { PDS } from '@pure-ds/core';
 import { html, css } from 'lit';
+import { msg } from '@lit/localize';
 import CoreConsumer from '../core-consumer/index.js';
 
 const styles = PDS.createStylesheet(css`
@@ -30,7 +31,6 @@ class SCPHelp extends CoreConsumer {
   static properties = {
     activeModal: { type: String, state: true },
     activeModalTab: { type: String, state: true },
-    buttons: { type: Array, state: true },
   };
 
   constructor() {
@@ -43,13 +43,15 @@ class SCPHelp extends CoreConsumer {
       this.activeModal = this.ui.activeModal;
       this.activeModalTab = this.ui.activeModalTab;
     }
+  }
 
-    this.buttons = [
-      { label: 'Info (I)', tab: 'info' },
-      { label: 'Deck (D)', tab: 'deck' },
-      { label: 'Hands (H)', tab: 'hands' },
-      { label: 'Jokers (J)', tab: 'jokers' },
-      { label: 'Settings (S)', tab: 'settings' },
+  get buttons() {
+    return [
+      { label: msg('Info (I)'), tab: 'info' },
+      { label: msg('Deck (D)'), tab: 'deck' },
+      { label: msg('Hands (H)'), tab: 'hands' },
+      { label: msg('Jokers (J)'), tab: 'jokers' },
+      { label: msg('Settings (S)'), tab: 'settings' },
     ];
   }
 

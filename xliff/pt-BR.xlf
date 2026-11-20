@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+<file target-language="pt-BR" source-language="en" original="lit-localize-inputs" datatype="plaintext">
+<body>
+<trans-unit id="s276960b2cf07285d">
+  <source>This site use cookies for usage improvements</source>
+  <target>Este site usa cookies para melhorias de uso</target>
+</trans-unit>
+<trans-unit id="sc56e382dd98062e7">
+  <source>privacy</source>
+  <target>privacidade</target>
+</trans-unit>
+<trans-unit id="s24315e489293e8c6">
+  <source>terms of use</source>
+  <target>termos de uso</target>
+</trans-unit>
+<trans-unit id="sa5da0d67426e6747">
+  <source>deny</source>
+  <target>recusar</target>
+</trans-unit>
+<trans-unit id="s69cf87bb73bb55b2">
+  <source>allow</source>
+  <target>aceitar</target>
+</trans-unit>
+<trans-unit id="s1d47a6f842901632">
+  <source>Unknown hand</source>
+  <target>Mão desconhecida</target>
+</trans-unit>
+<trans-unit id="s34ca3c60004d4420">
+  <source>No hands were played this game.</source>
+  <target>Nenhuma mão foi jogada nesta partida.</target>
+</trans-unit>
+<trans-unit id="s43f1ffa8263b3f7b">
+  <source>Round</source>
+  <target>Rodada</target>
+</trans-unit>
+<trans-unit id="s2165bf46a71a4229">
+  <source>Round score</source>
+  <target>Pontuação da rodada</target>
+</trans-unit>
+<trans-unit id="sf0e02cb040ccdaaf">
+  <source>GAME OVER</source>
+  <target>FIM DE JOGO</target>
+</trans-unit>
+<trans-unit id="sd2221b08f24ebbe8">
+  <source>Played hands</source>
+  <target>Mãos jogadas</target>
+</trans-unit>
+<trans-unit id="s866b7980d52c219f">
+  <source>Max round score</source>
+  <target>Maior pontuação de rodada</target>
+</trans-unit>
+<trans-unit id="sf7c77893c04a6fff">
+  <source>Last round score</source>
+  <target>Pontuação da última rodada</target>
+</trans-unit>
+<trans-unit id="sd213853a52fc55c2">
+  <source>Final player score</source>
+  <target>Pontuação final do jogador</target>
+</trans-unit>
+<trans-unit id="s3206621315ca57b6">
+  <source>QUIT</source>
+  <target>SAIR</target>
+</trans-unit>
+<trans-unit id="sfd3e6f0855a9428c">
+  <source>RESTART</source>
+  <target>REINICIAR</target>
+</trans-unit>
+<trans-unit id="s25488e19b8cd6f11">
+  <source>Lvl</source>
+  <target>Nível</target>
+</trans-unit>
+<trans-unit id="sef49aec68fd1dc66">
+  <source>Name</source>
+  <target>Nome</target>
+</trans-unit>
+<trans-unit id="s7d684b6257284e55">
+  <source>Score</source>
+  <target>Pontuação</target>
+</trans-unit>
+<trans-unit id="s9a349c51b584eec9">
+  <source># Played</source>
+  <target># Jogadas</target>
+</trans-unit>
+<trans-unit id="s44ee45936c9c15e7">
+  <source>Info (I)</source>
+  <target>Info (I)</target>
+</trans-unit>
+<trans-unit id="sf2954ccde5b5f06f">
+  <source>Deck (D)</source>
+  <target>Baralho (D)</target>
+</trans-unit>
+<trans-unit id="sc8b0cdb508f3795e">
+  <source>Hands (H)</source>
+  <target>Mãos (H)</target>
+</trans-unit>
+<trans-unit id="s6c39d8215d24e0d4">
+  <source>Jokers (J)</source>
+  <target>Coringas (J)</target>
+</trans-unit>
+<trans-unit id="sf9ddc910fc2ff630">
+  <source>Settings (S)</source>
+  <target>Configurações (S)</target>
+</trans-unit>
+<trans-unit id="s0d418503f33e848d">
+  <source>ROUND <x id="0" equiv-text="${this.game.round}"/></source>
+  <target>RODADA <x id="0" equiv-text="${this.game.round}"/></target>
+</trans-unit>
+<trans-unit id="s5bce1f2446a22709">
+  <source>SHOP</source>
+  <target>LOJA</target>
+</trans-unit>
+<trans-unit id="sf6ba048367c140ff">
+  <source>INVENTORY</source>
+  <target>INVENTÁRIO</target>
+</trans-unit>
+<trans-unit id="s15fd6319b0b6ec2b">
+  <source>BUY</source>
+  <target>COMPRAR</target>
+</trans-unit>
+<trans-unit id="s7450ca245418b65f">
+  <source>SOLD</source>
+  <target>VENDIDO</target>
+</trans-unit>
+<trans-unit id="s420ae024381a4545">
+  <source>SELL</source>
+  <target>VENDER</target>
+</trans-unit>
+<trans-unit id="s08b35907b5589afa">
+  <source>no</source>
+  <target>sem</target>
+</trans-unit>
+<trans-unit id="s822bbe7195ba123a">
+  <source>CASH OUT</source>
+  <target>RESGATAR</target>
+</trans-unit>
+<trans-unit id="s465476156ec47a1d">
+  <source>Jokers</source>
+  <target>Coringas</target>
+</trans-unit>
+<trans-unit id="s80bea0406ebc341e">
+  <source>Vouchers</source>
+  <target>Vouchers</target>
+</trans-unit>
+<trans-unit id="s1de86446633071df">
+  <source>inventory</source>
+  <target>inventário</target>
+</trans-unit>
+<trans-unit id="s46dc5e18e28e2409">
+  <source>shop</source>
+  <target>loja</target>
+</trans-unit>
+<trans-unit id="s7af4f58dd8c91944">
+  <source>play next</source>
+  <target>próxima rodada</target>
+</trans-unit>
+<trans-unit id="s624c45762521b794">
+  <source>chips</source>
+  <target>fichas</target>
+</trans-unit>
+<trans-unit id="sb6ba5ea29324f12f">
+  <source>mult</source>
+  <target>mult</target>
+</trans-unit>
+<trans-unit id="s58e3c0b38a4f427b">
+  <source>ROUND</source>
+  <target>RODADA</target>
+</trans-unit>
+<trans-unit id="sbdd25a589f5f0b0f">
+  <source>score at least</source>
+  <target>pontuação mínima</target>
+</trans-unit>
+<trans-unit id="s78f6c49d55e63c9c">
+  <source>Current score</source>
+  <target>Pontuação atual</target>
+</trans-unit>
+<trans-unit id="sc10e63fbe7f624f5">
+  <source>score</source>
+  <target>pontuação</target>
+</trans-unit>
+<trans-unit id="se541b8579511f169">
+  <source>Current hand chips and multipliers</source>
+  <target>Fichas e multiplicadores da mão atual</target>
+</trans-unit>
+<trans-unit id="sbdd399c5c78b7680">
+  <source>Current hand chips</source>
+  <target>Fichas da mão atual</target>
+</trans-unit>
+<trans-unit id="s178ecc92deb5bd8a">
+  <source>Current hand multiplier</source>
+  <target>Multiplicador da mão atual</target>
+</trans-unit>
+<trans-unit id="s51de95a837632ef2">
+  <source>Hands left</source>
+  <target>Mãos restantes</target>
+</trans-unit>
+<trans-unit id="s6912e56968e49cef">
+  <source>Discards left</source>
+  <target>Descartes restantes</target>
+</trans-unit>
+<trans-unit id="sfc7030cbf2dcdba2">
+  <source>Discard selected</source>
+  <target>Descartar selecionadas</target>
+</trans-unit>
+<trans-unit id="s6dcd305ed4abcd38">
+  <source>Play selected</source>
+  <target>Jogar selecionadas</target>
+</trans-unit>
+<trans-unit id="sc0bd828d4f9c8e3a">
+  <source>Sort hand</source>
+  <target>Ordenar mão</target>
+</trans-unit>
+<trans-unit id="s61a13e068a07ab22">
+  <source>Rank (R)</source>
+  <target>Valor (R)</target>
+</trans-unit>
+<trans-unit id="s0809b75ccd6f5ee8">
+  <source>Suit (S)</source>
+  <target>Naipe (S)</target>
+</trans-unit>
+<trans-unit id="s664a8e6c99e374be">
+  <source>More options</source>
+  <target>Mais opções</target>
+</trans-unit>
+<trans-unit id="s495fffcdf9f3e1fc">
+  <source>Quit (Q)</source>
+  <target>Sair (Q)</target>
+</trans-unit>
+<trans-unit id="s800627053188e0c6">
+  <source>select cards</source>
+  <target>selecione cartas</target>
+</trans-unit>
+<trans-unit id="s99197563b6a0ea0f">
+  <source>Card upgrade</source>
+  <target>Melhoria de carta</target>
+</trans-unit>
+<trans-unit id="s9e5f3b6701b7d9d0">
+  <source>Upgrade played card when scored.</source>
+  <target>Melhora a carta jogada ao pontuar.</target>
+</trans-unit>
+<trans-unit id="s81401f073aaea2c5">
+  <source>chips per lvl</source>
+  <target>fichas por nível</target>
+</trans-unit>
+<trans-unit id="sb6db0f6a1a81b0e8">
+  <source>Max lvl. 10</source>
+  <target>Nível máx. 10</target>
+</trans-unit>
+<trans-unit id="s3408e3c2affd32ad">
+  <source>Trash Bank</source>
+  <target>Banco do Lixo</target>
+</trans-unit>
+<trans-unit id="se8c8a8a486339433">
+  <source>for every</source>
+  <target>para cada</target>
+</trans-unit>
+<trans-unit id="s61e194a7f9fa221a">
+  <source>you have</source>
+  <target>que você tiver</target>
+</trans-unit>
+<trans-unit id="s220c2cdc973709f4">
+  <source>Chips</source>
+  <target>Fichas</target>
+</trans-unit>
+<trans-unit id="s699004ea223c2923">
+  <source>for each remaining discard</source>
+  <target>para cada descarte restante</target>
+</trans-unit>
+<trans-unit id="s83b5016aac52109b">
+  <source>Face Joker</source>
+  <target>Coringa de Figuras</target>
+</trans-unit>
+<trans-unit id="s333ddb6ddffdb402">
+  <source>Played</source>
+  <target>Cartas</target>
+</trans-unit>
+<trans-unit id="s8000f5c96a90873b">
+  <source>face cards</source>
+  <target>figuras jogadas</target>
+</trans-unit>
+<trans-unit id="scfdedd722b3407fc">
+  <source>give</source>
+  <target>concedem</target>
+</trans-unit>
+<trans-unit id="s6281e21f027139c9">
+  <source>when scored</source>
+  <target>ao pontuar</target>
+</trans-unit>
+<trans-unit id="se88debce9649eda5">
+  <source><x id="0" equiv-text="${this.handName}"/> Tracker</source>
+  <target>Rastreador de <x id="0" equiv-text="${this.handName}"/></target>
+</trans-unit>
+<trans-unit id="sfaceaa479d77aca7">
+  <source>Adds the number of times that</source>
+  <target>Adiciona o número de vezes que</target>
+</trans-unit>
+<trans-unit id="s39c2d0fcc46f65f7">
+  <source>has been played to Mult.</source>
+  <target>foi jogada ao Mult.</target>
+</trans-unit>
+<trans-unit id="sc34e703c35618af1">
+  <source>Curr.</source>
+  <target>Atual.</target>
+</trans-unit>
+<trans-unit id="sa382a3ee5f01f495">
+  <source><x id="0" equiv-text="${this.handName}"/> Mult</source>
+  <target><x id="0" equiv-text="${this.handName}"/> Mult</target>
+</trans-unit>
+<trans-unit id="s4e585eeea351a038">
+  <source>contains</source>
+  <target>contém</target>
+</trans-unit>
+<trans-unit id="s08b74507b55c61d5">
+  <source>is</source>
+  <target>é</target>
+</trans-unit>
+<trans-unit id="s6f4105fc0dc47c0e">
+  <source>if played hand</source>
+  <target>se a mão jogada</target>
+</trans-unit>
+<trans-unit id="s4f549fbc70fb641b">
+  <source>Minority power</source>
+  <target>Poder da Minoria</target>
+</trans-unit>
+<trans-unit id="s4af5ab8aeb88dd25">
+  <source>Adds</source>
+  <target>Adiciona</target>
+</trans-unit>
+<trans-unit id="s29338c6c39286cb5">
+  <source>times</source>
+  <target>vezes</target>
+</trans-unit>
+<trans-unit id="s73a59089472d0313">
+  <source>the chips of the</source>
+  <target>as fichas da</target>
+</trans-unit>
+<trans-unit id="s81ca2e4420cc4e1b">
+  <source>lowest</source>
+  <target>menor</target>
+</trans-unit>
+<trans-unit id="s3e5dcb2bc9495d92">
+  <source>ranked card held in hand to mult</source>
+  <target>carta na mão ao mult</target>
+</trans-unit>
+<trans-unit id="se1485fae9495650f">
+  <source>Mult</source>
+  <target>Mult</target>
+</trans-unit>
+<trans-unit id="sf59b250f33935f4a">
+  <source>No discards left</source>
+  <target>Sem descartes</target>
+</trans-unit>
+<trans-unit id="s9bf6bff64f32f639">
+  <source>when</source>
+  <target>quando</target>
+</trans-unit>
+<trans-unit id="sc43d5cc1209e36d2">
+  <source>discards remaining</source>
+  <target>descartes restantes</target>
+</trans-unit>
+<trans-unit id="sfca6631fe12ab35c">
+  <source>Random Mult</source>
+  <target>Mult Aleatório</target>
+</trans-unit>
+<trans-unit id="s08c83907b56ac0a4">
+  <source>to</source>
+  <target>a</target>
+</trans-unit>
+<trans-unit id="s15aea05ded64359f">
+  <source>Tic Tac</source>
+  <target>Tic Tac</target>
+</trans-unit>
+<trans-unit id="s1d857c51050b0ce4">
+  <source>per round, gains its sell price after last use</source>
+  <target>por rodada, ganha seu valor de venda no último uso</target>
+</trans-unit>
+<trans-unit id="sfe50487d25453644">
+  <source>Suit <x id="0" equiv-text="${this.suit}"/> Mult</source>
+  <target>Mult Naipe <x id="0" equiv-text="${this.suit}"/></target>
+</trans-unit>
+<trans-unit id="s15ae9f48a753f3e7">
+  <source>Played cards with</source>
+  <target>Cartas jogadas com</target>
+</trans-unit>
+<trans-unit id="s41cb1ad506314269">
+  <source>suit give</source>
+  <target>naipe concedem</target>
+</trans-unit>
+<trans-unit id="s2fc59a5899b6f10f">
+  <source>Trash pile</source>
+  <target>Pilha de Lixo</target>
+</trans-unit>
+<trans-unit id="s4c95d5c5129779a7">
+  <source>Increase player max discards</source>
+  <target>Aumenta o máximo de descartes do jogador</target>
+</trans-unit>
+<trans-unit id="s3295a060dff86e32">
+  <source>Big hand</source>
+  <target>Mão Grande</target>
+</trans-unit>
+<trans-unit id="s2da2e48899e2cdc6">
+  <source>Increase player max hand size +1</source>
+  <target>Aumenta o tamanho máximo da mão em +1</target>
+</trans-unit>
+<trans-unit id="s9d9a920e56e5c470">
+  <source><x id="0" equiv-text="${this.handName}"/> lvl up</source>
+  <target><x id="0" equiv-text="${this.handName}"/> nível acima</target>
+</trans-unit>
+<trans-unit id="s82889fa20d4dcf5c">
+  <source>Upgrade <x id="0" equiv-text="${this.handName}"/> hand, +<x id="1" equiv-text="${this.upgrade[0]}"/> chips and +<x id="2" equiv-text="${this.upgrade[1]}"/> mult</source>
+  <target>Melhora a mão <x id="0" equiv-text="${this.handName}"/>, +<x id="1" equiv-text="${this.upgrade[0]}"/> fichas e +<x id="2" equiv-text="${this.upgrade[1]}"/> mult</target>
+</trans-unit>
+<trans-unit id="sa296b710e42aae7e">
+  <source>Hands Up</source>
+  <target>Mais Mãos</target>
+</trans-unit>
+<trans-unit id="s92f866c6aadcd04a">
+  <source>Increase player max hands +1</source>
+  <target>Aumenta o máximo de mãos do jogador em +1</target>
+</trans-unit>
+<trans-unit id="se926c8d769b23a86">
+  <source>Plus Hand</source>
+  <target>Mão Extra</target>
+</trans-unit>
+<trans-unit id="s67ffddc0ae85b07f">
+  <source>Increase playing hand size +1</source>
+  <target>Aumenta o tamanho da mão jogável em +1</target>
+</trans-unit>
+<trans-unit id="s1392ea1d8a378cfe">
+  <source>Discount</source>
+  <target>Desconto</target>
+</trans-unit>
+<trans-unit id="s7f02e8704012cc7f">
+  <source>Shop items gets 20% cheaper</source>
+  <target>Itens da loja ficam 20% mais baratos</target>
+</trans-unit>
+<trans-unit id="s2352f5e03ea4dca8">
+  <source>Clown Car</source>
+  <target>Carro de Palhaço</target>
+</trans-unit>
+<trans-unit id="sf59c31a99721d66b">
+  <source>Add <x id="0" equiv-text="${this.bonusItems}"/> joker slots at shop</source>
+  <target>Adiciona <x id="0" equiv-text="${this.bonusItems}"/> espaço(s) de coringa na loja</target>
+</trans-unit>
+<trans-unit id="se231728e3042d851">
+  <source>New game</source>
+  <target>Novo jogo</target>
+</trans-unit>
+<trans-unit id="sfd7697264246b1cc">
+  <source>NEW GAME (N)</source>
+  <target>NOVO JOGO (N)</target>
+</trans-unit>
+<trans-unit id="s8720d90335057369">
+  <source>Load game</source>
+  <target>Carregar jogo</target>
+</trans-unit>
+<trans-unit id="sa735013e49aaebb2">
+  <source>LOAD GAME (L)</source>
+  <target>CARREGAR JOGO (L)</target>
+</trans-unit>
+<trans-unit id="s08ac9b4c79b49525">
+  <source>Game info</source>
+  <target>Informações do jogo</target>
+</trans-unit>
+<trans-unit id="sc5053551e3d30d87">
+  <source>INFO (I)</source>
+  <target>INFO (I)</target>
+</trans-unit>
+<trans-unit id="sed1351b4a0fd2b08">
+  <source>Game settings</source>
+  <target>Configurações do jogo</target>
+</trans-unit>
+<trans-unit id="s38923ce36b679428">
+  <source>Game Settings</source>
+  <target>Configurações do Jogo</target>
+</trans-unit>
+<trans-unit id="sdcd1efc06af80825">
+  <source>All rights reserved</source>
+  <target>Todos os direitos reservados</target>
+</trans-unit>
+<trans-unit id="s31c81591587fa9c4">
+  <source>license</source>
+  <target>licença</target>
+</trans-unit>
+</body>
+</file>
+</xliff>

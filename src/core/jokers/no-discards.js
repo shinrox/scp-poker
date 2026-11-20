@@ -1,11 +1,14 @@
+import { msg } from '@lit/localize';
 import Joker from './base.js';
 
 export class NoDiscardsJoker extends Joker {
-  name = 'No discards left';
-
   bonusMultiplier = 10;
 
   icon = 'trash-simple';
+
+  get name() {
+    return msg('No discards left');
+  }
 
   powerUps = [
     {
@@ -17,7 +20,7 @@ export class NoDiscardsJoker extends Joker {
   get description() {
     return `
       <p>
-        <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> when <u>0</u> discards remaining
+        <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> ${msg('when')} <u>0</u> ${msg('discards remaining')}
       </p>
     `;
   }

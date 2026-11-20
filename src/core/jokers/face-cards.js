@@ -1,11 +1,14 @@
+import { msg } from '@lit/localize';
 import Joker from './base.js';
 
 export class FaceJoker extends Joker {
-  name = 'Face Joker';
-
   bonusMultiplier = 3;
 
   icon = 'upgrade-shop-items';
+
+  get name() {
+    return msg('Face Joker');
+  }
 
   powerUps = [
     {
@@ -17,7 +20,7 @@ export class FaceJoker extends Joker {
   get description() {
     return `
       <p>
-        Played <u>face cards</u> give <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> when scored
+        ${msg('Played')} <u>${msg('face cards')}</u> ${msg('give')} <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> ${msg('when scored')}
       </p>
     `;
   }

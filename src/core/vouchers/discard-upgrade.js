@@ -1,10 +1,7 @@
+import { msg } from '@lit/localize';
 import { Voucher } from './base.js';
 
 export class DiscardUpgrade extends Voucher {
-  name = 'Trash pile';
-
-  description = 'Increase player max discards';
-
   _price = 8;
 
   bonusDiscards = 1;
@@ -12,6 +9,14 @@ export class DiscardUpgrade extends Voucher {
   icon = 'trash-simple';
 
   powerUps = [{ type: 'discard', value: '+1', icon: true }];
+
+  get name() {
+    return msg('Trash pile');
+  }
+
+  get description() {
+    return msg('Increase player max discards');
+  }
 
   onBuy(data) {
     super.onBuy();

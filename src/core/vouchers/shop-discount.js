@@ -1,10 +1,7 @@
+import { msg } from '@lit/localize';
 import { Voucher } from './base.js';
 
 export class ShopDiscount extends Voucher {
-  name = 'Discount';
-
-  description = 'Shop items gets 20% cheaper';
-
   _price = 10;
 
   quality = 1;
@@ -14,6 +11,14 @@ export class ShopDiscount extends Voucher {
   icon = 'coin-vertical';
 
   powerUps = [{ type: 'price', value: '-20%', icon: true }];
+
+  get name() {
+    return msg('Discount');
+  }
+
+  get description() {
+    return msg('Shop items gets 20% cheaper');
+  }
 
   onBuy() {
     super.onBuy();

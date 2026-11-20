@@ -29,16 +29,19 @@
     "pds:import": "pds-import",
     "pds:mcp:server": "pds-mcp-server",
     "pds:mcp:health": "pds-mcp-health",
-    "pds:mcp:eval": "pds-mcp-eval"
+    "pds:mcp:eval": "pds-mcp-eval",
+    "i18n:extract": "lit-localize extract",
+    "i18n:build": "lit-localize build"
   },
   "dependencies": {
     "@lit-labs/motion": "1.1.0",
     "@lit-labs/router": "^0.1.4",
     "@lit/context": "^1.1.6",
-    "@pure-ds/core": "^0.7.69",
+    "@lit/localize": "^0.12.2",
+    "@pure-ds/core": "^0.7.84",
     "@virtualstate/navigation": "^1.0.1-alpha.212",
     "gsap": "3.12.7",
-    "lit": "^3.3.1",
+    "lit": "^3.3.3",
     "pokersolver": "^2.1.4",
     "pure-web": "^1.1.30",
     "urlpattern-polyfill": "^10.1.0"
@@ -53,6 +56,7 @@
     "@babel/plugin-transform-private-property-in-object": "^7.27.1",
     "@babel/preset-env": "^7.28.3",
     "@custom-elements-manifest/analyzer": "^0.10.3",
+    "@lit/localize-tools": "^0.8.2",
     "@open-wc/dev-server-hmr": "^0.2.0",
     "@open-wc/eslint-config": "^12.0.3",
     "@open-wc/testing": "^4.0.0",

@@ -1,3 +1,4 @@
+import { msg, str } from '@lit/localize';
 import Joker from './base.js';
 
 export class HandJoker extends Joker {
@@ -13,6 +14,10 @@ export class HandJoker extends Joker {
 
   icon = 'tracker';
 
+  get name() {
+    return msg(str`${this.handName} Mult`);
+  }
+
   get powerUps() {
     return [
       {
@@ -23,22 +28,21 @@ export class HandJoker extends Joker {
   }
 
   get description() {
-    const prefix = this.possibleMatches.length > 1 ? 'contains' : 'is';
+    const prefix = this.possibleMatches.length > 1 ? msg('contains') : msg('is');
 
     return `
       <p>
         <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up>
-        if played hand ${prefix} <u>${this.handName}</u>
+        ${msg('if played hand')} ${prefix} <u>${this.handName}</u>
       </p>
     `;
   }
 
   constructor(data) {
-    super(data);
+    super();
     const { rank, name, possibleMatches = [] } = data;
     this.rank = rank;
     this.handName = name;
-    this.name = `${name} Mult`;
     this.possibleMatches = [this.rank, ...possibleMatches];
 
     if (this.rank === 3) {

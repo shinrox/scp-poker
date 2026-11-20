@@ -1,10 +1,7 @@
+import { msg } from '@lit/localize';
 import { Voucher } from './base.js';
 
 export class HandSizeUpgrade extends Voucher {
-  name = 'Big hand';
-
-  description = 'Increase player max hand size +1';
-
   _price = 10;
 
   bonusHand = 1;
@@ -12,6 +9,14 @@ export class HandSizeUpgrade extends Voucher {
   icon = 'upgrade-max-hand-size';
 
   powerUps = [{ type: 'hand', value: '+1', icon: true }];
+
+  get name() {
+    return msg('Big hand');
+  }
+
+  get description() {
+    return msg('Increase player max hand size +1');
+  }
 
   onBuy(data) {
     super.onBuy();

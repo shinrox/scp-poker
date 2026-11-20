@@ -1,13 +1,16 @@
+import { msg } from '@lit/localize';
 import Joker from './base.js';
 
 export class MultJoker extends Joker {
-  name = 'Mult';
-
   _price = 2;
 
   bonusMultiplier = 4;
 
   icon = 'up-out';
+
+  get name() {
+    return msg('Mult');
+  }
 
   powerUps = [
     {

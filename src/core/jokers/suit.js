@@ -1,3 +1,4 @@
+import { msg, str } from '@lit/localize';
 import Joker from './base.js';
 
 export class SuitJoker extends Joker {
@@ -34,19 +35,21 @@ export class SuitJoker extends Joker {
     super();
 
     this.suit = suit;
+  }
 
-    this.name = `Suit ${suit} Mult`;
+  get name() {
+    return msg(str`Suit ${this.suit} Mult`);
   }
 
   get description() {
     return `
       <p>
-        Played cards with
+        ${msg('Played cards with')}
           <pds-icon sprite="/public/icons/scp-icons.svg"
           size="xs"
           class="${this.iconColor}"
           icon="${this.descriptionIcon}"></pds-icon>
-        suit give <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> when scored
+        ${msg('suit give')} <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> ${msg('when scored')}
       </p>
       `;
   }

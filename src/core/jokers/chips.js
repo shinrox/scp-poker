@@ -1,11 +1,14 @@
+import { msg, str } from '@lit/localize';
 import Joker from './base.js';
 
 export class ChipsJoker extends Joker {
-  name = 'Chips';
-
   bonusChips = 30;
 
   icon = 'old-freak';
+
+  get name() {
+    return msg('Chips');
+  }
 
   powerUps = [
     {
@@ -17,7 +20,7 @@ export class ChipsJoker extends Joker {
   get description() {
     return `
       <p>
-        <scp-power-up type="chips" value="+${this.bonusChips}"></scp-power-up> for each remaining <u>discard</u>
+        <scp-power-up type="chips" value="+${this.bonusChips}"></scp-power-up> ${msg(str`for each remaining discard`)}
       </p>
     `;
   }

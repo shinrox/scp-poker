@@ -1,5 +1,6 @@
 import { PDS } from '@pure-ds/core';
 import { html, css } from 'lit';
+import { msg } from '@lit/localize';
 import CoreConsumer from '../core-consumer/index.js';
 
 const styles = PDS.createStylesheet(css`
@@ -58,10 +59,10 @@ class SCPHandsInfo extends CoreConsumer {
     return html`
       <table class="table-striped">
         <tr>
-          <th>Lvl</th>
-          <th class="text-center">Name</th>
-          <th class="text-center">Score</th>
-          <th class="text-right"># Played</th>
+          <th>${msg('Lvl')}</th>
+          <th class="text-center">${msg('Name')}</th>
+          <th class="text-center">${msg('Score')}</th>
+          <th class="text-right">${msg('# Played')}</th>
         </tr>
         <tbody>
           ${this.renderHands()}

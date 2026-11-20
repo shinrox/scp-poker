@@ -1,4 +1,5 @@
 import { LitElement, html, css, nothing } from 'lit';
+import { msg } from '@lit/localize';
 import { PDS } from '@pure-ds/core';
 
 const styles = PDS.createStylesheet(css`
@@ -89,10 +90,14 @@ export class SCPCounter extends LitElement {
   }
 
   getLabel() {
-    const label = this._labels[this.type];
+    const labels = {
+      chips: msg('chips'),
+      mult: msg('mult'),
+    };
+    const label = labels[this.type];
 
     if (label) {
-      return html`<span class="power__label">${this._labels[this.type]}</span>`;
+      return html`<span class="power__label">${label}</span>`;
     }
 
     return nothing;

@@ -1,5 +1,6 @@
 import { PDS } from '@pure-ds/core';
 import { html, nothing } from 'lit';
+import { msg } from '@lit/localize';
 import { repeat } from 'lit/directives/repeat.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
@@ -376,7 +377,7 @@ export class ViewGame extends CoreConsumer {
           `,
         )}
         <button data-uuid=${this.jokerInfo.uuid} class="btn-primary btn-sm" @click=${this.sellJoker}>
-          SELL
+          ${msg('SELL')}
           <pds-icon sprite="/public/icons/scp-icons.svg" icon="coin-vertical" size="xs"></pds-icon>
           ${this.jokerInfo.price}
         </button>
@@ -487,7 +488,7 @@ export class ViewGame extends CoreConsumer {
         <button
           class="btn-outline icon-only btn-sm"
           ?disabled=${!canDiscard || isWorking}
-          title="Discard selected"
+          title=${msg('Discard selected')}
           @click=${this.onDiscard}
         >
           <pds-icon class="icon-danger" sprite="/public/icons/scp-icons.svg" icon="trash-simple"></pds-icon>
@@ -496,47 +497,47 @@ export class ViewGame extends CoreConsumer {
         <button
           class="btn-primary icon-only btn-sm ${working}"
           ?disabled=${!canPlay || isWorking}
-          title="Play selected"
+          title=${msg('Play selected')}
           @click=${this.onPlay}
         >
           <pds-icon sprite="/public/icons/scp-icons.svg" icon="play"></pds-icon>
         </button>
 
         <nav data-dropdown="" class="align-right" data-mode="up">
-          <button class="btn-outline btn-sm icon-only" title="Sort hand">
+          <button class="btn-outline btn-sm icon-only" title=${msg('Sort hand')}>
             <pds-icon sprite="/public/icons/scp-icons.svg" icon="arrows-down-up" size="sm"></pds-icon>
           </button>
           <menu>
             <li>
               <a href="#" @click=${this.sortByRank}>
                 <pds-icon icon="number-square-two" sprite="/public/icons/scp-icons.svg" size="sm"></pds-icon>
-                Rank (R)
+                ${msg('Rank (R)')}
               </a>
             </li>
             <li>
               <a href="#" @click=${this.sortBySuit}>
                 <pds-icon icon="spade" sprite="/public/icons/scp-icons.svg" size="sm"></pds-icon>
-                Suit (S)
+                ${msg('Suit (S)')}
               </a>
             </li>
           </menu>
         </nav>
 
         <nav data-dropdown="" class="align-right" data-mode="up">
-          <button class="btn-outline icon-only btn-sm" title="More options">
+          <button class="btn-outline icon-only btn-sm" title=${msg('More options')}>
             <pds-icon sprite="/public/icons/scp-icons.svg" icon="dots-three-outline-vertical" size="sm"></pds-icon>
           </button>
           <menu>
             <li>
               <a href="#" @click=${this.showInfoModal}>
                 <pds-icon sprite="/public/icons/scp-icons.svg" icon="info" size="sm"></pds-icon>
-                Info (I)
+                ${msg('Info (I)')}
               </a>
             </li>
             <li>
               <a href="#" @click=${this.quitGame}>
                 <pds-icon sprite="/public/icons/scp-icons.svg" icon="x-circle" size="sm"></pds-icon>
-                Quit (Q)
+                ${msg('Quit (Q)')}
               </a>
             </li>
           </menu>
@@ -602,7 +603,7 @@ export class ViewGame extends CoreConsumer {
         </div>
 
         <div class="game-table__hand-area">
-          <div class="none-selected ${tipClass}"><span>select cards</span></div>
+          <div class="none-selected ${tipClass}"><span>${msg('select cards')}</span></div>
           ${this.renderCards()}
           <span>${this.table.hand?.length}/${this.game.maxHandSize}</span>
         </div>
