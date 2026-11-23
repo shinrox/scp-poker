@@ -289,13 +289,14 @@ export const styles = PDS.createStylesheet(css`
    * Joker popover
    * ------------------------------------------------------------------------ */
 
-  @position-try --bottom-left {
-    left: anchor(left);
+  @position-try --flip-above {
+    top: calc(anchor(top) - var(--spacing-2));
+    translate: 0 -100%;
   }
 
-  @position-try --bottom-right {
-    right: anchor(right);
+  @position-try --align-right {
     left: unset;
+    right: anchor(right);
   }
 
   #joker-info {
@@ -307,15 +308,14 @@ export const styles = PDS.createStylesheet(css`
     left: anchor(left);
     border: 1px solid var(--scp-color-border);
     width: 200px;
-    position-try:
-      most-width --bottom-right,
-      --bottom-left;
+    position-try-fallbacks: --align-right, --flip-above, --flip-above --align-right;
     animation: fade-out 0.3s ease-out forwards;
     transform-origin: center top;
     align-items: center;
     gap: var(--spacing-2);
     flex-flow: column;
     display: flex;
+    z-index: var(--z-dropdown);
 
     &:popover-open {
       animation: fade-in 0.3s ease-out forwards;

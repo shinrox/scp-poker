@@ -318,14 +318,18 @@ export class ViewGame extends CoreConsumer {
     const popover = this.renderRoot.querySelector('#joker-info');
 
     if (this.jokerInfo?.uuid === uuid) {
-      popover.hidePopover({ source: ev.currentTarget });
+      popover.hidePopover();
       this.jokerInfo = null;
       return;
     }
 
-    popover.hidePopover({ source: ev.currentTarget });
+    popover.hidePopover();
     this.jokerInfo = this.player.jokers.find(item => item.uuid === uuid);
-    popover.showPopover({ source: ev.currentTarget });
+
+    const anchorName = `--joker-${uuid.replaceAll('-', '')}`;
+    popover.style.positionAnchor = anchorName;
+
+    popover.showPopover();
   }
 
   handleJokerInfoToggle() {
@@ -407,6 +411,7 @@ export class ViewGame extends CoreConsumer {
             <button
               data-uuid=${joker.uuid}
               class="btn-secondary"
+              style="anchor-name: --joker-${joker.uuid.replaceAll('-', '')}"
               @click=${this.showJokerInfo}
               title="${joker.name}"
             >
