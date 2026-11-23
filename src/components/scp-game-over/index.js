@@ -251,10 +251,10 @@ class SCPGameOver extends CoreConsumer {
               <div class="score__round-footer">
                 <span>${msg('Round score')}</span>
                 <span>
-                  <pds-icon
+                  <scp-icon
                     sprite="/public/icons/scp-icons.svg"
                     icon="coin-vertical"
-                  ></pds-icon>
+                  ></scp-icon>
                   ${entry.payout}
                 </span>
               </div>
@@ -347,11 +347,11 @@ class SCPGameOver extends CoreConsumer {
   renderHeader() {
     return html`<h4>${msg('GAME OVER')}</h4>
       <span class="header__icon">
-        <pds-icon
+        <scp-icon
           sprite="/public/icons/scp-icons.svg"
           size="30px"
           icon="poker-chip-fill"
-        ></pds-icon>
+        ></scp-icon>
         ${this.player.score}
       </span>`;
   }
@@ -369,30 +369,30 @@ class SCPGameOver extends CoreConsumer {
           <div class="game-over__stat-item surface-description">
             <span class="game-over__stat-key">${msg('Max round score')}</span>
             <span class="game-over__stat-value">
-              <pds-icon
+              <scp-icon
                 sprite="/public/icons/scp-icons.svg"
                 icon="coin-vertical"
-              ></pds-icon>
+              ></scp-icon>
               ${this.getMaxRoundScore()}
             </span>
           </div>
           <div class="game-over__stat-item surface-description">
             <span class="game-over__stat-key">${msg('Last round score')}</span>
             <span class="game-over__stat-value">
-              <pds-icon
+              <scp-icon
                 sprite="/public/icons/scp-icons.svg"
                 icon="coin-vertical"
-              ></pds-icon>
+              ></scp-icon>
               ${this.getLastRoundScore()}
             </span>
           </div>
           <div class="game-over__stat-item surface-description">
             <span class="game-over__stat-key">${msg('Final player score')}</span>
             <span class="game-over__stat-value">
-              <pds-icon
+              <scp-icon
                 sprite="/public/icons/scp-icons.svg"
                 icon="poker-chip-fill"
-              ></pds-icon>
+              ></scp-icon>
               ${this.player.score}
             </span>
           </div>

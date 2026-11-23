@@ -40,10 +40,10 @@ class SCPHandsInfo extends CoreConsumer {
           <td class="text-center">
             <span class="badge badge-outline badge-primary badge-xl">
               <span class="badge badge-info badge-lg">${hand.score}</span>
-              <pds-icon
+              <scp-icon
                 sprite="/public/icons/scp-icons.svg"
                 icon="x"
-              ></pds-icon>
+              ></scp-icon>
               <span class="badge badge-danger badge-lg">
                 ${hand.multiplier}
               </span>

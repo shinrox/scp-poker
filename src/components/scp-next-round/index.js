@@ -313,11 +313,11 @@ class SCPNextRound extends CoreConsumer {
 
     return html`<h4>${title}</h4>
       <span class="header__icon">
-        <pds-icon
+        <scp-icon
           sprite="/public/icons/scp-icons.svg"
           size="30px"
           icon="${icon}"
-        ></pds-icon>
+        ></scp-icon>
         ${info}
       </span>`;
   }
@@ -330,11 +330,11 @@ class SCPNextRound extends CoreConsumer {
 
     let buyLabel = html`
       ${msg('BUY')}
-      <pds-icon
+      <scp-icon
         sprite="/public/icons/scp-icons.svg"
         icon="coin-vertical"
         size="sm"
-      ></pds-icon>
+      ></scp-icon>
       ${item.price}
     `;
 
@@ -370,11 +370,11 @@ class SCPNextRound extends CoreConsumer {
       @click=${method[type]}
     >
       ${msg('SELL')}
-      <pds-icon
+      <scp-icon
         sprite="/public/icons/scp-icons.svg"
         icon="coin-vertical"
         size="sm"
-      ></pds-icon>
+      ></scp-icon>
       ${item.price}
     </button>`;
   }
@@ -398,14 +398,14 @@ class SCPNextRound extends CoreConsumer {
       ${items.map(
         item => html`
           <article class="card shop__item">
-            <pds-icon
+            <scp-icon
               rotate=${item.iconRotate}
               ?data-hidden=${!!item.icon}
               sprite="/public/icons/scp-icons.svg"
               icon=${item.icon}
               class=${item.iconColor}
               size="3.5em"
-            ></pds-icon>
+            ></scp-icon>
 
             <div class="shop__item-desc">
               <h4 class="surface-title">${item.name}</h4>
@@ -446,10 +446,10 @@ class SCPNextRound extends CoreConsumer {
                   ${unsafeHTML(score.label)}
                 </strong>
                 <span class="score__item-value">
-                  <pds-icon
+                  <scp-icon
                     sprite="/public/icons/scp-icons.svg"
                     icon="coin-vertical"
-                  ></pds-icon>
+                  ></scp-icon>
                   ${score.chips}
                 </span>
               </p>
@@ -460,10 +460,10 @@ class SCPNextRound extends CoreConsumer {
       <div class="next-round__score-footer">
         <button class="btn-primary" type="button" @click=${this.showShop}>
           ${msg('CASH OUT')}
-          <pds-icon
+          <scp-icon
             sprite="/public/icons/scp-icons.svg"
             icon="coins"
-          ></pds-icon>
+          ></scp-icon>
           ${this.game.totalPayout}
         </button>
       </div>

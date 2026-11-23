@@ -2,6 +2,7 @@ import '@virtualstate/navigation/polyfill';
 import { PDS } from '@pure-ds/core';
 import SCPProvider from './components/scp-provider/index.js';
 import SCPConsent from './components/scp-consent/index.js';
+import './components/scp-icon/index.js';
 
 import { checkConsent } from './core/tracking/index.js';
 
@@ -15,7 +16,7 @@ await PDS.start({
   mode: 'live',
   autoDefine: {
     predefine: [
-      'pds-icon',
+      'scp-icon',
       'pds-theme',
       'scp-dialog',
       'scp-sidebar',

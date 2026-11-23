@@ -213,7 +213,7 @@ export function buildRoundScores(game, player) {
       label: `
         <div class="score__round">
           <span>score at least</span>
-          <b><pds-icon sprite="/public/icons/scp-icons.svg" icon="poker-chip-fill"></pds-icon>
+          <b><scp-icon sprite="/public/icons/scp-icons.svg" icon="poker-chip-fill"></scp-icon>
           ${game.score}</b>
         </div>
       `,

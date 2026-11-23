@@ -5,6 +5,7 @@ export class SCPCounter extends LitElement {
     :host {
       display: inline-block;
       transition: color 0.3s ease;
+      vertical-align: middle;
     }
   `;
 

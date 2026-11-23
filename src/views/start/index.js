@@ -16,9 +16,10 @@ const styles = PDS.createStylesheet(css`
       font-weight: 100;
       margin: 0;
       white-space: nowrap;
+      line-height: 1.5;
 
-      svg {
-        margin: 0 -15px;
+      scp-icon {
+        margin: 0 calc(var(--spacing-1) * -1);
         vertical-align: middle;
       }
     }
@@ -118,11 +119,11 @@ export class ViewStart extends LitElement {
     return html`
       <h4 class="game-title">
         <span>S.C.P</span>
-        <pds-icon
-          sprite="/icons/scp-icons.svg"
+        <scp-icon
+          sprite="/public/icons/scp-icons.svg"
           icon="scp"
           size="1em"
-        ></pds-icon>
+        ></scp-icon>
         <span>KER</span>
       </h4>
       <button
@@ -158,11 +159,11 @@ export class ViewStart extends LitElement {
           data-shortchut="m"
           @click=${this.showSettings}
         >
-          <pds-icon
+          <scp-icon
             sprite="/public/icons/scp-icons.svg"
             icon="gear"
             aria-label=${msg('Game Settings')}
-          ></pds-icon>
+          ></scp-icon>
           (M)
         </button>
       </div>

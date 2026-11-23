@@ -75,10 +75,11 @@ export class SCPSidebar extends CoreConsumer {
         <h4>${msg('ROUND')} ${this.game.round}</h4>
         <span>${msg('score at least')}</span>
         <span class="sidebar__round-score-value">
-          <pds-icon
+          <scp-icon
             sprite="/public/icons/scp-icons.svg"
             icon="poker-chip-fill"
-          ></pds-icon>
+            size="1.2em"
+          ></scp-icon>
           <span>${this.game.score}</span>
         </span>
       </div>
@@ -89,11 +90,12 @@ export class SCPSidebar extends CoreConsumer {
           title=${msg('Current score')}
         >
           ${msg('score')}
-          <pds-icon
+          <scp-icon
             class="sidebar__round-score-icon"
             sprite="/public/icons/scp-icons.svg"
             icon="poker-chip-fill"
-          ></pds-icon>
+            size="1em"
+          ></scp-icon>
           <scp-counter value=${this.player.score}></scp-counter>
         </h4>
 
@@ -111,11 +113,11 @@ export class SCPSidebar extends CoreConsumer {
           >
             ${this.table.handPayout?.score}
           </span>
-          <pds-icon
+          <scp-icon
             sprite="/public/icons/scp-icons.svg"
             icon="x"
-            size="sm"
-          ></pds-icon>
+            size="1em"
+          ></scp-icon>
           <span
             class="badge pad-lg badge-danger badge-lg hand__mult hand__score"
             title=${msg('Current hand multiplier')}
@@ -128,20 +130,22 @@ export class SCPSidebar extends CoreConsumer {
       <div class="sidebar__player-info">
         <div class="sidebar__player-status">
           <div class="sidebar__player-hands" title=${msg('Hands left')}>
-            <pds-icon
+            <scp-icon
               sprite="/public/icons/scp-icons.svg"
               icon="hand"
-            ></pds-icon>
+              size="1.4em"
+            ></scp-icon>
             <span class="sidebar__player-hands-value"
               >${this.game.maxHands - this.player.handsPlayed}</span
             >
           </div>
           <div class="sidebar__player-discards" title=${msg('Discards left')}>
-            <pds-icon
+            <scp-icon
               class="icon-danger"
               icon="trash-simple"
               sprite="/public/icons/scp-icons.svg"
-            ></pds-icon>
+              size="1.4em"
+            ></scp-icon>
             <span class="sidebar__player-discards-value"
               >${this.game.maxDiscards - this.player.discards}</span
             >
@@ -149,11 +153,11 @@ export class SCPSidebar extends CoreConsumer {
         </div>
 
         <div class="sidebar__player-cash surface-elevated">
-          <pds-icon
+          <scp-icon
             sprite="/public/icons/scp-icons.svg"
             icon="coins"
-            size="sm"
-          ></pds-icon>
+            size="1.4em"
+          ></scp-icon>
           <p>${this.player?.chips}</p>
         </div>
       </div>

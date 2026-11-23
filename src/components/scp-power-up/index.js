@@ -78,13 +78,13 @@ export class SCPCounter extends LitElement {
     const iconSize = this.iconSize || 'sm';
 
     if (icon) {
-      return html`<pds-icon
+      return html`<scp-icon
         class="power__icon"
         sprite="/public/icons/scp-icons.svg"
         rotate=${this.iconRotate}
         icon=${icon}
         size=${iconSize}
-      ></pds-icon>`;
+      ></scp-icon>`;
     }
 
     return nothing;

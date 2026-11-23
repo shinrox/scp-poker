@@ -25,11 +25,11 @@ export class CashJoker extends Joker {
     return `
       <p>
         <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> ${msg(str`for every`)}
-        <pds-icon
+        <scp-icon
           size="sm"
           icon="coins"
           sprite="/public/icons/scp-icons.svg">
-        </pds-icon>
+        </scp-icon>
         ${this.cashRatio} ${msg('you have')}
       </p>
     `;

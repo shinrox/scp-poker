@@ -84,7 +84,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     }
 
     .sidebar__round-score-icon {
-      vertical-align: bottom;
+      vertical-align: middle;
     }
   }
 

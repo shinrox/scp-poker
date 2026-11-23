@@ -45,10 +45,10 @@ export class SuitJoker extends Joker {
     return `
       <p>
         ${msg('Played cards with')}
-          <pds-icon sprite="/public/icons/scp-icons.svg"
+          <scp-icon sprite="/public/icons/scp-icons.svg"
           size="xs"
           class="${this.iconColor}"
-          icon="${this.descriptionIcon}"></pds-icon>
+          icon="${this.descriptionIcon}"></scp-icon>
         ${msg('suit give')} <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> ${msg('when scored')}
       </p>
       `;
