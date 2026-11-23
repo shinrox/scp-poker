@@ -19,7 +19,8 @@ const styles = PDS.createStylesheet(css`
     margin: 0 auto;
     display: none;
     top: 50%;
-    transform: translateY(-50%);
+    left: 50%;
+    transform: translate(-50%, -50%);
 
     &[open] {
       display: grid;
@@ -80,12 +81,12 @@ const styles = PDS.createStylesheet(css`
   @keyframes slidein {
     from {
       opacity: 0;
-      transform: translateY(50%);
+      transform: translate(-50%, 50%);
     }
 
     to {
       opacity: 1;
-      transform: translateY(-50%);
+      transform: translate(-50%, -50%);
     }
   }
 
@@ -108,7 +109,7 @@ const styles = PDS.createStylesheet(css`
   @keyframes minimize {
     to {
       opacity: 0;
-      transform: scale(0);
+      transform: translate(-50%, -50%) scale(0);
     }
   }
 `);

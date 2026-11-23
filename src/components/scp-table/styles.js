@@ -182,7 +182,7 @@ export const styles = PDS.createStylesheet(css`
     align-items: flex-end;
     grid-template-columns: 1fr;
     align-self: stretch;
-    grid-template-rows: 1fr auto;
+    grid-template-rows: 90px auto;
     width: calc(100% - (var(--spacing-2) * 2));
     margin-left: var(--spacing-2);
     margin-top: var(--spacing-2);
@@ -193,7 +193,7 @@ export const styles = PDS.createStylesheet(css`
   }
 
   .joker__placeholder {
-    min-height: 100px;
+    height: 100%;
     display: flex;
     width: 100%;
     justify-content: center;
@@ -204,20 +204,32 @@ export const styles = PDS.createStylesheet(css`
     display: flex;
     align-items: center;
     width: 100%;
+    height: 90px;
     border-radius: var(--radius-md);
+    overflow: visible;
+    flex-shrink: 0;
   }
 
   .joker__item {
     margin-bottom: 0;
     position: relative;
+    flex: 1 1 0;
+    max-width: 70px;
+    min-width: 0;
 
     button {
       display: flex;
       flex-direction: column;
-      gap: var(--spacing-2);
+      gap: var(--spacing-1);
       aspect-ratio: 5 / 7;
-      padding: var(--spacing-2) var(--spacing-3);
+      width: 100%;
+      height: 100%;
+      padding: var(--spacing-1);
       opacity: 1;
+      border-radius: var(--radius-sm);
+      border: var(--border-width-thin) solid var(--scp-color-border);
+      background: var(--surface-overlay-bg);
+      color: var(--color-text-primary);
     }
 
     &:hover,
@@ -241,7 +253,6 @@ export const styles = PDS.createStylesheet(css`
       font-size: 0.8em;
     }
 
-    /* Score badge reveals via CSS transition when joker is scoring */
     &.scoring {
       .joker__score {
         opacity: 1;
@@ -270,6 +281,7 @@ export const styles = PDS.createStylesheet(css`
       transition:
         transform 0.3s ease-in-out,
         opacity 0.3s ease-in-out;
+      z-index: var(--z-dropdown);
     }
   }
 
