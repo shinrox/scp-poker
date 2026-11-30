@@ -28,7 +28,7 @@ export class CashJoker extends Joker {
         <scp-icon
           size="sm"
           icon="coins"
-          sprite="/public/icons/scp-icons.svg">
+          sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg">
         </scp-icon>
         ${this.cashRatio} ${msg('you have')}
       </p>

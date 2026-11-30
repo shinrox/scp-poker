@@ -128,7 +128,7 @@ class SCPVouchersList extends LitElement {
       <article class="shop__item">
         <div class="shop__item-icon">
           <scp-icon
-            sprite="/public/icons/scp-icons.svg"
+            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
             icon=${voucher.icon || 'coin-vertical'}
             rotate=${voucher.iconRotate || '0'}
             size="2.2em"
@@ -143,7 +143,7 @@ class SCPVouchersList extends LitElement {
             p => html`<scp-power-up type=${p.type} value=${p.value}></scp-power-up>`,
           )}
           <span class="shop__item-price">
-            <scp-icon sprite="/public/icons/scp-icons.svg" icon="coin-vertical" size="0.85em"></scp-icon>
+            <scp-icon sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg" icon="coin-vertical" size="0.85em"></scp-icon>
             ${voucher.price}
           </span>
         </div>

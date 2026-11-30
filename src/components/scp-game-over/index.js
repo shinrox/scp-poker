@@ -252,7 +252,7 @@ class SCPGameOver extends CoreConsumer {
                 <span>${msg('Round score')}</span>
                 <span>
                   <scp-icon
-                    sprite="/public/icons/scp-icons.svg"
+                    sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
                     icon="coin-vertical"
                   ></scp-icon>
                   ${entry.payout}
@@ -348,7 +348,7 @@ class SCPGameOver extends CoreConsumer {
     return html`<h4>${msg('GAME OVER')}</h4>
       <span class="header__icon">
         <scp-icon
-          sprite="/public/icons/scp-icons.svg"
+          sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
           size="30px"
           icon="poker-chip-fill"
         ></scp-icon>
@@ -370,7 +370,7 @@ class SCPGameOver extends CoreConsumer {
             <span class="game-over__stat-key">${msg('Max round score')}</span>
             <span class="game-over__stat-value">
               <scp-icon
-                sprite="/public/icons/scp-icons.svg"
+                sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
                 icon="coin-vertical"
               ></scp-icon>
               ${this.getMaxRoundScore()}
@@ -380,7 +380,7 @@ class SCPGameOver extends CoreConsumer {
             <span class="game-over__stat-key">${msg('Last round score')}</span>
             <span class="game-over__stat-value">
               <scp-icon
-                sprite="/public/icons/scp-icons.svg"
+                sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
                 icon="coin-vertical"
               ></scp-icon>
               ${this.getLastRoundScore()}
@@ -390,7 +390,7 @@ class SCPGameOver extends CoreConsumer {
             <span class="game-over__stat-key">${msg('Final player score')}</span>
             <span class="game-over__stat-value">
               <scp-icon
-                sprite="/public/icons/scp-icons.svg"
+                sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
                 icon="poker-chip-fill"
               ></scp-icon>
               ${this.player.score}

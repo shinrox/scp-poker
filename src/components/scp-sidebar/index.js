@@ -76,7 +76,7 @@ export class SCPSidebar extends CoreConsumer {
         <span>${msg('score at least')}</span>
         <span class="sidebar__round-score-value">
           <scp-icon
-            sprite="/public/icons/scp-icons.svg"
+            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
             icon="poker-chip-fill"
             size="1.2em"
           ></scp-icon>
@@ -92,7 +92,7 @@ export class SCPSidebar extends CoreConsumer {
           ${msg('score')}
           <scp-icon
             class="sidebar__round-score-icon"
-            sprite="/public/icons/scp-icons.svg"
+            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
             icon="poker-chip-fill"
             size="1em"
           ></scp-icon>
@@ -114,7 +114,7 @@ export class SCPSidebar extends CoreConsumer {
             ${this.table.handPayout?.score}
           </span>
           <scp-icon
-            sprite="/public/icons/scp-icons.svg"
+            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
             icon="x"
             size="1em"
           ></scp-icon>
@@ -131,7 +131,7 @@ export class SCPSidebar extends CoreConsumer {
         <div class="sidebar__player-status">
           <div class="sidebar__player-hands" title=${msg('Hands left')}>
             <scp-icon
-              sprite="/public/icons/scp-icons.svg"
+              sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
               icon="hand"
               size="1.4em"
             ></scp-icon>
@@ -143,7 +143,7 @@ export class SCPSidebar extends CoreConsumer {
             <scp-icon
               class="icon-danger"
               icon="trash-simple"
-              sprite="/public/icons/scp-icons.svg"
+              sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
               size="1.4em"
             ></scp-icon>
             <span class="sidebar__player-discards-value"
@@ -154,7 +154,7 @@ export class SCPSidebar extends CoreConsumer {
 
         <div class="sidebar__player-cash surface-elevated">
           <scp-icon
-            sprite="/public/icons/scp-icons.svg"
+            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
             icon="coins"
             size="1.4em"
           ></scp-icon>

@@ -127,7 +127,7 @@ export class ViewStart extends LitElement {
       <h4 class="game-title">
         <span>S.C.P</span>
         <scp-icon
-          sprite="/public/icons/scp-icons.svg"
+          sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
           icon="scp"
           size="1em"
         ></scp-icon>
@@ -169,7 +169,7 @@ export class ViewStart extends LitElement {
           @click=${this.showSettings}
         >
           <scp-icon
-            sprite="/public/icons/scp-icons.svg"
+            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
             icon="gear"
             size="1em"
           ></scp-icon>

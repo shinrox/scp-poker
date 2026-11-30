@@ -137,7 +137,7 @@ class SCPModal extends LitElement {
           @click="${this.closeModal}"
         >
           <scp-icon
-            sprite="/public/icons/scp-icons.svg"
+            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
             icon="x"
             size="md"
           ></scp-icon>

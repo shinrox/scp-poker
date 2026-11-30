@@ -80,7 +80,7 @@ export class SCPCounter extends LitElement {
     if (icon) {
       return html`<scp-icon
         class="power__icon"
-        sprite="/public/icons/scp-icons.svg"
+        sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
         rotate=${this.iconRotate}
         icon=${icon}
         size=${iconSize}

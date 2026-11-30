@@ -45,7 +45,7 @@ export class SuitJoker extends Joker {
     return `
       <p>
         ${msg('Played cards with')}
-          <scp-icon sprite="/public/icons/scp-icons.svg"
+          <scp-icon sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
           size="xs"
           class="${this.iconColor}"
           icon="${this.descriptionIcon}"></scp-icon>

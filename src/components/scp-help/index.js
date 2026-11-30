@@ -129,7 +129,7 @@ class SCPHelp extends CoreConsumer {
             @click=${this.changeTab}
           >
             <scp-icon
-              sprite="/public/icons/scp-icons.svg"
+              sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
               icon=${icon}
               size="1.2em"
             ></scp-icon>

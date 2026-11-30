@@ -92,7 +92,7 @@ export class SCPCard extends LitElement {
   renderLabel() {
     if (this.icon) {
       return html`<scp-icon
-        sprite="/public/icons/scp-icons.svg"
+        sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
         size="lg"
         icon="scp"
       ></scp-icon>`;

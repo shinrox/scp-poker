@@ -82,7 +82,7 @@ class SCPIcon extends HTMLElement {
     const { signal } = this.#abortController;
 
     const icon   = this.getAttribute('icon') || '';
-    const sprite = this.getAttribute('sprite') || '/public/icons/scp-icons.svg';
+    const sprite = this.getAttribute('sprite') || `${import.meta.env.BASE_URL}icons/scp-icons.svg`;
     const size   = this._resolveSize(this.getAttribute('size'));
     const rotate = this.getAttribute('rotate') || '0';
     const label  = this.getAttribute('label');

@@ -41,7 +41,7 @@ class SCPHandsInfo extends CoreConsumer {
             <span class="badge badge-outline badge-primary badge-xl">
               <span class="badge badge-info badge-lg">${hand.score}</span>
               <scp-icon
-                sprite="/public/icons/scp-icons.svg"
+                sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
                 icon="x"
               ></scp-icon>
               <span class="badge badge-danger badge-lg">

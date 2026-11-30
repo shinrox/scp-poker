@@ -314,7 +314,7 @@ class SCPNextRound extends CoreConsumer {
     return html`<h4>${title}</h4>
       <span class="header__icon">
         <scp-icon
-          sprite="/public/icons/scp-icons.svg"
+          sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
           size="30px"
           icon="${icon}"
         ></scp-icon>
@@ -331,7 +331,7 @@ class SCPNextRound extends CoreConsumer {
     let buyLabel = html`
       ${msg('BUY')}
       <scp-icon
-        sprite="/public/icons/scp-icons.svg"
+        sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
         icon="coin-vertical"
         size="sm"
       ></scp-icon>
@@ -371,7 +371,7 @@ class SCPNextRound extends CoreConsumer {
     >
       ${msg('SELL')}
       <scp-icon
-        sprite="/public/icons/scp-icons.svg"
+        sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
         icon="coin-vertical"
         size="sm"
       ></scp-icon>
@@ -401,7 +401,7 @@ class SCPNextRound extends CoreConsumer {
             <scp-icon
               rotate=${item.iconRotate}
               ?data-hidden=${!!item.icon}
-              sprite="/public/icons/scp-icons.svg"
+              sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
               icon=${item.icon}
               class=${item.iconColor}
               size="3.5em"
@@ -447,7 +447,7 @@ class SCPNextRound extends CoreConsumer {
                 </strong>
                 <span class="score__item-value">
                   <scp-icon
-                    sprite="/public/icons/scp-icons.svg"
+                    sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
                     icon="coin-vertical"
                   ></scp-icon>
                   ${score.chips}
@@ -461,7 +461,7 @@ class SCPNextRound extends CoreConsumer {
         <button class="btn-primary" type="button" @click=${this.showShop}>
           ${msg('CASH OUT')}
           <scp-icon
-            sprite="/public/icons/scp-icons.svg"
+            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
             icon="coins"
           ></scp-icon>
           ${this.game.totalPayout}
