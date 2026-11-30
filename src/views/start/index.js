@@ -85,7 +85,7 @@ export class ViewStart extends LitElement {
   }
 
   startGame() {
-    window.history.pushState({}, '', '/game');
+    window.history.pushState({}, '', `${import.meta.env.BASE_URL}game`);
   }
 
   loadGame() {}
