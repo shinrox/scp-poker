@@ -5,8 +5,8 @@
     <script type="importmap">
       {
         "imports": {
-          "#pds": "/assets/pds/core.js",
-          "#pds/lit": "/assets/pds/external/lit.js"
+          "#pds": "%BASE_URL%assets/pds/core.js",
+          "#pds/lit": "%BASE_URL%assets/pds/external/lit.js"
         }
       }
     </script>
@@ -22,11 +22,11 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="SCPoker" />
-    <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
-    <link rel="icon" href="/favicon/icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon-180x180.png" />
+    <link rel="icon" href="%BASE_URL%favicon/favicon.ico" sizes="any" />
+    <link rel="icon" href="%BASE_URL%favicon/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%favicon/apple-touch-icon-180x180.png" />
     <link
-      href="/src/styles/main.css"
+      href="%BASE_URL%src/styles/main.css"
       rel="preload"
       as="style"
       onload="this.rel = 'stylesheet'"
@@ -45,6 +45,6 @@
         }
       })();
     </script>
-    <script type="module" src="/src/app.js"></script>
+    <script type="module" src="%BASE_URL%src/app.js"></script>
   </body>
 </html>
