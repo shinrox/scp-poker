@@ -10,6 +10,9 @@
   "exports": {
     ".": "./src/app.js"
   },
+  "files": [
+    "src"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "npm run pds:build && vite build",
