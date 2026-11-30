@@ -30,29 +30,24 @@ await PDS.start({
     : new URL('../assets/pds/core/pds-manager.js', import.meta.url).href,
   autoDefine: {
     baseURL: import.meta.env.DEV ? '' : new URL('../', import.meta.url).href,
-    predefine: [
-      'scp-icon',
-      'pds-theme',
-      'scp-dialog',
-      'scp-sidebar',
-      'scp-table',
-      'scp-card',
-    ],
+    // scp-* and view-* are bundled via import.meta.glob above and already
+    // registered before PDS.start runs. Only predefine PDS-native tags here.
+    predefine: ['pds-theme'],
     // eslint-disable-next-line consistent-return
     mapper(tag) {
-      if (!import.meta.env.DEV) {
-        // All scp-* and view-* are already in the bundle and registered above.
-        // Return undefined so PDS does not attempt a network fetch.
-        if (tag.startsWith('scp-') || tag.startsWith('view-')) return undefined;
-      }
-
       if (tag.startsWith('scp-')) {
-        return `src/components/${tag}/index.js`;
+        if (import.meta.env.DEV) return `src/components/${tag}/index.js`;
+        // Already registered via eager glob — returning null stops PDS from
+        // constructing a URL and attempting a fetch.
+        return null;
       }
 
       if (tag.startsWith('view-')) {
-        const tagname = tag.split('-').slice(1).join('-');
-        return `src/views/${tagname}/index.js`;
+        if (import.meta.env.DEV) {
+          const tagname = tag.split('-').slice(1).join('-');
+          return `src/views/${tagname}/index.js`;
+        }
+        return null;
       }
     },
   },
