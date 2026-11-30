@@ -12,6 +12,7 @@ if (!window.URLPattern) {
 
 await PDS.start({
   mode: 'live',
+  managerURL: import.meta.env.DEV ? undefined :  '/scpoker/assets/pds/core/pds-manager.js',
   autoDefine: {
     baseURL: import.meta.env.DEV ? '' :  '/scpoker/',
     predefine: [
