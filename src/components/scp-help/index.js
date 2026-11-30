@@ -14,16 +14,11 @@ const styles = PDS.createStylesheet(css`
   }
 
   .help-header {
-    display: grid;
-    justify-content: space-around;
-    grid-auto-flow: column;
-    grid-auto-columns: min-content;
-    gap: var(--spacing-4);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-2);
     text-align: center;
-
-    @media only screen and (min-width: 650px) {
-      justify-content: center;
-    }
   }
 `);
 
@@ -48,12 +43,12 @@ class SCPHelp extends CoreConsumer {
   get buttons() {
     const isGame = window.location.pathname.startsWith('/game');
     const all = [
-      { label: msg('Info (I)'), tab: 'info' },
-      { label: msg('Deck (D)'), tab: 'deck' },
-      { label: msg('Hands (H)'), tab: 'hands' },
-      { label: msg('Jokers (J)'), tab: 'jokers' },
-      { label: msg('Vouchers'), tab: 'vouchers' },
-      { label: msg('Settings (M)'), tab: 'settings' },
+      { label: msg('Info (I)'),     tab: 'info',     icon: 'info' },
+      { label: msg('Deck (D)'),     tab: 'deck',     icon: 'card-stack' },
+      { label: msg('Hands (H)'),    tab: 'hands',    icon: 'hand' },
+      { label: msg('Jokers (J)'),   tab: 'jokers',   icon: 'jester-hat' },
+      { label: msg('Vouchers'),     tab: 'vouchers', icon: 'coin-vertical' },
+      { label: msg('Settings (M)'), tab: 'settings', icon: 'gear' },
     ];
     if (isGame) return all;
     return all.filter(b => b.tab === 'info' || b.tab === 'settings');
@@ -85,7 +80,7 @@ class SCPHelp extends CoreConsumer {
   }
 
   changeTab(ev) {
-    const tab = ev.target.getAttribute('data-tab');
+    const tab = ev.currentTarget.getAttribute('data-tab');
     this.activeModalTab = tab;
   }
 
@@ -123,17 +118,21 @@ class SCPHelp extends CoreConsumer {
   renderHeader() {
     return html`<div slot="header" class="help-header">
       ${this.buttons.map(
-        ({ label, tab }) => html`
+        ({ label, tab, icon }) => html`
           <button
             key=${tab}
-            class="${this.activeModalTab === tab
-              ? 'btn-primary'
-              : 'btn-outline'}"
+            class="icon-only ${this.activeModalTab === tab ? 'btn-primary' : 'btn-outline'}"
             data-tab=${tab}
-            placeholder
+            title=${label}
+            aria-label=${label}
+            aria-pressed=${this.activeModalTab === tab ? 'true' : 'false'}
             @click=${this.changeTab}
           >
-            ${label}
+            <scp-icon
+              sprite="/public/icons/scp-icons.svg"
+              icon=${icon}
+              size="1.2em"
+            ></scp-icon>
           </button>
         `,
       )}
