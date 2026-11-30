@@ -2,7 +2,7 @@ import { PDS } from '@pure-ds/core';
 import { LitElement, html, css } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 
-const GITHUB_URL = 'https://github.com/jonatasgusmao/js-card-game';
+const GITHUB_URL = 'https://github.com/shinrox/scpoker';
 
 const styles = PDS.createStylesheet(css`
   :host {

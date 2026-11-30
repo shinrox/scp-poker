@@ -1,6 +1,6 @@
 const SCALES = [1, 1.5, 2];
 // score curve: https://www.desmos.com/calculator/rlvef810pn
-const BASE_SCORES = [20, 800, 2000, 5000, 11000, 20000, 35000, 50000];
+const BASE_SCORES = [300, 800, 2000, 5000, 11000, 20000, 35000, 50000];
 
 /**
  * RoundManager encapsulates all round-progression state as an instance,

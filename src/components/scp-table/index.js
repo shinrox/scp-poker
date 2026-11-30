@@ -258,6 +258,27 @@ export class ViewGame extends CoreConsumer {
     if (fn) {
       fn.call(this, ev);
       ev.stopPropagation();
+      return;
+    }
+
+    // Numeric keys 1-9 → select card at that index; 0 → last card
+    if (/^[0-9]$/.test(ev.key) && this.game?.phase === 'holding') {
+      const hand = this.table?.hand;
+      if (!hand?.length) return;
+      const idx = ev.key === '0' ? hand.length - 1 : Number(ev.key) - 1;
+      const card = hand[idx];
+      if (!card) return;
+      // Only toggle if not at max selected (unless deselecting)
+      const atMax = this.table.selectedCards >= this.game.maxPlayingHand;
+      if (atMax && !card.selected) return;
+      this.dispatchEvent(
+        new CustomEvent('card-toggle', {
+          composed: true,
+          bubbles: true,
+          detail: { selected: !card.selected, value: card.value, id: card.id },
+        }),
+      );
+      ev.stopPropagation();
     }
   }
 

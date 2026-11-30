@@ -11,8 +11,6 @@ if (!window.URLPattern) {
 }
 
 await PDS.start({
-  preloadStyles: true,
-  criticalLayers: ['tokens', 'primitives'],
   mode: 'live',
   autoDefine: {
     predefine: [

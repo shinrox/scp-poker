@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>S.C.P.oker</title>
+    <script>
+      // GitHub Pages SPA redirect: encode the path into the query string
+      // and redirect to the base, where index.html will decode it back.
+      var base = '/scpoker';
+      var path = window.location.pathname.replace(base, '') || '/';
+      var search = window.location.search;
+      var hash = window.location.hash;
+      window.location.replace(
+        base + '/?p=' + encodeURIComponent(path + search) + (hash ? '&h=' + encodeURIComponent(hash) : '')
+      );
+    </script>
+  </head>
+  <body></body>
+</html>

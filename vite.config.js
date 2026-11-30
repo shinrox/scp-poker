@@ -4,7 +4,8 @@ import commonjs from 'vite-plugin-commonjs';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 import { VitePWA } from 'vite-plugin-pwa';
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/scpoker/' : '/',
   build: {
     commonjsOptions: { transformMixedEsModules: true },
   },
@@ -56,8 +57,8 @@ export default defineConfig({
         background_color: '#171717',
         display: 'standalone',
         orientation: 'portrait',
-        scope: '/',
-        start_url: '/',
+        scope: '/scpoker/',
+        start_url: '/scpoker/',
         lang: 'en',
         icons: [
           {
@@ -90,8 +91,7 @@ export default defineConfig({
         globIgnores: ['**/assets/pds/**'],
         runtimeCaching: [
           {
-            // PDS assets — network first, fallback to cache
-            urlPattern: /\/assets\/pds\/.*/,
+            urlPattern: /\/scpoker\/assets\/pds\/.*/,
             handler: 'NetworkFirst',
             options: {
               cacheName: 'pds-assets',
@@ -99,8 +99,7 @@ export default defineConfig({
             },
           },
           {
-            // Icon sprites — cache first (rarely change)
-            urlPattern: /\/icons\/.*\.svg$/,
+            urlPattern: /\/scpoker\/icons\/.*\.svg$/,
             handler: 'CacheFirst',
             options: {
               cacheName: 'icon-sprites',
@@ -111,4 +110,4 @@ export default defineConfig({
       },
     }),
   ],
-});
+}));
