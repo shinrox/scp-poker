@@ -24,7 +24,7 @@ export class SelfDestructableJoker extends Joker {
   get description() {
     return `
       <p>
-        <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up>
+        <scp-power-up type="mult" value="+${this.growth}"></scp-power-up>
       </p>
       <p>
         <scp-power-up type="mult" value="-5"></scp-power-up> ${msg('per round, gains its sell price after last use')}

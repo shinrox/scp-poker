@@ -36,15 +36,21 @@ scp-provider {
   --color-black-suits: var(--color-text-primary);
   --color-mult: var(--color-danger-600);
   --color-chips: var(--color-info-600);
+  --scp-color-card-bg: #efefef;
+  --scp-color-card-back: var(--color-text-primary);
+  --scp-color-card-back-bg: #fafafa;
 }
 
 html[data-theme='dark'] {
   --color-joker-placeholder-min: rgba(255, 255, 255, 0.1);
   --color-joker-placeholder-max: rgba(255, 255, 255, 0.3);
-  --scp-color-border: var(--color-gray-300);
+  --scp-color-border: #fcfcfc;
   --color-text-tips: var(--color-gray-200);
-  --color-red-suits: #b28228;
-  --color-black-suits: var(--color-gray-300);
+  --color-red-suits: #aa3939;
+  --color-black-suits: #0f1612;
   --color-mult: #ed8d1f;
   --color-chips: var(--color-info-700);
+  --scp-color-card-bg: #dbe4df;
+  --scp-color-card-back: #ffeeff;
+  --scp-color-card-back-bg: #35654d;
 }

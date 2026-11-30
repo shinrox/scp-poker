@@ -46,7 +46,8 @@ export const styles = PDS.createStylesheet(css`
         }
 
         &.suit-back {
-          color: var(--scp-color-border);
+          color: var(--scp-color-card-back);
+          background-color: var(--scp-color-card-back-bg);
         }
       }
 
@@ -86,7 +87,7 @@ export const styles = PDS.createStylesheet(css`
       padding: 0;
       position: relative;
       font-size: 1.5rem;
-      background-color: var(--color-surface-base);
+      background-color: var(--scp-color-card-bg);
       transform: translateX(var(--scp-card-x)) translateY(var(--scp-card-y));
       font-weight: var(--font-weight-medium);
       opacity: 1;

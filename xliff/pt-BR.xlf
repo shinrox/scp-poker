@@ -466,10 +466,6 @@
   <source>Game settings</source>
   <target>Configurações do jogo</target>
 </trans-unit>
-<trans-unit id="s38923ce36b679428">
-  <source>Game Settings</source>
-  <target>Configurações do Jogo</target>
-</trans-unit>
 <trans-unit id="sdcd1efc06af80825">
   <source>All rights reserved</source>
   <target>Todos os direitos reservados</target>
@@ -489,6 +485,75 @@
 <trans-unit id="sfa363510fc7b238a">
   <source>Settings (M)</source>
   <target>Configurações (M)</target>
+</trans-unit>
+<trans-unit id="s0487f33d9ddaabde">
+  <source>About</source>
+  <target>Sobre</target>
+</trans-unit>
+<trans-unit id="s4c1699c023673bd7">
+  <source>S.C.P.oker is a browser-based poker card game with an SCP Foundation thematic twist. Beat score targets across rounds using cards, jokers, and vouchers.</source>
+  <target>S.C.P.oker é um jogo de poker no navegador com temática da Fundação SCP. Supere metas de pontuação a cada rodada usando cartas, coringas e vouchers.</target>
+</trans-unit>
+<trans-unit id="s324e59566027e685">
+  <source>View source on GitHub</source>
+  <target>Ver código-fonte no GitHub</target>
+</trans-unit>
+<trans-unit id="sf4e6585b1f4349d2">
+  <source>Privacy &amp; Cookies</source>
+  <target>Privacidade &amp; Cookies</target>
+</trans-unit>
+<trans-unit id="s144fe88610dfcb87">
+  <source>This site uses cookies solely to remember your preferences (theme, language) and game progress. No personal data is collected, sold, or shared with third parties.</source>
+  <target>Este site usa cookies apenas para lembrar suas preferências (tema, idioma) e progresso no jogo. Nenhum dado pessoal é coletado, vendido ou compartilhado com terceiros.</target>
+</trans-unit>
+<trans-unit id="sc6be989f978c3548">
+  <source>Analytics cookies are optional and only activated with your consent. You can withdraw consent at any time by clearing your browser storage.</source>
+  <target>Cookies de análise são opcionais e só são ativados com seu consentimento. Você pode revogar o consentimento a qualquer momento limpando o armazenamento do navegador.</target>
+</trans-unit>
+<trans-unit id="sb4de79af88ea14c6">
+  <source>Terms of Use</source>
+  <target>Termos de Uso</target>
+</trans-unit>
+<trans-unit id="s5a3c51599141f70e">
+  <source>S.C.P.oker is free to play and provided as-is, with no warranties. The source code is open and shared under a permissive license — you are welcome to study, fork, and build upon it.</source>
+  <target>S.C.P.oker é gratuito e fornecido como está, sem garantias. O código-fonte é aberto e compartilhado sob uma licença permissiva — você é bem-vindo a estudar, bifurcar e construir sobre ele.</target>
+</trans-unit>
+<trans-unit id="s3690d50908221cd8">
+  <source>SCP Foundation names, lore, and concepts are licensed under Creative Commons Attribution-ShareAlike 3.0.</source>
+  <target>Nomes, lore e conceitos da Fundação SCP são licenciados sob Creative Commons Atribuição-CompartilhaIgual 3.0.</target>
+</trans-unit>
+<trans-unit id="s87bae2710b2492c3">
+  <source>Contact</source>
+  <target>Contato</target>
+</trans-unit>
+<trans-unit id="sc4d77b41f36c02be">
+  <source>Questions or issues?</source>
+  <target>Dúvidas ou problemas?</target>
+</trans-unit>
+<trans-unit id="sf1f62bf0b7a9e36b">
+  <source>Open an issue on GitHub</source>
+  <target>Abra uma issue no GitHub</target>
+</trans-unit>
+<trans-unit id="s88c06b9749fc6000">
+  <source>Shop Level 1</source>
+</trans-unit>
+<trans-unit id="s88c06e9749fc6519">
+  <source>Shop Level 2</source>
+</trans-unit>
+<trans-unit id="s88c06d9749fc6366">
+  <source>Shop Level 3</source>
+</trans-unit>
+<trans-unit id="s88c06b9749fc6000">
+  <source>Shop Level 1</source>
+  <target>Nível de Loja 1</target>
+</trans-unit>
+<trans-unit id="s88c06e9749fc6519">
+  <source>Shop Level 2</source>
+  <target>Nível de Loja 2</target>
+</trans-unit>
+<trans-unit id="s88c06d9749fc6366">
+  <source>Shop Level 3</source>
+  <target>Nível de Loja 3</target>
 </trans-unit>
 </body>
 </file>

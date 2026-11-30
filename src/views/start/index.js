@@ -24,11 +24,6 @@ const styles = PDS.createStylesheet(css`
       }
     }
 
-    .svg-shadow {
-      filter: drop-shadow(1px 3px 4px rgba(0, 0, 0, 0.15))
-        drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.05));
-    }
-
     .game-options {
       display: flex;
       align-items: center;
@@ -91,24 +86,36 @@ export class ViewStart extends LitElement {
 
   startGame() {
     window.history.pushState({}, '', '/game');
-    return this;
   }
 
-  loadGame() {
-    return this;
-  }
+  loadGame() {}
 
   showInfo() {
-    return this;
+    this.dispatchEvent(
+      new CustomEvent('showmodal', {
+        composed: true,
+        bubbles: true,
+        detail: { modal: 'help', tab: 'info' },
+      }),
+    );
   }
 
   showSettings() {
-    return this;
+    this.dispatchEvent(
+      new CustomEvent('showmodal', {
+        composed: true,
+        bubbles: true,
+        detail: { modal: 'help', tab: 'settings' },
+      }),
+    );
+  }
+
+  closeModal(id) {
+    this.shadowRoot.getElementById(id).close();
   }
 
   onKeyUp(ev) {
     const fn = this._shortcuts[ev.key];
-
     if (fn) {
       fn.call(this, ev);
       ev.stopPropagation();
@@ -126,6 +133,7 @@ export class ViewStart extends LitElement {
         ></scp-icon>
         <span>KER</span>
       </h4>
+
       <button
         class="btn-outline"
         title=${msg('New game')}
@@ -134,6 +142,7 @@ export class ViewStart extends LitElement {
       >
         ${msg('NEW GAME (N)')}
       </button>
+
       <button
         class="btn-outline"
         title=${msg('Load game')}
@@ -162,7 +171,7 @@ export class ViewStart extends LitElement {
           <scp-icon
             sprite="/public/icons/scp-icons.svg"
             icon="gear"
-            aria-label=${msg('Game Settings')}
+            size="1em"
           ></scp-icon>
           (M)
         </button>
@@ -170,7 +179,8 @@ export class ViewStart extends LitElement {
 
       <div class="game-footer">
         <p>
-          &copy; ${new Date().getFullYear()} JS.G | ${msg('All rights reserved')} |
+          &copy; ${new Date().getFullYear()} JS.G |
+          ${msg('All rights reserved')} |
           <a href="/license.html" target="_blank" rel="noopener">${msg('license')}</a>
         </p>
       </div>

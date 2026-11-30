@@ -2,10 +2,10 @@ import { defineConfig } from 'vite';
 import babel from 'vite-plugin-babel';
 import commonjs from 'vite-plugin-commonjs';
 import basicSsl from '@vitejs/plugin-basic-ssl';
+import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
   build: {
-    license: { fileName: 'license.txt' },
     commonjsOptions: { transformMixedEsModules: true },
   },
   server: {
@@ -35,6 +35,80 @@ export default defineConfig({
         return true;
       },
     }),
-    // Other plugins if you have them
+    VitePWA({
+      registerType: 'autoUpdate',
+      injectRegister: 'script',
+      includeAssets: [
+        'favicon/favicon.ico',
+        'favicon/icon.png',
+        'favicon/icon.svg',
+        'favicon/apple-touch-icon-180x180.png',
+        'favicon/pwa-192x192.png',
+        'favicon/pwa-512x512.png',
+        'favicon/maskable-icon-512x512.png',
+        'icons/scp-icons.svg',
+      ],
+      manifest: {
+        name: 'S.C.P.oker',
+        short_name: 'SCPoker',
+        description: 'Secure, Contain, Poker — a browser-based poker card game with an SCP Foundation thematic twist.',
+        theme_color: '#171717',
+        background_color: '#171717',
+        display: 'standalone',
+        orientation: 'portrait',
+        scope: '/',
+        start_url: '/',
+        lang: 'en',
+        icons: [
+          {
+            src: 'favicon/pwa-64x64.png',
+            sizes: '64x64',
+            type: 'image/png',
+          },
+          {
+            src: 'favicon/pwa-192x192.png',
+            sizes: '192x192',
+            type: 'image/png',
+          },
+          {
+            src: 'favicon/pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+          },
+          {
+            src: 'favicon/maskable-icon-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+        ],
+      },
+      workbox: {
+        // Cache app shell and assets
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff,woff2}'],
+        // Don't cache PDS assets that may update independently
+        globIgnores: ['**/assets/pds/**'],
+        runtimeCaching: [
+          {
+            // PDS assets — network first, fallback to cache
+            urlPattern: /\/assets\/pds\/.*/,
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'pds-assets',
+              expiration: { maxEntries: 50, maxAgeSeconds: 7 * 24 * 60 * 60 },
+            },
+          },
+          {
+            // Icon sprites — cache first (rarely change)
+            urlPattern: /\/icons\/.*\.svg$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'icon-sprites',
+              expiration: { maxEntries: 10, maxAgeSeconds: 30 * 24 * 60 * 60 },
+            },
+          },
+        ],
+      },
+    }),
   ],
 });

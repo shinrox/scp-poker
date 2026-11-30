@@ -46,13 +46,17 @@ class SCPHelp extends CoreConsumer {
   }
 
   get buttons() {
-    return [
+    const isGame = window.location.pathname.startsWith('/game');
+    const all = [
       { label: msg('Info (I)'), tab: 'info' },
       { label: msg('Deck (D)'), tab: 'deck' },
       { label: msg('Hands (H)'), tab: 'hands' },
       { label: msg('Jokers (J)'), tab: 'jokers' },
+      { label: msg('Vouchers'), tab: 'vouchers' },
       { label: msg('Settings (M)'), tab: 'settings' },
     ];
+    if (isGame) return all;
+    return all.filter(b => b.tab === 'info' || b.tab === 'settings');
   }
 
   async connectedCallback() {
@@ -87,11 +91,20 @@ class SCPHelp extends CoreConsumer {
 
   renderContent() {
     const contentTemplate = {
+      info() {
+        return html`<scp-info></scp-info>`;
+      },
       deck() {
         return html`<scp-deck-info></scp-deck-info>`;
       },
       hands() {
         return html`<scp-hands-info></scp-hands-info>`;
+      },
+      jokers() {
+        return html`<scp-jokers-list></scp-jokers-list>`;
+      },
+      vouchers() {
+        return html`<scp-vouchers-list></scp-vouchers-list>`;
       },
       settings() {
         return html`<scp-settings></scp-settings>`;
