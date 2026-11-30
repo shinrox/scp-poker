@@ -3,24 +3,28 @@ import { PDS } from '@pure-ds/core';
 import SCPProvider from './components/scp-provider/index.js';
 import SCPConsent from './components/scp-consent/index.js';
 import './components/scp-icon/index.js';
+import './components/scp-card/index.js';
+import './components/scp-counter/index.js';
+import './components/scp-deck-info/index.js';
+import './components/scp-dialog/index.js';
+import './components/scp-game-over/index.js';
+import './components/scp-hands-info/index.js';
+import './components/scp-help/index.js';
+import './components/scp-info/index.js';
+import './components/scp-jokers-list/index.js';
+import './components/scp-next-round/index.js';
+import './components/scp-power-up/index.js';
+import './components/scp-settings/index.js';
+import './components/scp-sidebar/index.js';
+import './components/scp-table/index.js';
+import './components/scp-vouchers-list/index.js';
+import './views/game/index.js';
+import './views/start/index.js';
 
 import { checkConsent } from './core/tracking/index.js';
 
 if (!window.URLPattern) {
   await import('urlpattern-polyfill');
-}
-
-// In production, eagerly load all scp-* components and views into the bundle.
-// PDS autoDefine checks customElements.get(tag) first and skips fetching if
-// the element is already registered — so mapper never needs to resolve source paths.
-if (!import.meta.env.DEV) {
-  const componentModules = import.meta.glob('./components/scp-*/index.js', {
-    eager: true,
-  });
-  const viewModules = import.meta.glob('./views/*/index.js', { eager: true });
-  // Trigger side-effects (customElements.define calls inside each module).
-  void componentModules;
-  void viewModules;
 }
 
 await PDS.start({
@@ -30,24 +34,21 @@ await PDS.start({
     : new URL('../assets/pds/core/pds-manager.js', import.meta.url).href,
   autoDefine: {
     baseURL: import.meta.env.DEV ? '' : new URL('../', import.meta.url).href,
-    // scp-* and view-* are bundled via import.meta.glob above and already
-    // registered before PDS.start runs. Only predefine PDS-native tags here.
+    // All scp-* and view-* are imported above and registered before PDS.start.
+    // Only predefine pds-theme (a PDS-native component loaded from pds-manager).
     predefine: ['pds-theme'],
     // eslint-disable-next-line consistent-return
     mapper(tag) {
+      // In dev, PDS fetches source files directly — mapper provides the path.
+      // In prod, all scp-*/view-* are already registered via top-level imports;
+      // customElements.get(tag) returns truthy so this mapper is never reached.
       if (tag.startsWith('scp-')) {
-        if (import.meta.env.DEV) return `src/components/${tag}/index.js`;
-        // Already registered via eager glob — returning null stops PDS from
-        // constructing a URL and attempting a fetch.
-        return null;
+        return `src/components/${tag}/index.js`;
       }
 
       if (tag.startsWith('view-')) {
-        if (import.meta.env.DEV) {
-          const tagname = tag.split('-').slice(1).join('-');
-          return `src/views/${tagname}/index.js`;
-        }
-        return null;
+        const tagname = tag.split('-').slice(1).join('-');
+        return `src/views/${tagname}/index.js`;
       }
     },
   },
