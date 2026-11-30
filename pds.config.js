@@ -1,7 +1,4 @@
 export default {
-  autoDefine: {
-    baseURL: '/scpoker/',
-  },
   design: {
     typography: {
       baseFontSize: 16,
