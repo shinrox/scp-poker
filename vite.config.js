@@ -7,11 +7,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? '/scpoker/' : '/',
   build: {
-    minify: 'terser',
-    terserOptions: {
-      compress: { passes: 2 },
-      mangle: true,
-    },
+    target: 'es2022',
     commonjsOptions: { transformMixedEsModules: true },
   },
   server: {
@@ -29,7 +25,6 @@ export default defineConfig(({ command }) => ({
       babelConfig: {
         plugins: [
           ['@babel/plugin-proposal-decorators', { legacy: true }],
-          ['@babel/plugin-proposal-class-properties', { loose: true }],
         ],
       },
     }),
