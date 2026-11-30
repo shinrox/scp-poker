@@ -7,6 +7,11 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? '/scpoker/' : '/',
   build: {
+    minify: 'terser',
+    terserOptions: {
+      compress: { passes: 2 },
+      mangle: true,
+    },
     commonjsOptions: { transformMixedEsModules: true },
   },
   server: {
