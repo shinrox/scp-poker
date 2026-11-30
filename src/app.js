@@ -26,12 +26,12 @@ await PDS.start({
     // eslint-disable-next-line consistent-return
     mapper(tag) {
       if (tag.startsWith('scp-')) {
-        return `/src/components/${tag}/index.js`;
+        return `/scpoker/src/components/${tag}/index.js`;
       }
 
       if (tag.startsWith('view-')) {
         const tagname = tag.split('-').slice(1).join('-');
-        return `/src/views/${tagname}/index.js`;
+        return `/scpoker/src/views/${tagname}/index.js`;
       }
     },
   },
