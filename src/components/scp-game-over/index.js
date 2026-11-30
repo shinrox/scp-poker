@@ -427,3 +427,4 @@ class SCPGameOver extends CoreConsumer {
 }
 
 export default SCPGameOver;
+customElements.define('scp-game-over', SCPGameOver);

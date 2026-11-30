@@ -258,3 +258,4 @@ class SCPProvider extends PureSPA {
 }
 
 export default SCPProvider;
+customElements.define('scp-provider', SCPProvider);

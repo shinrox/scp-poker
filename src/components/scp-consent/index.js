@@ -70,3 +70,4 @@ class SCPConsent extends LitElement {
 }
 
 export default SCPConsent;
+customElements.define('scp-consent', SCPConsent);

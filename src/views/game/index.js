@@ -63,3 +63,4 @@ export class ViewGame extends CoreConsumer {
 }
 
 export default ViewGame;
+customElements.define('view-game', ViewGame);

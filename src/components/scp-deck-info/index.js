@@ -81,3 +81,4 @@ class SCPDeckInfo extends CoreConsumer {
 }
 
 export default SCPDeckInfo;
+customElements.define('scp-deck-info', SCPDeckInfo);

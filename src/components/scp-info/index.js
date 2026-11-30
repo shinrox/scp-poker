@@ -104,3 +104,4 @@ class SCPInfo extends LitElement {
 }
 
 export default SCPInfo;
+customElements.define('scp-info', SCPInfo);

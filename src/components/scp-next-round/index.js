@@ -570,3 +570,4 @@ class SCPNextRound extends CoreConsumer {
 }
 
 export default SCPNextRound;
+customElements.define('scp-next-round', SCPNextRound);

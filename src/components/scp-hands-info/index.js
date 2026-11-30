@@ -73,3 +73,4 @@ class SCPHandsInfo extends CoreConsumer {
 }
 
 export default SCPHandsInfo;
+customElements.define('scp-hands-info', SCPHandsInfo);

@@ -166,3 +166,4 @@ export class SCPSidebar extends CoreConsumer {
 }
 
 export default SCPSidebar;
+customElements.define('scp-sidebar', SCPSidebar);

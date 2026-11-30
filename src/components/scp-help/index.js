@@ -150,3 +150,4 @@ class SCPHelp extends CoreConsumer {
 }
 
 export default SCPHelp;
+customElements.define('scp-help', SCPHelp);

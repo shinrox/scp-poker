@@ -171,3 +171,4 @@ class SCPVouchersList extends LitElement {
 }
 
 export default SCPVouchersList;
+customElements.define('scp-vouchers-list', SCPVouchersList);

@@ -185,3 +185,4 @@ class SCPModal extends LitElement {
 }
 
 export default SCPModal;
+customElements.define('scp-dialog', SCPModal);

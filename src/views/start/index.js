@@ -189,3 +189,4 @@ export class ViewStart extends LitElement {
 }
 
 export default ViewStart;
+customElements.define('view-start', ViewStart);

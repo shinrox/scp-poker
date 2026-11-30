@@ -74,3 +74,4 @@ export class SCPCounter extends LitElement {
 }
 
 export default SCPCounter;
+customElements.define('scp-counter', SCPCounter);

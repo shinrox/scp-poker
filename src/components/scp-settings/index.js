@@ -74,3 +74,4 @@ class SCPSettings extends CoreConsumer {
 }
 
 export default SCPSettings;
+customElements.define('scp-settings', SCPSettings);

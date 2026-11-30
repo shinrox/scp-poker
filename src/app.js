@@ -1,7 +1,9 @@
 import '@virtualstate/navigation/polyfill';
 import { PDS } from '@pure-ds/core';
-import SCPProvider from './components/scp-provider/index.js';
-import SCPConsent from './components/scp-consent/index.js';
+// All scp-* components self-register via customElements.define at the bottom
+// of each index.js, so they are registered synchronously when this module runs.
+import './components/scp-provider/index.js';
+import './components/scp-consent/index.js';
 import './components/scp-icon/index.js';
 import './components/scp-card/index.js';
 import './components/scp-counter/index.js';
@@ -76,9 +78,6 @@ await PDS.start({
   },
   scanExisting: true,
 });
-
-customElements.define('scp-consent', SCPConsent);
-customElements.define('scp-provider', SCPProvider);
 
 const container = document.createElement('scp-provider');
 container.setAttribute('id', 'scp-provider');

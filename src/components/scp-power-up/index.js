@@ -111,3 +111,4 @@ export class SCPCounter extends LitElement {
 }
 
 export default SCPCounter;
+customElements.define('scp-power-up', SCPCounter);

@@ -147,3 +147,4 @@ export class SCPCard extends LitElement {
 }
 
 export default SCPCard;
+customElements.define('scp-card', SCPCard);

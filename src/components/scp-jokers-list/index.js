@@ -174,3 +174,4 @@ class SCPJokersList extends LitElement {
 }
 
 export default SCPJokersList;
+customElements.define('scp-jokers-list', SCPJokersList);

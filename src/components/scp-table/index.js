@@ -640,3 +640,4 @@ export class ViewGame extends CoreConsumer {
 }
 
 export default ViewGame;
+customElements.define('scp-table', ViewGame);
