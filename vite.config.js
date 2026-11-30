@@ -86,6 +86,9 @@ export default defineConfig(({ command }) => ({
         ],
       },
       workbox: {
+        // Take control of all clients immediately on activation.
+        skipWaiting: true,
+        clientsClaim: true,
         // Cache app shell and assets
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff,woff2}'],
         // Don't cache PDS assets that may update independently
