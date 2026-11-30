@@ -123,5 +123,9 @@
   "imports": {
     "#pds": "@pure-ds/core",
     "#pds/lit": "@pure-ds/core/lit"
-  }
+  },
+  "sideEffects": [
+    "./src/**/*.js",
+    "**/*.css"
+  ]
 }
