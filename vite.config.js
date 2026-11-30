@@ -33,6 +33,7 @@ export default defineConfig(({ command }) => ({
         if (id.includes('src/app.js')) return false;
         if (id.includes('src/core/locale.js')) return false;
         if (id.includes('@lit/localize')) return false;
+        if (id.includes('pure-web')) return false;
         return true;
       },
     }),
