@@ -9,6 +9,14 @@ export default defineConfig(({ command }) => ({
   build: {
     target: 'es2022',
     commonjsOptions: { transformMixedEsModules: true },
+    rollupOptions: {
+      // Externalize @pure-ds/core so the browser resolves it via the importmap,
+      // giving pds-theme and app.js the same PDS singleton at runtime.
+      external: ['@pure-ds/core'],
+      output: {
+        globals: { '@pure-ds/core': 'PDS' },
+      },
+    },
   },
   server: {
     https: true,
