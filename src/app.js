@@ -13,6 +13,7 @@ if (!window.URLPattern) {
 await PDS.start({
   mode: 'live',
   autoDefine: {
+    baseURL: import.meta.env.DEV ? '' :  '/scpoker/',
     predefine: [
       'scp-icon',
       'pds-theme',
