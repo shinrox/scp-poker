@@ -31,9 +31,11 @@ await PDS.start({
   mode: 'live',
   managerURL: import.meta.env.DEV
     ? undefined
-    : new URL('../assets/pds/core/pds-manager.js', import.meta.url).href,
+    : `${window.location.origin}${import.meta.env.BASE_URL}assets/pds/core/pds-manager.js`,
   autoDefine: {
-    baseURL: import.meta.env.DEV ? '' : new URL('../', import.meta.url).href,
+    baseURL: import.meta.env.DEV
+      ? ''
+      : `${window.location.origin}${import.meta.env.BASE_URL}assets/pds/`,
     // All scp-* and view-* are imported above and registered before PDS.start.
     // Only predefine pds-theme (a PDS-native component loaded from pds-manager).
     predefine: ['pds-theme'],
