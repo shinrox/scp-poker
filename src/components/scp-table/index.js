@@ -514,7 +514,7 @@ export class ViewGame extends CoreConsumer {
     return html`
       <div class="table-hand__actions">
         <button
-          class="btn-outline icon-only btn-sm"
+          class="btn-outline icon-only"
           ?disabled=${!canDiscard || isWorking}
           title=${msg('Discard selected')}
           @click=${this.onDiscard}
@@ -523,7 +523,7 @@ export class ViewGame extends CoreConsumer {
         </button>
 
         <button
-          class="btn-primary icon-only btn-sm ${working}"
+          class="btn-primary icon-only ${working}"
           ?disabled=${!canPlay || isWorking}
           title=${msg('Play selected')}
           @click=${this.onPlay}
@@ -532,7 +532,7 @@ export class ViewGame extends CoreConsumer {
         </button>
 
         <nav data-dropdown="" class="align-right" data-mode="up">
-          <button class="btn-outline btn-sm icon-only" title=${msg('Sort hand')}>
+          <button class="btn-outline icon-only" title=${msg('Sort hand')}>
             <scp-icon sprite="${ICONS_SPRITE}" icon="arrows-down-up" size="sm"></scp-icon>
           </button>
           <menu>
@@ -552,7 +552,7 @@ export class ViewGame extends CoreConsumer {
         </nav>
 
         <nav data-dropdown="" class="align-right" data-mode="up">
-          <button class="btn-outline icon-only btn-sm" title=${msg('More options')}>
+          <button class="btn-outline icon-only" title=${msg('More options')}>
             <scp-icon sprite="${ICONS_SPRITE}" icon="dots-three-outline-vertical" size="sm"></scp-icon>
           </button>
           <menu>
