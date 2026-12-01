@@ -1,5 +1,7 @@
 import { msg, str } from '@lit/localize';
 import Joker from './base.js';
+import { ICONS_SPRITE } from '../utils/paths.js';
+
 
 export class SuitJoker extends Joker {
   suit;
@@ -45,7 +47,7 @@ export class SuitJoker extends Joker {
     return `
       <p>
         ${msg('Played cards with')}
-          <scp-icon sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+          <scp-icon sprite="${ICONS_SPRITE}"
           size="xs"
           class="${this.iconColor}"
           icon="${this.descriptionIcon}"></scp-icon>

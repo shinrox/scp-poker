@@ -1,5 +1,7 @@
 import { PDS } from '@pure-ds/core';
 import { LitElement, html, css, nothing } from 'lit';
+import { ICONS_SPRITE } from '../../core/utils/paths.js';
+
 
 const styles = PDS.createStylesheet(css`
   dialog {
@@ -137,7 +139,7 @@ class SCPModal extends LitElement {
           @click="${this.closeModal}"
         >
           <scp-icon
-            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+            sprite="${ICONS_SPRITE}"
             icon="x"
             size="md"
           ></scp-icon>

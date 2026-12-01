@@ -1,6 +1,8 @@
 import { PDS } from '@pure-ds/core';
 import { css, html, LitElement } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
+import { ICONS_SPRITE, BASE_URL } from '../../core/utils/paths.js';
+
 
 const styles = PDS.createStylesheet(css`
   :host {
@@ -85,7 +87,7 @@ export class ViewStart extends LitElement {
   }
 
   startGame() {
-    window.history.pushState({}, '', `${import.meta.env.BASE_URL}game`);
+    window.history.pushState({}, '', `${BASE_URL}game`);
   }
 
   loadGame() {}
@@ -127,7 +129,7 @@ export class ViewStart extends LitElement {
       <h4 class="game-title">
         <span>S.C.P</span>
         <scp-icon
-          sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+          sprite="${ICONS_SPRITE}"
           icon="scp"
           size="1em"
         ></scp-icon>
@@ -169,7 +171,7 @@ export class ViewStart extends LitElement {
           @click=${this.showSettings}
         >
           <scp-icon
-            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+            sprite="${ICONS_SPRITE}"
             icon="gear"
             size="1em"
           ></scp-icon>

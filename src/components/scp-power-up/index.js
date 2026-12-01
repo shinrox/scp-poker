@@ -1,6 +1,8 @@
 import { LitElement, html, css, nothing } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { PDS } from '@pure-ds/core';
+import { ICONS_SPRITE } from '../../core/utils/paths.js';
+
 
 const styles = PDS.createStylesheet(css`
   :host {
@@ -80,7 +82,7 @@ export class SCPCounter extends LitElement {
     if (icon) {
       return html`<scp-icon
         class="power__icon"
-        sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+        sprite="${ICONS_SPRITE}"
         rotate=${this.iconRotate}
         icon=${icon}
         size=${iconSize}

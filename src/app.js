@@ -24,23 +24,32 @@ import './views/game/index.js';
 import './views/start/index.js';
 
 import { checkConsent } from './core/tracking/index.js';
+import { PDS_ROOT, PDS_COMPONENTS } from './core/utils/paths.js';
+
 
 if (!window.URLPattern) {
   await import('urlpattern-polyfill');
 }
 
+// PDS_ROOT is null in dev (live mode needs no static config).
+const _pdsBase = import.meta.env.DEV ? null : PDS_ROOT;
+
 await PDS.start({
   mode: import.meta.env.DEV ? 'live' : 'static',
-  // Static mode (prod): point to the pre-built PDS asset root so PDS resolves
-  // styles/pds-*.css.js and components/ from the bundle — no runtime generation,
-  // no FOUC.
-  public: import.meta.env.DEV
-    ? undefined
-    : { root: `${window.location.origin}${import.meta.env.BASE_URL}assets/pds/` },
+  public: _pdsBase ? { root: _pdsBase } : undefined,
+  // Explicit staticPaths override pds-runtime-config.json which has wrong
+  // hardcoded /assets/pds/ paths (missing the /scpoker/ base).
+  staticPaths: _pdsBase
+    ? {
+        tokens: `${_pdsBase}styles/pds-tokens.css.js`,
+        primitives: `${_pdsBase}styles/pds-primitives.css.js`,
+        components: `${_pdsBase}styles/pds-components.css.js`,
+        utilities: `${_pdsBase}styles/pds-utilities.css.js`,
+        styles: `${_pdsBase}styles/pds-styles.css.js`,
+      }
+    : undefined,
   autoDefine: {
-    baseURL: import.meta.env.DEV
-      ? ''
-      : `${window.location.origin}${import.meta.env.BASE_URL}assets/pds/components/`,
+    baseURL: _pdsBase ? PDS_COMPONENTS : '',
     predefine: ['pds-theme'],
     // eslint-disable-next-line consistent-return
     mapper(tag) {

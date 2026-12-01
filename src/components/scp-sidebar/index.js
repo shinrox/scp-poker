@@ -6,6 +6,8 @@ import gsap from 'gsap';
 import { sidebarStyles } from './styles.js';
 import CoreConsumer from '../core-consumer/index.js';
 import { consumerProperties } from '../core-consumer/properties.js';
+import { ICONS_SPRITE } from '../../core/utils/paths.js';
+
 
 export class SCPSidebar extends CoreConsumer {
   static properties = {
@@ -76,7 +78,7 @@ export class SCPSidebar extends CoreConsumer {
         <span>${msg('score at least')}</span>
         <span class="sidebar__round-score-value">
           <scp-icon
-            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+            sprite="${ICONS_SPRITE}"
             icon="poker-chip-fill"
             size="1.2em"
           ></scp-icon>
@@ -92,7 +94,7 @@ export class SCPSidebar extends CoreConsumer {
           ${msg('score')}
           <scp-icon
             class="sidebar__round-score-icon"
-            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+            sprite="${ICONS_SPRITE}"
             icon="poker-chip-fill"
             size="1em"
           ></scp-icon>
@@ -114,7 +116,7 @@ export class SCPSidebar extends CoreConsumer {
             ${this.table.handPayout?.score}
           </span>
           <scp-icon
-            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+            sprite="${ICONS_SPRITE}"
             icon="x"
             size="1em"
           ></scp-icon>
@@ -131,7 +133,7 @@ export class SCPSidebar extends CoreConsumer {
         <div class="sidebar__player-status">
           <div class="sidebar__player-hands" title=${msg('Hands left')}>
             <scp-icon
-              sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+              sprite="${ICONS_SPRITE}"
               icon="hand"
               size="1.4em"
             ></scp-icon>
@@ -142,7 +144,7 @@ export class SCPSidebar extends CoreConsumer {
           <div class="sidebar__player-discards" title=${msg('Discards left')}>
             <scp-icon
               icon="trash-simple"
-              sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+              sprite="${ICONS_SPRITE}"
               size="1.4em"
             ></scp-icon>
             <span class="sidebar__player-discards-value"
@@ -153,7 +155,7 @@ export class SCPSidebar extends CoreConsumer {
 
         <div class="sidebar__player-cash surface-elevated">
           <scp-icon
-            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+            sprite="${ICONS_SPRITE}"
             icon="coins"
             size="1.4em"
           ></scp-icon>

@@ -3,6 +3,8 @@ import { LitElement, html, css } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { createJokers } from '../../core/jokers/index.js';
+import { ICONS_SPRITE } from '../../core/utils/paths.js';
+
 
 const styles = PDS.createStylesheet(css`
   :host {
@@ -129,7 +131,7 @@ class SCPJokersList extends LitElement {
       <article class="shop__item card surface-overlay">
         <div class="shop__item-icon">
           <scp-icon
-            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+            sprite="${ICONS_SPRITE}"
             icon=${joker.icon || 'jester-hat'}
             class=${joker.iconColor || ''}
             rotate=${joker.iconRotate || '0'}
@@ -145,7 +147,7 @@ class SCPJokersList extends LitElement {
             p => html`<scp-power-up type=${p.type} value=${p.value}></scp-power-up>`,
           )}
           <span class="shop__item-price">
-            <scp-icon sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg" icon="coin-vertical" size="0.85em"></scp-icon>
+            <scp-icon sprite="${ICONS_SPRITE}" icon="coin-vertical" size="0.85em"></scp-icon>
             ${joker.price}
           </span>
         </div>

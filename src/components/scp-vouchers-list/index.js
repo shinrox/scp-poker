@@ -2,6 +2,8 @@ import { PDS } from '@pure-ds/core';
 import { LitElement, html, css } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { createVouchers } from '../../core/vouchers/index.js';
+import { ICONS_SPRITE } from '../../core/utils/paths.js';
+
 
 const styles = PDS.createStylesheet(css`
   :host {
@@ -127,7 +129,7 @@ class SCPVouchersList extends LitElement {
       <article class="shop__item card surface-overlay">
         <div class="shop__item-icon">
           <scp-icon
-            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+            sprite="${ICONS_SPRITE}"
             icon=${voucher.icon || 'coin-vertical'}
             rotate=${voucher.iconRotate || '0'}
             size="2.2em"
@@ -142,7 +144,7 @@ class SCPVouchersList extends LitElement {
             p => html`<scp-power-up type=${p.type} value=${p.value}></scp-power-up>`,
           )}
           <span class="shop__item-price">
-            <scp-icon sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg" icon="coin-vertical" size="0.85em"></scp-icon>
+            <scp-icon sprite="${ICONS_SPRITE}" icon="coin-vertical" size="0.85em"></scp-icon>
             ${voucher.price}
           </span>
         </div>

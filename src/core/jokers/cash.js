@@ -1,5 +1,7 @@
 import { msg, str } from '@lit/localize';
 import Joker from './base.js';
+import { ICONS_SPRITE } from '../utils/paths.js';
+
 
 export class CashJoker extends Joker {
   bonusMultiplier = 2;
@@ -28,7 +30,7 @@ export class CashJoker extends Joker {
         <scp-icon
           size="sm"
           icon="coins"
-          sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg">
+          sprite="${ICONS_SPRITE}">
         </scp-icon>
         ${this.cashRatio} ${msg('you have')}
       </p>

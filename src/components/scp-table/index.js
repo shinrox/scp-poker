@@ -16,6 +16,8 @@ import {
   clearGsapStyles,
 } from './animations.js';
 import { styles } from './styles.js';
+import { ICONS_SPRITE } from '../../core/utils/paths.js';
+
 
 export class ViewGame extends CoreConsumer {
   static properties = {
@@ -403,7 +405,7 @@ export class ViewGame extends CoreConsumer {
         )}
         <button data-uuid=${this.jokerInfo.uuid} class="btn-primary btn-sm" @click=${this.sellJoker}>
           ${msg('SELL')}
-          <scp-icon sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg" icon="coin-vertical" size="xs"></scp-icon>
+          <scp-icon sprite="${ICONS_SPRITE}" icon="coin-vertical" size="xs"></scp-icon>
           ${this.jokerInfo.price}
         </button>
       </div>
@@ -413,7 +415,7 @@ export class ViewGame extends CoreConsumer {
   renderJokers() {
     if (this.player.jokers.length === 0) {
       return html`<div class="joker__placeholder flex items-center">
-        <scp-icon sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg" icon="jester-hat" size="3em"></scp-icon>
+        <scp-icon sprite="${ICONS_SPRITE}" icon="jester-hat" size="3em"></scp-icon>
       </div>`;
     }
 
@@ -437,7 +439,7 @@ export class ViewGame extends CoreConsumer {
               title="${joker.name}"
             >
               <scp-icon
-                sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+                sprite="${ICONS_SPRITE}"
                 icon=${joker.icon}
                 rotate=${joker.iconRotate}
                 class=${joker.iconColor}
@@ -517,7 +519,7 @@ export class ViewGame extends CoreConsumer {
           title=${msg('Discard selected')}
           @click=${this.onDiscard}
         >
-          <scp-icon class="icon-danger" sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg" icon="trash-simple"></scp-icon>
+          <scp-icon class="icon-danger" sprite="${ICONS_SPRITE}" icon="trash-simple"></scp-icon>
         </button>
 
         <button
@@ -526,23 +528,23 @@ export class ViewGame extends CoreConsumer {
           title=${msg('Play selected')}
           @click=${this.onPlay}
         >
-          <scp-icon sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg" icon="play"></scp-icon>
+          <scp-icon sprite="${ICONS_SPRITE}" icon="play"></scp-icon>
         </button>
 
         <nav data-dropdown="" class="align-right" data-mode="up">
           <button class="btn-outline btn-sm icon-only" title=${msg('Sort hand')}>
-            <scp-icon sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg" icon="arrows-down-up" size="sm"></scp-icon>
+            <scp-icon sprite="${ICONS_SPRITE}" icon="arrows-down-up" size="sm"></scp-icon>
           </button>
           <menu>
             <li>
               <a href="#" @click=${this.sortByRank}>
-                <scp-icon icon="number-square-two" sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg" size="sm"></scp-icon>
+                <scp-icon icon="number-square-two" sprite="${ICONS_SPRITE}" size="sm"></scp-icon>
                 ${msg('Rank (R)')}
               </a>
             </li>
             <li>
               <a href="#" @click=${this.sortBySuit}>
-                <scp-icon icon="spade" sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg" size="sm"></scp-icon>
+                <scp-icon icon="spade" sprite="${ICONS_SPRITE}" size="sm"></scp-icon>
                 ${msg('Suit (S)')}
               </a>
             </li>
@@ -551,18 +553,18 @@ export class ViewGame extends CoreConsumer {
 
         <nav data-dropdown="" class="align-right" data-mode="up">
           <button class="btn-outline icon-only btn-sm" title=${msg('More options')}>
-            <scp-icon sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg" icon="dots-three-outline-vertical" size="sm"></scp-icon>
+            <scp-icon sprite="${ICONS_SPRITE}" icon="dots-three-outline-vertical" size="sm"></scp-icon>
           </button>
           <menu>
             <li>
               <a href="#" @click=${this.showInfoModal}>
-                <scp-icon sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg" icon="info" size="sm"></scp-icon>
+                <scp-icon sprite="${ICONS_SPRITE}" icon="info" size="sm"></scp-icon>
                 ${msg('Info (I)')}
               </a>
             </li>
             <li>
               <a href="#" @click=${this.quitGame}>
-                <scp-icon sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg" icon="x-circle" size="sm"></scp-icon>
+                <scp-icon sprite="${ICONS_SPRITE}" icon="x-circle" size="sm"></scp-icon>
                 ${msg('Quit (Q)')}
               </a>
             </li>

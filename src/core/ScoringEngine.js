@@ -1,4 +1,6 @@
 import { HandRanking } from './state/index.js';
+import { ICONS_SPRITE } from './utils/paths.js';
+
 
 /**
  * ScoringEngine — pure functions for all scoring calculations.
@@ -213,7 +215,7 @@ export function buildRoundScores(game, player) {
       label: `
         <div class="score__round">
           <span>score at least</span>
-          <b><scp-icon sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg" icon="poker-chip-fill"></scp-icon>
+          <b><scp-icon sprite="${ICONS_SPRITE}" icon="poker-chip-fill"></scp-icon>
           ${game.score}</b>
         </div>
       `,

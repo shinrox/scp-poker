@@ -4,6 +4,8 @@ import { ContextProvider } from '@lit/context';
 import { setLocale } from '../../core/locale.js';
 import GameStore from '../../core/GameStore.js';
 import { config } from '../../views/config.js';
+import { BASE_URL } from '../../core/utils/paths.js';
+
 
 import {
   gameContext,
@@ -219,7 +221,7 @@ class SCPProvider extends PureSPA {
   }
 
   quitGame() {
-    window.history.pushState({}, '', import.meta.env.BASE_URL);
+    window.history.pushState({}, '', BASE_URL);
     this.resetGame();
   }
 

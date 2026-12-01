@@ -4,6 +4,8 @@ import { msg, str } from '@lit/localize';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 
 import CoreConsumer from '../core-consumer/index.js';
+import { ICONS_SPRITE } from '../../core/utils/paths.js';
+
 
 const styles = PDS.createStylesheet(css`
   :host {
@@ -314,7 +316,7 @@ class SCPNextRound extends CoreConsumer {
     return html`<h4>${title}</h4>
       <span class="header__icon">
         <scp-icon
-          sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+          sprite="${ICONS_SPRITE}"
           size="30px"
           icon="${icon}"
         ></scp-icon>
@@ -331,7 +333,7 @@ class SCPNextRound extends CoreConsumer {
     let buyLabel = html`
       ${msg('BUY')}
       <scp-icon
-        sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+        sprite="${ICONS_SPRITE}"
         icon="coin-vertical"
         size="sm"
       ></scp-icon>
@@ -371,7 +373,7 @@ class SCPNextRound extends CoreConsumer {
     >
       ${msg('SELL')}
       <scp-icon
-        sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+        sprite="${ICONS_SPRITE}"
         icon="coin-vertical"
         size="sm"
       ></scp-icon>
@@ -401,7 +403,7 @@ class SCPNextRound extends CoreConsumer {
             <scp-icon
               rotate=${item.iconRotate}
               ?data-hidden=${!!item.icon}
-              sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+              sprite="${ICONS_SPRITE}"
               icon=${item.icon}
               class=${item.iconColor}
               size="3.5em"
@@ -447,7 +449,7 @@ class SCPNextRound extends CoreConsumer {
                 </strong>
                 <span class="score__item-value">
                   <scp-icon
-                    sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+                    sprite="${ICONS_SPRITE}"
                     icon="coin-vertical"
                   ></scp-icon>
                   ${score.chips}
@@ -461,7 +463,7 @@ class SCPNextRound extends CoreConsumer {
         <button class="btn-primary" type="button" @click=${this.showShop}>
           ${msg('CASH OUT')}
           <scp-icon
-            sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+            sprite="${ICONS_SPRITE}"
             icon="coins"
           ></scp-icon>
           ${this.game.totalPayout}

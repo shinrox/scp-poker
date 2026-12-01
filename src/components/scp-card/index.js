@@ -3,6 +3,8 @@ import { html, LitElement } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 
 import { styles } from './styles.js';
+import { ICONS_SPRITE } from '../../core/utils/paths.js';
+
 
 export class SCPCard extends LitElement {
   static properties = {
@@ -92,7 +94,7 @@ export class SCPCard extends LitElement {
   renderLabel() {
     if (this.icon) {
       return html`<scp-icon
-        sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
+        sprite="${ICONS_SPRITE}"
         size="lg"
         icon="scp"
       ></scp-icon>`;
