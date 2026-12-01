@@ -536,12 +536,15 @@
 </trans-unit>
 <trans-unit id="s88c06b9749fc6000">
   <source>Shop Level 1</source>
+  <target>Loja Nível 1</target>
 </trans-unit>
 <trans-unit id="s88c06e9749fc6519">
   <source>Shop Level 2</source>
+  <target>Loja Nível 2</target>
 </trans-unit>
 <trans-unit id="s88c06d9749fc6366">
   <source>Shop Level 3</source>
+  <target>Loja Nível 3</target>
 </trans-unit>
 <trans-unit id="s88c06b9749fc6000">
   <source>Shop Level 1</source>
@@ -554,6 +557,18 @@
 <trans-unit id="s88c06d9749fc6366">
   <source>Shop Level 3</source>
   <target>Nível de Loja 3</target>
+</trans-unit>
+<trans-unit id="s1ece29cdac90211d">
+  <source>Built with</source>
+  <target>Feito com</target>
+</trans-unit>
+<trans-unit id="s8afff51822e2a506">
+  <source>— web components library by Google.</source>
+  <target>— biblioteca de web components do Google.</target>
+</trans-unit>
+<trans-unit id="s2d4adb531feebe49">
+  <source>— design system and component library.</source>
+  <target>— design system e biblioteca de componentes.</target>
 </trans-unit>
 </body>
 </file>

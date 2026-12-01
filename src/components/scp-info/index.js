@@ -3,6 +3,8 @@ import { LitElement, html, css } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 
 const GITHUB_URL = 'https://github.com/shinrox/scpoker';
+const LIT_URL = 'https://lit.dev/';
+const PDS_URL = 'https://puredesignsystem.z6.web.core.windows.net/storybook/';
 
 const styles = PDS.createStylesheet(css`
   :host {
@@ -69,6 +71,17 @@ class SCPInfo extends LitElement {
         </p>
       </div>
 
+      <div class="info-section">
+        <h4>${msg('Built with')}</h4>
+        <p>
+          <a href=${LIT_URL} target="_blank" rel="noopener noreferrer">Lit</a>
+          ${msg('— web components library by Google.')}
+        </p>
+        <p>
+          <a href=${PDS_URL} target="_blank" rel="noopener noreferrer">Pure Design System</a>
+          ${msg('— design system and component library.')}
+        </p>
+      </div>
       <div class="info-section">
         <h4>${msg('Privacy & Cookies')}</h4>
         <p>
