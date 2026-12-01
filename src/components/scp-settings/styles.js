@@ -17,6 +17,11 @@ export const settingsStyles = PDS.createStylesheet(css`
     gap: var(--spacing-2);
   }
 
+  .settings__field--row {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
   .settings__label {
     font-size: var(--font-size-sm);
     text-transform: uppercase;
@@ -37,6 +42,26 @@ export const settingsStyles = PDS.createStylesheet(css`
     &:focus-visible {
       outline: 2px solid var(--color-primary);
       outline-offset: 2px;
+    }
+  }
+
+  .settings__hint {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    font-style: italic;
+  }
+
+  .settings__clear {
+    width: 100%;
+    border-color: var(--scp-color-border);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--scp-color-border-strong);
+      color: var(--color-text-primary);
     }
   }
 `);

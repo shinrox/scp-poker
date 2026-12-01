@@ -9,15 +9,14 @@ export default {
       primary: '#171717',
       secondary: '#737373',
       accent: '#525252',
-      background: '#ffffff',
+      background: '#fafafa',
+      info: '#1a73e8',
       darkMode: {
-        background: '#35664b',
-        secondary: '#9ca3a0',
-        primary: '#e5e7e6',
+        primary: '##E6E1FF',
+        secondary: '#C5B4FE',
+        background: '#356675',
+        info: '#E8F5E9',
       },
     },
-    // icons: {
-    //   spritePath: '/icons/scp-icons.svg',
-    // },
   },
 };

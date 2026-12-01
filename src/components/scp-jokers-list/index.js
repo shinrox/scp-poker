@@ -4,6 +4,7 @@ import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { createJokers } from '../../core/jokers/index.js';
 import { ICONS_SPRITE } from '../../core/utils/paths.js';
+import { isSeen } from '../../core/utils/seenItems.js';
 
 
 const styles = PDS.createStylesheet(css`
@@ -92,6 +93,19 @@ const styles = PDS.createStylesheet(css`
       margin-left: auto;
     }
   }
+  .shop__item--unknown {
+    align-items: center;
+    justify-items: center;
+    opacity: 0.55;
+    .shop__item-icon {
+      font-size: 2.2em;
+      line-height: 1;
+    }
+    h4 {
+      color: var(--color-text-secondary);
+      letter-spacing: 0.15em;
+    }
+  }
 `);
 
 const QUALITY_LABELS = {
@@ -127,6 +141,23 @@ class SCPJokersList extends LitElement {
   }
 
   _renderItem(joker) {
+    if (!isSeen(joker)) {
+      return html`
+        <article class="shop__item shop__item--unknown card surface-overlay">
+          <div class="shop__item-icon">?</div>
+          <div class="shop__item-desc">
+            <h4>???</h4>
+            <p>${msg('Visit the shop to reveal this item.')}</p>
+          </div>
+          <div class="shop__item-footer">
+            <span class="shop__item-price">
+              <scp-icon sprite="${ICONS_SPRITE}" icon="coin-vertical" size="0.85em"></scp-icon>
+              ?
+            </span>
+          </div>
+        </article>
+      `;
+    }
     return html`
       <article class="shop__item card surface-overlay">
         <div class="shop__item-icon">

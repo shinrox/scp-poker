@@ -99,10 +99,17 @@ const styles = PDS.createStylesheet(css`
 
   .shop__container {
     width: 100%;
-    overflow-x: auto;
 
     &[empty] {
       justify-self: stretch;
+    }
+
+    .shop__items-row {
+      display: flex;
+      flex-direction: row;
+      gap: var(--spacing-3);
+      overflow-x: auto;
+      padding-bottom: var(--spacing-2);
     }
   }
 
@@ -117,6 +124,8 @@ const styles = PDS.createStylesheet(css`
 
   .shop__item {
     min-width: 200px;
+    max-width: 240px;
+    flex-shrink: 0;
     display: grid;
     grid-template-rows: auto 1fr auto;
     margin-bottom: 0;
@@ -477,21 +486,21 @@ class SCPNextRound extends CoreConsumer {
       <div class="next-round__shop show">
         <div class="shop__container">
           <h3>${msg('Jokers')}</h3>
-          <pds-scrollrow snap="start">
+          <div class="shop__items-row">
             ${this.shopItem(
               'shop',
               'jokers',
               this.game.jokers,
               this.player.jokers.length < this.game.maxPlayerJokers,
             )}
-          </pds-scrollrow>
+          </div>
         </div>
 
         <div class="shop__container">
           <h3>${msg('Vouchers')}</h3>
-          <pds-scrollrow snap="start">
+          <div class="shop__items-row">
             ${this.shopItem('shop', 'vouchers', this.game.vouchers)}
-          </pds-scrollrow>
+          </div>
         </div>
       </div>
       <div class="next-round__shop-footer">
@@ -514,16 +523,16 @@ class SCPNextRound extends CoreConsumer {
       <div class="next-round__inventory show">
         <div class="shop__container" ?empty=${!this.player.jokers.length}>
           <h3>${msg('Jokers')}</h3>
-          <pds-scrollrow snap="start">
+          <div class="shop__items-row">
             ${this.shopItem('inventory', 'jokers', this.player.jokers)}
-          </pds-scrollrow>
+          </div>
         </div>
 
         <div class="shop__container" ?empty=${!this.player.vouchers.length}>
           <h3>${msg('Vouchers')}</h3>
-          <pds-scrollrow snap="start">
+          <div class="shop__items-row">
             ${this.shopItem('inventory', 'vouchers', this.player.vouchers)}
-          </pds-scrollrow>
+          </div>
         </div>
       </div>
       <div class="next-round__shop-footer">

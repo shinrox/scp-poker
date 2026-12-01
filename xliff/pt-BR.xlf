@@ -570,6 +570,26 @@
   <source>— design system and component library.</source>
   <target>— design system e biblioteca de componentes.</target>
 </trans-unit>
+<trans-unit id="sbf8f5dab9e584c4e">
+  <source>Visit the shop to reveal this item.</source>
+  <target>Visite a loja para revelar este item.</target>
+</trans-unit>
+<trans-unit id="sa8afe581e70065a8">
+  <source>Clear all saved data? This resets game progress and seen items.</source>
+  <target>Limpar todos os dados salvos? Isso reinicia o progresso do jogo e os itens vistos.</target>
+</trans-unit>
+<trans-unit id="sf61c84e6419764c7">
+  <source>Clear saved data</source>
+  <target>Limpar dados salvos</target>
+</trans-unit>
+<trans-unit id="sdc223ce38c76f01d">
+  <source>Reload the page to apply tracking changes.</source>
+  <target>Recarregue a página para aplicar as alterações de rastreamento.</target>
+</trans-unit>
+<trans-unit id="sdb8af03b03edfe80">
+  <source>Usage analytics</source>
+  <target>Análise de uso</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

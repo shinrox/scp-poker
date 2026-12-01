@@ -143,6 +143,7 @@ class SCPProvider extends PureSPA {
     this.addEventListener('sell', this.onSell);
     this.addEventListener('buy', this.onBuy);
     this.addEventListener('savesettings', this.onSaveSettings);
+    this.addEventListener('cleardata', this.onClearData);
   }
 
   disconnectedCallback() {
@@ -159,6 +160,7 @@ class SCPProvider extends PureSPA {
     this.removeEventListener('sell', this.onSell);
     this.removeEventListener('buy', this.onBuy);
     this.removeEventListener('savesettings', this.onSaveSettings);
+    this.removeEventListener('cleardata', this.onClearData);
   }
 
   onCommitPhase(ev) {
@@ -239,6 +241,11 @@ class SCPProvider extends PureSPA {
       this.store.setLocale(locale);
       setLocale(locale);
     }
+  }
+
+  onClearData() {
+    this.store.clearSavedData();
+    this.quitGame();
   }
 
   render() {

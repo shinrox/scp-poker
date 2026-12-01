@@ -2,6 +2,7 @@ import { ShopManager } from './Shop.js';
 import { RoundManager } from './GameRound.js';
 import Croupier from './Croupier.js';
 import { dispatchModifiers } from './ModifierDispatcher.js';
+import { markSeen, reloadSeen } from './utils/seenItems.js';
 import {
   resolveScoringCards,
   computeHandChips,
@@ -559,6 +560,7 @@ export class Game {
     });
 
     this.game.vouchers = this._shopManager.getVouchers(this.game);
+    markSeen(...this.game.jokers, ...this.game.vouchers);
   }
 
   handleBuy(ev) {
@@ -670,6 +672,12 @@ export class Game {
   // ---------------------------------------------------------------------------
   // Persistence
   // ---------------------------------------------------------------------------
+
+  clearSavedData() {
+    localStorage.removeItem('pokerGameState');
+    localStorage.removeItem('scpoker_seen_items');
+    reloadSeen();
+  }
 
   saveToLocalStorage() {
     const saveData = {
