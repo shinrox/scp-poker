@@ -89,6 +89,23 @@ const container = document.createElement('scp-provider');
 container.setAttribute('id', 'scp-provider');
 document.body.prepend(container);
 
+// Dismiss splash with exit animation once the provider's first render completes.
+const splash = document.getElementById('splash');
+if (splash) {
+  const dismiss = () => {
+    splash.classList.add('exit');
+    splash.addEventListener('animationend', () => {
+      splash.classList.add('hidden');
+      splash.remove();
+    }, { once: true });
+  };
+  if (container.updateComplete) {
+    container.updateComplete.then(dismiss);
+  } else {
+    dismiss();
+  }
+}
+
 // Detect SW updates and show the update toast.
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.ready.then(reg => {
