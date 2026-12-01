@@ -33,8 +33,118 @@
       as="style"
       onload="this.rel = 'stylesheet'"
     />
+    <style>
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        background: #0a0a0a;
+        color: #e5e7e6;
+        font-family: Roboto, Arial, sans-serif;
+        transition: opacity 0.35s ease-out;
+      }
+      #splash.exit {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #splash.hidden {
+        display: none;
+      }
+      #splash-icon {
+        width: 100px;
+        height: 100px;
+        color: #4a7b62;
+        animation: splash-spin 2.4s linear infinite;
+        transform-origin: center;
+        view-transition-name: scp-logo;
+        contain: layout;
+      }
+      #splash p {
+        margin: 0;
+        font-size: 0.85rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #9ca3a0;
+        animation: splash-fade-in 0.8s ease-out both;
+      }
+      @keyframes splash-spin {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes splash-fade-in {
+        from { opacity: 0; translate: 0 8px; }
+        to   { opacity: 1; translate: 0 0; }
+      }
+      /* view transition: morph splash icon to title icon */
+      ::view-transition-old(scp-logo) {
+        animation: splash-spin 0.5s linear both;
+      }
+      ::view-transition-new(scp-logo) {
+        animation: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash-icon { animation: none; }
+        #splash { transition: none; }
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) { animation: none !important; }
+      }
+      #sw-update-toast {
+        position: fixed;
+        bottom: 1.5rem;
+        left: 50%;
+        translate: -50% 0;
+        z-index: 10000;
+        display: none;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 1.25rem;
+        background: #1a1a1a;
+        color: #e5e7e6;
+        border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 0.375rem;
+        font-family: Roboto, Arial, sans-serif;
+        font-size: 0.875rem;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      }
+      #sw-update-toast.visible { display: flex; }
+      #sw-update-toast button {
+        padding: 0.35rem 0.9rem;
+        border: 1px solid rgba(255,255,255,0.4);
+        border-radius: 0.25rem;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font-size: 0.8rem;
+        white-space: nowrap;
+      }
+      #sw-update-toast button:hover { background: rgba(255,255,255,0.08); }
+    </style>
   </head>
   <body class="surface-base">
+    <!-- Splash screen — dismissed by app.js once scp-provider is ready -->
+    <div id="splash" role="status" aria-label="Loading S.C.P.oker">
+      <svg id="splash-icon" viewBox="6.49 9.4 124.42 116.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path fill="none" stroke="rgba(74,123,98,0.4)" stroke-width="5" d="M51.9 11.9h32.7l3.07 11.4.944.391c19.4 8.03 32 26.9 32 47.9 0 2.26-.149 4.53-.445 6.77l-.133 1.01 8.37 8.37-15.8 27.4-11.4-3.06-.809.623c-9.06 6.95-20.2 10.7-31.6 10.7-11.4.00006-22.5-3.77-31.6-10.7l-.81-.623-11.4 3.06-15.8-27.4 8.37-8.37-.133-1.01c-.296-2.25-.445-4.51-.445-6.77.000141-21 12.6-39.9 32-47.9l.944-.391z"/>
+        <path fill="none" stroke="currentColor" stroke-width="4" d="M51.9 11.9h31.5l3.07 11.4.944.391c19.4 8.03 32 26.9 32 47.9 0 2.26-.149 4.53-.445 6.77l-.133 1.01 8.37 8.37-15.8 27.4-11.4-3.06-.809.623c-9.06 6.95-20.2 10.7-31.6 10.7-11.4.00006-22.5-3.77-31.6-10.7l-.81-.623-11.4 3.06-15.8-27.4 8.37-8.37-.133-1.01c-.296-2.25-.445-4.51-.445-6.77.000141-21 12.6-39.9 32-47.9l.944-.391z"/>
+        <circle cx="68.9" cy="72" r="33" fill="none" stroke="rgba(74,123,98,0.4)" stroke-width="6"/>
+        <circle cx="67.7" cy="71.5" r="33" fill="none" stroke="currentColor" stroke-width="4"/>
+        <path fill="currentColor" stroke="none" d="M64.7 30.6v24h-5.08l8.08 14 8.08-14H70.7l-.000265-24h-5.99"/>
+        <path fill="currentColor" stroke="none" transform="rotate(120 67.7 71.5)" d="M64.7 30.6v24h-5.08l8.08 14 8.08-14H70.7l-.000265-24h-5.99"/>
+        <path fill="currentColor" stroke="none" transform="rotate(240 67.7 71.5)" d="M64.7 30.6v24h-5.08l8.08 14 8.08-14H70.7l-.000265-24h-5.99"/>
+      </svg>
+      <p>S.C.P.oker</p>
+    </div>
+
+    <!-- SW update toast — shown when a new version is waiting -->
+    <div id="sw-update-toast" role="status">
+      <span>New version available</span>
+      <button onclick="window.location.reload()">Reload</button>
+    </div>
     <script>
       // Decode GitHub Pages SPA redirect from 404.html
       (function () {

@@ -89,4 +89,20 @@ const container = document.createElement('scp-provider');
 container.setAttribute('id', 'scp-provider');
 document.body.prepend(container);
 
+// Detect SW updates and show the update toast.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.ready.then(reg => {
+    reg.addEventListener('updatefound', () => {
+      const next = reg.installing;
+      if (!next) return;
+      next.addEventListener('statechange', () => {
+        if (next.state === 'installed' && navigator.serviceWorker.controller) {
+          const toast = document.getElementById('sw-update-toast');
+          if (toast) toast.classList.add('visible');
+        }
+      });
+    });
+  });
+}
+
 checkConsent();
