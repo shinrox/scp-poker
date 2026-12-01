@@ -49,7 +49,7 @@ html[data-theme='dark'] {
   /* Softer border — visible but not glaring on dark surfaces */
   --scp-color-border: rgba(255, 255, 255, 0.25);
   --scp-color-border-strong: rgba(255, 255, 255, 0.5);
-  --color-text-tips: var(--color-gray-600);
+  --color-text-tips: var(--color-gray-200);
   /* Suits — desaturated red + warm off-white for black suits on the green card bg */
   --color-red-suits: #990100;
   --color-black-suits: #333333;

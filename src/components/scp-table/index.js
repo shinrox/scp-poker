@@ -554,7 +554,7 @@ export class ViewGame extends CoreConsumer {
         <button
           class="btn-outline icon-only"
           title=${msg('More options')}
-          @click=${this.showInfoModal}
+          @click=${this.showSettingsModal}
         >
           <scp-icon sprite="${ICONS_SPRITE}" icon="dots-three-outline-vertical" size="sm"></scp-icon>
         </button>

@@ -96,7 +96,17 @@ class SCPHelp extends CoreConsumer {
   }
 
   closeModal() {
-    this.dialog.close();
+    this.dialog.closeModal();
+  }
+
+  quitAndClose() {
+    // Close the inner native dialog directly, bypassing the animation,
+    // so the event is not trapped, then dispatch quitgame.
+    const inner = this.dialog?.shadowRoot?.getElementById('dialog');
+    if (inner) {
+      inner.close();
+    }
+    this.dispatchEvent(new CustomEvent('quitgame', { bubbles: true, composed: true }));
   }
 
   changeTab(ev) {
@@ -105,6 +115,7 @@ class SCPHelp extends CoreConsumer {
   }
 
   renderContent() {
+    const self = this;
     const contentTemplate = {
       info() {
         return html`<scp-info></scp-info>`;
@@ -129,7 +140,9 @@ class SCPHelp extends CoreConsumer {
             <button
               class="btn-outline settings__quit"
               type="button"
-              @click=${() => this.dispatchEvent(new CustomEvent('quitgame', { bubbles: true, composed: true }))}
+              @click=${() => {
+                self.quitAndClose();
+              }}
             >
               <scp-icon sprite="${ICONS_SPRITE}" icon="x-circle" size="1em"></scp-icon>
               ${msg('Quit game')}

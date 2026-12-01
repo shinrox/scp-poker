@@ -251,7 +251,7 @@ class SCPProvider extends PureSPA {
   render() {
     return html`
       ${super.render()}
-      <scp-help id="help"></scp-help>
+      <scp-help id="help" @quitgame=${this.quitGame}></scp-help>
       <scp-next-round
         id="next-round"
         @nextround=${this.startNextRound}

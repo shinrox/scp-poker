@@ -590,6 +590,14 @@
   <source>Quit game</source>
   <target>Sair do jogo</target>
 </trans-unit>
+<trans-unit id="s2ceb11be2290bb1b">
+  <source>Cancel</source>
+  <target>Cancelar</target>
+</trans-unit>
+<trans-unit id="sb4f1dffbb6be6302">
+  <source>Clear</source>
+  <target>Limpar</target>
+</trans-unit>
 </body>
 </file>
 </xliff>
