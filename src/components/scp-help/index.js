@@ -22,6 +22,24 @@ const styles = PDS.createStylesheet(css`
     gap: var(--spacing-2);
     text-align: center;
   }
+
+  .settings__quit {
+    margin-top: var(--spacing-4);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    color: var(--color-text-secondary);
+    border-color: var(--scp-color-border);
+    font-size: var(--font-size-sm);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-text-primary);
+      border-color: var(--scp-color-border-strong);
+    }
+  }
 `);
 
 class SCPHelp extends CoreConsumer {
@@ -104,7 +122,20 @@ class SCPHelp extends CoreConsumer {
         return html`<scp-vouchers-list></scp-vouchers-list>`;
       },
       settings() {
-        return html`<scp-settings></scp-settings>`;
+        const isGame = window.location.pathname.includes('/game');
+        return html`
+          <scp-settings></scp-settings>
+          ${isGame ? html`
+            <button
+              class="btn-outline settings__quit"
+              type="button"
+              @click=${() => this.dispatchEvent(new CustomEvent('quitgame', { bubbles: true, composed: true }))}
+            >
+              <scp-icon sprite="${ICONS_SPRITE}" icon="x-circle" size="1em"></scp-icon>
+              ${msg('Quit game')}
+            </button>
+          ` : ''}
+        `;
       },
     };
 

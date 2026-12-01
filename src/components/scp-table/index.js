@@ -551,25 +551,13 @@ export class ViewGame extends CoreConsumer {
           </menu>
         </nav>
 
-        <nav data-dropdown="" class="align-right" data-mode="up">
-          <button class="btn-outline icon-only" title=${msg('More options')}>
-            <scp-icon sprite="${ICONS_SPRITE}" icon="dots-three-outline-vertical" size="sm"></scp-icon>
-          </button>
-          <menu>
-            <li>
-              <a href="#" @click=${this.showInfoModal}>
-                <scp-icon sprite="${ICONS_SPRITE}" icon="info" size="sm"></scp-icon>
-                ${msg('Info (I)')}
-              </a>
-            </li>
-            <li>
-              <a href="#" @click=${this.quitGame}>
-                <scp-icon sprite="${ICONS_SPRITE}" icon="x-circle" size="sm"></scp-icon>
-                ${msg('Quit (Q)')}
-              </a>
-            </li>
-          </menu>
-        </nav>
+        <button
+          class="btn-outline icon-only"
+          title=${msg('More options')}
+          @click=${this.showInfoModal}
+        >
+          <scp-icon sprite="${ICONS_SPRITE}" icon="dots-three-outline-vertical" size="sm"></scp-icon>
+        </button>
 
         <div class="game-table__deck-info">${this.renderDeck()}</div>
       </div>

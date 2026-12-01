@@ -23,11 +23,13 @@ const LOCALE_LABELS = {
 class SCPSettings extends CoreConsumer {
   static properties = {
     _analyticsChanged: { state: true },
+    _confirmOpen: { state: true },
   };
 
   constructor() {
     super();
     this._analyticsChanged = false;
+    this._confirmOpen = false;
     this.adoptConsumer('ui');
   }
 
@@ -55,11 +57,18 @@ class SCPSettings extends CoreConsumer {
   }
 
   async _onClearData() {
-    const confirmed = await PDS.ask(msg('Clear all saved data? This resets game progress and seen items.'));
-    if (!confirmed) return;
+    this._confirmOpen = true;
+  }
+
+  _onConfirmClear() {
+    this._confirmOpen = false;
     this.dispatchEvent(
       new CustomEvent('cleardata', { bubbles: true, composed: true }),
     );
+  }
+
+  _onCancelClear() {
+    this._confirmOpen = false;
   }
 
   _onAnalyticsToggle(ev) {
@@ -115,6 +124,22 @@ class SCPSettings extends CoreConsumer {
           </button>
         </div>
       </div>
+
+      ${this._confirmOpen ? html`
+        <div class="settings__confirm-backdrop" @click=${this._onCancelClear}>
+          <div class="settings__confirm" role="alertdialog" aria-modal="true" @click=${e => e.stopPropagation()}>
+            <p>${msg('Clear all saved data? This resets game progress and seen items.')}</p>
+            <div class="settings__confirm-actions">
+              <button class="btn-outline" type="button" @click=${this._onCancelClear}>
+                ${msg('Cancel')}
+              </button>
+              <button class="btn-primary" type="button" @click=${this._onConfirmClear}>
+                ${msg('Clear')}
+              </button>
+            </div>
+          </div>
+        </div>
+      ` : ''}
     `;
   }
 }

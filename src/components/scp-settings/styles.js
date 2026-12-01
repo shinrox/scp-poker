@@ -64,4 +64,42 @@ export const settingsStyles = PDS.createStylesheet(css`
       color: var(--color-text-primary);
     }
   }
+
+  .settings__confirm-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal, 1000);
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: var(--spacing-4);
+
+    @media only screen and (min-width: 480px) {
+      align-items: center;
+    }
+  }
+
+  .settings__confirm {
+    background: var(--surface-overlay-bg, var(--surface-base-bg));
+    border: 1px solid var(--scp-color-border-strong);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-4);
+    width: 100%;
+    max-width: 360px;
+    display: grid;
+    gap: var(--spacing-4);
+
+    p {
+      margin: 0;
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+  }
+
+  .settings__confirm-actions {
+    display: flex;
+    gap: var(--spacing-3);
+    justify-content: flex-end;
+  }
 `);

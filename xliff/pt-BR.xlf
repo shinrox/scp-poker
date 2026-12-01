@@ -218,10 +218,6 @@
   <source>More options</source>
   <target>Mais opções</target>
 </trans-unit>
-<trans-unit id="s495fffcdf9f3e1fc">
-  <source>Quit (Q)</source>
-  <target>Sair (Q)</target>
-</trans-unit>
 <trans-unit id="s800627053188e0c6">
   <source>select cards</source>
   <target>selecione cartas</target>
@@ -589,6 +585,10 @@
 <trans-unit id="sdb8af03b03edfe80">
   <source>Usage analytics</source>
   <target>Análise de uso</target>
+</trans-unit>
+<trans-unit id="sbd3be1beeaae40b0">
+  <source>Quit game</source>
+  <target>Sair do jogo</target>
 </trans-unit>
 </body>
 </file>
