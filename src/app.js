@@ -105,17 +105,35 @@ if (splash) {
 
 // Detect SW updates and show the update toast.
 if ('serviceWorker' in navigator) {
+  const showUpdateToast = (reg) => {
+    const toast = document.getElementById('sw-update-toast');
+    if (!toast || toast.classList.contains('visible')) return;
+    toast.classList.add('visible');
+    toast.querySelector('button').onclick = () => {
+      reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+    };
+  };
+
   navigator.serviceWorker.ready.then(reg => {
+    // New SW waiting already (page loaded after update installed).
+    if (reg.waiting) showUpdateToast(reg);
+
+    // New SW found during this session.
     reg.addEventListener('updatefound', () => {
       const next = reg.installing;
       if (!next) return;
       next.addEventListener('statechange', () => {
         if (next.state === 'installed' && navigator.serviceWorker.controller) {
-          const toast = document.getElementById('sw-update-toast');
-          if (toast) toast.classList.add('visible');
+          showUpdateToast(reg);
         }
       });
     });
+  });
+
+  // New SW activated — reload to load fresh assets.
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!refreshing) { refreshing = true; window.location.reload(); }
   });
 }
 
