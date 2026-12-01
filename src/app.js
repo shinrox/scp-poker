@@ -30,26 +30,23 @@ if (!window.URLPattern) {
 }
 
 await PDS.start({
-  mode: 'live',
-  managerURL: import.meta.env.DEV
+  mode: import.meta.env.DEV ? 'live' : 'static',
+  // Static mode (prod): point to the pre-built PDS asset root so PDS resolves
+  // styles/pds-*.css.js and components/ from the bundle — no runtime generation,
+  // no FOUC.
+  public: import.meta.env.DEV
     ? undefined
-    : `${window.location.origin}${import.meta.env.BASE_URL}assets/pds/core/pds-manager.js`,
+    : { root: `${window.location.origin}${import.meta.env.BASE_URL}assets/pds/` },
   autoDefine: {
     baseURL: import.meta.env.DEV
       ? ''
       : `${window.location.origin}${import.meta.env.BASE_URL}assets/pds/components/`,
-    // All scp-* and view-* are imported above and registered before PDS.start.
-    // Only predefine pds-theme (a PDS-native component loaded from pds-manager).
     predefine: ['pds-theme'],
     // eslint-disable-next-line consistent-return
     mapper(tag) {
-      // In dev, PDS fetches source files directly — mapper provides the path.
-      // In prod, all scp-*/view-* are already registered via top-level imports;
-      // customElements.get(tag) returns truthy so this mapper is never reached.
       if (tag.startsWith('scp-')) {
         return `src/components/${tag}/index.js`;
       }
-
       if (tag.startsWith('view-')) {
         const tagname = tag.split('-').slice(1).join('-');
         return `src/views/${tagname}/index.js`;
@@ -76,7 +73,7 @@ await PDS.start({
       },
     },
   },
-  scanExisting: true,
+  scanExisting: import.meta.env.DEV,
 });
 
 const container = document.createElement('scp-provider');
