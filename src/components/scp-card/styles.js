@@ -141,7 +141,8 @@ export const styles = PDS.createStylesheet(css`
     padding: var(--spacing-1) var(--spacing-2);
     min-width: 100%;
     margin: 0 auto;
-    color: var(--color-text-primary);
+    color: var(--scp-color-card-text-tips);
+    background-color: var(--scp-color-card-bg);
     border: 1px solid var(--scp-color-border);
     border-radius: var(--radius-sm);
     font-size: 0.8rem;

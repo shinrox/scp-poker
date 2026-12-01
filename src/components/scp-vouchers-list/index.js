@@ -35,7 +35,6 @@ const styles = PDS.createStylesheet(css`
     padding: var(--spacing-3);
     border: 1px solid var(--scp-color-border);
     border-radius: var(--radius-sm);
-    background: var(--surface-subtle-bg);
     min-width: 0;
     overflow: hidden;
 
@@ -125,7 +124,7 @@ class SCPVouchersList extends LitElement {
 
   _renderItem(voucher) {
     return html`
-      <article class="shop__item">
+      <article class="shop__item card surface-overlay">
         <div class="shop__item-icon">
           <scp-icon
             sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"

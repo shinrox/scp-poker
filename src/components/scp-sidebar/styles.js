@@ -74,6 +74,7 @@ export const sidebarStyles = PDS.createStylesheet(css`
     flex-direction: column;
     padding: var(--spacing-2);
     border-radius: var(--radius-sm);
+    border: 1px solid var(--scp-color-border-strong);
     position: relative;
     gap: var(--spacing-2);
     z-index: 0;
@@ -120,7 +121,8 @@ export const sidebarStyles = PDS.createStylesheet(css`
       align-items: center;
       justify-content: center;
       gap: var(--spacing-2);
-      box-shadow: inset var(--shadow-lg);
+      border-top: 1px solid var(--scp-color-border);
+      border-bottom: 1px solid var(--scp-color-border);
     }
   }
 

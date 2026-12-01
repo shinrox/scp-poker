@@ -11,9 +11,9 @@ export default {
       accent: '#525252',
       background: '#ffffff',
       darkMode: {
-        background: '#0a0a0a',
-        secondary: '#a3a3a3',
-        primary: '#737373',
+        background: '#35664b',
+        secondary: '#9ca3a0',
+        primary: '#e5e7e6',
       },
     },
     // icons: {

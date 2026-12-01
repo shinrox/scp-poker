@@ -84,7 +84,7 @@ export class SCPSidebar extends CoreConsumer {
         </span>
       </div>
 
-      <div class="sidebar__round-score card border-gradient shadow-md">
+      <div class="sidebar__round-score card card-outlined shadow-md">
         <h4
           class="player__score"
           title=${msg('Current score')}
@@ -141,7 +141,6 @@ export class SCPSidebar extends CoreConsumer {
           </div>
           <div class="sidebar__player-discards" title=${msg('Discards left')}>
             <scp-icon
-              class="icon-danger"
               icon="trash-simple"
               sprite="${import.meta.env.BASE_URL}icons/scp-icons.svg"
               size="1.4em"

@@ -41,7 +41,7 @@ class SCPHelp extends CoreConsumer {
   }
 
   get buttons() {
-    const isGame = window.location.pathname.startsWith('/scpoker/game');
+    const isGame = window.location.pathname.includes('/game');
     const all = [
       { label: msg('Info (I)'),     tab: 'info',     icon: 'info' },
       { label: msg('Deck (D)'),     tab: 'deck',     icon: 'card-stack' },

@@ -129,7 +129,7 @@ export const styles = PDS.createStylesheet(css`
     flex-direction: column;
     align-items: center;
     border-radius: var(--radius-sm);
-    box-shadow: inset var(--shadow-lg);
+    border: 1px solid var(--scp-color-border);
 
     @media only screen and (min-height: 540px) {
       gap: var(--spacing-4);
@@ -227,7 +227,7 @@ export const styles = PDS.createStylesheet(css`
       padding: var(--spacing-1);
       opacity: 1;
       border-radius: var(--radius-sm);
-      border: var(--border-width-thin) solid var(--scp-color-border);
+      border: var(--border-width-thin) solid var(--scp-color-border-strong);
       background: var(--surface-overlay-bg);
       color: var(--color-text-primary);
     }

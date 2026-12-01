@@ -181,7 +181,7 @@ export class ViewStart extends LitElement {
         <p>
           &copy; ${new Date().getFullYear()} JS.G |
           ${msg('All rights reserved')} |
-          <a href="/license.html" target="_blank" rel="noopener">${msg('license')}</a>
+          <a href="#" @click=${(e) => { e.preventDefault(); this.showInfo(); }}>${msg('license')}</a>
         </p>
       </div>
     `;
