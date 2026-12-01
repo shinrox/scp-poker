@@ -89,21 +89,18 @@ const container = document.createElement('scp-provider');
 container.setAttribute('id', 'scp-provider');
 document.body.prepend(container);
 
-// Dismiss splash with exit animation once the provider's first render completes.
+// Dismiss splash once the provider's first render completes.
 const splash = document.getElementById('splash');
 if (splash) {
   const dismiss = () => {
     splash.classList.add('exit');
-    splash.addEventListener('animationend', () => {
-      splash.classList.add('hidden');
-      splash.remove();
-    }, { once: true });
+    // Remove after transition — hard timeout fallback for environments
+    // where transitionend may not fire (reduced-motion, PWA cold start).
+    const cleanup = () => { splash.classList.add('hidden'); splash.remove(); };
+    splash.addEventListener('transitionend', cleanup, { once: true });
+    setTimeout(cleanup, 600);
   };
-  if (container.updateComplete) {
-    container.updateComplete.then(dismiss);
-  } else {
-    dismiss();
-  }
+  container.updateComplete.then(dismiss).catch(dismiss);
 }
 
 // Detect SW updates and show the update toast.
