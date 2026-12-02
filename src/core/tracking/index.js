@@ -27,7 +27,7 @@ export const getConsent = () => localStorage.getItem('SCPoker_Consent');
 
 export const isConsentGranted = () => getConsent() === CONSENT.granted;
 
-export const checkConsent = () => {
+export const checkConsent = (container = document.body) => {
   const savedConsent = getConsent();
   if (savedConsent === CONSENT.denied) {
     return;
@@ -41,7 +41,7 @@ export const checkConsent = () => {
     'saveconsent',
     ev => {
       saveConsent(ev.detail.type);
-      checkConsent();
+      checkConsent(container);
       consent.remove();
     },
     { once: true },

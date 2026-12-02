@@ -23,7 +23,6 @@ import './components/scp-vouchers-list/index.js';
 import './views/game/index.js';
 import './views/start/index.js';
 
-import { checkConsent } from './core/tracking/index.js';
 import { PDS_ROOT, PDS_COMPONENTS } from './core/utils/paths.js';
 
 
@@ -98,7 +97,7 @@ if (splash) {
     // where transitionend may not fire (reduced-motion, PWA cold start).
     const cleanup = () => { splash.classList.add('hidden'); splash.remove(); };
     splash.addEventListener('transitionend', cleanup, { once: true });
-    setTimeout(cleanup, 2200);
+    setTimeout(cleanup, 1800);
   };
   container.updateComplete.then(() => setTimeout(dismiss, 1500)).catch(dismiss);
 }
@@ -145,5 +144,3 @@ if ('serviceWorker' in navigator) {
     if (!refreshing) { refreshing = true; window.location.reload(); }
   });
 }
-
-checkConsent();

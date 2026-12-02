@@ -5,6 +5,7 @@ import { setLocale } from '../../core/locale.js';
 import GameStore from '../../core/GameStore.js';
 import { config } from '../../views/config.js';
 import { BASE_URL } from '../../core/utils/paths.js';
+import { checkConsent } from '../../core/tracking/index.js';
 
 
 import {
@@ -52,6 +53,8 @@ class SCPProvider extends PureSPA {
 
   constructor() {
     super();
+    this._internals = this.attachInternals();
+    this._internals.role = 'main';
 
     // Store no longer receives a provider reference — circular dependency removed.
     this.store = new GameStore();
@@ -144,6 +147,15 @@ class SCPProvider extends PureSPA {
     this.addEventListener('buy', this.onBuy);
     this.addEventListener('savesettings', this.onSaveSettings);
     this.addEventListener('cleardata', this.onClearData);
+    checkConsent();
+    // Forward showmodal events from document.body (consent banner lives there)
+    // so consent links can open the help modal.
+    this._docModalForwarder = ev => {
+      if (ev.target !== this && !this.contains(ev.target)) {
+        this.showModal(ev);
+      }
+    };
+    document.addEventListener('showmodal', this._docModalForwarder);
   }
 
   disconnectedCallback() {
@@ -161,6 +173,7 @@ class SCPProvider extends PureSPA {
     this.removeEventListener('buy', this.onBuy);
     this.removeEventListener('savesettings', this.onSaveSettings);
     this.removeEventListener('cleardata', this.onClearData);
+    document.removeEventListener('showmodal', this._docModalForwarder);
   }
 
   onCommitPhase(ev) {

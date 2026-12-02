@@ -45,15 +45,26 @@ class SCPConsent extends LitElement {
     this.dispatchConsent(CONSENT.granted);
   }
 
+  _openInfo(e) {
+    e.preventDefault();
+    this.dispatchEvent(
+      new CustomEvent('showmodal', {
+        bubbles: true,
+        composed: true,
+        detail: { modal: 'help', tab: 'info' },
+      }),
+    );
+  }
+
   render() {
     return html`
       <div class="consent card surface-overlay flex flex-col gap-sm">
         <p><small>${msg('This site use cookies for usage improvements')}</small></p>
 
         <div class="consent__links flex justify-around">
-          <a href="/license.html"><small>${msg('license')}</small></a>
-          <a href="/privacy.html"><small>${msg('privacy')}</small></a>
-          <a href="/terms.html"><small>${msg('terms of use')}</small></a>
+          <a href="#" @click=${this._openInfo}><small>${msg('license')}</small></a>
+          <a href="#" @click=${this._openInfo}><small>${msg('privacy')}</small></a>
+          <a href="#" @click=${this._openInfo}><small>${msg('terms of use')}</small></a>
         </div>
 
         <div class="btn-group flex justify-around">
