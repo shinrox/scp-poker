@@ -8,7 +8,7 @@ A browser-based poker card game with an [SCP Foundation](https://scp-wiki.net/) 
 
 ---
 
-## 🎮 Live Demo
+## Live Demo
 
 **[https://shinrox.github.io/scpoker/](https://shinrox.github.io/scpoker/)**
 
@@ -74,13 +74,13 @@ Both are hidden in the info panel until they appear in your shop at least once �
 
 ## Features
 
-- 🃏 **Poker hand evaluation** via [`pokersolver`](https://github.com/goldfire/pokersolver)
-- 🃟 **Joker & Voucher system** — 20+ modifiers with unique scoring effects
-- 🏪 **Shop between rounds** — buy, sell, and strategise
-- 🌍 **Localization** — English and pt-BR via XLIFF / `@lit/localize`
-- 📱 **PWA** — installable, offline-capable, splash screen, SW update notifications
-- 🌙 **Dark mode** — full theme support via Pure Design System
-- 🔒 **Privacy-first** — optional analytics, cookie consent, local-only save data
+- **Poker hand evaluation** via [`pokersolver`](https://github.com/goldfire/pokersolver)
+- **Joker & Voucher system** — 20+ modifiers with unique scoring effects
+- **Shop between rounds** — buy, sell, and strategise
+- **Localization** — English and pt-BR via XLIFF / `@lit/localize`
+- **PWA** — installable, offline-capable, splash screen, SW update notifications
+- **Dark mode** — full theme support via Pure Design System
+- **Privacy-first** — optional analytics, cookie consent, local-only save data
 
 ---
 
