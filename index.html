@@ -62,8 +62,6 @@
         animation: splash-spin 2.4s linear infinite;
         transform-origin: center;
         transform-box: fill-box;
-        view-transition-name: scp-logo;
-        contain: layout;
       }
       #splash p {
         margin: 0;
@@ -80,19 +78,9 @@
         from { opacity: 0; translate: 0 8px; }
         to   { opacity: 1; translate: 0 0; }
       }
-      /* view transition: morph splash icon to title icon */
-      ::view-transition-old(scp-logo) {
-        animation: splash-spin 0.5s linear both;
-      }
-      ::view-transition-new(scp-logo) {
-        animation: none;
-      }
       @media (prefers-reduced-motion: reduce) {
         #splash-icon { animation: none; }
         #splash { transition: none; }
-        ::view-transition-group(*),
-        ::view-transition-old(*),
-        ::view-transition-new(*) { animation: none !important; }
       }
       #sw-update-toast {
         position: fixed;
