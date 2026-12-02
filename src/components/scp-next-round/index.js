@@ -70,6 +70,7 @@ const styles = PDS.createStylesheet(css`
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: var(--spacing-3) 0;
   }
 
   .next-round__shop,
@@ -95,6 +96,7 @@ const styles = PDS.createStylesheet(css`
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: var(--spacing-2) 0;
   }
 
   .shop__container {
@@ -420,7 +422,7 @@ class SCPNextRound extends CoreConsumer {
               ?data-hidden=${!!item.icon}
               sprite="${ICONS_SPRITE}"
               icon=${item.icon}
-              class=${item.iconColor}
+              style=${item.iconColor}
               size="3.5em"
             ></scp-icon>
 

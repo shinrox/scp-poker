@@ -509,21 +509,20 @@ export class ViewGame extends CoreConsumer {
     const canPlay         = hasHands && hasSelectedCard;
 
     const isWorking = ['playing','discarding','evaluating','joking','scoring'].includes(this.game.phase);
-    const working   = isWorking ? 'btn-working' : '';
 
     return html`
       <div class="table-hand__actions">
         <button
-          class="btn-outline icon-only"
+          class="btn-danger icon-only"
           ?disabled=${!canDiscard || isWorking}
           title=${msg('Discard selected')}
           @click=${this.onDiscard}
         >
-          <scp-icon class="icon-danger" sprite="${ICONS_SPRITE}" icon="trash-simple"></scp-icon>
+          <scp-icon sprite="${ICONS_SPRITE}" icon="trash-simple"></scp-icon>
         </button>
 
         <button
-          class="btn-primary icon-only ${working}"
+          class="btn-primary icon-only"
           ?disabled=${!canPlay || isWorking}
           title=${msg('Play selected')}
           @click=${this.onPlay}

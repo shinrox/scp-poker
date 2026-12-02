@@ -20,7 +20,7 @@ export class SuitJoker extends Joker {
     const redSuits = ['h', 'd'];
 
     if (redSuits.includes(this.suit)) {
-      return 'icon-danger';
+      return 'color: var(--color-danger-500);';
     }
 
     return '';
@@ -49,7 +49,7 @@ export class SuitJoker extends Joker {
         ${msg('Played cards with')}
           <scp-icon sprite="${ICONS_SPRITE}"
           size="xs"
-          class="${this.iconColor}"
+          style="${this.iconColor}"
           icon="${this.descriptionIcon}"></scp-icon>
         ${msg('suit give')} <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> ${msg('when scored')}
       </p>

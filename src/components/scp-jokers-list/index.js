@@ -167,7 +167,7 @@ class SCPJokersList extends LitElement {
           <scp-icon
             sprite="${ICONS_SPRITE}"
             icon=${joker.icon || 'jester-hat'}
-            class=${joker.iconColor || ''}
+            style=${joker.iconColor}
             rotate=${joker.iconRotate || '0'}
             size="2.2em"
           ></scp-icon>
