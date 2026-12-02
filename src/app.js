@@ -86,6 +86,7 @@ await PDS.start({
 
 const container = document.createElement('scp-provider');
 container.setAttribute('id', 'scp-provider');
+container.setAttribute('role', 'main');
 document.body.prepend(container);
 
 // Dismiss splash once the provider's first render completes.
