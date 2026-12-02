@@ -3,6 +3,40 @@ import babel from 'vite-plugin-babel';
 import commonjs from 'vite-plugin-commonjs';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 import { VitePWA } from 'vite-plugin-pwa';
+import { readFileSync, writeFileSync } from 'fs';
+import { resolve } from 'path';
+
+// Inline small CSS into <style> and defer registerSW to remove render-blocking.
+function inlineCriticalCSS() {
+  return {
+    name: 'inline-critical-css',
+    enforce: 'post',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        if (!ctx.bundle) return html;
+        const cssChunk = Object.values(ctx.bundle).find(
+          c => c.type === 'asset' && c.fileName.endsWith('.css'),
+        );
+        if (!cssChunk) return html;
+        const css = cssChunk.source;
+        return html.replace(
+          /<link rel="stylesheet"[^>]*href="[^"]*\.css"[^>]*>/,
+          `<style>${css}</style>`,
+        );
+      },
+    },
+    // closeBundle runs after vite-plugin-pwa has written all files including registerSW injection.
+    closeBundle() {
+      const indexPath = resolve('dist/index.html');
+      try {
+        let html = readFileSync(indexPath, 'utf8');
+        html = html.replace('registerSW.js">', 'registerSW.js" defer>');
+        writeFileSync(indexPath, html);
+      } catch {}
+    },
+  };
+}
 
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? '/scpoker/' : '/',
@@ -27,6 +61,7 @@ export default defineConfig(({ command }) => ({
     },
   },
   plugins: [
+    inlineCriticalCSS(),
     basicSsl(),
     babel({
       filter: /src\/(?!app\.js|core\/locale\.js).+\.js$/,

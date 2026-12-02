@@ -20,7 +20,7 @@ const styles = PDS.createStylesheet(css`
     font-size: var(--font-size-sm);
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--color-text-secondary);
+    color: var(--color-text-primary);
     margin: 0 0 var(--spacing-3);
     padding-bottom: var(--spacing-2);
     border-bottom: 1px solid var(--scp-color-border);
@@ -64,7 +64,7 @@ const styles = PDS.createStylesheet(css`
         margin: 0;
         font-size: 0.72rem;
         line-height: 1.4;
-        color: var(--color-text-secondary);
+        color: var(--color-text-primary);
 
         /* truncate long descriptions */
         display: -webkit-box;
@@ -89,7 +89,7 @@ const styles = PDS.createStylesheet(css`
       align-items: center;
       gap: 2px;
       font-size: 0.75rem;
-      color: var(--color-text-secondary);
+      color: var(--color-text-primary);
       margin-left: auto;
     }
   }
@@ -102,7 +102,7 @@ const styles = PDS.createStylesheet(css`
       line-height: 1;
     }
     h4 {
-      color: var(--color-text-secondary);
+      color: var(--color-text-primary);
       letter-spacing: 0.15em;
     }
   }
