@@ -25,7 +25,6 @@ import './views/start/index.js';
 
 import { PDS_ROOT, PDS_COMPONENTS } from './core/utils/paths.js';
 
-
 if (!window.URLPattern) {
   await import('urlpattern-polyfill');
 }
