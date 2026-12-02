@@ -30,13 +30,10 @@ const styles = PDS.createStylesheet(css`
     align-items: center;
     justify-content: center;
     gap: var(--spacing-2);
-    color: var(--color-text-secondary);
-    border-color: var(--scp-color-border);
     font-size: var(--font-size-sm);
 
     &:hover,
     &:focus-visible {
-      color: var(--color-text-primary);
       border-color: var(--scp-color-border-strong);
     }
   }
@@ -144,7 +141,6 @@ class SCPHelp extends CoreConsumer {
                 self.quitAndClose();
               }}
             >
-              <scp-icon sprite="${ICONS_SPRITE}" icon="x-circle" size="1em"></scp-icon>
               ${msg('Quit game')}
             </button>
           ` : ''}

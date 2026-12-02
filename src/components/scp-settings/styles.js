@@ -54,14 +54,10 @@ export const settingsStyles = PDS.createStylesheet(css`
 
   .settings__clear {
     width: 100%;
-    border-color: var(--scp-color-border);
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-sm);
 
     &:hover,
     &:focus-visible {
       border-color: var(--scp-color-border-strong);
-      color: var(--color-text-primary);
     }
   }
 

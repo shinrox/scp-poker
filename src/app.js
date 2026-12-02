@@ -67,9 +67,9 @@ await PDS.start({
       fontFamilyBody: 'Roboto, Arial, sans-serif',
     },
     colors: {
-      primary: '#171717',
-      secondary: '#737373',
-      background: '#fafafa',
+      primary: '#000000',
+      secondary: '#000000',
+      background: '#fefefe',
       info: '#1a73e8',
       danger: '#B90504',
       darkMode: {
