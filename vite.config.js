@@ -39,9 +39,14 @@ function inlineCriticalCSS() {
         let swReg = readFileSync(swRegPath, 'utf8');
         // Add updateViaCache:'none' so the browser always fetches sw.js fresh,
         // preventing stale-cache errors during the 404→redirect race on /scpoker/game.
+        // The ?v= bust ensures the old SW (which caches sw.js) fetches this as a new script.
         swReg = swReg.replace(
           "{ scope: '/scpoker/' }",
           "{ scope: '/scpoker/', updateViaCache: 'none' }",
+        );
+        swReg = swReg.replace(
+          "register('/scpoker/sw.js'",
+          "register('/scpoker/sw.js?v=2'",
         );
         writeFileSync(swRegPath, swReg);
       } catch {}
@@ -148,8 +153,8 @@ export default defineConfig(({ command }) => ({
         navigateFallback: null,
         // Cache app shell and assets — exclude index.html so it's always fetched fresh.
         globPatterns: ['**/*.{js,css,svg,png,ico,woff,woff2}'],
-        // Don't cache PDS assets that may update independently
-        globIgnores: ['**/assets/pds/**'],
+        // Don't cache PDS assets, SW control files, or sitemap
+        globIgnores: ['**/assets/pds/**', '**/sw.js', '**/workbox-*.js', '**/registerSW.js', '**/sitemap.xml'],
         // Serve navigation requests via NetworkFirst so the browser always gets the
         // latest index.html — falls back to cache only when offline.
         navigationPreload: false,
