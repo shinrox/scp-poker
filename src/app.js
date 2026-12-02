@@ -120,6 +120,9 @@ if ('serviceWorker' in navigator) {
   };
 
   navigator.serviceWorker.ready.then(reg => {
+    // Force SW update check on every page load so stale caches are detected promptly.
+    reg.update();
+
     const trackWaiting = (sw) => {
       waitingWorker = sw;
       showUpdateToast();
