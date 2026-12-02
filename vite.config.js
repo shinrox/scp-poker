@@ -46,7 +46,7 @@ export default defineConfig(({ command }) => ({
       },
     }),
     VitePWA({
-      registerType: 'prompt',
+      registerType: 'autoUpdate',
       injectRegister: 'script',
       includeAssets: [
         'favicon/favicon.ico',
@@ -94,8 +94,8 @@ export default defineConfig(({ command }) => ({
         ],
       },
       workbox: {
-        // With registerType:'prompt', we control when the new SW activates.
-        // skipWaiting is NOT set — the SW waits until the user confirms reload.
+        // Take control immediately on activation so updates apply without user interaction.
+        skipWaiting: true,
         clientsClaim: true,
         // Cache app shell and assets
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff,woff2}'],

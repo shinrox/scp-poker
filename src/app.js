@@ -115,7 +115,6 @@ if ('serviceWorker' in navigator) {
       if (waitingWorker) {
         waitingWorker.postMessage({ type: 'SKIP_WAITING' });
       } else {
-        // Fallback: force reload directly.
         window.location.reload();
       }
     };
@@ -127,10 +126,8 @@ if ('serviceWorker' in navigator) {
       showUpdateToast();
     };
 
-    // Update already waiting when page loaded.
     if (reg.waiting) trackWaiting(reg.waiting);
 
-    // Update found during this session.
     reg.addEventListener('updatefound', () => {
       const next = reg.installing;
       if (!next) return;
@@ -142,7 +139,7 @@ if ('serviceWorker' in navigator) {
     });
   });
 
-  // New SW activated — reload to get fresh assets.
+  // New SW activated via skipWaiting — reload to get fresh assets.
   let refreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!refreshing) { refreshing = true; window.location.reload(); }
