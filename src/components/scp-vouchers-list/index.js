@@ -27,7 +27,7 @@ const styles = PDS.createStylesheet(css`
 
   .items-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
     gap: var(--spacing-3);
   }
 
@@ -40,6 +40,8 @@ const styles = PDS.createStylesheet(css`
     border-radius: var(--radius-sm);
     min-width: 0;
     overflow: hidden;
+    background-color: var(--scp-color-shop-item-bg);
+    color: var(--scp-color-shop-item-text);
 
     h4 {
       text-align: center;
@@ -48,6 +50,7 @@ const styles = PDS.createStylesheet(css`
       text-overflow: ellipsis;
       white-space: nowrap;
       overflow: hidden;
+      color: inherit;
     }
 
     .shop__item-icon {
@@ -63,7 +66,7 @@ const styles = PDS.createStylesheet(css`
         margin: 0;
         font-size: 0.72rem;
         line-height: 1.4;
-        color: var(--color-text-primary);
+        color: inherit;
 
         display: -webkit-box;
         -webkit-line-clamp: 3;
@@ -87,7 +90,7 @@ const styles = PDS.createStylesheet(css`
       align-items: center;
       gap: 2px;
       font-size: 0.75rem;
-      color: var(--color-text-primary);
+      color: inherit;
       margin-left: auto;
     }
   }
@@ -100,7 +103,7 @@ const styles = PDS.createStylesheet(css`
       line-height: 1;
     }
     h4 {
-      color: var(--color-text-primary);
+      color: inherit;
       letter-spacing: 0.15em;
     }
   }

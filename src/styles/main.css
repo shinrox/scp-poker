@@ -41,6 +41,8 @@ scp-provider {
   --scp-color-card-text-tips: #3a2a0a;
   --scp-color-card-back: var(--color-text-primary);
   --scp-color-card-back-bg: #fafafa;
+  --scp-color-shop-item-bg: #fefefe;
+  --scp-color-shop-item-text: #3a2a0a;
 }
 
 html[data-theme='dark'] {
@@ -51,7 +53,7 @@ html[data-theme='dark'] {
   --scp-color-border-strong: rgba(255, 255, 255, 0.5);
   --color-text-tips: var(--color-gray-200);
   /* Suits — desaturated red + warm off-white for black suits on the green card bg */
-  --color-red-suits: #990100;
+  --color-red-suits: #B90504;
   --color-black-suits: #333333;
   /* Score badges — chips as warm amber, mult as orange; both contrast on any bg */
   --color-mult: #B90504;
@@ -61,4 +63,6 @@ html[data-theme='dark'] {
   --scp-color-card-bg: #F6F6F6;
   --scp-color-card-back: #e8f0eb;
   --scp-color-card-back-bg: #2e5a42;
+  --scp-color-shop-item-bg: #e8f0eb;
+  --scp-color-shop-item-text: #3a2a0a;
 }

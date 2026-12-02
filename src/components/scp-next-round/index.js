@@ -123,16 +123,20 @@ const styles = PDS.createStylesheet(css`
   }
 
   .shop__item {
-    min-width: 200px;
-    max-width: 240px;
+    min-width: 150px;
+    max-width: 200px;
     flex-shrink: 0;
     display: grid;
     grid-template-rows: auto 1fr auto;
     margin-bottom: 0;
-    color: var(--color-text-primary);
     border: 1px solid var(--scp-color-border);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-3);
     grid-template-columns: 1fr;
     gap: var(--spacing-2);
+    justify-items: center;
+    background-color: var(--scp-color-shop-item-bg);
+    color: var(--scp-color-shop-item-text);
 
     h4 {
       text-align: center;
@@ -140,6 +144,7 @@ const styles = PDS.createStylesheet(css`
       text-overflow: ellipsis;
       white-space: nowrap;
       overflow: hidden;
+      color: inherit;
     }
 
     .shop__item-desc {
@@ -152,6 +157,7 @@ const styles = PDS.createStylesheet(css`
 
       p {
         margin: 0;
+        color: inherit;
       }
     }
 
@@ -165,7 +171,7 @@ const styles = PDS.createStylesheet(css`
     }
 
     @media only screen and (min-width: 700px) {
-      min-width: 290px;
+      min-width: 250px;
       grid-template-columns: auto 1fr;
       grid-template-rows: 1fr;
       align-items: center;
@@ -408,7 +414,7 @@ class SCPNextRound extends CoreConsumer {
     return html`
       ${items.map(
         item => html`
-          <article class="card shop__item">
+          <article class="shop__item">
             <scp-icon
               rotate=${item.iconRotate}
               ?data-hidden=${!!item.icon}
