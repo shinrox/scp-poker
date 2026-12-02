@@ -1,10 +1,12 @@
 import { PDS } from '@pure-ds/core';
 import { LitElement, html, css } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
+import { BASE_URL } from '../../core/utils/paths.js';
 
 const GITHUB_URL = 'https://github.com/shinrox/scpoker';
 const LIT_URL = 'https://lit.dev/';
 const PDS_URL = 'https://puredesignsystem.z6.web.core.windows.net/storybook/';
+const BMC_URL = 'https://buymeacoffee.com/shinrox';
 
 const styles = PDS.createStylesheet(css`
   :host {
@@ -37,8 +39,25 @@ const styles = PDS.createStylesheet(css`
     line-height: 1.6;
   }
 
+  .info-footer {
+    padding-top: var(--spacing-2);
+  }
+
   a {
     color: var(--color-info-500, #1a73e8);
+  }
+
+  .bmc-link {
+    display: inline-block;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+    &:hover { opacity: 1; }
+  }
+
+  .bmc-img {
+    height: 36px;
+    width: auto;
+    display: block;
   }
 `);
 
@@ -63,11 +82,6 @@ class SCPInfo extends LitElement {
         <h4>${msg('About')}</h4>
         <p>
           ${msg('S.C.P.oker is a browser-based poker card game with an SCP Foundation thematic twist. Beat score targets across rounds using cards, jokers, and vouchers.')}
-        </p>
-        <p>
-          <a href=${GITHUB_URL} target="_blank" rel="noopener noreferrer">
-            ${msg('View source on GitHub')}
-          </a>
         </p>
       </div>
 
@@ -112,6 +126,24 @@ class SCPInfo extends LitElement {
           </a>
         </p>
       </div>
+
+      <div class="info-footer flex gap-md justify-center items-center">
+          <p>
+            <a href=${GITHUB_URL} target="_blank" rel="noopener noreferrer">
+              ${msg('View source on GitHub')}
+            </a>
+          </p>
+
+          <a
+            class="bmc-link"
+            href=${BMC_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title=${msg('Buy me a coffee')}
+          >
+            <img src="${BASE_URL}icons/bmc-button.svg" alt="Buy me a coffee" class="bmc-img" />
+          </a>
+        </div>
     `;
   }
 }

@@ -44,6 +44,23 @@ const styles = PDS.createStylesheet(css`
       bottom: 0;
       left: 0;
       width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-2);
+
+      .bmc-link {
+        display: inline-block;
+        opacity: 0.75;
+        transition: opacity 0.2s;
+        &:hover { opacity: 1; }
+      }
+
+      .bmc-img {
+        height: 36px;
+        width: auto;
+        display: block;
+      }
     }
   }
 `);
@@ -180,6 +197,15 @@ export class ViewStart extends LitElement {
       </div>
 
       <div class="game-footer">
+        <a
+          class="bmc-link"
+          href="https://buymeacoffee.com/shinrox"
+          target="_blank"
+          rel="noopener noreferrer"
+          title=${msg('Buy me a coffee')}
+        >
+          <img src="${BASE_URL}icons/bmc-button.svg" alt="Buy me a coffee" class="bmc-img" />
+        </a>
         <p>
           &copy; ${new Date().getFullYear()} JS.G |
           ${msg('All rights reserved')} |

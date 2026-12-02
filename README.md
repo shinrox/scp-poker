@@ -173,6 +173,6 @@ Clear all data via **Settings → Clear saved data** in-game.
 
 ## License
 
-MIT — see [LICENSE](./LICENSE) for details.
+GPL-3.0 — see [LICENSE.txt](./LICENSE.txt) for details.
 
 SCP Foundation names, lore, and concepts are licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
