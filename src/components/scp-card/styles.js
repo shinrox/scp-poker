@@ -92,6 +92,18 @@ export const styles = PDS.createStylesheet(css`
       font-weight: var(--font-weight-medium);
       opacity: 1;
 
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
       &:not(.static) {
         @media only screen and (min-width: 860px) and (min-height: 680px) {
           font-size: 1.6rem;

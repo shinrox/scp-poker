@@ -97,7 +97,9 @@ export class SCPCard extends LitElement {
         sprite="${ICONS_SPRITE}"
         size="lg"
         icon="scp"
-      ></scp-icon>`;
+      ></scp-icon>
+      <span class="sr-only">cover-icon</span>
+      `;
     }
 
     return this.label;
