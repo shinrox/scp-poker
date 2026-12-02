@@ -56,6 +56,10 @@ const styles = PDS.createStylesheet(css`
         &:hover { opacity: 1; }
       }
 
+      .license-link {
+        color: var(--color-text-primary);
+      }
+
       .bmc-img {
         height: 36px;
         width: auto;
@@ -154,7 +158,7 @@ export class ViewStart extends LitElement {
       </h4>
 
       <button
-        class="btn-outline"
+        class="btn-primary"
         title=${msg('New game')}
         data-shortchut="n"
         @click=${this.startGame}
@@ -163,7 +167,7 @@ export class ViewStart extends LitElement {
       </button>
 
       <button
-        class="btn-outline"
+        class="btn-primary"
         title=${msg('Load game')}
         data-shortchut="l"
         @click=${this.loadGame}
@@ -173,7 +177,7 @@ export class ViewStart extends LitElement {
 
       <div class="game-options">
         <button
-          class="game-info btn-outline"
+          class="game-info btn-primary"
           title=${msg('Game info')}
           data-shortchut="i"
           @click=${this.showInfo}
@@ -182,7 +186,7 @@ export class ViewStart extends LitElement {
         </button>
 
         <button
-          class="game-settings btn-outline"
+          class="game-settings btn-primary"
           title=${msg('Game settings')}
           data-shortchut="m"
           @click=${this.showSettings}
@@ -209,7 +213,7 @@ export class ViewStart extends LitElement {
         <p>
           &copy; ${new Date().getFullYear()} JS.G |
           ${msg('All rights reserved')} |
-          <a href="#" @click=${(e) => { e.preventDefault(); this.showInfo(); }}>${msg('license')}</a>
+          <a class="license-link" href="#" @click=${(e) => { e.preventDefault(); this.showInfo(); }}>${msg('license')}</a>
         </p>
       </div>
     `;

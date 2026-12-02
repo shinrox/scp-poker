@@ -138,7 +138,7 @@ class SCPHelp extends CoreConsumer {
           <scp-settings></scp-settings>
           ${isGame ? html`
             <button
-              class="btn-outline settings__quit"
+              class="btn-primary settings__quit"
               type="button"
               @click=${() => {
                 self.quitAndClose();

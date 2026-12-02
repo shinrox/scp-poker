@@ -119,7 +119,7 @@ class SCPSettings extends CoreConsumer {
           <p class="settings__hint">${msg('Reload the page to apply tracking changes.')}</p>
         ` : ''}
         <div class="settings__field">
-          <button class="btn-outline settings__clear" type="button" @click=${this._onClearData}>
+          <button class="btn-danger settings__clear" type="button" @click=${this._onClearData}>
             ${msg('Clear saved data')}
           </button>
         </div>
