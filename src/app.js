@@ -97,9 +97,9 @@ if (splash) {
     // where transitionend may not fire (reduced-motion, PWA cold start).
     const cleanup = () => { splash.classList.add('hidden'); splash.remove(); };
     splash.addEventListener('transitionend', cleanup, { once: true });
-    setTimeout(cleanup, 1800);
+    setTimeout(cleanup, 1200);
   };
-  container.updateComplete.then(() => setTimeout(dismiss, 1500)).catch(dismiss);
+  container.updateComplete.then(() => setTimeout(dismiss, 1000)).catch(dismiss);
 }
 
 // Detect SW updates and show the update toast.

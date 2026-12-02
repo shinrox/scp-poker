@@ -132,11 +132,25 @@ export default defineConfig(({ command }) => ({
         // Take control immediately on activation so updates apply without user interaction.
         skipWaiting: true,
         clientsClaim: true,
-        // Cache app shell and assets
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff,woff2}'],
+        // Don't add the default SPA NavigationRoute — we handle navigation with
+        // NetworkFirst below so index.html is always fetched fresh from the network.
+        navigateFallback: null,
+        // Cache app shell and assets — exclude index.html so it's always fetched fresh.
+        globPatterns: ['**/*.{js,css,svg,png,ico,woff,woff2}'],
         // Don't cache PDS assets that may update independently
         globIgnores: ['**/assets/pds/**'],
+        // Serve navigation requests via NetworkFirst so the browser always gets the
+        // latest index.html — falls back to cache only when offline.
+        navigationPreload: false,
         runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === 'navigate',
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'navigation',
+              networkTimeoutSeconds: 3,
+            },
+          },
           {
             urlPattern: /\/scpoker\/assets\/pds\/.*/,
             handler: 'NetworkFirst',
