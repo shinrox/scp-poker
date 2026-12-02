@@ -29,27 +29,27 @@ function inlineCriticalCSS() {
     // closeBundle runs after vite-plugin-pwa has written all files including registerSW injection.
     closeBundle() {
       const indexPath = resolve('dist/index.html');
-      const swRegPath = resolve('dist/registerSW.js');
+      // const swRegPath = resolve('dist/registerSW.js');
       try {
         let html = readFileSync(indexPath, 'utf8');
         html = html.replace('registerSW.js">', 'registerSW.js" defer>');
         writeFileSync(indexPath, html);
       } catch {}
-      try {
-        let swReg = readFileSync(swRegPath, 'utf8');
-        // Add updateViaCache:'none' so the browser always fetches sw.js fresh,
-        // preventing stale-cache errors during the 404→redirect race on /scpoker/game.
-        // The ?v= bust ensures the old SW (which caches sw.js) fetches this as a new script.
-        swReg = swReg.replace(
-          "{ scope: '/scpoker/' }",
-          "{ scope: '/scpoker/', updateViaCache: 'none' }",
-        );
-        swReg = swReg.replace(
-          "register('/scpoker/sw.js'",
-          "register('/scpoker/sw.js?v=2'",
-        );
-        writeFileSync(swRegPath, swReg);
-      } catch {}
+      // try {
+      //   let swReg = readFileSync(swRegPath, 'utf8');
+      //   // Add updateViaCache:'none' so the browser always fetches sw.js fresh,
+      //   // preventing stale-cache errors during the 404→redirect race on /scpoker/game.
+      //   // The ?v= bust ensures the old SW (which caches sw.js) fetches this as a new script.
+      //   swReg = swReg.replace(
+      //     "{ scope: '/scpoker/' }",
+      //     "{ scope: '/scpoker/', updateViaCache: 'none' }",
+      //   );
+      //   swReg = swReg.replace(
+      //     "register('/scpoker/sw.js'",
+      //     "register('/scpoker/sw.js?v=2'",
+      //   );
+      //   writeFileSync(swRegPath, swReg);
+      // } catch {}
     },
   };
 }
