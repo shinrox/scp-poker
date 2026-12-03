@@ -17,16 +17,21 @@ export class SCP1000UBR extends Joker {
   }
 
   powerUps = [
-    { type: 'hand', value: '[+2]', icon: true },
-    { type: 'discard', value: '[-1]', icon: true },
+    { type: 'mult', value: '[+3]' },
   ];
 
   get description() {
     return `
+    <div>
       <p>
         <scp-power-up type="mult" value="+${this.bonusMult}"></scp-power-up>
-        ${msg('per odd card (3, 5, 7, 9, J) in the played hand.')}
+        <small>${msg('per odd card (3, 5, 7, 9, J) in the played hand.')}</small>
       </p>
+      <p>
+        <scp-power-up icon-size="md" show-icon type="discard" value="-1"></scp-power-up>
+        <scp-power-up icon-size="md" show-icon type="hand" value="+2"></scp-power-up>
+      </p>
+    </div>
     `;
   }
 

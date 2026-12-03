@@ -1,15 +1,18 @@
 import { msg } from '@lit/localize';
 import Joker from './base.js';
+import { getRandom } from '../utils/index.js';
 
-const PRIME_LABELS = new Set(['A', '7']);
+const PRIME_LABELS = new Set(['A', '2', '3', '5', '7']);
 
 export class SCP1101UBRSecured extends Joker {
   id = 'scp-1101-ubr-secured';
   _price = 15;
   quality = 5;
   fusionOnly = true; // never appears in shop — obtained only via fusion
-  bonusMult = 10;
+  bonusMult = 13;
   bonusChips = 100;
+  maxChips = 200;
+  minChips = 100;
   icon = 'tio-spoon';
 
   get name() {
@@ -17,8 +20,8 @@ export class SCP1101UBRSecured extends Joker {
   }
 
   powerUps = [
-    { type: 'hand',  value: '[+1]', icon: true },
-    { type: 'joker',  value: '[+1]', icon: true },
+    { type: 'mult', value: '[+13]' },
+    { type: 'chips', value: '[+?]' },
   ];
 
   get description() {
@@ -27,8 +30,8 @@ export class SCP1101UBRSecured extends Joker {
         <scp-power-up type="mult"  value="+${this.bonusMult}"></scp-power-up>
         <small>${msg('per hand played.')}</small>
 
-        <scp-power-up type="chips" value="+${this.bonusChips}"></scp-power-up>
-        <small>${msg('for each prime card (A, 7) in the played hand.')}</small>
+        <scp-power-up type="chips" value="+RANDOM"></scp-power-up>
+        <small>${msg('for each prime card (A...7) in played hand.')}</small>
       </p>
     `;
   }
@@ -62,8 +65,10 @@ export class SCP1101UBRSecured extends Joker {
       c => c.scoring && PRIME_LABELS.has(c.label),
     ).length;
 
+    const bonusChips = getRandom({ min: this.minChips, max: this.maxChips });
+
     const totalMult  = this.bonusMult;
-    const totalChips = primeCount * this.bonusChips;
+    const totalChips = primeCount * bonusChips;
 
     this._scoring = true;
     this.scores = [

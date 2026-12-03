@@ -606,10 +606,6 @@
   <source>SCP-1101-UBR</source>
   <target>SCP-1101-UBR</target>
 </trans-unit>
-<trans-unit id="sa21e5b4e61322728">
-  <source>joker slot</source>
-  <target>slot de Joker</target>
-</trans-unit>
 <trans-unit id="s72dd83c38fe28594">
   <source>Buy me a coffee</source>
   <target>Me pague um café</target>
@@ -622,22 +618,6 @@
   <source>per hand played.</source>
   <target>por mão jogada.</target>
 </trans-unit>
-<trans-unit id="s1347e2971fe1e031">
-  <source>for each prime card (A, 7) in the played hand.</source>
-  <target>para cada carta prima (A, 7) na mão jogada.</target>
-</trans-unit>
-<trans-unit id="s7fbb3d275fd514d5">
-  <source>Also grants</source>
-  <target>Também concede</target>
-</trans-unit>
-<trans-unit id="se6f79719051ff286">
-  <source>and</source>
-  <target>e</target>
-</trans-unit>
-<trans-unit id="sd80187e130010aef">
-  <source>max hands while equipped.</source>
-  <target>máximo de mãos enquanto equipado.</target>
-</trans-unit>
 <trans-unit id="s4b25c444fa81fd0e">
   <source>per odd card (3, 5, 7, 9, J) in the played hand.</source>
   <target>por carta ímpar (3, 5, 7, 9, J) na mão jogada.</target>
@@ -645,6 +625,10 @@
 <trans-unit id="sc572fb6cfaa4040d">
   <source>Pair with other joker to reveal secrets</source>
   <target>Combine com o outro coringa para revelar segredos</target>
+</trans-unit>
+<trans-unit id="s984aa3967453a87c">
+  <source>for each prime card (A...7) in played hand.</source>
+  <target>para cada carta prima (A...7) jogada</target>
 </trans-unit>
 </body>
 </file>

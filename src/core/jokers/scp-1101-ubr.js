@@ -1,12 +1,13 @@
 import { msg } from '@lit/localize';
 import Joker from './base.js';
+import { getRandom } from '../utils/index.js';
 
 export class SCP1101UBR extends Joker {
   id = 'scp-1101-ubr';
   _price = 7;
   quality = 0;
-  bonusMult = 4;
-  bonusChips = 50;
+  maxChips = 150;
+  minChips = 10;
   icon = 'spoon-simple';
   hasPair = true;
 
@@ -15,18 +16,20 @@ export class SCP1101UBR extends Joker {
   }
 
   powerUps = [
-    { type: 'joker', value: '[-1]', icon: true },
-    { type: 'discard', value: '[+2]', icon: true },
+    { type: 'chips', value: '[+?]' },
   ];
 
   get description() {
     return `
-      <p>
-        <scp-power-up type="mult"  value="+${this.bonusMult}"></scp-power-up>
-        ${msg('and')}
-        <scp-power-up type="chips" value="+${this.bonusChips}"></scp-power-up>
-        ${msg('per hand played.')}
-      </p>
+      <div>
+        <p>
+          <scp-power-up type="chips" value="+RANDOM"></scp-power-up> <small>(${this.minChips} ${msg('to')} ${this.maxChips})</small>
+        </p>
+        <p>
+          <scp-power-up icon-size="md" show-icon type="joker" value="-1"></scp-power-up>
+          <scp-power-up icon-size="md" show-icon type="discard" value="+2"></scp-power-up>
+        </p>
+      </div>
     `;
   }
 
@@ -62,16 +65,16 @@ export class SCP1101UBR extends Joker {
 
   onEvaluated(store) {
     this._scoring = true;
+    const bonus = getRandom({ min: this.minChips, max: this.maxChips });
+
     this.scores = [
-      { type: 'mult',  value: `+${this.bonusMult}`  },
-      { type: 'chips', value: `+${this.bonusChips}` },
+      { type: 'chips', value: `+${bonus}` },
     ];
     return {
       action: 'update',
       base: 'table',
       data: {
-        currentMult:  store.table.currentMult  + this.bonusMult,
-        currentChips: store.table.currentChips + this.bonusChips,
+        currentChips: store.table.currentChips + bonus,
       },
     };
   }
