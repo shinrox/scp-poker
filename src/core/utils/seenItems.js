@@ -21,11 +21,11 @@ function save(set) {
 let _seen = load();
 
 /**
- * Returns the stable ID for a shop item (joker or voucher).
- * Uses the constructor name — locale-independent and stable across sessions.
+ * Returns the stable, minification-safe ID for a shop item.
+ * Uses the instance `id` property — never `constructor.name`.
  */
 export function itemId(item) {
-  return item.constructor.name;
+  return item.id;
 }
 
 /** Mark one or more items as seen. Persists immediately. */

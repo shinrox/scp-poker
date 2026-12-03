@@ -2,6 +2,7 @@ import { msg } from '@lit/localize';
 import Joker from './base.js';
 
 export class NoDiscardsJoker extends Joker {
+  id = 'no-discards';
   bonusMultiplier = 10;
 
   icon = 'trash-simple';

@@ -161,6 +161,12 @@ class SCPJokersList extends LitElement {
         </article>
       `;
     }
+
+    const pairIcon = joker.hasPair ? html`<scp-icon sprite="${ICONS_SPRITE}"
+      size="sm"
+      title="${msg('Pair with other joker to reveal secrets')}"
+      icon="info-circle"></scp-icon>` : null
+
     return html`
       <article class="shop__item card surface-overlay">
         <div class="shop__item-icon">
@@ -173,12 +179,12 @@ class SCPJokersList extends LitElement {
           ></scp-icon>
         </div>
         <div class="shop__item-desc">
-          <h4>${joker.name}</h4>
+          <h4>${joker.name} ${pairIcon}</h4>
           <p>${unsafeHTML(joker.description)}</p>
         </div>
         <div class="shop__item-footer">
           ${(joker.powerUps || []).map(
-            p => html`<scp-power-up type=${p.type} value=${p.value}></scp-power-up>`,
+            p => html`<scp-power-up show-icon type=${p.type} value=${p.value}></scp-power-up>`,
           )}
           <span class="shop__item-price">
             <scp-icon sprite="${ICONS_SPRITE}" icon="coin-vertical" size="0.85em"></scp-icon>

@@ -413,9 +413,17 @@ class SCPNextRound extends CoreConsumer {
       `;
     }
 
+    const pairIcon = html`<scp-icon sprite="${ICONS_SPRITE}"
+          size="sm"
+          title="${msg('Pair with other joker to reveal secrets')}"
+          icon="info-circle"></scp-icon>`
+
     return html`
       ${items.map(
-        item => html`
+        item => {
+          const pairInfoIcon = item.hasPair ? pairIcon : null;
+
+          return html`
           <article class="shop__item">
             <scp-icon
               rotate=${item.iconRotate}
@@ -427,7 +435,7 @@ class SCPNextRound extends CoreConsumer {
             ></scp-icon>
 
             <div class="shop__item-desc">
-              <h4 class="surface-title">${item.name}</h4>
+              <h4 class="surface-title">${item.name} ${pairInfoIcon}</h4>
               <p class="surface-description">${unsafeHTML(item.description)}</p>
             </div>
 
@@ -449,7 +457,8 @@ class SCPNextRound extends CoreConsumer {
               ${buttonMethod.call(this, type, item, canBuy)}
             </div>
           </article>
-        `,
+        `
+        },
       )}
     `;
   }

@@ -19,7 +19,9 @@ const getRandomItems = (list, count) => {
 };
 
 export const filterValidItems = (items, shopLvl, count) => {
-  const filtered = items.filter(item => !item.sold && item.quality <= shopLvl);
+  const filtered = items.filter(
+    item => !item.sold && !item.fusionOnly && item.quality <= shopLvl,
+  );
   return getRandomItems(filtered, count);
 };
 

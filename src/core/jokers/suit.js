@@ -8,6 +8,8 @@ export class SuitJoker extends Joker {
 
   bonusMultiplier = 3;
 
+  get id() { return `suit-${this.suit}`; }
+
   get icon() {
     return `suit-${this.suit}`;
   }

@@ -11,6 +11,7 @@ export class HandUpgrade extends Voucher {
   quality = 1;
 
   icon = 'upgrade-poker-hand';
+  get id() { return `hand-upgrade-${this.rank}`; }
 
   get name() {
     return msg(str`${this.handName} lvl up`);

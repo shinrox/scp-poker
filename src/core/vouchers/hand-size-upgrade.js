@@ -2,6 +2,7 @@ import { msg } from '@lit/localize';
 import { Voucher } from './base.js';
 
 export class HandSizeUpgrade extends Voucher {
+  id = 'hand-size-upgrade';
   _price = 10;
 
   bonusHand = 1;

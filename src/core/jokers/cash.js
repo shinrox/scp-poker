@@ -4,6 +4,7 @@ import { ICONS_SPRITE } from '../utils/paths.js';
 
 
 export class CashJoker extends Joker {
+  id = 'trash-bank';
   bonusMultiplier = 2;
 
   cashRatio = 5;

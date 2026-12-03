@@ -2,6 +2,7 @@ import { msg } from '@lit/localize';
 import { Voucher } from './base.js';
 
 export class DiscardUpgrade extends Voucher {
+  id = 'discard-upgrade';
   _price = 8;
 
   bonusDiscards = 1;

@@ -3,6 +3,7 @@ import Joker from './base.js';
 import { getRandom } from '../utils/index.js';
 
 export class RandomMultJoker extends Joker {
+  id = 'random-mult';
   maxBonusMultiplier = 25;
 
   icon = 'clown-makeup';

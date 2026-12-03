@@ -110,7 +110,7 @@ export default defineConfig(({ command }) => ({
       ],
       manifest: {
         name: 'S.C.P.oker',
-        short_name: 'SCPoker',
+        short_name: 'S.C.P.oker',
         description: 'Secure, Contain, Poker — a browser-based poker card game with an SCP Foundation thematic twist.',
         theme_color: '#171717',
         background_color: '#171717',

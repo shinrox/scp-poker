@@ -3,6 +3,7 @@ import { RoundManager } from './GameRound.js';
 import Croupier from './Croupier.js';
 import { dispatchModifiers } from './ModifierDispatcher.js';
 import { markSeen, reloadSeen } from './utils/seenItems.js';
+import { SCP1101UBRSecured } from './jokers/scp-1101-ubr-secured.js';
 import {
   resolveScoringCards,
   computeHandChips,
@@ -577,10 +578,52 @@ export class Game {
     const shelfItem = this.game[type].find(item => item.uuid === uuid);
     if (!shelfItem) return;
 
+    // No duplicate jokers — each id can only be held once at a time.
+    if (type === 'jokers' && this.player.jokers.some(j => j.id === shelfItem.id)) {
+      return;
+    }
+
+    // Block buying solo UBR jokers when the fused Secured version is already held.
+    const UBR_SOLO_IDS = new Set(['scp-1101-ubr', 'scp-1000-ubr']);
+    if (
+      type === 'jokers' &&
+      UBR_SOLO_IDS.has(shelfItem.id) &&
+      this.player.jokers.some(j => j.id === 'scp-1101-ubr-secured')
+    ) {
+      return;
+    }
+
     this.player.chips -= shelfItem.price;
     const onBuy = shelfItem.onBuy && shelfItem.onBuy(this);
-    if (onBuy) this.update(onBuy);
 
+    // Fusion: buying one half while the other is already equipped.
+    if (onBuy?.action === 'fuseJokers') {
+      const { partnerUuid } = onBuy;
+      const partnerIdx = this.player.jokers.findIndex(j => j.uuid === partnerUuid);
+      if (partnerIdx !== -1) {
+        const partner = this.player.jokers[partnerIdx];
+        const onPartnerSell = partner.onSell && partner.onSell(this);
+        if (onPartnerSell) this.update(onPartnerSell);
+        this.player.jokers.splice(partnerIdx, 1);
+      }
+
+      // Remove both solo jokers from the shelf so they can't be re-bought
+      // until the Secured joker is sold.
+      this.game.jokers = this.game.jokers.filter(
+        j => j.uuid !== uuid && j.uuid !== partnerUuid,
+      );
+
+      const secured = new SCP1101UBRSecured({});
+
+      const onSecuredBuy = secured.onBuy && secured.onBuy(this);
+
+      if (onSecuredBuy) this.update(onSecuredBuy);
+      this.player.jokers.push(secured);
+      this.notify();
+      return;
+    }
+
+    if (onBuy) this.update(onBuy);
     this.player[type].push(shelfItem);
     this.notify();
   }

@@ -175,7 +175,7 @@ class SCPVouchersList extends LitElement {
         </div>
         <div class="shop__item-footer">
           ${(voucher.powerUps || []).map(
-            p => html`<scp-power-up type=${p.type} value=${p.value}></scp-power-up>`,
+            p => html`<scp-power-up show-icon type=${p.type} value=${p.value}></scp-power-up>`,
           )}
           <span class="shop__item-price">
             <scp-icon sprite="${ICONS_SPRITE}" icon="coin-vertical" size="0.85em"></scp-icon>

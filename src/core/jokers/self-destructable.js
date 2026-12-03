@@ -2,6 +2,7 @@ import { msg } from '@lit/localize';
 import Joker from './base.js';
 
 export class SelfDestructableJoker extends Joker {
+  id = 'tic-tac';
   _price = 4;
 
   growth = 25;

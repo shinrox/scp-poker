@@ -2,6 +2,7 @@ import { msg } from '@lit/localize';
 import Joker from './base.js';
 
 export class MultJoker extends Joker {
+  id = 'mult';
   _price = 2;
 
   bonusMultiplier = 4;

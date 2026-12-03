@@ -10,6 +10,9 @@ import { NoDiscardsJoker } from './no-discards.js';
 import { RandomMultJoker } from './random-mult.js';
 import { SelfDestructableJoker } from './self-destructable.js';
 import { SuitJoker } from './suit.js';
+import { SCP1101UBR } from './scp-1101-ubr.js';
+import { SCP1000UBR } from './scp-1000-ubr.js';
+import { SCP1101UBRSecured } from './scp-1101-ubr-secured.js';
 
 import { getPayoutTable } from '../state/index.js';
 
@@ -60,5 +63,8 @@ export const createJokers = () => [
   new NoDiscardsJoker({}),
   new RandomMultJoker({}),
   new SelfDestructableJoker({}),
+  new SCP1101UBR({}),
+  new SCP1000UBR({}),
+  new SCP1101UBRSecured({}),
   ...getSuitJokers(),
 ];

@@ -2,6 +2,7 @@ import { msg } from '@lit/localize';
 import Joker from './base.js';
 
 export class FaceJoker extends Joker {
+  id = 'face-joker';
   bonusMultiplier = 3;
 
   icon = 'upgrade-shop-items';

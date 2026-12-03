@@ -13,6 +13,7 @@ export class HandJoker extends Joker {
   quality = 1;
 
   icon = 'tracker';
+  get id() { return `hand-${this.rank}`; }
 
   get name() {
     return msg(str`${this.handName} Mult`);

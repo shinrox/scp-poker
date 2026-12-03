@@ -2,6 +2,7 @@ import { msg, str } from '@lit/localize';
 import Joker from './base.js';
 
 export class ChipsJoker extends Joker {
+  id = 'chips';
   bonusChips = 30;
 
   icon = 'old-freak';
