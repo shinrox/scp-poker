@@ -150,47 +150,22 @@ if (splash) {
   container.updateComplete.then(() => setTimeout(dismiss, 1000)).catch(dismiss);
 }
 
-// Detect SW updates and show the update toast.
+// SW update detection — with skipWaiting:true the new SW activates automatically.
+// Show toast when an update is found, reload when new SW takes control.
 if ('serviceWorker' in navigator) {
-  let waitingWorker = null;
-
-  const showUpdateToast = () => {
-    const toast = document.getElementById('sw-update-toast');
-    if (!toast || toast.classList.contains('visible')) return;
-    toast.classList.add('visible');
-    toast.querySelector('button').onclick = () => {
-      if (waitingWorker) {
-        waitingWorker.postMessage({ type: 'SKIP_WAITING' });
-      } else {
-        window.location.reload();
-      }
-    };
-  };
-
   navigator.serviceWorker.ready.then(reg => {
-    // Force SW update check on every page load so stale caches are detected promptly.
-    reg.update().catch(() => {});;
-
-
-    const trackWaiting = (sw) => {
-      waitingWorker = sw;
-      showUpdateToast();
-    };
-
-    if (reg.waiting) trackWaiting(reg.waiting);
+    reg.update().catch(() => {});
 
     reg.addEventListener('updatefound', () => {
-      const next = reg.installing;
-      if (!next) return;
-      next.addEventListener('statechange', () => {
-        if (next.state === 'installed' && navigator.serviceWorker.controller) {
-          trackWaiting(next);
-        }
-      });
+      const toast = document.getElementById('sw-update-toast');
+      if (toast && !toast.classList.contains('visible')) {
+        toast.classList.add('visible');
+        toast.querySelector('button').onclick = () => window.location.reload();
+      }
     });
   });
 
-  // New SW activated via skipWaiting — reload to get fresh assets.
+  // New SW took control via skipWaiting — reload once to get fresh assets.
   let refreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!refreshing) { refreshing = true; window.location.reload(); }
