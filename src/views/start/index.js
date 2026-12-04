@@ -148,7 +148,7 @@ export class ViewStart extends LitElement {
   render() {
     return html`
       <h4 class="game-title">
-        <span>S.C.P</span>
+        <span>S.C.P. P</span>
         <scp-icon
           sprite="${ICONS_SPRITE}"
           icon="scp"

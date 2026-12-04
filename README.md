@@ -1,4 +1,4 @@
-# S.C.P.oker
+# S.C.P. Poker
 
 > **Secure. Contain. Protect your poker game.**
 

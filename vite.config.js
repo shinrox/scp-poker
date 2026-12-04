@@ -109,9 +109,9 @@ export default defineConfig(({ command }) => ({
         'icons/scp-icons.svg',
       ],
       manifest: {
-        name: 'S.C.P.oker',
-        short_name: 'S.C.P.oker',
-        description: 'Secure, Contain, Poker — a browser-based poker card game with an SCP Foundation thematic twist.',
+        name: 'S.C.P. Poker',
+        short_name: 'S.C.P.Poker',
+        description: 'Secure, Contain, Protect your poker game — a browser-based poker card game with an SCP Foundation thematic twist.',
         theme_color: '#171717',
         background_color: '#171717',
         display: 'standalone',

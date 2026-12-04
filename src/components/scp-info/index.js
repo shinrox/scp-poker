@@ -81,7 +81,7 @@ class SCPInfo extends LitElement {
       <div class="info-section">
         <h4>${msg('About')}</h4>
         <p>
-          ${msg('S.C.P.oker is a browser-based poker card game with an SCP Foundation thematic twist. Beat score targets across rounds using cards, jokers, and vouchers.')}
+          ${msg('S.C.P. Poker is a browser-based poker card game with an SCP Foundation thematic twist. Beat score targets across rounds using cards, jokers, and vouchers.')}
         </p>
       </div>
 
@@ -109,7 +109,7 @@ class SCPInfo extends LitElement {
       <div class="info-section">
         <h4>${msg('Terms of Use')}</h4>
         <p>
-          ${msg('S.C.P.oker is free to play and provided as-is, with no warranties. The source code is open and shared under a permissive license — you are welcome to study, fork, and build upon it.')}
+          ${msg('S.C.P. Poker is free to play and provided as-is, with no warranties. The source code is open and shared under a permissive license — you are welcome to study, fork, and build upon it.')}
         </p>
         <p>
           ${msg('SCP Foundation names, lore, and concepts are licensed under Creative Commons Attribution-ShareAlike 3.0.')}

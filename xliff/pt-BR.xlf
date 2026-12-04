@@ -486,10 +486,6 @@
   <source>About</source>
   <target>Sobre</target>
 </trans-unit>
-<trans-unit id="s4c1699c023673bd7">
-  <source>S.C.P.oker is a browser-based poker card game with an SCP Foundation thematic twist. Beat score targets across rounds using cards, jokers, and vouchers.</source>
-  <target>S.C.P.oker é um jogo de poker no navegador com temática da Fundação SCP. Supere metas de pontuação a cada rodada usando cartas, coringas e vouchers.</target>
-</trans-unit>
 <trans-unit id="s324e59566027e685">
   <source>View source on GitHub</source>
   <target>Ver código-fonte no GitHub</target>
@@ -509,10 +505,6 @@
 <trans-unit id="sb4de79af88ea14c6">
   <source>Terms of Use</source>
   <target>Termos de Uso</target>
-</trans-unit>
-<trans-unit id="s5a3c51599141f70e">
-  <source>S.C.P.oker is free to play and provided as-is, with no warranties. The source code is open and shared under a permissive license — you are welcome to study, fork, and build upon it.</source>
-  <target>S.C.P.oker é gratuito e fornecido como está, sem garantias. O código-fonte é aberto e compartilhado sob uma licença permissiva — você é bem-vindo a estudar, bifurcar e construir sobre ele.</target>
 </trans-unit>
 <trans-unit id="s3690d50908221cd8">
   <source>SCP Foundation names, lore, and concepts are licensed under Creative Commons Attribution-ShareAlike 3.0.</source>
@@ -629,6 +621,12 @@
 <trans-unit id="s984aa3967453a87c">
   <source>for each prime card (A...7) in played hand.</source>
   <target>para cada carta prima (A...7) jogada</target>
+</trans-unit>
+<trans-unit id="sc31e3795b12f87df">
+  <source>S.C.P. Poker is a browser-based poker card game with an SCP Foundation thematic twist. Beat score targets across rounds using cards, jokers, and vouchers.</source>
+</trans-unit>
+<trans-unit id="sda57dfa43918b306">
+  <source>S.C.P. Poker is free to play and provided as-is, with no warranties. The source code is open and shared under a permissive license — you are welcome to study, fork, and build upon it.</source>
 </trans-unit>
 </body>
 </file>

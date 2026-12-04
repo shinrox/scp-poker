@@ -58,13 +58,11 @@
 's46dc5e18e28e2409': `loja`,
 's4af5ab8aeb88dd25': `Adiciona`,
 's4b25c444fa81fd0e': `por carta ímpar (3, 5, 7, 9, J) na mão jogada.`,
-'s4c1699c023673bd7': `S.C.P.oker é um jogo de poker no navegador com temática da Fundação SCP. Supere metas de pontuação a cada rodada usando cartas, coringas e vouchers.`,
 's4c95d5c5129779a7': `Aumenta o máximo de descartes do jogador`,
 's4e585eeea351a038': `contém`,
 's4f549fbc70fb641b': `Poder da Minoria`,
 's51de95a837632ef2': `Mãos restantes`,
 's58e3c0b38a4f427b': `RODADA`,
-'s5a3c51599141f70e': `S.C.P.oker é gratuito e fornecido como está, sem garantias. O código-fonte é aberto e compartilhado sob uma licença permissiva — você é bem-vindo a estudar, bifurcar e construir sobre ele.`,
 's5bce1f2446a22709': `LOJA`,
 's61a13e068a07ab22': `Valor (R)`,
 's61e194a7f9fa221a': `que você tiver`,
@@ -166,5 +164,7 @@
 'sfd3e6f0855a9428c': `REINICIAR`,
 'sfd7697264246b1cc': `NOVO JOGO (N)`,
 'sfe50487d25453644': str`Mult Naipe ${0}`,
+'sc31e3795b12f87df': `S.C.P. Poker is a browser-based poker card game with an SCP Foundation thematic twist. Beat score targets across rounds using cards, jokers, and vouchers.`,
+'sda57dfa43918b306': `S.C.P. Poker is free to play and provided as-is, with no warranties. The source code is open and shared under a permissive license — you are welcome to study, fork, and build upon it.`,
     };
   
