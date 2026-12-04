@@ -14,7 +14,7 @@ const styles = PDS.createStylesheet(css`
 
     > .game-title {
       text-align: center;
-      font-size: 4rem;
+      font-size: 3rem;
       font-weight: 100;
       margin: 0;
       white-space: nowrap;
