@@ -13,4 +13,4 @@ Allow: /
 User-Agent: msnbot
 Disallow:
 
-Sitemap: https://shinrox.github.io/scpoker/sitemap.xml
+Sitemap: https://shinrox.github.io/scp-poker/sitemap.xml

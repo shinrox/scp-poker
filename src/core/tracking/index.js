@@ -20,10 +20,10 @@ export const loadGTM = gtmId => {
 };
 
 export const saveConsent = consentType => {
-  localStorage.setItem('SCPoker_Consent', consentType);
+  localStorage.setItem('SCP_Poker_Consent', consentType);
 };
 
-export const getConsent = () => localStorage.getItem('SCPoker_Consent');
+export const getConsent = () => localStorage.getItem('SCP_Poker_Consent');
 
 export const isConsentGranted = () => getConsent() === CONSENT.granted;
 
@@ -46,5 +46,5 @@ export const checkConsent = (container = document.body) => {
     },
     { once: true },
   );
-  document.body.append(consent);
+  container.append(consent);
 };

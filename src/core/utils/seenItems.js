@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'scpoker_seen_items';
+const STORAGE_KEY = 'scp_poker_seen_items';
 
 function load() {
   try {

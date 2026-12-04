@@ -1,16 +1,16 @@
 # S.C.P.oker
 
-> **Secure. Contain. Poker.**
+> **Secure. Contain. Protect your poker game.**
 
 A browser-based poker card game with an [SCP Foundation](https://scp-wiki.net/) thematic twist. Beat a score target each round using poker hands, jokers, and vouchers — then spend your winnings in the shop before the next containment cycle begins.
 
-[![Live Demo](https://img.shields.io/badge/Play%20Now-shinrox.github.io%2Fscpoker-4a7b62?style=for-the-badge&logo=github)](https://shinrox.github.io/scpoker/)
+[![Live Demo](https://img.shields.io/badge/Play%20Now-shinrox.github.io%2Fscp-poker-4a7b62?style=for-the-badge&logo=github)](https://shinrox.github.io/scp-poker/)
 
 ---
 
 ## Live Demo
 
-**[https://shinrox.github.io/scpoker/](https://shinrox.github.io/scpoker/)**
+**[https://shinrox.github.io/scp-poker/](https://shinrox.github.io/scp-poker/)**
 
 Installable as a PWA — open the link on mobile and add to home screen.
 
@@ -22,23 +22,23 @@ Installable as a PWA — open the link on mobile and add to home screen.
 
 | Splash | Start |
 |:---:|:---:|
-| ![SCPoker PWA splash screen with animated SCP Foundation logo on dark background](docs/screenshots/splash.png) | ![SCPoker start screen with title and New Game, Load Game, Info, Settings buttons](docs/screenshots/start.png) |
+| ![SCP Poker PWA splash screen with animated SCP Foundation logo on dark background](docs/screenshots/splash.png) | ![SCP Poker start screen with title and New Game, Load Game, Info, Settings buttons](docs/screenshots/start.png) |
 
 | Game — select cards | Game — scoring |
 |:---:|:---:|
-| ![SCPoker game table Round 1 showing 7 dealt cards ready to select](docs/screenshots/game-deal.png) | ![SCPoker scoring Two Pairs hand with chips 56 × mult 2 shown on played cards](docs/screenshots/game-scoring.png) |
+| ![SCP Poker game table Round 1 showing 7 dealt cards ready to select](docs/screenshots/game-deal.png) | ![SCP Poker scoring Two Pairs hand with chips 56 × mult 2 shown on played cards](docs/screenshots/game-scoring.png) |
 
 | Game — with joker | Shop |
 |:---:|:---:|
-| ![SCPoker Round 3 game table with joker active and Straight hand selected](docs/screenshots/game-with-joker.png) | ![SCPoker between-round shop showing jokers and vouchers available to buy](docs/screenshots/shop.png) |
+| ![SCP Poker Round 3 game table with joker active and Straight hand selected](docs/screenshots/game-with-joker.png) | ![SCP Poker between-round shop showing jokers and vouchers available to buy](docs/screenshots/shop.png) |
 
 | Info — joker catalog | Info — hand scores |
 |:---:|:---:|
-| ![SCPoker info modal jokers tab showing revealed and mystery unknown joker cards](docs/screenshots/info-jokers.png) | ![SCPoker info modal hands tab showing all poker hand rankings with chips and multipliers](docs/screenshots/info-hands.png) |
+| ![SCP Poker info modal jokers tab showing revealed and mystery unknown joker cards](docs/screenshots/info-jokers.png) | ![SCP Poker info modal hands tab showing all poker hand rankings with chips and multipliers](docs/screenshots/info-hands.png) |
 
 | Settings | Desktop |
 |:---:|:---:|
-| ![SCPoker settings modal with language, theme, analytics toggle, and quit game options](docs/screenshots/settings.png) | ![SCPoker game table on desktop showing Round 4 with 7 cards and sidebar score panel](docs/screenshots/game-desktop.png) |
+| ![SCP Poker settings modal with language, theme, analytics toggle, and quit game options](docs/screenshots/settings.png) | ![SCP Poker game table on desktop showing Round 4 with 7 cards and sidebar score panel](docs/screenshots/game-desktop.png) |
 
 </div>
 
@@ -46,7 +46,7 @@ Installable as a PWA — open the link on mobile and add to home screen.
 
 ## Gameplay
 
-S.C.P.oker is a **single-player roguelike card game** inspired by Balatro, reskinned with SCP Foundation lore.
+S.C.P. Poker is a **single-player roguelike card game** inspired by Balatro, reskinned with SCP Foundation lore.
 
 ### Rules
 
@@ -164,8 +164,8 @@ Game progress, settings, and seen shop items are stored in `localStorage` under:
 | Key | Contents |
 |---|---|
 | `pokerGameState` | chips, round, theme, locale |
-| `scpoker_seen_items` | set of shop item class names seen in the shop |
-| `SCPoker_Consent` | analytics consent (`GRANTED` / `DENIED`) |
+| `scp-poker_seen_items` | set of shop item class names seen in the shop |
+| `SCP-poker_Consent` | analytics consent (`GRANTED` / `DENIED`) |
 
 Clear all data via **Settings → Clear saved data** in-game.
 

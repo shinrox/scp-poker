@@ -36,7 +36,7 @@ await PDS.start({
   mode: import.meta.env.DEV ? 'live' : 'static',
   public: _pdsBase ? { root: _pdsBase } : undefined,
   // Explicit staticPaths override pds-runtime-config.json which has wrong
-  // hardcoded /assets/pds/ paths (missing the /scpoker/ base).
+  // hardcoded /assets/pds/ paths (missing the /scp-poker/ base).
   staticPaths: _pdsBase
     ? {
         tokens: `${_pdsBase}styles/pds-tokens.css.js`,

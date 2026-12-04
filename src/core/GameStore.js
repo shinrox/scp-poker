@@ -718,7 +718,7 @@ export class Game {
 
   clearSavedData() {
     localStorage.removeItem('pokerGameState');
-    localStorage.removeItem('scpoker_seen_items');
+    localStorage.removeItem('scp_poker_seen_items');
     reloadSeen();
   }
 

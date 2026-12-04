@@ -37,15 +37,15 @@ function inlineCriticalCSS() {
 
         let swReg = readFileSync(swRegPath, 'utf8');
         // Add updateViaCache:'none' so the browser always fetches sw.js fresh,
-        // preventing stale-cache errors during the 404→redirect race on /scpoker/game.
+        // preventing stale-cache errors during the 404→redirect race on /scp-poker/game.
         // The ?v= bust ensures the old SW (which caches sw.js) fetches this as a new script.
         swReg = swReg.replace(
-          "{ scope: '/scpoker/' }",
-          "{ scope: '/scpoker/', updateViaCache: 'none' }",
+          "{ scope: '/scp-poker/' }",
+          "{ scope: '/scp-poker/', updateViaCache: 'none' }",
         );
         swReg = swReg.replace(
-          "register('/scpoker/sw.js'",
-          "register('/scpoker/sw.js?v=3'",
+          "register('/scp-poker/sw.js'",
+          "register('/scp-poker/sw.js?v=3'",
         );
         writeFileSync(swRegPath, swReg);
       } catch {}
@@ -54,7 +54,7 @@ function inlineCriticalCSS() {
 }
 
 export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/scpoker/' : '/',
+  base: command === 'build' ? '/scp-poker/' : '/',
   build: {
     target: 'es2022',
     commonjsOptions: { transformMixedEsModules: true },
@@ -116,8 +116,8 @@ export default defineConfig(({ command }) => ({
         background_color: '#171717',
         display: 'standalone',
         orientation: 'portrait',
-        scope: '/scpoker/',
-        start_url: '/scpoker/',
+        scope: '/scp-poker/',
+        start_url: '/scp-poker/',
         lang: 'en',
         icons: [
           {
@@ -167,7 +167,7 @@ export default defineConfig(({ command }) => ({
             },
           },
           {
-            urlPattern: /\/scpoker\/assets\/pds\/.*/,
+            urlPattern: /\/scp-poker\/assets\/pds\/.*/,
             handler: 'NetworkFirst',
             options: {
               cacheName: 'pds-assets',
@@ -175,7 +175,7 @@ export default defineConfig(({ command }) => ({
             },
           },
           {
-            urlPattern: /\/scpoker\/icons\/.*\.svg$/,
+            urlPattern: /\/scp-poker\/icons\/.*\.svg$/,
             handler: 'CacheFirst',
             options: {
               cacheName: 'icon-sprites',

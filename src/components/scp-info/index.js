@@ -3,7 +3,7 @@ import { LitElement, html, css } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { BASE_URL } from '../../core/utils/paths.js';
 
-const GITHUB_URL = 'https://github.com/shinrox/scpoker';
+const GITHUB_URL = 'https://github.com/shinrox/scp-poker';
 const LIT_URL = 'https://lit.dev/';
 const PDS_URL = 'https://puredesignsystem.z6.web.core.windows.net/storybook/';
 const BMC_URL = 'https://buymeacoffee.com/shinrox';
