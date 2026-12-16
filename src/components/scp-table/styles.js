@@ -216,6 +216,7 @@ export const styles = PDS.createStylesheet(css`
     flex: 1 1 0;
     max-width: 70px;
     min-width: 0;
+    color: var(--scp-color-shop-item-text);
 
     button {
       display: flex;
@@ -226,10 +227,10 @@ export const styles = PDS.createStylesheet(css`
       height: 100%;
       padding: var(--spacing-1);
       opacity: 1;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-md);
       border: var(--border-width-thin) solid var(--scp-color-border-strong);
-      background: var(--surface-overlay-bg);
-      color: var(--color-text-primary);
+      background-color: var(--scp-color-shop-item-bg);
+      color: var(--scp-color-shop-item-text);
     }
 
     &:hover,
@@ -270,7 +271,8 @@ export const styles = PDS.createStylesheet(css`
       padding: var(--spacing-1) var(--spacing-2);
       min-width: 100%;
       margin: 0 auto;
-      color: var(--color-text-primary);
+      color: var(--scp-color-shop-item-text);
+      background-color: var(--scp-color-shop-item-bg);
       border: 1px solid var(--scp-color-border);
       border-radius: var(--radius-sm);
       font-size: 0.8rem;
@@ -307,6 +309,8 @@ export const styles = PDS.createStylesheet(css`
     top: calc(anchor(bottom) + var(--spacing-2));
     left: anchor(left);
     border: 1px solid var(--scp-color-border);
+    background-color: var(--scp-color-shop-item-bg);
+    color: var(--scp-color-shop-item-text);
     width: 200px;
     position-try-fallbacks: --align-right, --flip-above, --flip-above --align-right;
     animation: fade-out 0.3s ease-out forwards;
@@ -328,6 +332,7 @@ export const styles = PDS.createStylesheet(css`
     h4,
     p {
       margin: 0;
+      color: inherit;
     }
   }
 

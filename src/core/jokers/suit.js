@@ -41,8 +41,19 @@ export class SuitJoker extends Joker {
     this.suit = suit;
   }
 
+  get suitName() {
+    const names = {
+      d: 'Diamonds',
+      c: 'Clubs',
+      s: 'Spades',
+      h: 'Hearts',
+    }
+
+    return names[this.suit] || ''
+  }
+
   get name() {
-    return msg(str`Suit ${this.suit} Mult`);
+    return msg(str`${this.suitName} Mult`);
   }
 
   get description() {

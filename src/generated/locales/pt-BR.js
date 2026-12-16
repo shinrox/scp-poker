@@ -79,7 +79,6 @@
 's6f4105fc0dc47c0e': `se a mão jogada`,
 's72dd83c38fe28594': `Me pague um café`,
 's73a59089472d0313': `as fichas da`,
-'s7450ca245418b65f': `VENDIDO`,
 's78f6c49d55e63c9c': `Pontuação atual`,
 's7af4f58dd8c91944': `próxima rodada`,
 's7d684b6257284e55': `Pontuação`,
@@ -163,7 +162,6 @@
 'sfca6631fe12ab35c': `Mult Aleatório`,
 'sfd3e6f0855a9428c': `REINICIAR`,
 'sfd7697264246b1cc': `NOVO JOGO (N)`,
-'sfe50487d25453644': str`Mult Naipe ${0}`,
 'sc31e3795b12f87df': `S.C.P. Poker is a browser-based poker card game with an SCP Foundation thematic twist. Beat score targets across rounds using cards, jokers, and vouchers.`,
 'sda57dfa43918b306': `S.C.P. Poker is free to play and provided as-is, with no warranties. The source code is open and shared under a permissive license — you are welcome to study, fork, and build upon it.`,
     };

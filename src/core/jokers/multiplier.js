@@ -23,7 +23,7 @@ export class MultJoker extends Joker {
   get description() {
     return `
       <p>
-        <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up>
+        <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> ${msg('mult')}
       </p>
     `;
   }

@@ -20,6 +20,7 @@ import './components/scp-settings/index.js';
 import './components/scp-sidebar/index.js';
 import './components/scp-table/index.js';
 import './components/scp-vouchers-list/index.js';
+import './components/scp-shop-item/index.js';
 import './views/game/index.js';
 import './views/start/index.js';
 

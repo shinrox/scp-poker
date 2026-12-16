@@ -242,10 +242,12 @@ class SCPProvider extends PureSPA {
 
   onBuy(ev) {
     this.store.handleBuy(ev);
+    this.requestUpdate();
   }
 
   onSell(ev) {
     this.store.handleSell(ev);
+    this.requestUpdate();
   }
 
   onSaveSettings(ev) {
@@ -269,6 +271,8 @@ class SCPProvider extends PureSPA {
         id="next-round"
         @nextround=${this.startNextRound}
         @quitgame=${this.quitGame}
+        @buy=${this.onBuy}
+        @sell=${this.onSell}
       ></scp-next-round>
       <scp-game-over
         id="game-over"

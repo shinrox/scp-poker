@@ -593,6 +593,10 @@ export class Game {
       return;
     }
 
+    if (shelfItem.price > this.player.chips) {
+      return;
+    }
+
     this.player.chips -= shelfItem.price;
     const onBuy = shelfItem.onBuy && shelfItem.onBuy(this);
 

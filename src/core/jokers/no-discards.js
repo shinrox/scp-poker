@@ -21,7 +21,7 @@ export class NoDiscardsJoker extends Joker {
   get description() {
     return `
       <p>
-        <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> ${msg('when')} <u>0</u> ${msg('discards remaining')}
+        <scp-power-up type="mult" value="+${this.bonusMultiplier}"></scp-power-up> ${msg('mult')} ${msg('when')} <u>0</u> ${msg('discards remaining')}
       </p>
     `;
   }

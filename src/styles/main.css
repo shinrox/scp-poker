@@ -39,6 +39,7 @@ scp-provider {
   --color-chips: #2563eb;
   --scp-color-card-bg: #efefef;
   --scp-color-card-text-tips: #3a2a0a;
+  --scp-color-card-text: #3a2a0a;
   --scp-color-card-back: var(--color-text-primary);
   --scp-color-card-back-bg: #fafafa;
   --scp-color-shop-item-bg: #fefefe;
@@ -50,7 +51,7 @@ html[data-theme='dark'] {
   --color-joker-placeholder-max: rgba(255, 255, 255, 0.18);
   /* Softer border — visible but not glaring on dark surfaces */
   --scp-color-border: rgba(255, 255, 255, 0.25);
-  --scp-color-border-strong: rgba(255, 255, 255, 0.5);
+  --scp-color-border-strong: rgba(0, 0, 0, 0.5);
   --color-text-tips: var(--color-gray-200);
   /* Suits — desaturated red + warm off-white for black suits on the green card bg */
   --color-red-suits: #B90504;
@@ -60,6 +61,7 @@ html[data-theme='dark'] {
   --color-chips: #1303bc;
   /* Cards */
   --scp-color-card-text-tips: #3a2a0a;
+  --scp-color-card-text: #3a2a0a;
   --scp-color-card-bg: #F6F6F6;
   --scp-color-card-back: #e8f0eb;
   --scp-color-card-back-bg: #2e5a42;

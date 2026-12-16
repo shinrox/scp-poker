@@ -114,10 +114,6 @@
   <source>BUY</source>
   <target>COMPRAR</target>
 </trans-unit>
-<trans-unit id="s7450ca245418b65f">
-  <source>SOLD</source>
-  <target>VENDIDO</target>
-</trans-unit>
 <trans-unit id="s420ae024381a4545">
   <source>SELL</source>
   <target>VENDER</target>
@@ -365,10 +361,6 @@
 <trans-unit id="s1d857c51050b0ce4">
   <source>per round, gains its sell price after last use</source>
   <target>por rodada, ganha seu valor de venda no último uso</target>
-</trans-unit>
-<trans-unit id="sfe50487d25453644">
-  <source>Suit <x id="0" equiv-text="${this.suit}"/> Mult</source>
-  <target>Mult Naipe <x id="0" equiv-text="${this.suit}"/></target>
 </trans-unit>
 <trans-unit id="s15ae9f48a753f3e7">
   <source>Played cards with</source>

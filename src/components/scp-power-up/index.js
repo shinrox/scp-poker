@@ -108,7 +108,7 @@ export class SCPCounter extends LitElement {
 
   render() {
     return html`${this.getIcon()}
-      <span class="power__value">${this.value}</span> ${this.getLabel()}`;
+      <span class="power__value">${this.value}</span>`;
   }
 }
 
