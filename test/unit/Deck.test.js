@@ -73,3 +73,48 @@ describe('Deck', () => {
     expect(after.lvl).toBe(2);
   });
 });
+
+describe('Deck shuffle', () => {
+  it('keeps all 52 cards with the same ids after shuffle', () => {
+    const deck = new Deck();
+    const idsBefore = deck.getDeck().map(c => c.id).sort();
+    deck.shuffle();
+    const idsAfter = deck.getDeck().map(c => c.id).sort();
+    expect(idsAfter).toEqual(idsBefore);
+  });
+
+  it('two decks shuffled with the same rng end up in the same order', () => {
+    // rng that always returns 0 → Fisher-Yates swaps each position with index 0
+    const zeroRng = () => 0;
+    const a = new Deck();
+    const b = new Deck();
+    a.shuffle(zeroRng);
+    b.shuffle(zeroRng);
+    expect(a.getDeck().map(c => c.value)).toEqual(b.getDeck().map(c => c.value));
+  });
+});
+
+describe('Deck dealCards', () => {
+  it('dealCards(7) returns 7 cards with dealing:true and leaves 45', () => {
+    const deck = new Deck();
+    deck.shuffle();
+    const dealt = deck.dealCards(7);
+    expect(dealt).toHaveLength(7);
+    dealt.forEach(c => expect(c.dealing).toBe(true));
+    expect(deck.getDeck()).toHaveLength(45);
+  });
+
+  it('dealCards(10) with 3 cards left returns exactly 3 cards with dealing:true', () => {
+    const deck = new Deck();
+    deck.dealCards(49); // leave 3
+    const dealt = deck.dealCards(10);
+    expect(dealt).toHaveLength(3);
+    dealt.forEach(c => expect(c.dealing).toBe(true));
+  });
+
+  it('dealCards(5) on an empty deck returns []', () => {
+    const deck = new Deck();
+    deck.dealCards(52); // empty it
+    expect(deck.dealCards(5)).toEqual([]);
+  });
+});

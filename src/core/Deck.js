@@ -70,29 +70,21 @@ class Deck {
     return this._deck;
   }
 
-  shuffle() {
-    return this._deck.sort(() => Math.random() - 0.5);
+  shuffle(rng = Math.random) {
+    for (let i = this._deck.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [this._deck[i], this._deck[j]] = [this._deck[j], this._deck[i]];
+    }
+    return this._deck;
   }
 
   dealCards(count) {
-    if (count >= this._deck.length) {
-      return this._deck.splice(0, this._deck.length);
-    }
-
-    const cards = [];
-    let maxIdx = this._deck.length;
-
-    for (let i = 0; i < count; i += 1) {
-      maxIdx -= 1;
-
-      const idx = getRandom({ max: maxIdx });
-      const [card] = this._deck.splice(idx, 1);
-      cards.push({
-        ...card,
-        dealing: true,
-      });
-    }
-    return cards;
+    if (this._deck.length === 0) return [];
+    const take = Math.min(count, this._deck.length);
+    return this._deck.splice(this._deck.length - take, take).map(card => ({
+      ...card,
+      dealing: true,
+    }));
   }
 
   updateGraveyard(cards) {
