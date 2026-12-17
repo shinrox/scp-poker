@@ -269,6 +269,8 @@ class SCPProvider extends PureSPA {
         id="next-round"
         @nextround=${this.startNextRound}
         @quitgame=${this.quitGame}
+        @buy=${this.onBuy}
+        @sell=${this.onSell}
       ></scp-next-round>
       <scp-game-over
         id="game-over"

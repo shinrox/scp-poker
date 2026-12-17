@@ -1,7 +1,8 @@
 import { PDS } from '@pure-ds/core';
 import { html, css } from 'lit';
-import { msg, str } from '@lit/localize';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+import { repeat } from 'lit/directives/repeat.js';
+import { msg, str } from '@lit/localize';
 
 import CoreConsumer from '../core-consumer/index.js';
 import { ICONS_SPRITE } from '../../core/utils/paths.js';
@@ -78,6 +79,7 @@ const styles = PDS.createStylesheet(css`
     display: grid;
     justify-content: center;
     align-items: start;
+    grid-template-columns: 1fr;
     grid-template-rows: max-content;
     grid-auto-rows: max-content;
     overflow: auto;
@@ -101,88 +103,31 @@ const styles = PDS.createStylesheet(css`
 
   .shop__container {
     width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
 
     &[empty] {
       justify-self: stretch;
     }
 
     .shop__items-row {
-      display: flex;
-      flex-direction: row;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: var(--spacing-3);
-      overflow-x: auto;
-      padding-bottom: var(--spacing-2);
+      justify-content: center;
+
+      @media only screen and (min-width: 480px) {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 160px));
+      }
     }
   }
 
   .shop__placeholder,
   .inventory__placeholder {
-    min-width: 250px;
     height: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-
-  .shop__item {
-    min-width: 150px;
-    max-width: 200px;
-    flex-shrink: 0;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    margin-bottom: 0;
-    border: 1px solid var(--scp-color-border);
-    border-radius: var(--radius-sm);
-    padding: var(--spacing-3);
-    grid-template-columns: 1fr;
-    gap: var(--spacing-2);
-    justify-items: center;
-    background-color: var(--scp-color-shop-item-bg);
-    color: var(--scp-color-shop-item-text);
-
-    h4 {
-      text-align: center;
-      margin: 0;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      overflow: hidden;
-      color: inherit;
-    }
-
-    .shop__item-desc {
-      display: grid;
-      grid-template-rows: auto 1fr;
-      gap: var(--spacing-2);
-      align-items: center;
-      justify-content: center;
-      align-self: stretch;
-
-      p {
-        margin: 0;
-        color: inherit;
-      }
-    }
-
-    .shop__item-footer {
-      justify-content: space-between;
-      align-items: center;
-
-      scp-power-up {
-        display: flex;
-      }
-    }
-
-    @media only screen and (min-width: 700px) {
-      min-width: 250px;
-      grid-template-columns: auto 1fr;
-      grid-template-rows: 1fr;
-      align-items: center;
-
-      .shop__item-footer {
-        grid-row: 2;
-        grid-column: 1 / span 3;
-      }
-    }
   }
 
   @starting-style {
@@ -258,54 +203,6 @@ class SCPNextRound extends CoreConsumer {
     this.activeModalTab = 'inventory';
   }
 
-  onBuy(ev, type) {
-    this.dispatchEvent(
-      new CustomEvent('buy', {
-        ...ev,
-        bubbles: true,
-        composed: true,
-        detail: {
-          uuid: ev.target.getAttribute('data-uuid'),
-          type,
-        },
-      }),
-    );
-  }
-
-  onSell(ev, type) {
-    this.dispatchEvent(
-      new CustomEvent('sell', {
-        ...ev,
-        bubbles: true,
-        composed: true,
-        detail: {
-          uuid: ev.target.getAttribute('data-uuid'),
-          type,
-        },
-      }),
-    );
-  }
-
-  buyJoker(ev) {
-    this.onBuy(ev, 'jokers');
-  }
-
-  buyVoucher(ev) {
-    this.onBuy(ev, 'vouchers');
-  }
-
-  buyConsumable(ev) {
-    this.onBuy(ev, 'consumables');
-  }
-
-  sellJoker(ev) {
-    this.onSell(ev, 'jokers');
-  }
-
-  sellConsumable(ev) {
-    this.onSell(ev, 'consumables');
-  }
-
   quitGame() {
     this.closeModal();
     this.dispatchEvent(
@@ -341,70 +238,7 @@ class SCPNextRound extends CoreConsumer {
       </span>`;
   }
 
-  buyButton(type, item, canBuy = true) {
-    const method = {
-      vouchers: this.buyVoucher,
-      jokers: this.buyJoker,
-    };
-
-    let buyLabel = html`
-      ${msg('BUY')}
-      <scp-icon
-        sprite="${ICONS_SPRITE}"
-        icon="coin-vertical"
-        size="sm"
-      ></scp-icon>
-      ${item.price}
-    `;
-
-    if (item.sold) {
-      buyLabel = msg('SOLD');
-    }
-
-    return html`<button
-      data-uuid=${item.uuid}
-      ?disabled=${!canBuy || item.sold || item.price > this.player.chips}
-      class="btn-primary btn-sm"
-      type="button"
-      @click=${method[type]}
-    >
-      ${buyLabel}
-    </button>`;
-  }
-
-  sellButton(type, item) {
-    if (!item.canSell) {
-      return '';
-    }
-
-    const method = {
-      jokers: this.sellJoker,
-      consumables: this.sellConsumable,
-    };
-
-    return html`<button
-      data-uuid=${item.uuid}
-      class="btn-primary btn-sm"
-      type="button"
-      @click=${method[type]}
-    >
-      ${msg('SELL')}
-      <scp-icon
-        sprite="${ICONS_SPRITE}"
-        icon="coin-vertical"
-        size="sm"
-      ></scp-icon>
-      ${item.price}
-    </button>`;
-  }
-
-  shopItem(tab, type, items, canBuy) {
-    let buttonMethod = this.buyButton;
-
-    if (tab === 'inventory') {
-      buttonMethod = this.sellButton;
-    }
-
+  shopItem(tab, type, items, canBuy = true) {
     if (!items.length) {
       return html`
         <div class="${tab}__empty ${tab}__placeholder">
@@ -412,55 +246,21 @@ class SCPNextRound extends CoreConsumer {
         </div>
       `;
     }
+    const mode = tab === 'inventory' ? 'inventory' : 'shop';
+    return repeat(items, (item) => item.id, item => {
+      const buyEnabled = canBuy && !item.sold
+      const hasChips = item.price <= this.player.chips;
+      const noBuy = !buyEnabled || !hasChips
 
-    const pairIcon = html`<scp-icon sprite="${ICONS_SPRITE}"
-          size="sm"
-          title="${msg('Pair with other joker to reveal secrets')}"
-          icon="info-circle"></scp-icon>`
-
-    return html`
-      ${items.map(
-        item => {
-          const pairInfoIcon = item.hasPair ? pairIcon : null;
-
-          return html`
-          <article class="shop__item">
-            <scp-icon
-              rotate=${item.iconRotate}
-              ?data-hidden=${!!item.icon}
-              sprite="${ICONS_SPRITE}"
-              icon=${item.icon}
-              style=${item.iconColor}
-              size="3.5em"
-            ></scp-icon>
-
-            <div class="shop__item-desc">
-              <h4 class="surface-title">${item.name} ${pairInfoIcon}</h4>
-              <p class="surface-description">${unsafeHTML(item.description)}</p>
-            </div>
-
-            <div
-              class="flex justify-center items-center align-center gap-sm shop__item-footer"
-            >
-              <span class="shop__item-bonus">
-                ${item.powerUps.map(
-                  powerUp => html`
-                    <scp-power-up
-                      ?show-icon=${powerUp.icon}
-                      icon-rotate=${powerUp.iconRotate}
-                      type=${powerUp.type}
-                      value="${powerUp.value}"
-                    ></scp-power-up>
-                  `,
-                )}
-              </span>
-              ${buttonMethod.call(this, type, item, canBuy)}
-            </div>
-          </article>
-        `
-        },
-      )}
-    `;
+      return html`
+        <scp-shop-item
+          .item=${item}
+          mode=${mode}
+          item-type=${type}
+          ?no-buy=${noBuy}
+        ></scp-shop-item>
+      `
+    })
   }
 
   renderScore() {
@@ -508,7 +308,7 @@ class SCPNextRound extends CoreConsumer {
               'shop',
               'jokers',
               this.game.jokers,
-              this.player.jokers.length < this.game.maxPlayerJokers,
+              this.game.maxPlayerJokers > this.player.jokers.length,
             )}
           </div>
         </div>

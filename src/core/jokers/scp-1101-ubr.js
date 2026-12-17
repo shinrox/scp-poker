@@ -16,20 +16,17 @@ export class SCP1101UBR extends Joker {
   }
 
   powerUps = [
-    { type: 'chips', value: '[+?]' },
+    { type: 'chips', value: '[+?]', icon: true },
+    { type: 'joker', value: '[-1]', icon: true },
+    { type: 'discard', value: '[+2]', icon: true },
   ];
 
   get description() {
     return `
-      <div>
-        <p>
-          <scp-power-up type="chips" value="+RANDOM"></scp-power-up> <small>(${this.minChips} ${msg('to')} ${this.maxChips})</small>
-        </p>
-        <p>
-          <scp-power-up icon-size="md" show-icon type="joker" value="-1"></scp-power-up>
-          <scp-power-up icon-size="md" show-icon type="discard" value="+2"></scp-power-up>
-        </p>
-      </div>
+        <scp-power-up type="chips" value="+RANDOM"></scp-power-up> <small>${msg('chips')}
+        </br>
+        (${this.minChips} ${msg('to')} ${this.maxChips})</small>
+        </br>
     `;
   }
 

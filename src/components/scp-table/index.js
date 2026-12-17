@@ -399,16 +399,16 @@ export class ViewGame extends CoreConsumer {
         ${this.jokerInfo.powerUps.map(
           powerUp => html`
             <div class="joker__item-bonus">
-              <scp-power-up type=${powerUp.type} value="${powerUp.value}"></scp-power-up>
+              <scp-power-up show-icon type=${powerUp.type} value="${powerUp.value}"></scp-power-up>
             </div>
           `,
         )}
-        <button data-uuid=${this.jokerInfo.uuid} class="btn-primary btn-sm" @click=${this.sellJoker}>
-          ${msg('SELL')}
-          <scp-icon sprite="${ICONS_SPRITE}" icon="coin-vertical" size="xs"></scp-icon>
-          ${this.jokerInfo.price}
-        </button>
       </div>
+      <button data-uuid=${this.jokerInfo.uuid} class="btn-primary btn-sm" @click=${this.sellJoker}>
+        ${msg('SELL')}
+        <scp-icon sprite="${ICONS_SPRITE}" icon="coin-vertical" size="xs"></scp-icon>
+        ${this.jokerInfo.price}
+      </button>
     `;
   }
 
@@ -442,11 +442,11 @@ export class ViewGame extends CoreConsumer {
                 sprite="${ICONS_SPRITE}"
                 icon=${joker.icon}
                 rotate=${joker.iconRotate}
-                class=${joker.iconColor}
+                style=${joker.iconColor}
                 size="2.3em"
               ></scp-icon>
             </button>
-            <div class="joker__score surface-overlay">
+            <div class="joker__score">
               ${joker.scores?.map(
                 score => html`
                   <div class="joker__item-bonus">
@@ -601,7 +601,7 @@ export class ViewGame extends CoreConsumer {
     return html`
       <main class="game-table__content surface-elevated ${this.game.phase.toLowerCase()}">
         <div class="game-table__header">
-          <div class="game-table__jokers surface-subtle">
+          <div class="game-table__jokers shadow-md surface-subtle">
             ${this.renderJokers()}
           </div>
           <span>${this.player.jokers.length || 0}/${this.game.maxPlayerJokers}</span>
