@@ -111,7 +111,7 @@ export class SCPCard extends LitElement {
         class="scp-card__info surface-overlay ${this.phase}"
         @transitionend=${this.scoreAnimationEnd}
       >
-        <scp-power-up type="chips" value="+${this.chips}"></scp-power-up>
+        <scp-power-up show-label type="chips" value="+${this.chips}"></scp-power-up>
       </div>
     `;
   }

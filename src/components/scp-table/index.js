@@ -450,7 +450,7 @@ export class ViewGame extends CoreConsumer {
               ${joker.scores?.map(
                 score => html`
                   <div class="joker__item-bonus">
-                    <scp-power-up type=${score.type} value="${score.value}"></scp-power-up>
+                    <scp-power-up show-label type=${score.type} value="${score.value}"></scp-power-up>
                   </div>
                 `,
               )}

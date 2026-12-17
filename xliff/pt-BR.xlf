@@ -616,9 +616,15 @@
 </trans-unit>
 <trans-unit id="sc31e3795b12f87df">
   <source>S.C.P. Poker is a browser-based poker card game with an SCP Foundation thematic twist. Beat score targets across rounds using cards, jokers, and vouchers.</source>
+  <target>S.C.P. Poker é um jogo de cartas de pôquer no navegador com uma temática da Fundação SCP. Supere metas de pontuação em rodadas usando cartas, coringas e vouchers.</target>
 </trans-unit>
 <trans-unit id="sda57dfa43918b306">
   <source>S.C.P. Poker is free to play and provided as-is, with no warranties. The source code is open and shared under a permissive license — you are welcome to study, fork, and build upon it.</source>
+  <target>S.C.P. Poker é gratuito e fornecido sem garantias. O código-fonte é aberto e compartilhado sob uma licença permissiva — você pode estudar, fazer um fork e construir sobre ele.</target>
+</trans-unit>
+<trans-unit id="s0f8cb577725b244e">
+  <source>Restart game</source>
+  <target>Reiniciar jogo</target>
 </trans-unit>
 </body>
 </file>

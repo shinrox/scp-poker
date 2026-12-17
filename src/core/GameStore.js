@@ -706,11 +706,21 @@ export class Game {
       },
     };
 
-    localStorage.setItem('pokerGameState', JSON.stringify(saveData));
+    try {
+      localStorage.setItem('pokerGameState', JSON.stringify(saveData));
+    } catch {
+      // Private/incognito mode or storage quota exceeded — silently ignore.
+    }
   }
 
   loadFromLocalStorage() {
-    const saved = JSON.parse(localStorage.getItem('pokerGameState'));
+    let saved;
+    try {
+      saved = JSON.parse(localStorage.getItem('pokerGameState'));
+    } catch {
+      // Corrupt data — leave state untouched.
+      return;
+    }
     if (saved) {
       Object.assign(this.player, saved.player);
       Object.assign(this.score, saved.score);

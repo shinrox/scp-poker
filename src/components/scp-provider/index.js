@@ -103,8 +103,20 @@ class SCPProvider extends PureSPA {
       this.requestUpdate();
     });
 
-    // Persist on every state change
-    this.store.subscribe(() => this.store.saveToLocalStorage());
+    // Debounced save — trailing 300 ms so rapid state changes don't hammer storage.
+    this._saveTimer = null;
+    this._debouncedSave = () => {
+      clearTimeout(this._saveTimer);
+      this._saveTimer = setTimeout(() => this.store.saveToLocalStorage(), 300);
+    };
+    this.store.subscribe(() => this._debouncedSave());
+
+    // Flush any pending save when the page is unloaded.
+    this._onPageHide = () => {
+      clearTimeout(this._saveTimer);
+      this.store.saveToLocalStorage();
+    };
+    window.addEventListener('pagehide', this._onPageHide);
 
     // Subscribe to store lifecycle events instead of the store calling us directly.
     // This breaks the previous circular dependency (store → provider → store).
@@ -137,6 +149,7 @@ class SCPProvider extends PureSPA {
     this.addEventListener('start', this.handleStart);
     this.addEventListener('card-toggle', this.handleCardToggle);
     this.addEventListener('reset', this.resetGame);
+    this.addEventListener('restartgame', this.handleStart);
     this.addEventListener('play', this.playCards);
     this.addEventListener('discard', this.handleDiscard);
     this.addEventListener('handsortby', this.handleSortBy);
@@ -163,6 +176,7 @@ class SCPProvider extends PureSPA {
     this.removeEventListener('start', this.handleStart);
     this.removeEventListener('card-toggle', this.handleCardToggle);
     this.removeEventListener('reset', this.resetGame);
+    this.removeEventListener('restartgame', this.handleStart);
     this.removeEventListener('play', this.playCards);
     this.removeEventListener('discard', this.handleDiscard);
     this.removeEventListener('handsortby', this.handleSortBy);
@@ -174,6 +188,8 @@ class SCPProvider extends PureSPA {
     this.removeEventListener('savesettings', this.onSaveSettings);
     this.removeEventListener('cleardata', this.onClearData);
     document.removeEventListener('showmodal', this._docModalForwarder);
+    clearTimeout(this._saveTimer);
+    window.removeEventListener('pagehide', this._onPageHide);
   }
 
   onCommitPhase(ev) {

@@ -40,6 +40,7 @@ export class SCPCounter extends LitElement {
   static properties = {
     type: { type: String, reflect: true },
     showIcon: { type: Boolean, attribute: 'show-icon' },
+    showLabel: { type: Boolean, attribute: 'show-label' },
     iconRotate: { type: String, attribute: 'icon-rotate' },
     value: { type: String },
     iconSize: { type: String, attribute: 'icon-size' },
@@ -93,6 +94,10 @@ export class SCPCounter extends LitElement {
   }
 
   getLabel() {
+    if (!this.showLabel) {
+      return nothing;
+    }
+
     const labels = {
       chips: msg('chips'),
       mult: msg('mult'),
@@ -108,7 +113,7 @@ export class SCPCounter extends LitElement {
 
   render() {
     return html`${this.getIcon()}
-      <span class="power__value">${this.value}</span>`;
+      <span class="power__value">${this.value}</span> ${this.getLabel()}`;
   }
 }
 

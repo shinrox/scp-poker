@@ -135,12 +135,22 @@ class SCPHelp extends CoreConsumer {
           <scp-settings></scp-settings>
           ${isGame ? html`
             <button
-              class="btn-primary settings__quit"
+              class="btn-outline settings__quit"
               type="button"
               @click=${() => {
-                self.quitAndClose();
+                self.closeModal();
+                self.dispatchEvent(new CustomEvent('restartgame', { bubbles: true, composed: true }));
               }}
             >
+              <scp-icon sprite="${ICONS_SPRITE}" icon="arrows-clockwise" size="1em"></scp-icon>
+              ${msg('Restart game')}
+            </button>
+            <button
+              class="btn-outline settings__quit"
+              type="button"
+              @click=${() => { self.quitAndClose(); }}
+            >
+              <scp-icon sprite="${ICONS_SPRITE}" icon="x-circle" size="1em"></scp-icon>
               ${msg('Quit game')}
             </button>
           ` : ''}

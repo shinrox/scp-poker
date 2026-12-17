@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import Game from '../../src/core/GameStore.js';
 import { SuitJoker } from '../../src/core/jokers/suit.js';
 import { GamePhase } from '../../src/core/state/index.js';
@@ -176,5 +176,56 @@ describe('GameStore hand results', () => {
     expect(store.score.highestWin).toBe(expected);
     expect(store.game.gameHistory).toHaveLength(1);
     expect(store.game.gameHistory[0].payout).toBe(expected);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// localStorage persistence
+// ---------------------------------------------------------------------------
+
+describe('GameStore persistence', () => {
+  let store;
+  let fakeStorage;
+
+  beforeEach(() => {
+    fakeStorage = {};
+    globalThis.localStorage = {
+      getItem: key => (Object.hasOwn(fakeStorage, key) ? fakeStorage[key] : null),
+      setItem: (key, value) => { fakeStorage[key] = value; },
+      removeItem: key => { delete fakeStorage[key]; },
+    };
+    store = new Game();
+  });
+
+  it('loadFromLocalStorage with invalid JSON does not throw and leaves chips unchanged', () => {
+    fakeStorage['pokerGameState'] = 'NOT_VALID_JSON{{{';
+    store.player.chips = 42;
+
+    expect(() => store.loadFromLocalStorage()).not.toThrow();
+    expect(store.player.chips).toBe(42);
+  });
+
+  it('loadFromLocalStorage with valid data restores chips and round', () => {
+    const saveData = {
+      player: { chips: 99 },
+      game: { round: 5 },
+      score: {},
+      ui: {},
+    };
+    fakeStorage['pokerGameState'] = JSON.stringify(saveData);
+
+    store.loadFromLocalStorage();
+
+    expect(store.player.chips).toBe(99);
+    expect(store.game.round).toBe(5);
+  });
+
+  it('saveToLocalStorage writes the pokerGameState key', () => {
+    store.player.chips = 77;
+    store.saveToLocalStorage();
+
+    expect(Object.hasOwn(fakeStorage, 'pokerGameState')).toBe(true);
+    const parsed = JSON.parse(fakeStorage['pokerGameState']);
+    expect(parsed.player.chips).toBe(77);
   });
 });
