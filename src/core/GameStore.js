@@ -50,8 +50,6 @@ export class Game {
     this.score = getScoreState();
     this.ui = getUIState();
     this.subscribers = new Set();
-    this.undoStack = [];
-    this.redoStack = [];
     this.table.payoutTable = getPayoutTable();
 
     this._gameCroupier = new Croupier(this.game.maxHandSize);
@@ -110,54 +108,6 @@ export class Game {
   notify() {
     const clonedStore = this.getClonedStore();
     this.subscribers.forEach(callback => callback(clonedStore));
-  }
-
-  // ---------------------------------------------------------------------------
-  // Undo / redo
-  // ---------------------------------------------------------------------------
-
-  saveState() {
-    const { ui, ...store } = this.getClonedStore();
-    this.undoStack.push(JSON.stringify(store));
-    this.redoStack = [];
-  }
-
-  undo() {
-    if (this.undoStack.length > 0) {
-      const { ui, ...store } = this.getClonedStore();
-      const lastState = this.undoStack.pop();
-      this.redoStack.push(JSON.stringify(store));
-
-      const restored = JSON.parse(lastState);
-      Object.assign(this.game, restored.game);
-      Object.assign(this.player, restored.player);
-      Object.assign(this.table, restored.table);
-      Object.assign(this.croupier, restored.croupier);
-      Object.assign(this.score, restored.score);
-
-      this.notify();
-      return true;
-    }
-    return false;
-  }
-
-  redo() {
-    if (this.redoStack.length > 0) {
-      const nextState = this.redoStack.pop();
-      const { ui, ...store } = this.getClonedStore();
-      this.undoStack.push(JSON.stringify(store));
-
-      const restored = JSON.parse(nextState);
-      Object.assign(this.game, restored.game);
-      Object.assign(this.player, restored.player);
-      Object.assign(this.table, restored.table);
-      Object.assign(this.croupier, restored.croupier);
-      Object.assign(this.score, restored.score);
-
-      this.notify();
-      return true;
-    }
-    return false;
   }
 
   // ---------------------------------------------------------------------------
@@ -220,13 +170,11 @@ export class Game {
     this.croupier.deck = this._gameCroupier.getDeck();
 
     this.table.payoutTable = getPayoutTable();
-    this.undoStack = [];
 
     // Reset per-instance managers — no more global singleton state to worry about
     this._shopManager.reset();
     this._roundManager.reset();
 
-    this.saveState();
     if (notify) {
       this.notify();
     }
@@ -266,7 +214,6 @@ export class Game {
   // ---------------------------------------------------------------------------
 
   dealCards() {
-    this.saveState();
 
     this._gameCroupier.setMaxHandSize(this.game.maxHandSize);
     this._gameCroupier.dealCards();
@@ -308,7 +255,6 @@ export class Game {
     const selectedNow = this._gameCroupier.getSelectedCards().length;
     if (selected && selectedNow >= this.game.maxPlayingHand) return;
 
-    this.saveState();
 
     this._gameCroupier.setSelectedCard(id, selected);
     this.table.hand = this._gameCroupier.getHand();
@@ -320,7 +266,6 @@ export class Game {
   }
 
   evaluateHand() {
-    this.saveState();
 
     this.table.evaluated = this._gameCroupier.evaluateHand();
     const { rank, name, handPlayed } = this.table.evaluated;
@@ -368,7 +313,6 @@ export class Game {
     if (!this._setPhase(GamePhase.DISCARDING)) return;
 
     this.game.lastAction = 'Discard selected cards';
-    this.saveState();
 
     if (shouldUpdateDiscard) {
       this.player.discards += 1;
@@ -396,7 +340,6 @@ export class Game {
     const played = this.table.evaluated?.handPlayed?.length ?? 0;
     if (played === 0 || played > this.game.maxPlayingHand) return;
 
-    this.saveState();
     this.game.lastAction = 'Play selected cards';
 
     if (!this._setPhase(GamePhase.PLAYING)) return;
@@ -586,7 +529,6 @@ export class Game {
     const { type, uuid } = ev.detail;
     const capacityKey = {
       jokers: 'maxPlayerJokers',
-      consumables: 'maxPlayerConsumables',
     };
 
     if (this.player[type].length >= this.game[capacityKey[type]]) {

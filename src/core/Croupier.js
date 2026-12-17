@@ -83,10 +83,6 @@ class Croupier {
     return this._hand;
   }
 
-  getCardByCode(code) {
-    return this._deck.getCardByCode(code);
-  }
-
   getSelectedCards() {
     return this._hand.filter(item => item.selected);
   }
