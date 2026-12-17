@@ -304,11 +304,16 @@ export class Game {
   toggleHoldCard({ id, selected }) {
     if (this.game.phase !== GamePhase.HOLDING) return;
 
+    // Enforce the selection cap here, not only in the UI.
+    const selectedNow = this._gameCroupier.getSelectedCards().length;
+    if (selected && selectedNow >= this.game.maxPlayingHand) return;
+
     this.saveState();
 
     this._gameCroupier.setSelectedCard(id, selected);
     this.table.hand = this._gameCroupier.getHand();
-    this.table.selectedCards += selected ? 1 : -1;
+    // Derive the count from the hand so repeated toggles can't drift it.
+    this.table.selectedCards = this._gameCroupier.getSelectedCards().length;
 
     this.game.lastAction = `Toggled hold for card ${id}`;
     this.evaluateHand();
@@ -385,14 +390,18 @@ export class Game {
 
   playCards() {
     if (this.game.phase !== GamePhase.HOLDING) return;
-    if (!this.table.evaluated) return;
+
+    // `evaluated` starts as {} (truthy) and is only reset to null by a toggle,
+    // so validate the actual selection instead of testing truthiness.
+    const played = this.table.evaluated?.handPlayed?.length ?? 0;
+    if (played === 0 || played > this.game.maxPlayingHand) return;
 
     this.saveState();
-    this.player.handsPlayed += 1;
     this.game.lastAction = 'Play selected cards';
 
     if (!this._setPhase(GamePhase.PLAYING)) return;
 
+    this.player.handsPlayed += 1;
     this._handlePlay();
   }
 
@@ -577,6 +586,10 @@ export class Game {
 
     const shelfItem = this.game[type].find(item => item.uuid === uuid);
     if (!shelfItem) return;
+
+    // An item stays on the shelf after purchase (flagged sold by onBuy()), so
+    // the store must reject it instead of relying on the UI to disable it.
+    if (shelfItem.sold) return;
 
     // No duplicate jokers — each id can only be held once at a time.
     if (type === 'jokers' && this.player.jokers.some(j => j.id === shelfItem.id)) {
