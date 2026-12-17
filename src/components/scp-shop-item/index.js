@@ -10,7 +10,7 @@ import { ICONS_SPRITE } from '../../core/utils/paths.js';
  * Properties:
  *   item      {object}  — joker/voucher instance
  *   mode      {string}  — 'catalog' | 'shop' | 'inventory'
- *   can-buy   {boolean} — whether the buy button is enabled (shop mode)
+ *   no-buy   {boolean}  — whether the buy button is disabled (shop mode)
  *
  * Events:
  *   buy  — { detail: { type, uuid } }
@@ -148,14 +148,14 @@ class SCPShopItem extends LitElement {
   static properties = {
     item:      { type: Object },
     mode:      { type: String },   // 'catalog' | 'shop' | 'inventory'
-    canBuy:    { type: Boolean, attribute: 'can-buy' },
+    noBuy:    { type: Boolean, attribute: 'no-buy' },
     itemType:  { type: String,  attribute: 'item-type' },
   };
 
   constructor() {
     super();
     this.mode = 'catalog';
-    this.canBuy = true;
+    this.noBuy = false;
     this.itemType = 'jokers';
   }
 
@@ -235,7 +235,7 @@ class SCPShopItem extends LitElement {
   }
 
   _renderAction() {
-    const { item, mode, canBuy } = this;
+    const { item, mode, noBuy } = this;
     if (mode === 'catalog') return nothing;
 
     const price = html`
@@ -251,7 +251,7 @@ class SCPShopItem extends LitElement {
           ${price}
           <button
             class="btn-primary btn-sm"
-            ?disabled=${!canBuy}
+            ?disabled=${noBuy}
             @click=${() => this._dispatch('buy')}
           >
             ${msg('BUY')}

@@ -247,14 +247,20 @@ class SCPNextRound extends CoreConsumer {
       `;
     }
     const mode = tab === 'inventory' ? 'inventory' : 'shop';
-    return repeat(items, (item) => item.id, item => html`
+    return repeat(items, (item) => item.id, item => {
+      const buyEnabled = canBuy && !item.sold
+      const hasChips = item.price <= this.player.chips;
+      const noBuy = !buyEnabled || !hasChips
+
+      return html`
         <scp-shop-item
           .item=${item}
           mode=${mode}
           item-type=${type}
-          ?can-buy=${canBuy && !item.sold && item.price <= this.player.chips}
+          ?no-buy=${noBuy}
         ></scp-shop-item>
-      `)
+      `
+    })
   }
 
   renderScore() {
@@ -302,7 +308,7 @@ class SCPNextRound extends CoreConsumer {
               'shop',
               'jokers',
               this.game.jokers,
-              this.player.jokers.length < this.game.maxPlayerJokers,
+              this.game.maxPlayerJokers > this.player.jokers.length,
             )}
           </div>
         </div>

@@ -242,12 +242,10 @@ class SCPProvider extends PureSPA {
 
   onBuy(ev) {
     this.store.handleBuy(ev);
-    this.requestUpdate();
   }
 
   onSell(ev) {
     this.store.handleSell(ev);
-    this.requestUpdate();
   }
 
   onSaveSettings(ev) {
