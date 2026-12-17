@@ -639,12 +639,16 @@ export class Game {
     if (idx === -1) return;
 
     const item = this.player[type][idx];
+
+    // Read the refund BEFORE onSell(): it clears the item's sold flag, which
+    // makes the `price` getter return the full price instead of the sell price.
+    const refund = item.price;
     const onSell = item.onSell && item.onSell(this);
 
     this.player[type].splice(idx, 1);
     if (onSell) this.update(onSell);
 
-    this.player.chips += item.price;
+    this.player.chips += refund;
     this.notify();
   }
 
