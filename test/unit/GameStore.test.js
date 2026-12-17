@@ -122,3 +122,59 @@ describe('GameStore playCards', () => {
     expect(store.game.phase).toBe(GamePhase.PLAYING);
   });
 });
+
+describe('GameStore hand results', () => {
+  it('does not record stats until jokers have scored', () => {
+    const store = startHolding();
+    selectCards(store, 2);
+
+    store.playCards();
+
+    expect(store.score.totalWins).toBe(0);
+    expect(store.game.gameHistory).toHaveLength(0);
+  });
+
+  it('records the final payout when no jokers are equipped', () => {
+    const store = startHolding();
+    selectCards(store, 2);
+    store.playCards();
+
+    store.commit(); // playing -> evaluating
+    store.commit(); // evaluating -> scoring (no jokers)
+
+    expect(store.game.phase).toBe(GamePhase.SCORING);
+    expect(store.score.totalWins).toBe(1);
+    expect(store.score.highestWin).toBe(store.game.lastPayout);
+    expect(store.game.gameHistory).toHaveLength(1);
+    expect(store.game.gameHistory[0].payout).toBe(store.game.lastPayout);
+  });
+
+  it('includes joker bonuses in winnings, highestWin and history', () => {
+    const store = startHolding();
+    store.player.jokers = [
+      {
+        onEvaluated: game => ({
+          action: 'update',
+          base: 'table',
+          data: { currentMult: game.table.currentMult + 10 },
+        }),
+      },
+    ];
+    selectCards(store, 2);
+    store.playCards();
+
+    const { currentChips, currentMult } = store.table; // before jokers
+    const expected = currentChips * (currentMult + 10);
+
+    store.commit(); // playing -> evaluating (joker adds +10 mult)
+    store.commit(); // evaluating -> joking
+    store.commit(); // joking -> scoring
+
+    expect(store.game.phase).toBe(GamePhase.SCORING);
+    expect(store.game.lastPayout).toBe(expected);
+    expect(store.player.winnings).toBe(expected);
+    expect(store.score.highestWin).toBe(expected);
+    expect(store.game.gameHistory).toHaveLength(1);
+    expect(store.game.gameHistory[0].payout).toBe(expected);
+  });
+});

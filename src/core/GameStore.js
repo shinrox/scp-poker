@@ -417,29 +417,11 @@ export class Game {
 
     this.table.payoutTable[rank].timesPlayed += 1;
 
-    const payout = computePayout(handChips, this.table.handPayout);
-    this.player.winnings = payout;
-
-    if (payout > 0) {
-      this.score.totalWins += 1;
-      this.score.currentStreak += 1;
-      this.score.bestStreak = Math.max(this.score.bestStreak, this.score.currentStreak);
-      this.score.highestWin = Math.max(this.score.highestWin, payout);
-    } else {
-      this.score.totalLosses += 1;
-      this.score.currentStreak = 0;
-    }
-
-    this.game.lastPayout = payout;
+    // Provisional payout, shown while the hand is being played. Jokers can
+    // still change chips and mult, so stats and history are recorded later,
+    // in commitJoking(), from the final payout.
+    this.game.lastPayout = computePayout(handChips, this.table.handPayout);
     this.game.lastAction = `Hand played: ${name}`;
-
-    this.game.gameHistory.push({
-      round: this.game.round,
-      hand: [...this.table.hand],
-      rank,
-      payout,
-      timestamp: new Date().toISOString(),
-    });
 
     this.notify();
   }
@@ -501,7 +483,34 @@ export class Game {
       this.table.handPayout.score * this.table.handPayout.multiplier;
 
     this.player.score += this.game.lastPayout;
+    this._recordHandResult(this.game.lastPayout);
     this.notify();
+  }
+
+  /**
+   * Records the final result of a played hand, after jokers have modified
+   * chips and mult: winnings, win/loss stats and the game history entry.
+   */
+  _recordHandResult(payout) {
+    this.player.winnings = payout;
+
+    if (payout > 0) {
+      this.score.totalWins += 1;
+      this.score.currentStreak += 1;
+      this.score.bestStreak = Math.max(this.score.bestStreak, this.score.currentStreak);
+      this.score.highestWin = Math.max(this.score.highestWin, payout);
+    } else {
+      this.score.totalLosses += 1;
+      this.score.currentStreak = 0;
+    }
+
+    this.game.gameHistory.push({
+      round: this.game.round,
+      hand: [...this.table.hand],
+      rank: this.table.handRank,
+      payout,
+      timestamp: new Date().toISOString(),
+    });
   }
 
   // ---------------------------------------------------------------------------
