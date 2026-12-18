@@ -45,7 +45,7 @@ function inlineCriticalCSS() {
         );
         swReg = swReg.replace(
           "register('/scp-poker/sw.js'",
-          "register('/scp-poker/sw.js?v=4'",
+          "register('/scp-poker/sw.js?v=5'",
         );
         writeFileSync(swRegPath, swReg);
       } catch {}
@@ -179,7 +179,7 @@ export default defineConfig(({ command }) => ({
           },
           {
             urlPattern: /\/scp-poker\/icons\/.*\.svg$/,
-            handler: 'CacheFirst',
+            handler: 'NetworkFirst',
             options: {
               cacheName: 'icon-sprites',
               expiration: { maxEntries: 10, maxAgeSeconds: 30 * 24 * 60 * 60 },
