@@ -152,7 +152,7 @@ if (splash) {
 }
 
 // SW update detection — with skipWaiting:true the new SW activates automatically.
-// Show toast when an update is found, reload when new SW takes control.
+// Show toast when an update is found, reload when new SW takes control
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.ready.then(reg => {
     reg.update().catch(() => {});
