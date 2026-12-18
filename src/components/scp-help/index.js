@@ -61,15 +61,16 @@ class SCPHelp extends CoreConsumer {
   get buttons() {
     const isGame = window.location.pathname.includes('/game');
     const all = [
-      { label: msg('Info (I)'),     tab: 'info',     icon: 'info' },
-      { label: msg('Deck (D)'),     tab: 'deck',     icon: 'card-stack' },
-      { label: msg('Hands (H)'),    tab: 'hands',    icon: 'hand' },
-      { label: msg('Jokers (J)'),   tab: 'jokers',   icon: 'jester-hat' },
-      { label: msg('Vouchers'),     tab: 'vouchers', icon: 'coin-vertical' },
-      { label: msg('Settings (M)'), tab: 'settings', icon: 'gear' },
+      { label: msg('Info (I)'),       tab: 'info',      icon: 'info' },
+      { label: msg('How to Play'),    tab: 'howtoplay', icon: 'question' },
+      { label: msg('Deck (D)'),       tab: 'deck',      icon: 'card-stack' },
+      { label: msg('Hands (H)'),      tab: 'hands',     icon: 'hand' },
+      { label: msg('Jokers (J)'),     tab: 'jokers',    icon: 'jester-hat' },
+      { label: msg('Vouchers'),       tab: 'vouchers',  icon: 'coin-vertical' },
+      { label: msg('Settings (M)'),   tab: 'settings',  icon: 'gear' },
     ];
     if (isGame) return all;
-    return all.filter(b => b.tab === 'info' || b.tab === 'settings');
+    return all.filter(b => b.tab === 'info' || b.tab === 'howtoplay' || b.tab === 'settings');
   }
 
   async connectedCallback() {
@@ -117,6 +118,9 @@ class SCPHelp extends CoreConsumer {
     const contentTemplate = {
       info() {
         return html`<scp-info></scp-info>`;
+      },
+      howtoplay() {
+        return html`<scp-how-to-play></scp-how-to-play>`;
       },
       deck() {
         return html`<scp-deck-info></scp-deck-info>`;

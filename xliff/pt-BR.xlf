@@ -626,6 +626,122 @@
   <source>Quit</source>
   <target>Sair</target>
 </trans-unit>
+<trans-unit id="s39a40c2b78514678">
+  <source>How to Play</source>
+  <target>Como Jogar</target>
+</trans-unit>
+<trans-unit id="sc420f37e0d3ab496">
+  <source>Goal</source>
+  <target>Objetivo</target>
+</trans-unit>
+<trans-unit id="s636edee757b56b9c">
+  <source>Beat the score target each round by playing poker hands. Win rounds to earn chips, then spend them in the shop on jokers and vouchers before the next round begins.</source>
+  <target>Supere a meta de pontuação de cada rodada jogando mãos de pôquer. Ganhe rodadas para acumular fichas e gaste-as na loja em coringas e vouchers antes da próxima rodada.</target>
+</trans-unit>
+<trans-unit id="s180be4bd43845c60">
+  <source>Each Round</source>
+  <target>Cada Rodada</target>
+</trans-unit>
+<trans-unit id="s05da691e3d16417c">
+  <source>You are dealt 7 cards.</source>
+  <target>Você recebe 7 cartas.</target>
+</trans-unit>
+<trans-unit id="s6537d78f1c069a5e">
+  <source>Select up to 5 cards and press Play — or discard them to draw replacements.</source>
+  <target>Selecione até 5 cartas e pressione Jogar — ou descarte-as para comprar outras.</target>
+</trans-unit>
+<trans-unit id="s52c978edddd151de">
+  <source>Your hand is scored: base chips × multiplier, boosted by any active jokers.</source>
+  <target>Sua mão é pontuada: fichas base × multiplicador, com bônus dos coringas ativos.</target>
+</trans-unit>
+<trans-unit id="sa448fe744200b103">
+  <source>Reach the round target before you run out of hands to advance.</source>
+  <target>Alcance a meta da rodada antes de esgotar suas mãos para avançar.</target>
+</trans-unit>
+<trans-unit id="s5c139abd7820b2f1">
+  <source>Win the round to enter the shop and prepare for the next one.</source>
+  <target>Vença a rodada para entrar na loja e se preparar para a próxima.</target>
+</trans-unit>
+<trans-unit id="s48d094fb2ffff8fb">
+  <source>Tips</source>
+  <target>Dicas</target>
+</trans-unit>
+<trans-unit id="sc120339118cc1616">
+  <source>Higher poker hands (Flush, Full House, etc.) have bigger base scores — aim for them when the cards allow.</source>
+  <target>Mãos mais altas (Flush, Full House, etc.) têm pontuação base maior — tente formá-las quando as cartas permitirem.</target>
+</trans-unit>
+<trans-unit id="s27a0f50cff4ee4b1">
+  <source>Jokers that trigger on every hand (like +mult or +chips) compound fast — prioritise them early.</source>
+  <target>Coringas que ativam em toda mão (como +mult ou +fichas) se acumulam rápido — priorize-os cedo.</target>
+</trans-unit>
+<trans-unit id="s780949634c8b8abe">
+  <source>Discards are limited — use them to fish for a better hand, not to clear bad cards at random.</source>
+  <target>Os descartes são limitados — use-os para buscar uma mão melhor, não para descartar cartas ruins aleatoriamente.</target>
+</trans-unit>
+<trans-unit id="s5445c8405d905324">
+  <source>Vouchers are permanent upgrades. Extra hand slots and discard points pay off over many rounds.</source>
+  <target>Vouchers são melhorias permanentes. Slots extras de mão e pontos de descarte valem muito ao longo de várias rodadas.</target>
+</trans-unit>
+<trans-unit id="s51735f8a2fc7c4e0">
+  <source>Check the Hands tab to see which hands you have played and how their base score improves with use.</source>
+  <target>Consulte a aba Mãos para ver quais mãos você jogou e como a pontuação base melhora com o uso.</target>
+</trans-unit>
+<trans-unit id="s204b21581226bf05">
+  <source>Keyboard Shortcuts — Start Screen</source>
+  <target>Atalhos de Teclado — Tela Inicial</target>
+</trans-unit>
+<trans-unit id="sb5e221ece9ed0055">
+  <source>Open info / how to play</source>
+  <target>Abrir info / como jogar</target>
+</trans-unit>
+<trans-unit id="s9d8b8aa2b404c2c8">
+  <source>Settings</source>
+  <target>Configurações</target>
+</trans-unit>
+<trans-unit id="s03fa2432e53cd223">
+  <source>Keyboard Shortcuts — Game</source>
+  <target>Atalhos de Teclado — Jogo</target>
+</trans-unit>
+<trans-unit id="s4b45672c7053558f">
+  <source>Play selected cards</source>
+  <target>Jogar cartas selecionadas</target>
+</trans-unit>
+<trans-unit id="s7f383e8190b31da5">
+  <source>Discard selected cards</source>
+  <target>Descartar cartas selecionadas</target>
+</trans-unit>
+<trans-unit id="s213da93fda13cb67">
+  <source>Sort hand by rank</source>
+  <target>Ordenar mão por rank</target>
+</trans-unit>
+<trans-unit id="s6a6bfa3929fe8420">
+  <source>Sort hand by suit</source>
+  <target>Ordenar mão por naipe</target>
+</trans-unit>
+<trans-unit id="sd3436bd0d6a77764">
+  <source>Deck info</source>
+  <target>Info do baralho</target>
+</trans-unit>
+<trans-unit id="s0e7a7ca8febd7f93">
+  <source>Hand scores</source>
+  <target>Pontuações de mãos</target>
+</trans-unit>
+<trans-unit id="s90c2ea044e5e5cba">
+  <source>Jokers catalog</source>
+  <target>Catálogo de coringas</target>
+</trans-unit>
+<trans-unit id="s2063a9d17c280fe5">
+  <source>Info</source>
+  <target>Info</target>
+</trans-unit>
+<trans-unit id="sbd3be1beeaae40b0">
+  <source>Quit game</source>
+  <target>Sair do jogo</target>
+</trans-unit>
+<trans-unit id="s5928cfb985c5f790">
+  <source>Toggle theme</source>
+  <target>Alternar tema</target>
+</trans-unit>
 </body>
 </file>
 </xliff>
