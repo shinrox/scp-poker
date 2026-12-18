@@ -111,6 +111,10 @@ class SCPHelp extends CoreConsumer {
   changeTab(ev) {
     const tab = ev.currentTarget.getAttribute('data-tab');
     this.activeModalTab = tab;
+    this.updateComplete.then(() => {
+      const content = this.shadowRoot?.querySelector('.help-content');
+      if (content) content.scrollTop = 0;
+    });
   }
 
   renderContent() {
