@@ -726,10 +726,6 @@
   <source>—</source>
   <target>—</target>
 </trans-unit>
-<trans-unit id="sb9e90450342db29f">
-  <source>Shop Lvl</source>
-  <target>Nível da Loja</target>
-</trans-unit>
 <trans-unit id="s7a7da30338fbe73b">
   <source>Money Spent</source>
   <target>Dinheiro Gasto</target>
@@ -744,7 +740,11 @@
 </trans-unit>
 <trans-unit id="s06ff47b19abca3c3">
   <source>Discards used</source>
-  <target>Descartes</target>
+  <target>Descartes usados</target>
+</trans-unit>
+<trans-unit id="s50972cf4a4489a2d">
+  <source>Coins</source>
+  <target>Moedas</target>
 </trans-unit>
 </body>
 </file>

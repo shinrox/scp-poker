@@ -204,7 +204,7 @@ class SCPGameOver extends CoreConsumer {
     const playedCount = this.player?.playedCount ?? 0;
     const discardsCount = this.player?.discardsCount ?? 0;
     const round = this.game?.round ?? 1;
-    const shopLvl = (this.game?.shopLvl ?? 0) + 1;
+    const playerChips = this.player?.chips ?? 0;
     const moneySpent = this.player?.moneySpent ?? 0;
     const itemsBought = this.player?.itemsBought ?? 0;
 
@@ -245,8 +245,8 @@ class SCPGameOver extends CoreConsumer {
             <span class="stat-value">${discardsCount}</span>
           </div>
           <div class="stat-row">
-            <span class="stat-label">${msg('Shop Lvl')}</span>
-            <span class="stat-value">${shopLvl}</span>
+            <span class="stat-label">${msg('Coins')}</span>
+            <span class="stat-value">${playerChips}</span>
           </div>
         </div>
 
@@ -266,7 +266,7 @@ class SCPGameOver extends CoreConsumer {
             </div>
           </div>
           <div class="death-icon">
-            <scp-icon sprite="${ICONS_SPRITE}" icon="smiley-x-eyes" size="3em"></scp-icon>
+            <scp-icon sprite="${ICONS_SPRITE}" icon="smiley-x-eyes" size="5em"></scp-icon>
           </div>
         </div>
 

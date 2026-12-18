@@ -1,6 +1,5 @@
-import { HandRanking } from './state/index.js';
+import { GamePhase, HandRanking } from './state/index.js';
 import { ICONS_SPRITE } from './utils/paths.js';
-
 
 /**
  * ScoringEngine — pure functions for all scoring calculations.
@@ -207,6 +206,10 @@ export function computePayout(handChips, handPayout) {
  * @returns {{ roundScores: object[], totalPayout: number }}
  */
 export function buildRoundScores(game, player) {
+  if (game.phase === GamePhase.GAME_OVER) {
+    return { roundScores: [], totalPayout: 0 };
+  }
+
   const handsLeft = Math.max(0, game.maxHands - player.handsPlayed);
   const noDiscardUsed = !player.discards;
 
