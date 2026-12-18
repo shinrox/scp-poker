@@ -12,9 +12,9 @@ export default {
       info: '#1a73e8',
       danger: '#B90504',
       darkMode: {
-        primary: '#ffffff',
+        primary: '#BED0C3',
         secondary: '#ffffff',
-        background: '#35654d',
+        background: '#244532',
         info: '#E8F5E9',
         danger: '#B90504'
       },
