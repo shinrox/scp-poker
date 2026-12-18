@@ -110,6 +110,7 @@ export const styles = PDS.createStylesheet(css`
     gap: var(--spacing-3);
     text-align: center;
     flex-direction: column;
+    justify-content: center;
 
     @media only screen and (min-height: 540px) {
       flex-direction: row;
