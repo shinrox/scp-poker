@@ -22,41 +22,13 @@
   <source>allow</source>
   <target>aceitar</target>
 </trans-unit>
-<trans-unit id="s1d47a6f842901632">
-  <source>Unknown hand</source>
-  <target>Mão desconhecida</target>
-</trans-unit>
-<trans-unit id="s34ca3c60004d4420">
-  <source>No hands were played this game.</source>
-  <target>Nenhuma mão foi jogada nesta partida.</target>
-</trans-unit>
 <trans-unit id="s43f1ffa8263b3f7b">
   <source>Round</source>
   <target>Rodada</target>
 </trans-unit>
-<trans-unit id="s2165bf46a71a4229">
-  <source>Round score</source>
-  <target>Pontuação da rodada</target>
-</trans-unit>
 <trans-unit id="sf0e02cb040ccdaaf">
   <source>GAME OVER</source>
   <target>FIM DE JOGO</target>
-</trans-unit>
-<trans-unit id="sd2221b08f24ebbe8">
-  <source>Played hands</source>
-  <target>Mãos jogadas</target>
-</trans-unit>
-<trans-unit id="s866b7980d52c219f">
-  <source>Max round score</source>
-  <target>Maior pontuação de rodada</target>
-</trans-unit>
-<trans-unit id="sf7c77893c04a6fff">
-  <source>Last round score</source>
-  <target>Pontuação da última rodada</target>
-</trans-unit>
-<trans-unit id="sd213853a52fc55c2">
-  <source>Final player score</source>
-  <target>Pontuação final do jogador</target>
 </trans-unit>
 <trans-unit id="s3206621315ca57b6">
   <source>QUIT</source>
@@ -741,6 +713,38 @@
 <trans-unit id="s5928cfb985c5f790">
   <source>Toggle theme</source>
   <target>Alternar tema</target>
+</trans-unit>
+<trans-unit id="sa3e0023ca414cf40">
+  <source>Best Hand</source>
+  <target>Melhor Mão</target>
+</trans-unit>
+<trans-unit id="s55588a5aa561afa2">
+  <source>Most Played Hand</source>
+  <target>Mão Mais Jogada</target>
+</trans-unit>
+<trans-unit id="saf43c94c85cb6c43">
+  <source>—</source>
+  <target>—</target>
+</trans-unit>
+<trans-unit id="sb9e90450342db29f">
+  <source>Shop Lvl</source>
+  <target>Nível da Loja</target>
+</trans-unit>
+<trans-unit id="s7a7da30338fbe73b">
+  <source>Money Spent</source>
+  <target>Dinheiro Gasto</target>
+</trans-unit>
+<trans-unit id="sefb5f990b8316d4d">
+  <source>Shop Items</source>
+  <target>Itens Comprados</target>
+</trans-unit>
+<trans-unit id="s15607bac43f73518">
+  <source>Hands Played</source>
+  <target>Jogadas</target>
+</trans-unit>
+<trans-unit id="s06ff47b19abca3c3">
+  <source>Discards used</source>
+  <target>Descartes</target>
 </trans-unit>
 </body>
 </file>

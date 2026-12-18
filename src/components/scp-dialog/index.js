@@ -24,6 +24,11 @@ const styles = PDS.createStylesheet(css`
     left: 50%;
     transform: translate(-50%, -50%);
 
+    &.sm {
+      max-width: 520px;
+      max-height: 550px;
+    }
+
     &[open] {
       display: grid;
       grid-template-rows: auto 1fr;
@@ -120,6 +125,7 @@ class SCPModal extends LitElement {
   static properties = {
     hideClose: { type: Boolean, attribute: 'hide-close' },
     noCancel: { type: Boolean, attribute: 'no-cancel' },
+    size: { type: String, attribute: true }
   };
 
   async connectedCallback() {
@@ -172,7 +178,7 @@ class SCPModal extends LitElement {
   render() {
     const closedby = this.noCancel ? 'none' : 'any';
     return html`
-      <dialog class="surface-overlay" closedby="${closedby}" id="dialog">
+      <dialog class="surface-overlay ${this.size ?? ''}" closedby="${closedby}" id="dialog">
         <div class="dialog__header">
           <div class="dialog__header-content">
             <slot name="header" class="dialog__header--slot"></slot>

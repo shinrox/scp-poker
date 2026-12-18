@@ -317,6 +317,7 @@ export class Game {
     if (shouldUpdateDiscard) {
       this.player.discards += 1;
       this.player.discardsLeft = this.game.maxDiscards - this.player.discards;
+      this.player.discardsCount += 1;
     }
 
     this.table.evaluated = null;
@@ -345,6 +346,7 @@ export class Game {
     if (!this._setPhase(GamePhase.PLAYING)) return;
 
     this.player.handsPlayed += 1;
+    this.player.playedCount += 1;
     this._handlePlay();
   }
 
@@ -562,6 +564,7 @@ export class Game {
     }
 
     this.player.chips -= shelfItem.price;
+    this.player.moneySpent = (this.player.moneySpent || 0) + shelfItem.price;
     const onBuy = shelfItem.onBuy && shelfItem.onBuy(this);
 
     // Fusion: buying one half while the other is already equipped.
@@ -587,12 +590,14 @@ export class Game {
 
       if (onSecuredBuy) this.update(onSecuredBuy);
       this.player.jokers.push(secured);
+      this.player.itemsBought = (this.player.itemsBought || 0) + 1;
       this.notify();
       return;
     }
 
     if (onBuy) this.update(onBuy);
     this.player[type].push(shelfItem);
+    this.player.itemsBought = (this.player.itemsBought || 0) + 1;
     this.notify();
   }
 

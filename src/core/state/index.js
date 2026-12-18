@@ -124,6 +124,10 @@ export const getPlayerState = () => ({
   score: 0,
   jokers: [],
   vouchers: [],
+  moneySpent: 0,
+  itemsBought: 0,
+  playedCount: 0,
+  discardsCount: 0,
 });
 
 export const getTableState = () => ({
