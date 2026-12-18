@@ -45,7 +45,7 @@ function inlineCriticalCSS() {
         );
         swReg = swReg.replace(
           "register('/scp-poker/sw.js'",
-          "register('/scp-poker/sw.js?v=3'",
+          "register('/scp-poker/sw.js?v=4'",
         );
         writeFileSync(swRegPath, swReg);
       } catch {}
