@@ -24,6 +24,7 @@ const styles = PDS.createStylesheet(css`
   }
 
   .settings__quit {
+    text-transform: uppercase;
     margin-top: var(--spacing-4);
     width: 100%;
     display: flex;
@@ -143,15 +144,14 @@ class SCPHelp extends CoreConsumer {
               }}
             >
               <scp-icon sprite="${ICONS_SPRITE}" icon="arrows-clockwise" size="1em"></scp-icon>
-              ${msg('Restart game')}
+              ${msg('Restart')}
             </button>
             <button
               class="btn-outline settings__quit"
               type="button"
               @click=${() => { self.quitAndClose(); }}
             >
-              <scp-icon sprite="${ICONS_SPRITE}" icon="x-circle" size="1em"></scp-icon>
-              ${msg('Quit game')}
+              ${msg('Quit')}
             </button>
           ` : ''}
         `;

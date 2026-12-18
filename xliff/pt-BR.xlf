@@ -570,10 +570,6 @@
   <source>Usage analytics</source>
   <target>Análise de uso</target>
 </trans-unit>
-<trans-unit id="sbd3be1beeaae40b0">
-  <source>Quit game</source>
-  <target>Sair do jogo</target>
-</trans-unit>
 <trans-unit id="s2ceb11be2290bb1b">
   <source>Cancel</source>
   <target>Cancelar</target>
@@ -622,9 +618,13 @@
   <source>S.C.P. Poker is free to play and provided as-is, with no warranties. The source code is open and shared under a permissive license — you are welcome to study, fork, and build upon it.</source>
   <target>S.C.P. Poker é gratuito e fornecido sem garantias. O código-fonte é aberto e compartilhado sob uma licença permissiva — você pode estudar, fazer um fork e construir sobre ele.</target>
 </trans-unit>
-<trans-unit id="s0f8cb577725b244e">
-  <source>Restart game</source>
-  <target>Reiniciar jogo</target>
+<trans-unit id="s14bec4678c4e60cc">
+  <source>Restart</source>
+  <target>Reiniciar</target>
+</trans-unit>
+<trans-unit id="s45156213b0fb2396">
+  <source>Quit</source>
+  <target>Sair</target>
 </trans-unit>
 </body>
 </file>
