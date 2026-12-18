@@ -53,7 +53,7 @@ S.C.P. Poker is a **single-player roguelike card game** inspired by Balatro, res
 | Concept | Description |
 |---|---|
 | **Rounds** | Each round has a target score. Beat it to advance. |
-| **Hands** | Select 2–5 cards and play a standard poker hand. Higher hands score more. |
+| **Hands** | Select up to 5 cards by default (up to 7 after buying the Max Playing Hand voucher) and play a standard poker hand. Higher hands score more. |
 | **Chips × Mult** | Your score = base chips × multiplier. Both values accumulate during scoring. |
 | **Discards** | Swap unwanted cards before playing — limited per round. |
 | **Shop** | Between rounds, spend chips on **Jokers** (passive modifiers) and **Vouchers** (permanent upgrades). |
@@ -164,7 +164,7 @@ Game progress, settings, and seen shop items are stored in `localStorage` under:
 | Key | Contents |
 |---|---|
 | `pokerGameState` | chips, round, theme, locale |
-| `scp-poker_seen_items` | set of shop item class names seen in the shop |
+| `scp_poker_seen_items` | set of shop item ids seen in the shop |
 | `SCP-poker_Consent` | analytics consent (`GRANTED` / `DENIED`) |
 
 Clear all data via **Settings → Clear saved data** in-game.

@@ -1,7 +1,7 @@
 {
   "name": "scp-poker",
   "description": "JS Card Game",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "author": "js.gusmao@hotmail.com",
   "version": "0.0.0",
   "type": "module",
