@@ -167,10 +167,8 @@ export default defineConfig(({ command }) => ({
             },
           },
           {
-            // PDS assets are versioned/stable — serve from cache, update in background.
-            // CacheFirst means repeat visits skip the network entirely for these.
             urlPattern: /\/scp-poker\/assets\/pds\/.*/,
-            handler: 'CacheFirst',
+            handler: 'NetworkFirst',
             options: {
               cacheName: 'pds-assets',
               expiration: {
