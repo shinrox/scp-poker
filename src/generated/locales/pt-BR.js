@@ -18,6 +18,7 @@
 's08c83907b56ac0a4': `a`,
 's0b85d827bc1447bf': `SCP-1000-UBR`,
 's0d418503f33e848d': str`RODADA ${0}`,
+'s0f8cb577725b244e': `Reiniciar jogo`,
 's1392ea1d8a378cfe': `Desconto`,
 's144fe88610dfcb87': `Este site usa cookies apenas para lembrar suas preferências (tema, idioma) e progresso no jogo. Nenhum dado pessoal é coletado, vendido ou compartilhado com terceiros.`,
 's15ae9f48a753f3e7': `Cartas jogadas com`,
@@ -124,6 +125,7 @@
 'sbf8f5dab9e584c4e': `Visite a loja para revelar este item.`,
 'sc0bd828d4f9c8e3a': `Ordenar mão`,
 'sc10e63fbe7f624f5': `pontuação`,
+'sc31e3795b12f87df': `S.C.P. Poker é um jogo de cartas de pôquer no navegador com uma temática da Fundação SCP. Supere metas de pontuação em rodadas usando cartas, coringas e vouchers.`,
 'sc34e703c35618af1': `Atual.`,
 'sc43d5cc1209e36d2': `descartes restantes`,
 'sc4d77b41f36c02be': `Dúvidas ou problemas?`,
@@ -135,6 +137,7 @@
 'scfdedd722b3407fc': `concedem`,
 'sd213853a52fc55c2': `Pontuação final do jogador`,
 'sd2221b08f24ebbe8': `Mãos jogadas`,
+'sda57dfa43918b306': `S.C.P. Poker é gratuito e fornecido sem garantias. O código-fonte é aberto e compartilhado sob uma licença permissiva — você pode estudar, fazer um fork e construir sobre ele.`,
 'sdb8af03b03edfe80': `Análise de uso`,
 'sdc223ce38c76f01d': `Recarregue a página para aplicar as alterações de rastreamento.`,
 'sdcd1efc06af80825': `Todos os direitos reservados`,
@@ -162,7 +165,5 @@
 'sfca6631fe12ab35c': `Mult Aleatório`,
 'sfd3e6f0855a9428c': `REINICIAR`,
 'sfd7697264246b1cc': `NOVO JOGO (N)`,
-'sc31e3795b12f87df': `S.C.P. Poker is a browser-based poker card game with an SCP Foundation thematic twist. Beat score targets across rounds using cards, jokers, and vouchers.`,
-'sda57dfa43918b306': `S.C.P. Poker is free to play and provided as-is, with no warranties. The source code is open and shared under a permissive license — you are welcome to study, fork, and build upon it.`,
     };
   
