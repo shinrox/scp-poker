@@ -41,11 +41,11 @@ function inlineCriticalCSS() {
         // The ?v= bust ensures the old SW (which caches sw.js) fetches this as a new script.
         swReg = swReg.replace(
           "{ scope: '/scp-poker/' }",
-          "{ scope: '/scp-poker/', updateViaCache: 'none' }",
+          "{ scope: '/scpoker/', updateViaCache: 'none' }",
         );
         swReg = swReg.replace(
-          "register('/scp-poker/sw.js'",
-          "register('/scp-poker/sw.js?v=3'",
+          "register('/scpoker/sw.js'",
+          "register('/scpoker/sw.js?v=3'",
         );
         writeFileSync(swRegPath, swReg);
       } catch {}
@@ -167,15 +167,20 @@ export default defineConfig(({ command }) => ({
             },
           },
           {
-            urlPattern: /\/scp-poker\/assets\/pds\/.*/,
-            handler: 'NetworkFirst',
+            // PDS assets are versioned/stable — serve from cache, update in background.
+            // CacheFirst means repeat visits skip the network entirely for these.
+            urlPattern: /\/scpoker\/assets\/pds\/.*/,
+            handler: 'CacheFirst',
             options: {
               cacheName: 'pds-assets',
-              expiration: { maxEntries: 50, maxAgeSeconds: 7 * 24 * 60 * 60 },
+              expiration: {
+                maxEntries: 100,
+                maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
+              },
             },
           },
           {
-            urlPattern: /\/scp-poker\/icons\/.*\.svg$/,
+            urlPattern: /\/scpoker\/icons\/.*\.svg$/,
             handler: 'CacheFirst',
             options: {
               cacheName: 'icon-sprites',
