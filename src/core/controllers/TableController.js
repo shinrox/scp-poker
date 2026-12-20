@@ -15,7 +15,7 @@ export class TableController {
     ui,
     modifierContext,
     croupier,
-    player,
+    playerCtl,
     notify,
     setPhase,
     applyModifierAction,
@@ -27,7 +27,7 @@ export class TableController {
     this.ui = ui;
     this.modifierContext = modifierContext;
     this.croupier = croupier;
-    this.player = player;
+    this.playerCtl = playerCtl;
     this.notify = notify;
     this.setPhase = setPhase;
     this.applyModifierAction = applyModifierAction;
@@ -127,7 +127,7 @@ export class TableController {
 
     this.game.lastAction = 'Discard selected cards';
     if (shouldUpdateDiscard) {
-      this.player.recordDiscard();
+      this.playerCtl.recordDiscard();
     }
     this.table.evaluated = null;
     this.notify();
@@ -145,7 +145,7 @@ export class TableController {
     if (!this.setPhase(GamePhase.PLAYING)) return;
 
     this.game.lastAction = 'Play selected cards';
-    this.player.recordPlay();
+    this.playerCtl.recordPlay();
     this._handlePlay();
   }
 
@@ -185,7 +185,7 @@ export class TableController {
       'onEvaluated',
       this.playerState.jokers,
       this.modifierContext,
-      (action, data) => this.applyModifierAction(action, data),
+      this.applyModifierAction,
     );
   }
 
@@ -196,7 +196,7 @@ export class TableController {
         'onScored',
         this.playerState.jokers,
         this.modifierContext,
-        (action, data) => this.applyModifierAction(action, data),
+        this.applyModifierAction,
       );
       this.notify();
     } else {
@@ -212,7 +212,7 @@ export class TableController {
     this.game.lastPayout =
       this.table.handPayout.score * this.table.handPayout.multiplier;
 
-    this.player.recordHandResult(this.game.lastPayout);
+    this.playerCtl.recordHandResult(this.game.lastPayout);
     this.notify();
   }
 }
