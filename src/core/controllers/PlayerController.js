@@ -1,42 +1,46 @@
 import { buildRoundScores } from '../ScoringEngine.js';
 
 export class PlayerController {
-  constructor({ state, notify }) {
-    this.state = state;
-    this.notify = notify;
+  constructor({ game, player, table, score }) {
+    this.game = game;
+    this.player = player;
+    this.table = table;
+    this.score = score;
   }
 
   recordDiscard() {
-    const { player, game } = this.state;
-    player.discards += 1;
-    player.discardsLeft = game.maxDiscards - player.discards;
-    player.discardsCount += 1;
+    this.player.discards += 1;
+    this.player.discardsLeft =
+      this.game.maxDiscards - this.player.discards;
+    this.player.discardsCount += 1;
   }
 
   recordPlay() {
-    this.state.player.handsPlayed += 1;
-    this.state.player.playedCount += 1;
+    this.player.handsPlayed += 1;
+    this.player.playedCount += 1;
   }
 
   recordHandResult(payout) {
-    const { player, score, game, table } = this.state;
-    player.score += payout;
-    player.winnings = payout;
+    this.player.score += payout;
+    this.player.winnings = payout;
 
     if (payout > 0) {
-      score.totalWins += 1;
-      score.currentStreak += 1;
-      score.bestStreak = Math.max(score.bestStreak, score.currentStreak);
-      score.highestWin = Math.max(score.highestWin, payout);
+      this.score.totalWins += 1;
+      this.score.currentStreak += 1;
+      this.score.bestStreak = Math.max(
+        this.score.bestStreak,
+        this.score.currentStreak,
+      );
+      this.score.highestWin = Math.max(this.score.highestWin, payout);
     } else {
-      score.totalLosses += 1;
-      score.currentStreak = 0;
+      this.score.totalLosses += 1;
+      this.score.currentStreak = 0;
     }
 
-    game.gameHistory.push({
-      round: game.round,
-      hand: [...table.hand],
-      rank: table.handRank,
+    this.game.gameHistory.push({
+      round: this.game.round,
+      hand: [...this.table.hand],
+      rank: this.table.handRank,
       payout,
       timestamp: new Date().toISOString(),
     });
@@ -44,21 +48,21 @@ export class PlayerController {
 
   addRoundPayout() {
     const { roundScores, totalPayout } = buildRoundScores(
-      this.state.game,
-      this.state.player,
+      this.game,
+      this.player,
     );
-    this.state.game.roundScores = roundScores;
-    this.state.game.totalPayout = totalPayout;
-    this.state.player.chips += totalPayout;
+    this.game.roundScores = roundScores;
+    this.game.totalPayout = totalPayout;
+    this.player.chips += totalPayout;
   }
 
   spend(chips) {
-    if (chips > this.state.player.chips) return false;
-    this.state.player.chips -= chips;
+    if (chips > this.player.chips) return false;
+    this.player.chips -= chips;
     return true;
   }
 
   refund(chips) {
-    this.state.player.chips += chips;
+    this.player.chips += chips;
   }
 }

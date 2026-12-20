@@ -1,8 +1,11 @@
 import { reloadSeen } from '../utils/seenItems.js';
 
 export class PersistenceController {
-  constructor({ state, emit }) {
-    this.state = state;
+  constructor({ game, player, score, ui, emit }) {
+    this.game = game;
+    this.player = player;
+    this.score = score;
+    this.ui = ui;
     this.emit = emit;
   }
 
@@ -15,14 +18,14 @@ export class PersistenceController {
 
   saveToLocalStorage() {
     const saveData = {
-      player: { chips: this.state.player.chips },
-      game: { round: this.state.game.round },
-      score: this.state.score,
+      player: { chips: this.player.chips },
+      game: { round: this.game.round },
+      score: this.score,
       ui: {
-        theme: this.state.ui.theme,
-        locale: this.state.ui.locale,
-        soundEnabled: this.state.ui.soundEnabled,
-        animationsEnabled: this.state.ui.animationsEnabled,
+        theme: this.ui.theme,
+        locale: this.ui.locale,
+        soundEnabled: this.ui.soundEnabled,
+        animationsEnabled: this.ui.animationsEnabled,
       },
     };
     try {
@@ -41,13 +44,13 @@ export class PersistenceController {
     }
     if (!saved) return;
 
-    Object.assign(this.state.player, saved.player);
+    Object.assign(this.player, saved.player);
     Object.assign(
-      this.state.score,
+      this.score,
       saved.score ?? saved.game?.score,
     );
-    this.state.game.round = saved.game?.round || 1;
-    Object.assign(this.state.ui, saved.ui);
+    this.game.round = saved.game?.round || 1;
+    Object.assign(this.ui, saved.ui);
     if (saved.ui?.locale) {
       this.emit('localeRestored', { locale: saved.ui.locale });
     }
