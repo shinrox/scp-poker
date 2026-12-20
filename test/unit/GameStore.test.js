@@ -249,6 +249,21 @@ describe('GameStore persistence', () => {
     expect(store.game.round).toBe(5);
   });
 
+  it('ignores unknown keys in saved player data', () => {
+    fakeStorage.pokerGameState = JSON.stringify({
+      player: { chips: 99, name: 'Unexpected', unknown: true },
+      game: { round: 5 },
+      score: {},
+      ui: {},
+    });
+
+    store.loadFromLocalStorage();
+
+    expect(store.player.chips).toBe(99);
+    expect(store.player.name).toBe('Player');
+    expect(store.player.unknown).toBeUndefined();
+  });
+
   it('saveToLocalStorage writes the pokerGameState key', () => {
     store.player.chips = 77;
     store.score.highestWin = 55;

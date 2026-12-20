@@ -64,8 +64,9 @@ class Croupier {
 
   _sortBy = 'rank';
 
-  constructor(maxHandSize) {
+  constructor(maxHandSize, rng = Math.random) {
     this._maxHandSize = maxHandSize;
+    this._rng = rng;
     this._deck = new Deck();
     this.shuffle();
   }
@@ -118,8 +119,8 @@ class Croupier {
     this._sortBy = sortBy;
   }
 
-  shuffle() {
-    this._deck.shuffle();
+  shuffle(rng = this._rng) {
+    this._deck.shuffle(rng);
     return this.getDeck();
   }
 
