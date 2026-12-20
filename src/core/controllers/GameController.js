@@ -119,12 +119,9 @@ export class GameController {
       return;
     }
 
-    if (
-      this.playerState.handsPlayed === this.game.maxHands
-    ) {
+    if (this.playerState.handsPlayed >= this.game.maxHands) {
       if (!this.setPhase(GamePhase.GAME_OVER)) return;
       this.game.lastAction = 'Game Over - Insufficient chips';
-      this.playerCtl.addRoundPayout();
       this.emit('gameOver', { modal: 'game-over' });
       return;
     }
