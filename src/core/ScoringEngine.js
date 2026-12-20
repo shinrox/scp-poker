@@ -242,6 +242,6 @@ export function buildRoundReset() {
   return {
     playerReset: { handsPlayed: 0, score: 0, discards: 0 },
     tableReset: { hand: [] },
-    gameReset: { totalPayout: 0 },
+    gameReset: { totalPayout: 0, roundScores: [] },
   };
 }

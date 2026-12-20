@@ -139,6 +139,6 @@ describe('buildRoundReset', () => {
     const { playerReset, tableReset, gameReset } = buildRoundReset();
     expect(playerReset).toEqual({ handsPlayed: 0, score: 0, discards: 0 });
     expect(tableReset).toEqual({ hand: [] });
-    expect(gameReset).toEqual({ totalPayout: 0 });
+    expect(gameReset).toEqual({ totalPayout: 0, roundScores: [] });
   });
 });
