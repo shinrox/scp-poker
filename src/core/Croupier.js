@@ -37,11 +37,14 @@ const PAI_GOW_RANK_MAP = {
   12: 8, 13: 13,
 };
 
-function mapSolverRank(evaluated, isPaiGow) {
+export function mapSolverRank(evaluated, isPaiGow) {
   if (evaluated.descr === 'Royal Flush') return 9;
   if (isPaiGow) {
     const mapped = PAI_GOW_RANK_MAP[evaluated.rank];
-    return mapped !== undefined ? mapped : evaluated.rank - 1;
+    if (mapped === undefined) {
+      throw new Error(`Unknown Pai Gow solver rank: ${evaluated.rank}`);
+    }
+    return mapped;
   }
   return evaluated.rank - 1;
 }

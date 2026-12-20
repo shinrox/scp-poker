@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import Croupier from '../../src/core/Croupier.js';
+import Croupier, { mapSolverRank } from '../../src/core/Croupier.js';
 import { HandRanking } from '../../src/core/state/index.js';
 
 // ---------------------------------------------------------------------------
@@ -116,6 +116,11 @@ describe('Croupier evaluateHand – standard hands (≤5 cards)', () => {
 // ---------------------------------------------------------------------------
 
 describe('Croupier evaluateHand – Pai Gow extended hands (6–7 cards)', () => {
+  it('throws when the Pai Gow solver returns an unknown rank', () => {
+    expect(() => mapSolverRank({ descr: 'Unknown', rank: 99 }, true))
+      .toThrow('Unknown Pai Gow solver rank: 99');
+  });
+
   it('Three Pair (6 cards)', () => {
     expect(rank([
       c('A','h'), c('A','d'),

@@ -1,5 +1,3 @@
-import { getRandom } from './utils/index.js';
-
 class Deck {
   suits = Object.freeze({
     CLUBS: 'c',

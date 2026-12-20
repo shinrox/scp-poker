@@ -137,6 +137,22 @@ describe('GameStore playCards', () => {
 });
 
 describe('GameStore hand results', () => {
+  it('does not award round scores after game over', () => {
+    const store = new Game();
+    store.game.phase = GamePhase.SCORING;
+    store.game.maxHands = 2;
+    store.game.score = 100;
+    store.player.score = 0;
+    store.player.handsPlayed = 2;
+    store.player.chips = 7;
+
+    store.commitScoring();
+
+    expect(store.game.phase).toBe(GamePhase.GAME_OVER);
+    expect(store.game.roundScores).toEqual([]);
+    expect(store.player.chips).toBe(7);
+  });
+
   it('does not record stats until jokers have scored', () => {
     const store = startHolding();
     selectCards(store, 2);
