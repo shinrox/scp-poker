@@ -8,6 +8,8 @@ import { resolve } from 'path';
 
 // Inline small CSS into <style> and defer registerSW to remove render-blocking.
 function inlineCriticalCSS() {
+  const buildVersion = Date.now().toString();
+
   return {
     name: 'inline-critical-css',
     enforce: 'post',
@@ -38,14 +40,14 @@ function inlineCriticalCSS() {
         let swReg = readFileSync(swRegPath, 'utf8');
         // Add updateViaCache:'none' so the browser always fetches sw.js fresh,
         // preventing stale-cache errors during the 404→redirect race on /scp-poker/game.
-        // The ?v= bust ensures the old SW (which caches sw.js) fetches this as a new script.
+        // A build-time query bust ensures the old SW fetches a fresh script.
         swReg = swReg.replace(
           "{ scope: '/scp-poker/' }",
           "{ scope: '/scp-poker/', updateViaCache: 'none' }",
         );
         swReg = swReg.replace(
           "register('/scp-poker/sw.js'",
-          "register('/scp-poker/sw.js?v=5'",
+          `register('/scp-poker/sw.js?v=${buildVersion}'`,
         );
         writeFileSync(swRegPath, swReg);
       } catch {}
@@ -154,8 +156,8 @@ export default defineConfig(({ command }) => ({
         globPatterns: ['**/*.{js,css,svg,png,ico,woff,woff2}'],
         // Don't cache PDS assets, SW control files, or sitemap
         globIgnores: ['**/assets/pds/**', '**/sw.js', '**/workbox-*.js', '**/registerSW.js', '**/sitemap.xml'],
-        // Serve navigation requests via NetworkFirst so the browser always gets the
-        // latest index.html — falls back to cache only when offline.
+        // Network first: always fetch fresh, fall back to cache when offline or slow.
+        // Avoids stale PWA assets on GitHub Pages.
         navigationPreload: false,
         runtimeCaching: [
           {
@@ -171,6 +173,7 @@ export default defineConfig(({ command }) => ({
             handler: 'NetworkFirst',
             options: {
               cacheName: 'pds-assets',
+              networkTimeoutSeconds: 3,
               expiration: {
                 maxEntries: 100,
                 maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
@@ -182,6 +185,7 @@ export default defineConfig(({ command }) => ({
             handler: 'NetworkFirst',
             options: {
               cacheName: 'icon-sprites',
+              networkTimeoutSeconds: 3,
               expiration: { maxEntries: 10, maxAgeSeconds: 30 * 24 * 60 * 60 },
             },
           },
