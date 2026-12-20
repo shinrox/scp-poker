@@ -55,14 +55,4 @@ export class PlayerController {
     this.game.totalPayout = totalPayout;
     this.playerState.chips += totalPayout;
   }
-
-  spend(chips) {
-    if (chips > this.playerState.chips) return false;
-    this.playerState.chips -= chips;
-    return true;
-  }
-
-  refund(chips) {
-    this.playerState.chips += chips;
-  }
 }
