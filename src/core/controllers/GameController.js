@@ -12,7 +12,12 @@ import {
 
 export class GameController {
   constructor({
-    state,
+    game,
+    playerState,
+    tableState,
+    croupierState,
+    score,
+    modifierContext,
     roundManager,
     shopManager,
     croupier,
@@ -24,7 +29,12 @@ export class GameController {
     setPhase,
     applyModifierAction,
   }) {
-    this.state = state;
+    this.game = game;
+    this.playerState = playerState;
+    this.tableState = tableState;
+    this.croupierState = croupierState;
+    this.score = score;
+    this.modifierContext = modifierContext;
     this.roundManager = roundManager;
     this.shopManager = shopManager;
     this.croupier = croupier;
@@ -38,19 +48,19 @@ export class GameController {
   }
 
   resetGame({ notify = true } = {}) {
-    this.state.game = getGameState();
-    this.state.player = getPlayerState();
-    this.state.table = getTableState();
-    this.state.croupier = getCroupierState();
-    this.state.score = getScoreState();
+    Object.assign(this.game, getGameState());
+    Object.assign(this.playerState, getPlayerState());
+    Object.assign(this.tableState, getTableState());
+    Object.assign(this.croupierState, getCroupierState());
+    Object.assign(this.score, getScoreState());
 
-    this.state.game.lastAction = 'Game reset';
-    this.state.table.payoutTable = getPayoutTable();
-    this.state.croupier.deck = this.croupier.resetDeck();
-    this.state.croupier.graveyard = this.croupier.getGraveyard();
-    this.state.croupier.deck = this.croupier.getDeck();
-    this.shopManager.reset();
+    this.game.lastAction = 'Game reset';
+    this.tableState.payoutTable = getPayoutTable();
+    this.croupier.setMaxHandSize(this.game.maxHandSize);
+    this.croupierState.deck = this.croupier.resetDeck();
+    this.croupierState.graveyard = this.croupier.getGraveyard();
     this.roundManager.reset();
+    this.shopManager.reset();
 
     if (notify) this.notify();
   }
@@ -66,7 +76,7 @@ export class GameController {
       this.emit('scoreOverflow', { round: roundData.round });
     }
 
-    Object.assign(this.state.game, {
+    Object.assign(this.game, {
       status: 'round-start',
       ...roundData,
     });
@@ -75,31 +85,31 @@ export class GameController {
 
   startNextRound() {
     const { playerReset, tableReset, gameReset } = buildRoundReset();
-    Object.assign(this.state.player, playerReset);
-    Object.assign(this.state.table, tableReset);
-    Object.assign(this.state.game, gameReset);
+    Object.assign(this.playerState, playerReset);
+    Object.assign(this.tableState, tableReset);
+    Object.assign(this.game, gameReset);
 
-    this.state.croupier.deck = this.croupier.resetDeck();
-    this.state.croupier.graveyard = this.croupier.getGraveyard();
+    this.croupierState.deck = this.croupier.resetDeck();
+    this.croupierState.graveyard = this.croupier.getGraveyard();
     this.prepareNextRound();
   }
 
   commitScoring() {
-    this.state.table.handPayout = { score: 0, multiplier: 0 };
-    this.state.game.lastPayout = 0;
-    this.state.table.currentChips = 0;
-    this.state.table.currentMult = 0;
-    this.state.table.jokerScores = [];
+    this.tableState.handPayout = { score: 0, multiplier: 0 };
+    this.game.lastPayout = 0;
+    this.tableState.currentChips = 0;
+    this.tableState.currentMult = 0;
+    this.tableState.jokerScores = [];
 
-    if (this.state.player.score >= this.state.game.score) {
-      this.state.croupier.isDealing = false;
+    if (this.playerState.score >= this.game.score) {
+      this.croupierState.isDealing = false;
       if (!this.setPhase(GamePhase.SHOPPING)) return;
-      this.state.game.lastAction = 'Ready for next round';
+      this.game.lastAction = 'Ready for next round';
 
       dispatchModifiers(
         'onRoundEnd',
-        this.state.player.jokers,
-        this.state,
+        this.playerState.jokers,
+        this.modifierContext,
         (action, data) => this.applyModifierAction(action, data),
       );
 
@@ -110,10 +120,10 @@ export class GameController {
     }
 
     if (
-      this.state.player.handsPlayed === this.state.game.maxHands
+      this.playerState.handsPlayed === this.game.maxHands
     ) {
       if (!this.setPhase(GamePhase.GAME_OVER)) return;
-      this.state.game.lastAction = 'Game Over - Insufficient chips';
+      this.game.lastAction = 'Game Over - Insufficient chips';
       this.player.addRoundPayout();
       this.emit('gameOver', { modal: 'game-over' });
       return;

@@ -1,3 +1,4 @@
+/* eslint-disable import/no-extraneous-dependencies, no-undef */
 import { describe, it, expect, vi } from 'vitest';
 import Croupier from '../../src/core/Croupier.js';
 import { PlayerController } from '../../src/core/controllers/PlayerController.js';
@@ -5,6 +6,7 @@ import { TableController } from '../../src/core/controllers/TableController.js';
 import { ShopController } from '../../src/core/controllers/ShopController.js';
 import { UIController } from '../../src/core/controllers/UIController.js';
 import { PersistenceController } from '../../src/core/controllers/PersistenceController.js';
+import GameStore from '../../src/core/GameStore.js';
 import {
   getGameState,
   getPlayerState,
@@ -34,8 +36,12 @@ describe('PlayerController', () => {
     state.game.maxDiscards = 3;
     state.game.round = 2;
     state.table.hand = [];
-    const notify = vi.fn();
-    const controller = new PlayerController({ state, notify });
+    const controller = new PlayerController({
+      game: state.game,
+      player: state.player,
+      table: state.table,
+      score: state.score,
+    });
 
     controller.recordDiscard();
     controller.recordPlay();
@@ -63,7 +69,12 @@ describe('TableController', () => {
     const player = new PlayerController({ state, notify: vi.fn() });
     const setPhase = vi.fn(() => true);
     const controller = new TableController({
-      state,
+      game: state.game,
+      playerState: state.player,
+      table: state.table,
+      croupierState: state.croupier,
+      ui: state.ui,
+      modifierContext: state,
       croupier,
       player,
       notify: vi.fn(),
@@ -106,7 +117,9 @@ describe('ShopController', () => {
     state.game.jokers = [item];
 
     const controller = new ShopController({
-      state,
+      game: state.game,
+      player: state.player,
+      modifierContext: state,
       shopManager: {
         getJokers: vi.fn(),
         getVouchers: vi.fn(),
@@ -129,7 +142,7 @@ describe('ShopController', () => {
 describe('UI and persistence controllers', () => {
   it('updates UI state and saves/restores the supported fields', () => {
     const state = createState();
-    const ui = new UIController({ state, notify: vi.fn() });
+    const ui = new UIController({ ui: state.ui, notify: vi.fn() });
     ui.setTheme('dark');
     ui.showModal({ modal: 'help', tab: 'info' });
 
@@ -148,7 +161,10 @@ describe('UI and persistence controllers', () => {
     };
 
     const persistence = new PersistenceController({
-      state,
+      game: state.game,
+      player: state.player,
+      score: state.score,
+      ui: state.ui,
       emit: vi.fn(),
     });
     state.player.chips = 77;
@@ -159,5 +175,47 @@ describe('UI and persistence controllers', () => {
     state.player.chips = 0;
     persistence.loadFromLocalStorage();
     expect(state.player.chips).toBe(77);
+  });
+});
+
+describe('GameStore controller wiring', () => {
+  it('injects state slices instead of the GameStore instance', () => {
+    const store = new GameStore();
+
+    for (const controller of [
+      store.playerController,
+      store.tableController,
+      store.shopController,
+      store.gameController,
+      store.uiController,
+      store.persistenceController,
+    ]) {
+      expect(Object.values(controller)).not.toContain(store);
+    }
+
+    expect(store.tableController.game).toBe(store.game);
+    expect(store.shopController.player).toBe(store.player);
+    expect(store.uiController.ui).toBe(store.ui);
+    expect(store.tableController.modifierContext).not.toBe(store);
+    expect(Object.keys(store._modifierContext)).toEqual([
+      'game',
+      'player',
+      'table',
+    ]);
+    expect(Object.values(store._services)).not.toContain(store);
+  });
+
+  it('keeps injected state references stable across reset', () => {
+    const store = new GameStore();
+    const { game, player } = store;
+    const resetShop = vi.spyOn(store._shopManager, 'reset');
+
+    store.resetGame();
+
+    expect(store.game).toBe(game);
+    expect(store.player).toBe(player);
+    expect(store.tableController.game).toBe(game);
+    expect(store.playerController.player).toBe(player);
+    expect(resetShop).toHaveBeenCalledOnce();
   });
 });

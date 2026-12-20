@@ -7,8 +7,8 @@ import { TableController } from './controllers/TableController.js';
 import { ShopController } from './controllers/ShopController.js';
 import { UIController } from './controllers/UIController.js';
 import { PersistenceController } from './controllers/PersistenceController.js';
+import { createGameServices } from './controllers/GameServices.js';
 import {
-  canTransition,
   getGameState,
   getPlayerState,
   getTableState,
@@ -33,48 +33,82 @@ export class Game {
     this._gameCroupier = new Croupier(this.game.maxHandSize);
     this._roundManager = new RoundManager();
     this._shopManager = new ShopManager();
+    this._state = {
+      game: this.game,
+      player: this.player,
+      table: this.table,
+      croupier: this.croupier,
+      score: this.score,
+      ui: this.ui,
+    };
+    this._modifierContext = {
+      game: this.game,
+      player: this.player,
+      table: this.table,
+    };
+    this._services = createGameServices({
+      state: this._state,
+      modifierContext: this._modifierContext,
+      subscribers: this.subscribers,
+      lifecycleListeners: this._lifecycleListeners,
+      croupier: this._gameCroupier,
+    });
 
     this.playerController = new PlayerController({
-      state: this,
-      notify: () => this.notify(),
+      game: this.game,
+      player: this.player,
+      table: this.table,
+      score: this.score,
     });
     this.tableController = new TableController({
-      state: this,
+      game: this.game,
+      playerState: this.player,
+      table: this.table,
+      croupierState: this.croupier,
+      ui: this.ui,
+      modifierContext: this._modifierContext,
       croupier: this._gameCroupier,
       player: this.playerController,
-      notify: () => this.notify(),
-      setPhase: nextPhase => this._setPhase(nextPhase),
-      applyModifierAction: (action, data) =>
-        this._applyModifierAction(action, data),
+      notify: this._services.notify,
+      setPhase: this._services.setPhase,
+      applyModifierAction: this._services.applyModifierAction,
     });
     this.shopController = new ShopController({
-      state: this,
+      game: this.game,
+      player: this.player,
+      modifierContext: this._modifierContext,
       shopManager: this._shopManager,
-      notify: () => this.notify(),
-      applyModifierAction: (action, data) =>
-        this._applyModifierAction(action, data),
+      notify: this._services.notify,
+      applyModifierAction: this._services.applyModifierAction,
     });
     this.gameController = new GameController({
-      state: this,
+      game: this.game,
+      playerState: this.player,
+      tableState: this.table,
+      croupierState: this.croupier,
+      score: this.score,
+      modifierContext: this._modifierContext,
       roundManager: this._roundManager,
       shopManager: this._shopManager,
       croupier: this._gameCroupier,
       table: this.tableController,
       player: this.playerController,
       shop: this.shopController,
-      notify: () => this.notify(),
-      emit: (event, detail) => this._emit(event, detail),
-      setPhase: nextPhase => this._setPhase(nextPhase),
-      applyModifierAction: (action, data) =>
-        this._applyModifierAction(action, data),
+      notify: this._services.notify,
+      emit: this._services.emit,
+      setPhase: this._services.setPhase,
+      applyModifierAction: this._services.applyModifierAction,
     });
     this.uiController = new UIController({
-      state: this,
-      notify: () => this.notify(),
+      ui: this.ui,
+      notify: this._services.notify,
     });
     this.persistenceController = new PersistenceController({
-      state: this,
-      emit: (event, detail) => this._emit(event, detail),
+      game: this.game,
+      player: this.player,
+      score: this.score,
+      ui: this.ui,
+      emit: this._services.emit,
     });
   }
 
@@ -100,31 +134,15 @@ export class Game {
   }
 
   getClonedStore() {
-    return {
-      game: { ...this.game },
-      player: { ...this.player },
-      table: { ...this.table },
-      croupier: { ...this.croupier },
-      score: { ...this.score },
-      ui: { ...this.ui },
-    };
+    return this._services.getClonedStore();
   }
 
   notify() {
-    const clonedStore = this.getClonedStore();
-    this.subscribers.forEach(callback => callback(clonedStore));
+    this._services.notify();
   }
 
   _setPhase(nextPhase) {
-    if (!canTransition(this.game.phase, nextPhase)) {
-      // eslint-disable-next-line no-console
-      console.warn(
-        `[GameStore] Invalid phase transition: ${this.game.phase} -> ${nextPhase}`,
-      );
-      return false;
-    }
-    this.game.phase = nextPhase;
-    return true;
+    return this._services.setPhase(nextPhase);
   }
 
   commit() {
@@ -212,28 +230,15 @@ export class Game {
   }
 
   _applyModifierAction(action, data) {
-    if (action === 'updateCards') {
-      this.updateCards({ data });
-      return;
-    }
-    if (action === 'update') {
-      this.update(data);
-      return;
-    }
-    if (typeof this[action] === 'function') {
-      this[action](data);
-    }
+    this._services.applyModifierAction(action, data);
   }
 
   update({ base, data }) {
-    this[base] = { ...this[base], ...data };
+    Object.assign(this._state[base], data);
   }
 
   updateCards({ data }) {
-    this._gameCroupier.increaseCardChips(
-      data.validCards,
-      data.chips,
-    );
+    this._gameCroupier.increaseCardChips(data.validCards, data.chips);
   }
 
   toggleSound() {
