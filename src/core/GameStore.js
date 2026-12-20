@@ -9,6 +9,7 @@ import { UIController } from './controllers/UIController.js';
 import { PersistenceController } from './controllers/PersistenceController.js';
 import { createGameServices } from './controllers/GameServices.js';
 import {
+  GamePhase,
   getGameState,
   getPlayerState,
   getTableState,
@@ -17,6 +18,15 @@ import {
   getUIState,
   getPayoutTable,
 } from './state/index.js';
+
+const COMMIT_METHODS = {
+  [GamePhase.DEALING]: 'commitDealing',
+  [GamePhase.DISCARDING]: 'commitDiscarding',
+  [GamePhase.PLAYING]: 'commitPlaying',
+  [GamePhase.EVALUATING]: 'commitEvaluating',
+  [GamePhase.JOKING]: 'commitJoking',
+  [GamePhase.SCORING]: 'commitScoring',
+};
 
 export class Game {
   constructor() {
@@ -54,9 +64,9 @@ export class Game {
       croupier: this._gameCroupier,
     });
 
-    this.playerController = new PlayerController({
+    this.playerCtl = new PlayerController({
       game: this.game,
-      player: this.player,
+      playerState: this.player,
       table: this.table,
       score: this.score,
     });
@@ -68,14 +78,14 @@ export class Game {
       ui: this.ui,
       modifierContext: this._modifierContext,
       croupier: this._gameCroupier,
-      player: this.playerController,
+      playerCtl: this.playerCtl,
       notify: this._services.notify,
       setPhase: this._services.setPhase,
       applyModifierAction: this._services.applyModifierAction,
     });
     this.shopController = new ShopController({
       game: this.game,
-      player: this.player,
+      playerState: this.player,
       modifierContext: this._modifierContext,
       shopManager: this._shopManager,
       notify: this._services.notify,
@@ -92,7 +102,7 @@ export class Game {
       shopManager: this._shopManager,
       croupier: this._gameCroupier,
       table: this.tableController,
-      player: this.playerController,
+      playerCtl: this.playerCtl,
       shop: this.shopController,
       notify: this._services.notify,
       emit: this._services.emit,
@@ -105,7 +115,7 @@ export class Game {
     });
     this.persistenceController = new PersistenceController({
       game: this.game,
-      player: this.player,
+      playerState: this.player,
       score: this.score,
       ui: this.ui,
       emit: this._services.emit,
@@ -122,10 +132,6 @@ export class Game {
 
   off(event, handler) {
     this._lifecycleListeners[event]?.delete(handler);
-  }
-
-  _emit(event, detail) {
-    this._lifecycleListeners[event]?.forEach(handler => handler(detail));
   }
 
   subscribe(callback) {
@@ -147,7 +153,7 @@ export class Game {
 
   commit() {
     const { phase } = this.game;
-    const method = `commit${phase.charAt(0).toUpperCase()}${phase.slice(1)}`;
+    const method = COMMIT_METHODS[phase];
     const fn = this[method];
     if (typeof fn === 'function') fn.call(this);
   }
@@ -227,18 +233,6 @@ export class Game {
 
   handleSell(event) {
     this.shopController.handleSell(event.detail ?? event);
-  }
-
-  _applyModifierAction(action, data) {
-    this._services.applyModifierAction(action, data);
-  }
-
-  update({ base, data }) {
-    Object.assign(this._state[base], data);
-  }
-
-  updateCards({ data }) {
-    this._gameCroupier.increaseCardChips(data.validCards, data.chips);
   }
 
   toggleSound() {

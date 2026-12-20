@@ -38,7 +38,7 @@ describe('PlayerController', () => {
     state.table.hand = [];
     const controller = new PlayerController({
       game: state.game,
-      player: state.player,
+      playerState: state.player,
       table: state.table,
       score: state.score,
     });
@@ -118,7 +118,7 @@ describe('ShopController', () => {
 
     const controller = new ShopController({
       game: state.game,
-      player: state.player,
+      playerState: state.player,
       modifierContext: state,
       shopManager: {
         getJokers: vi.fn(),
@@ -162,7 +162,7 @@ describe('UI and persistence controllers', () => {
 
     const persistence = new PersistenceController({
       game: state.game,
-      player: state.player,
+      playerState: state.player,
       score: state.score,
       ui: state.ui,
       emit: vi.fn(),
@@ -183,7 +183,7 @@ describe('GameStore controller wiring', () => {
     const store = new GameStore();
 
     for (const controller of [
-      store.playerController,
+      store.playerCtl,
       store.tableController,
       store.shopController,
       store.gameController,
@@ -194,7 +194,7 @@ describe('GameStore controller wiring', () => {
     }
 
     expect(store.tableController.game).toBe(store.game);
-    expect(store.shopController.player).toBe(store.player);
+    expect(store.shopController.playerState).toBe(store.player);
     expect(store.uiController.ui).toBe(store.ui);
     expect(store.tableController.modifierContext).not.toBe(store);
     expect(Object.keys(store._modifierContext)).toEqual([
@@ -215,7 +215,7 @@ describe('GameStore controller wiring', () => {
     expect(store.game).toBe(game);
     expect(store.player).toBe(player);
     expect(store.tableController.game).toBe(game);
-    expect(store.playerController.player).toBe(player);
+    expect(store.playerCtl.playerState).toBe(player);
     expect(resetShop).toHaveBeenCalledOnce();
   });
 });

@@ -22,7 +22,7 @@ export class GameController {
     shopManager,
     croupier,
     table,
-    player,
+    playerCtl,
     shop,
     notify,
     emit,
@@ -39,7 +39,7 @@ export class GameController {
     this.shopManager = shopManager;
     this.croupier = croupier;
     this.table = table;
-    this.player = player;
+    this.playerCtl = playerCtl;
     this.shop = shop;
     this.notify = notify;
     this.emit = emit;
@@ -110,10 +110,10 @@ export class GameController {
         'onRoundEnd',
         this.playerState.jokers,
         this.modifierContext,
-        (action, data) => this.applyModifierAction(action, data),
+        this.applyModifierAction,
       );
 
-      this.player.addRoundPayout();
+      this.playerCtl.addRoundPayout();
       this.shop.prepare();
       this.emit('roundWon', { modal: 'next-round', tab: 'score' });
       return;
@@ -124,7 +124,7 @@ export class GameController {
     ) {
       if (!this.setPhase(GamePhase.GAME_OVER)) return;
       this.game.lastAction = 'Game Over - Insufficient chips';
-      this.player.addRoundPayout();
+      this.playerCtl.addRoundPayout();
       this.emit('gameOver', { modal: 'game-over' });
       return;
     }

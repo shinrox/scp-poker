@@ -52,7 +52,7 @@ export function createGameServices({
     if (action === 'handleSell') {
       sellItem(
         {
-          player: state.player,
+          playerState: state.player,
           modifierContext,
           notify,
           applyModifierAction,

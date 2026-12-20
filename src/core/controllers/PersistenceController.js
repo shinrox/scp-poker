@@ -1,9 +1,9 @@
 import { reloadSeen } from '../utils/seenItems.js';
 
 export class PersistenceController {
-  constructor({ game, player, score, ui, emit }) {
+  constructor({ game, playerState, score, ui, emit }) {
     this.game = game;
-    this.player = player;
+    this.playerState = playerState;
     this.score = score;
     this.ui = ui;
     this.emit = emit;
@@ -18,7 +18,7 @@ export class PersistenceController {
 
   saveToLocalStorage() {
     const saveData = {
-      player: { chips: this.player.chips },
+      player: { chips: this.playerState.chips },
       game: { round: this.game.round },
       score: this.score,
       ui: {
@@ -44,7 +44,9 @@ export class PersistenceController {
     }
     if (!saved) return;
 
-    Object.assign(this.player, saved.player);
+    if (typeof saved.player?.chips === 'number') {
+      this.playerState.chips = saved.player.chips;
+    }
     Object.assign(
       this.score,
       saved.score ?? saved.game?.score,
