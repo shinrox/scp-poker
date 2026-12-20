@@ -1,5 +1,4 @@
 import { GamePhase, HandRanking } from './state/index.js';
-import { ICONS_SPRITE } from './utils/paths.js';
 
 /**
  * ScoringEngine — pure functions for all scoring calculations.
@@ -211,23 +210,19 @@ export function buildRoundScores(game, player) {
 
   const roundScores = [
     {
-      label: `
-        <div class="score__round">
-          <span>score at least</span>
-          <b><scp-icon sprite="${ICONS_SPRITE}" icon="poker-chip-fill"></scp-icon>
-          ${game.score}</b>
-        </div>
-      `,
+      id: 'round-bonus',
       chips: game.chips,
+      params: { targetScore: game.score },
     },
     {
-      label: `<b>${handsLeft}</b> hands left [$1 per hand]`,
+      id: 'hands-left',
       chips: handsLeft,
+      params: { handsLeft },
     },
   ];
 
   if (noDiscardUsed) {
-    roundScores.push({ label: `<p>no discard used</p>`, chips: 2 });
+    roundScores.push({ id: 'no-discard', chips: 2, params: {} });
   }
 
   const totalPayout = roundScores.reduce((acc, s) => acc + s.chips, 0);

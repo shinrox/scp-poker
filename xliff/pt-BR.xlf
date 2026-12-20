@@ -746,6 +746,18 @@
   <source>Coins</source>
   <target>Moedas</target>
 </trans-unit>
+<trans-unit id="s936767ae7145e37d">
+  <source><x id="0" equiv-text="${score.params.handsLeft}"/> hands left [$1 per hand]</source>
+  <target><x id="0" equiv-text="${score.params.handsLeft}"/> mãos restantes [$1 por mão]</target>
+</trans-unit>
+<trans-unit id="s3e0b0cebaca988dd">
+  <source>No discard used</source>
+  <target>Nenhum descarte utilizado</target>
+</trans-unit>
+<trans-unit id="s5e97f88102148eeb">
+  <source>Cancel clear saved data</source>
+  <target>Cancelar limpeza dos dados salvos</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

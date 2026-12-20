@@ -1,11 +1,34 @@
 import { PDS } from '@pure-ds/core';
 import { html, css } from 'lit';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { msg, str } from '@lit/localize';
 
 import CoreConsumer from '../core-consumer/index.js';
 import { ICONS_SPRITE } from '../../core/utils/paths.js';
+
+const renderScoreLabel = score => {
+  switch (score.id) {
+    case 'round-bonus':
+      return html`
+        <div class="score__round">
+          <span>${msg('score at least')}</span>
+          <b>
+            <scp-icon
+              sprite="${ICONS_SPRITE}"
+              icon="poker-chip-fill"
+            ></scp-icon>
+            ${score.params.targetScore}
+          </b>
+        </div>
+      `;
+    case 'hands-left':
+      return msg(str`${score.params.handsLeft} hands left [$1 per hand]`);
+    case 'no-discard':
+      return msg('No discard used');
+    default:
+      throw new Error(`Unknown round score ID: ${score.id}`);
+  }
+};
 
 const styles = PDS.createStylesheet(css`
   :host {
@@ -274,7 +297,7 @@ class SCPNextRound extends CoreConsumer {
             score => html`
               <p class="next-round__score-item surface-description">
                 <strong class="score__item-label surface-title">
-                  ${unsafeHTML(score.label)}
+                  ${renderScoreLabel(score)}
                 </strong>
                 <span class="score__item-value">
                   <scp-icon
