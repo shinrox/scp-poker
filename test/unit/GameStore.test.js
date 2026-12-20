@@ -25,6 +25,19 @@ const sell = (store, item) =>
   store.handleSell({ detail: { type: 'jokers', uuid: item.uuid } });
 
 describe('GameStore shop', () => {
+  it('accepts the modifier-style detail payload when selling', () => {
+    const store = startHolding();
+    const joker = new SuitJoker({ suit: 'h' });
+    store.player.jokers = [joker];
+    store.player.chips = 10;
+
+    store.handleSell({
+      detail: { type: 'jokers', uuid: joker.uuid },
+    });
+
+    expect(store.player.jokers).toHaveLength(0);
+  });
+
   it('sells a joker for its sell price, not the full price', () => {
     const store = startHolding();
     const joker = new SuitJoker({ suit: 'h' }); // base price 5
@@ -222,10 +235,12 @@ describe('GameStore persistence', () => {
 
   it('saveToLocalStorage writes the pokerGameState key', () => {
     store.player.chips = 77;
+    store.score.highestWin = 55;
     store.saveToLocalStorage();
 
     expect(Object.hasOwn(fakeStorage, 'pokerGameState')).toBe(true);
     const parsed = JSON.parse(fakeStorage['pokerGameState']);
     expect(parsed.player.chips).toBe(77);
+    expect(parsed.score.highestWin).toBe(55);
   });
 });

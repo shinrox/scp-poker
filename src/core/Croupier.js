@@ -124,6 +124,7 @@ class Croupier {
     this._deck.reset();
     this._graveyard = [];
     this._hand = [];
+    this._sortBy = 'rank';
     return this.shuffle();
   }
 
