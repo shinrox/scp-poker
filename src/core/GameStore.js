@@ -29,7 +29,7 @@ const COMMIT_METHODS = {
 };
 
 export class Game {
-  constructor() {
+  constructor({ rng = Math.random } = {}) {
     this.game = getGameState();
     this.player = getPlayerState();
     this.table = getTableState();
@@ -40,7 +40,7 @@ export class Game {
 
     this.subscribers = new Set();
     this._lifecycleListeners = {};
-    this._gameCroupier = new Croupier(this.game.maxHandSize);
+    this._gameCroupier = new Croupier(this.game.maxHandSize, rng);
     this._roundManager = new RoundManager();
     this._shopManager = new ShopManager();
     this._state = {

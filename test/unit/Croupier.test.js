@@ -164,4 +164,39 @@ describe('Croupier evaluateHand – Pai Gow extended hands (6–7 cards)', () =>
       c('T','h'), c('Q','h'), c('K','h'),
     ])).toBe(HandRanking.FLUSH);
   });
+
+  it.each([
+    [
+      'Full House (6 cards)',
+      [c('K','h'), c('K','d'), c('K','s'), c('3','c'), c('3','h'), c('2','d')],
+      HandRanking.FULL_HOUSE,
+    ],
+    [
+      'Full House (7 cards)',
+      [c('K','h'), c('K','d'), c('K','s'), c('3','c'), c('3','h'), c('2','d'), c('4','c')],
+      HandRanking.FULL_HOUSE,
+    ],
+    [
+      'Straight Flush (6 cards)',
+      [c('5','h'), c('6','h'), c('7','h'), c('8','h'), c('9','h'), c('K','d')],
+      HandRanking.STRAIGHT_FLUSH,
+    ],
+    [
+      'Straight Flush (7 cards)',
+      [c('5','h'), c('6','h'), c('7','h'), c('8','h'), c('9','h'), c('2','d'), c('A','c')],
+      HandRanking.STRAIGHT_FLUSH,
+    ],
+    [
+      'Royal Flush (6 cards)',
+      [c('T','h'), c('J','h'), c('Q','h'), c('K','h'), c('A','h'), c('2','d')],
+      HandRanking.ROYAL_FLUSH,
+    ],
+    [
+      'Royal Flush (7 cards)',
+      [c('T','h'), c('J','h'), c('Q','h'), c('K','h'), c('A','h'), c('2','d'), c('3','c')],
+      HandRanking.ROYAL_FLUSH,
+    ],
+  ])('%s', (_name, cards, expectedRank) => {
+    expect(rank(cards)).toBe(expectedRank);
+  });
 });
