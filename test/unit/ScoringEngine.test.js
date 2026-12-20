@@ -110,7 +110,15 @@ describe('buildRoundScores', () => {
       { score: 100, chips: 5, maxHands: 3 },
       { handsPlayed: 2, discards: 1 },
     );
+    expect(roundScores[0]).toMatchObject({
+      id: 'round-bonus',
+      params: { targetScore: 100 },
+    });
     expect(roundScores[0].chips).toBe(5);
+    expect(roundScores[1]).toMatchObject({
+      id: 'hands-left',
+      params: { handsLeft: 1 },
+    });
     expect(roundScores[1].chips).toBe(1); // 1 hand left
     expect(totalPayout).toBe(6);
   });
@@ -120,8 +128,11 @@ describe('buildRoundScores', () => {
       { score: 100, chips: 5, maxHands: 3 },
       { handsPlayed: 1, discards: 0 },
     );
-    const labels = roundScores.map(s => s.label);
-    expect(labels.some(l => l.includes('no discard'))).toBe(true);
+    expect(roundScores[2]).toEqual({
+      id: 'no-discard',
+      chips: 2,
+      params: {},
+    });
     expect(totalPayout).toBe(5 + 2 + 2); // chips + hands_left + no_discard
   });
 
