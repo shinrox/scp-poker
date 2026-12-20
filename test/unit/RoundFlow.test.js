@@ -44,9 +44,19 @@ describe('Game round flow', () => {
     expect(store.game.phase).toBe(GamePhase.DEALING);
   });
 
-  it('ends the game when the player uses all hands without meeting the target', () => {
+  it('clears prior round scores when the player loses the next round', () => {
     const store = new GameStore({ rng: () => 0 });
     store.startGame();
+    store.commit();
+    store.game.score = 1;
+
+    playFixedHand(store);
+    store.commitScoring();
+    expect(store.game.roundScores.length).toBeGreaterThan(0);
+
+    store.startNextRound();
+    expect(store.game.round).toBe(2);
+    expect(store.game.roundScores).toEqual([]);
     store.commit();
     store.game.score = Number.MAX_SAFE_INTEGER;
     store.game.maxHands = 1;
