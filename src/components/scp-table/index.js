@@ -18,7 +18,6 @@ import {
 import { styles } from './styles.js';
 import { ICONS_SPRITE } from '../../core/utils/paths.js';
 
-
 export class ViewGame extends CoreConsumer {
   static properties = {
     ...consumerProperties,
@@ -161,7 +160,9 @@ export class ViewGame extends CoreConsumer {
 
   async _runJokingAnimation(enabled) {
     const jokers = Array.from(
-      this.renderRoot.querySelectorAll('.game-table__jokers .joker__item.scoring'),
+      this.renderRoot.querySelectorAll(
+        '.game-table__jokers .joker__item.scoring',
+      ),
     );
 
     if (jokers.length === 0) {
@@ -183,21 +184,21 @@ export class ViewGame extends CoreConsumer {
     if (!container || !jokersRow) return {};
 
     const containerRect = container.getBoundingClientRect();
-    const jokersRect    = jokersRow.getBoundingClientRect();
-    const screenCenter  = containerRect.left + containerRect.width / 2;
-    const count         = cardElements.length;
-    const cardWidth     = cardElements[0]?.getBoundingClientRect().width || 90;
-    const totalWidth    = count * cardWidth;
-    let leftSpace       = Math.max(0, totalWidth - containerRect.width);
-    const centerOffset  = screenCenter - (totalWidth - leftSpace) / 2;
-    leftSpace          /= count || 1;
+    const jokersRect = jokersRow.getBoundingClientRect();
+    const screenCenter = containerRect.left + containerRect.width / 2;
+    const count = cardElements.length;
+    const cardWidth = cardElements[0]?.getBoundingClientRect().width || 90;
+    const totalWidth = count * cardWidth;
+    let leftSpace = Math.max(0, totalWidth - containerRect.width);
+    const centerOffset = screenCenter - (totalWidth - leftSpace) / 2;
+    leftSpace /= count || 1;
 
     const layout = {};
     cardElements.forEach((el, idx) => {
-      const id       = el.getAttribute('id');
+      const id = el.getAttribute('id');
       const cardRect = el.getBoundingClientRect();
       const topOffset = (containerRect.bottom - jokersRect.bottom) / 2;
-      const offsetX  = centerOffset + idx * (cardRect.width - leftSpace);
+      const offsetX = centerOffset + idx * (cardRect.width - leftSpace);
       layout[id] = {
         moveX: offsetX - cardRect.left,
         moveY: -(topOffset - cardRect.height / 2),
@@ -238,20 +239,32 @@ export class ViewGame extends CoreConsumer {
   onPlay() {
     if (!this.hasSelectedCard()) return;
     this.dispatchEvent(
-      new CustomEvent('play', { composed: true, bubbles: true, detail: { name: 'play' } }),
+      new CustomEvent('play', {
+        composed: true,
+        bubbles: true,
+        detail: { name: 'play' },
+      }),
     );
   }
 
   onDiscard() {
     if (!this.hasSelectedCard()) return;
     this.dispatchEvent(
-      new CustomEvent('discard', { composed: true, bubbles: true, detail: { name: 'discard' } }),
+      new CustomEvent('discard', {
+        composed: true,
+        bubbles: true,
+        detail: { name: 'discard' },
+      }),
     );
   }
 
   sortBy(sortBy) {
     this.dispatchEvent(
-      new CustomEvent('handsortby', { composed: true, bubbles: true, detail: { sortBy } }),
+      new CustomEvent('handsortby', {
+        composed: true,
+        bubbles: true,
+        detail: { sortBy },
+      }),
     );
   }
 
@@ -298,7 +311,11 @@ export class ViewGame extends CoreConsumer {
 
   showModal(tab) {
     this.dispatchEvent(
-      new CustomEvent('showmodal', { composed: true, bubbles: true, detail: { modal: 'help', tab } }),
+      new CustomEvent('showmodal', {
+        composed: true,
+        bubbles: true,
+        detail: { modal: 'help', tab },
+      }),
     );
   }
 
@@ -306,7 +323,11 @@ export class ViewGame extends CoreConsumer {
     ev.stopPropagation();
     ev.preventDefault();
     this.dispatchEvent(
-      new CustomEvent('quitgame', { composed: true, bubbles: true, detail: {} }),
+      new CustomEvent('quitgame', {
+        composed: true,
+        bubbles: true,
+        detail: {},
+      }),
     );
   }
 
@@ -337,7 +358,7 @@ export class ViewGame extends CoreConsumer {
   }
 
   showJokerInfo(ev) {
-    const uuid    = ev.currentTarget.getAttribute('data-uuid');
+    const uuid = ev.currentTarget.getAttribute('data-uuid');
     const popover = this.renderRoot.querySelector('#joker-info');
 
     if (this.jokerInfo?.uuid === uuid) {
@@ -364,12 +385,16 @@ export class ViewGame extends CoreConsumer {
 
   sellItem(type, uuid) {
     this.dispatchEvent(
-      new CustomEvent('sell', { bubbles: true, composed: true, detail: { uuid, type } }),
+      new CustomEvent('sell', {
+        bubbles: true,
+        composed: true,
+        detail: { uuid, type },
+      }),
     );
   }
 
   sellJoker(ev) {
-    const uuid    = ev.currentTarget.getAttribute('data-uuid');
+    const uuid = ev.currentTarget.getAttribute('data-uuid');
     const popover = this.renderRoot.querySelector('#joker-info');
 
     popover.addEventListener(
@@ -395,18 +420,32 @@ export class ViewGame extends CoreConsumer {
     return html`
       <h4>${this.jokerInfo.name}</h4>
       <div>${unsafeHTML(this.jokerInfo.description)}</div>
-      <div class="flex justify-center items-center align-center gap-sm joker__item-footer">
+      <div
+        class="flex justify-center items-center align-center gap-sm joker__item-footer"
+      >
         ${this.jokerInfo.powerUps.map(
           powerUp => html`
             <div class="joker__item-bonus">
-              <scp-power-up show-icon type=${powerUp.type} value="${powerUp.value}"></scp-power-up>
+              <scp-power-up
+                show-icon
+                type=${powerUp.type}
+                value="${powerUp.value}"
+              ></scp-power-up>
             </div>
           `,
         )}
       </div>
-      <button data-uuid=${this.jokerInfo.uuid} class="btn-primary btn-sm" @click=${this.sellJoker}>
+      <button
+        data-uuid=${this.jokerInfo.uuid}
+        class="btn-primary btn-sm"
+        @click=${this.sellJoker}
+      >
         ${msg('SELL')}
-        <scp-icon sprite="${ICONS_SPRITE}" icon="coin-vertical" size="xs"></scp-icon>
+        <scp-icon
+          sprite="${ICONS_SPRITE}"
+          icon="coin-vertical"
+          size="xs"
+        ></scp-icon>
         ${this.jokerInfo.price}
       </button>
     `;
@@ -415,19 +454,23 @@ export class ViewGame extends CoreConsumer {
   renderJokers() {
     if (this.player.jokers.length === 0) {
       return html`<div class="joker__placeholder flex items-center">
-        <scp-icon sprite="${ICONS_SPRITE}" icon="jester-hat" size="3em"></scp-icon>
+        <scp-icon
+          sprite="${ICONS_SPRITE}"
+          icon="jester-hat"
+          size="3em"
+        ></scp-icon>
       </div>`;
     }
 
     const { phase } = this.game;
-    const isJoking  = phase === 'joking';
+    const isJoking = phase === 'joking';
 
     return repeat(
       this.player.jokers,
       joker => joker.uuid,
       joker => {
         const isScoring = isJoking && joker.scoring;
-        const classes   = { scoring: isScoring };
+        const classes = { scoring: isScoring };
 
         return html`
           <div class="joker__item ${classMap(classes)}">
@@ -450,7 +493,11 @@ export class ViewGame extends CoreConsumer {
               ${joker.scores?.map(
                 score => html`
                   <div class="joker__item-bonus">
-                    <scp-power-up show-label type=${score.type} value="${score.value}"></scp-power-up>
+                    <scp-power-up
+                      show-label
+                      type=${score.type}
+                      value="${score.value}"
+                    ></scp-power-up>
                   </div>
                 `,
               )}
@@ -474,9 +521,9 @@ export class ViewGame extends CoreConsumer {
           card => card.id,
           card => {
             const classes = {
-              selected:          card.selected,
+              selected: card.selected,
               'scp-card--dealing': card.dealing,
-              scoring:           card.scoring,
+              scoring: card.scoring,
             };
 
             return html`
@@ -490,7 +537,8 @@ export class ViewGame extends CoreConsumer {
                 ?scoring=${card.scoring && phase === 'evaluating'}
                 lvl=${card.lvl}
                 phase=${phase}
-                ?disabled=${!card.selected && this.table.selectedCards === this.game.maxPlayingHand}
+                ?disabled=${!card.selected &&
+                this.table.selectedCards === this.game.maxPlayingHand}
                 label=${card.displayValue}
                 suit=${card.suit}
               ></scp-card>
@@ -503,12 +551,18 @@ export class ViewGame extends CoreConsumer {
 
   renderActions() {
     const hasSelectedCard = this.hasSelectedCard();
-    const hasDiscards     = this.player?.discardsLeft > 0;
-    const hasHands        = this.player?.handsLeft > 0;
-    const canDiscard      = hasDiscards && hasSelectedCard;
-    const canPlay         = hasHands && hasSelectedCard;
+    const hasDiscards = this.player?.discardsLeft > 0;
+    const hasHands = this.player?.handsLeft > 0;
+    const canDiscard = hasDiscards && hasSelectedCard;
+    const canPlay = hasHands && hasSelectedCard;
 
-    const isWorking = ['playing','discarding','evaluating','joking','scoring'].includes(this.game.phase);
+    const isWorking = [
+      'playing',
+      'discarding',
+      'evaluating',
+      'joking',
+      'scoring',
+    ].includes(this.game.phase);
 
     return html`
       <div class="table-hand__actions">
@@ -532,18 +586,30 @@ export class ViewGame extends CoreConsumer {
 
         <nav data-dropdown="" class="align-right" data-mode="up">
           <button class="btn-outline icon-only" title=${msg('Sort hand')}>
-            <scp-icon sprite="${ICONS_SPRITE}" icon="arrows-down-up" size="sm"></scp-icon>
+            <scp-icon
+              sprite="${ICONS_SPRITE}"
+              icon="arrows-down-up"
+              size="sm"
+            ></scp-icon>
           </button>
           <menu>
             <li>
               <a href="#" @click=${this.sortByRank}>
-                <scp-icon icon="number-square-two" sprite="${ICONS_SPRITE}" size="sm"></scp-icon>
+                <scp-icon
+                  icon="number-square-two"
+                  sprite="${ICONS_SPRITE}"
+                  size="sm"
+                ></scp-icon>
                 ${msg('Rank (R)')}
               </a>
             </li>
             <li>
               <a href="#" @click=${this.sortBySuit}>
-                <scp-icon icon="spade" sprite="${ICONS_SPRITE}" size="sm"></scp-icon>
+                <scp-icon
+                  icon="spade"
+                  sprite="${ICONS_SPRITE}"
+                  size="sm"
+                ></scp-icon>
                 ${msg('Suit (S)')}
               </a>
             </li>
@@ -555,7 +621,11 @@ export class ViewGame extends CoreConsumer {
           title=${msg('More options')}
           @click=${this.showSettingsModal}
         >
-          <scp-icon sprite="${ICONS_SPRITE}" icon="dots-three-outline-vertical" size="sm"></scp-icon>
+          <scp-icon
+            sprite="${ICONS_SPRITE}"
+            icon="dots-three-outline-vertical"
+            size="sm"
+          ></scp-icon>
         </button>
 
         <div class="game-table__deck-info">${this.renderDeck()}</div>
@@ -565,10 +635,10 @@ export class ViewGame extends CoreConsumer {
 
   renderDeck() {
     const { deck = [], deckSize } = this.croupier || {};
-    const currSize    = deck.length;
-    const sliced      = deck.slice(0, Math.ceil(currSize * 0.2));
-    const count       = sliced.length;
-    const half        = Math.floor(count / 2);
+    const currSize = deck.length;
+    const sliced = deck.slice(0, Math.ceil(currSize * 0.2));
+    const count = sliced.length;
+    const half = Math.floor(count / 2);
     const coverOffset = count - half;
 
     return html`
@@ -579,16 +649,25 @@ export class ViewGame extends CoreConsumer {
           (_, idx) => {
             const offset = idx - half;
             return html`<scp-card
-              disabled placeholder suit="back"
-              id="deck-${idx}" value="back"
-              card-x="${offset}px" card-y="-${offset}px"
+              disabled
+              placeholder
+              suit="back"
+              id="deck-${idx}"
+              value="back"
+              card-x="${offset}px"
+              card-y="-${offset}px"
             ></scp-card>`;
           },
         )}
         <scp-card
-          class="deck-cover" suit="back" id="deck" value="cover" icon
+          class="deck-cover"
+          suit="back"
+          id="deck"
+          value="cover"
+          icon
           @cardselected=${this.showDeckModal}
-          card-x="${coverOffset}px" card-y="-${coverOffset}px"
+          card-x="${coverOffset}px"
+          card-y="-${coverOffset}px"
         ></scp-card>
       </div>
       <div class="game-table__deck-cards">${currSize}/${deckSize}</div>
@@ -599,12 +678,17 @@ export class ViewGame extends CoreConsumer {
     const tipClass = this.table.selectedCards ? 'hide' : 'show';
 
     return html`
-      <main class="game-table__content surface-elevated ${this.game.phase.toLowerCase()}">
+      <main
+        class="game-table__content surface-elevated ${this.game.phase.toLowerCase()}"
+      >
         <div class="game-table__header">
           <div class="game-table__jokers shadow-md surface-subtle">
             ${this.renderJokers()}
           </div>
-          <span>${this.player.jokers.length || 0}/${this.game.maxPlayerJokers}</span>
+          <span
+            >${this.player.jokers.length || 0}/${this.game
+              .maxPlayerJokers}</span
+          >
           <div
             id="joker-info"
             class="card"
@@ -618,7 +702,9 @@ export class ViewGame extends CoreConsumer {
         </div>
 
         <div class="game-table__hand-area">
-          <div class="none-selected ${tipClass}"><span>${msg('select cards')}</span></div>
+          <div class="none-selected ${tipClass}">
+            <span>${msg('select cards')}</span>
+          </div>
           ${this.renderCards()}
           <span>${this.table.hand?.length}/${this.game.maxHandSize}</span>
         </div>

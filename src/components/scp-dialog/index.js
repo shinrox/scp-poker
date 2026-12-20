@@ -2,7 +2,6 @@ import { PDS } from '@pure-ds/core';
 import { LitElement, html, css, nothing } from 'lit';
 import { ICONS_SPRITE } from '../../core/utils/paths.js';
 
-
 const styles = PDS.createStylesheet(css`
   dialog {
     --animation-in-settings: 500ms cubic-bezier(0.25, 0, 0.3, 1) normal;
@@ -125,7 +124,7 @@ class SCPModal extends LitElement {
   static properties = {
     hideClose: { type: Boolean, attribute: 'hide-close' },
     noCancel: { type: Boolean, attribute: 'no-cancel' },
-    size: { type: String, attribute: true }
+    size: { type: String, attribute: true },
   };
 
   async connectedCallback() {
@@ -144,11 +143,7 @@ class SCPModal extends LitElement {
           class="btn-outline icon-only close-button btn-sm"
           @click="${this.closeModal}"
         >
-          <scp-icon
-            sprite="${ICONS_SPRITE}"
-            icon="x"
-            size="md"
-          ></scp-icon>
+          <scp-icon sprite="${ICONS_SPRITE}" icon="x" size="md"></scp-icon>
         </button>`
       : nothing;
   }
@@ -178,7 +173,11 @@ class SCPModal extends LitElement {
   render() {
     const closedby = this.noCancel ? 'none' : 'any';
     return html`
-      <dialog class="surface-overlay ${this.size ?? ''}" closedby="${closedby}" id="dialog">
+      <dialog
+        class="surface-overlay ${this.size ?? ''}"
+        closedby="${closedby}"
+        id="dialog"
+      >
         <div class="dialog__header">
           <div class="dialog__header-content">
             <slot name="header" class="dialog__header--slot"></slot>

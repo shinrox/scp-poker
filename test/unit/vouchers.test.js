@@ -7,7 +7,14 @@ import { ShopDiscount } from '../../src/core/vouchers/shop-discount.js';
 import { ShopItemsUpgrade } from '../../src/core/vouchers/shop-items-upgrade.js';
 
 const gameCtx = (overrides = {}) => ({
-  game: { maxHands: 1, maxDiscards: 4, maxHandSize: 7, maxPlayingHand: 7, maxShopJokers: 2, ...overrides },
+  game: {
+    maxHands: 1,
+    maxDiscards: 4,
+    maxHandSize: 7,
+    maxPlayingHand: 7,
+    maxShopJokers: 2,
+    ...overrides,
+  },
   table: {},
   player: {},
 });

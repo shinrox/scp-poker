@@ -77,9 +77,15 @@ describe('Deck', () => {
 describe('Deck shuffle', () => {
   it('keeps all 52 cards with the same ids after shuffle', () => {
     const deck = new Deck();
-    const idsBefore = deck.getDeck().map(c => c.id).sort();
+    const idsBefore = deck
+      .getDeck()
+      .map(c => c.id)
+      .sort();
     deck.shuffle();
-    const idsAfter = deck.getDeck().map(c => c.id).sort();
+    const idsAfter = deck
+      .getDeck()
+      .map(c => c.id)
+      .sort();
     expect(idsAfter).toEqual(idsBefore);
   });
 
@@ -90,7 +96,9 @@ describe('Deck shuffle', () => {
     const b = new Deck();
     a.shuffle(zeroRng);
     b.shuffle(zeroRng);
-    expect(a.getDeck().map(c => c.value)).toEqual(b.getDeck().map(c => c.value));
+    expect(a.getDeck().map(c => c.value)).toEqual(
+      b.getDeck().map(c => c.value),
+    );
   });
 });
 

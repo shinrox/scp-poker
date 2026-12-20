@@ -3,7 +3,6 @@ import { css, html, LitElement } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { ICONS_SPRITE, BASE_URL } from '../../core/utils/paths.js';
 
-
 const styles = PDS.createStylesheet(css`
   :host {
     display: grid;
@@ -53,7 +52,9 @@ const styles = PDS.createStylesheet(css`
         display: inline-block;
         opacity: 0.75;
         transition: opacity 0.2s;
-        &:hover { opacity: 1; }
+        &:hover {
+          opacity: 1;
+        }
       }
 
       .license-link {
@@ -149,11 +150,7 @@ export class ViewStart extends LitElement {
     return html`
       <h4 class="game-title">
         <span>S.C.P. P</span>
-        <scp-icon
-          sprite="${ICONS_SPRITE}"
-          icon="scp"
-          size="1em"
-        ></scp-icon>
+        <scp-icon sprite="${ICONS_SPRITE}" icon="scp" size="1em"></scp-icon>
         <span>KER</span>
       </h4>
 
@@ -191,11 +188,7 @@ export class ViewStart extends LitElement {
           data-shortchut="m"
           @click=${this.showSettings}
         >
-          <scp-icon
-            sprite="${ICONS_SPRITE}"
-            icon="gear"
-            size="1em"
-          ></scp-icon>
+          <scp-icon sprite="${ICONS_SPRITE}" icon="gear" size="1em"></scp-icon>
           (M)
         </button>
       </div>
@@ -208,12 +201,24 @@ export class ViewStart extends LitElement {
           rel="noopener noreferrer"
           title=${msg('Buy me a coffee')}
         >
-          <img src="${BASE_URL}icons/bmc-button.svg" alt="Buy me a coffee" class="bmc-img" />
+          <img
+            src="${BASE_URL}icons/bmc-button.svg"
+            alt="Buy me a coffee"
+            class="bmc-img"
+          />
         </a>
         <p>
           &copy; ${new Date().getFullYear()} JS.G |
           ${msg('All rights reserved')} |
-          <a class="license-link" href="#" @click=${(e) => { e.preventDefault(); this.showInfo(); }}>${msg('license')}</a>
+          <a
+            class="license-link"
+            href="#"
+            @click=${e => {
+              e.preventDefault();
+              this.showInfo();
+            }}
+            >${msg('license')}</a
+          >
         </p>
       </div>
     `;

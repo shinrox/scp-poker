@@ -67,5 +67,3 @@ export class ShopManager {
     return filterValidItems(this._vouchers, shopLvl, maxShopVouchers);
   }
 }
-
-

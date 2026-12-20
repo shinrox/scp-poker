@@ -5,7 +5,9 @@ import { createJokers } from '../../core/jokers/index.js';
 import { isSeen } from '../../core/utils/seenItems.js';
 
 const styles = PDS.createStylesheet(css`
-  :host { display: block; }
+  :host {
+    display: block;
+  }
 
   .group {
     margin-bottom: var(--spacing-5);
@@ -48,7 +50,11 @@ class SCPJokersList extends LitElement {
 
   async connectedCallback() {
     super.connectedCallback();
-    await PDS.adoptLayers(this.shadowRoot, ['tokens', 'primitives', 'components', 'utilities'], [styles]);
+    await PDS.adoptLayers(
+      this.shadowRoot,
+      ['tokens', 'primitives', 'components', 'utilities'],
+      [styles],
+    );
   }
 
   _grouped() {
@@ -66,17 +72,29 @@ class SCPJokersList extends LitElement {
     return html`
       ${Object.entries(groups)
         .sort(([a], [b]) => Number(a) - Number(b))
-        .map(([quality, jokers]) => html`
-          <div class="group">
-            <p class="group__title">${(QUALITY_LABELS[quality] || QUALITY_LABELS[0])()}</p>
-            <div class="items-grid">
-              ${jokers.map(j => {
-                const item = isSeen(j) ? j : Object.assign(Object.create(j), { _catalog_unknown: true });
-                return html`<scp-shop-item .item=${item} mode="catalog" item-type="jokers"></scp-shop-item>`;
-              })}
+        .map(
+          ([quality, jokers]) => html`
+            <div class="group">
+              <p class="group__title">
+                ${(QUALITY_LABELS[quality] || QUALITY_LABELS[0])()}
+              </p>
+              <div class="items-grid">
+                ${jokers.map(j => {
+                  const item = isSeen(j)
+                    ? j
+                    : Object.assign(Object.create(j), {
+                        _catalog_unknown: true,
+                      });
+                  return html`<scp-shop-item
+                    .item=${item}
+                    mode="catalog"
+                    item-type="jokers"
+                  ></scp-shop-item>`;
+                })}
+              </div>
             </div>
-          </div>
-        `)}
+          `,
+        )}
     `;
   }
 }

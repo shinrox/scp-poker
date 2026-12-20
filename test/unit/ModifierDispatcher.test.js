@@ -25,7 +25,10 @@ describe('dispatchModifiers', () => {
       }),
     };
     dispatchModifiers('onEvaluated', [modifier], {}, apply);
-    expect(apply).toHaveBeenCalledWith('update', { base: 'table', data: { currentMult: 10 } });
+    expect(apply).toHaveBeenCalledWith('update', {
+      base: 'table',
+      data: { currentMult: 10 },
+    });
   });
 
   it('returns list of applied action data', () => {

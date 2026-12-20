@@ -5,7 +5,6 @@ import { classMap } from 'lit/directives/class-map.js';
 import { styles } from './styles.js';
 import { ICONS_SPRITE } from '../../core/utils/paths.js';
 
-
 export class SCPCard extends LitElement {
   static properties = {
     label: { type: String },
@@ -94,12 +93,11 @@ export class SCPCard extends LitElement {
   renderLabel() {
     if (this.icon) {
       return html`<scp-icon
-        sprite="${ICONS_SPRITE}"
-        size="lg"
-        icon="scp"
-      ></scp-icon>
-      <span class="sr-only">cover-icon</span>
-      `;
+          sprite="${ICONS_SPRITE}"
+          size="lg"
+          icon="scp"
+        ></scp-icon>
+        <span class="sr-only">cover-icon</span> `;
     }
 
     return this.label;
@@ -111,7 +109,11 @@ export class SCPCard extends LitElement {
         class="scp-card__info surface-overlay ${this.phase}"
         @transitionend=${this.scoreAnimationEnd}
       >
-        <scp-power-up show-label type="chips" value="+${this.chips}"></scp-power-up>
+        <scp-power-up
+          show-label
+          type="chips"
+          value="+${this.chips}"
+        ></scp-power-up>
       </div>
     `;
   }

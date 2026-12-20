@@ -1,8 +1,9 @@
-import { msg, str } from '@lit/localize';
+import { msg } from '@lit/localize';
 import Joker from './base.js';
 
 export class CardUpgradeJoker extends Joker {
   id = 'card-upgrade';
+
   bonusChips = 5;
 
   quality = 1;

@@ -3,6 +3,7 @@ import Joker from './base.js';
 
 export class LowestHandRankJoker extends Joker {
   id = 'lowest-hand';
+
   bonusMultiplier = 2;
 
   icon = 'raised-fist';

@@ -24,13 +24,16 @@ describe('computeHandChips', () => {
     const hand = [
       { ...card('A', 'h', 11), scoring: true },
       { ...card('K', 'h', 10), scoring: true },
-      { ...card('2', 'd', 2),  scoring: false },
+      { ...card('2', 'd', 2), scoring: false },
     ];
     expect(computeHandChips(hand)).toBe(21);
   });
 
   it('returns 0 when no scoring cards', () => {
-    const hand = [card('A', 'h', 11), card('K', 'h', 10)].map(c => ({ ...c, scoring: false }));
+    const hand = [card('A', 'h', 11), card('K', 'h', 10)].map(c => ({
+      ...c,
+      scoring: false,
+    }));
     expect(computeHandChips(hand)).toBe(0);
   });
 });
@@ -79,8 +82,13 @@ describe('resolveScoringCards', () => {
       rank: HandRanking.ONE_PAIR,
       values: [
         null,
-        [{ suit: 'h', value: 'K' }, { suit: 'd', value: 'K' }],
-        null, null, null,
+        [
+          { suit: 'h', value: 'K' },
+          { suit: 'd', value: 'K' },
+        ],
+        null,
+        null,
+        null,
       ],
     };
 

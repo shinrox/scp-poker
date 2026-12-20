@@ -84,6 +84,14 @@
     "vitest": "^5.1.2"
   },
   "eslintConfig": {
+    "ignorePatterns": [
+      "src/generated/**"
+    ],
+    "env": {
+      "browser": true,
+      "node": true,
+      "es2021": true
+    },
     "extends": [
       "@open-wc",
       "prettier"
@@ -92,11 +100,13 @@
       "import/no-extraneous-dependencies": [
         "error",
         {
-          "devDependencies": false,
+          "devDependencies": true,
           "optionalDependencies": false,
           "peerDependencies": false
         }
       ],
+      "class-methods-use-this": "off",
+      "no-plusplus": "off",
       "no-restricted-globals": [
         "error",
         "event",

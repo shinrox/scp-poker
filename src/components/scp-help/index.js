@@ -4,7 +4,6 @@ import { msg } from '@lit/localize';
 import CoreConsumer from '../core-consumer/index.js';
 import { ICONS_SPRITE } from '../../core/utils/paths.js';
 
-
 const styles = PDS.createStylesheet(css`
   :host {
     display: block;
@@ -61,16 +60,18 @@ class SCPHelp extends CoreConsumer {
   get buttons() {
     const isGame = window.location.pathname.includes('/game');
     const all = [
-      { label: msg('Info (I)'),       tab: 'info',      icon: 'info' },
-      { label: msg('How to Play'),    tab: 'howtoplay', icon: 'question' },
-      { label: msg('Deck (D)'),       tab: 'deck',      icon: 'card-stack' },
-      { label: msg('Hands (H)'),      tab: 'hands',     icon: 'hand' },
-      { label: msg('Jokers (J)'),     tab: 'jokers',    icon: 'jester-hat' },
-      { label: msg('Vouchers'),       tab: 'vouchers',  icon: 'coin-vertical' },
-      { label: msg('Settings (M)'),   tab: 'settings',  icon: 'gear' },
+      { label: msg('Info (I)'), tab: 'info', icon: 'info' },
+      { label: msg('How to Play'), tab: 'howtoplay', icon: 'question' },
+      { label: msg('Deck (D)'), tab: 'deck', icon: 'card-stack' },
+      { label: msg('Hands (H)'), tab: 'hands', icon: 'hand' },
+      { label: msg('Jokers (J)'), tab: 'jokers', icon: 'jester-hat' },
+      { label: msg('Vouchers'), tab: 'vouchers', icon: 'coin-vertical' },
+      { label: msg('Settings (M)'), tab: 'settings', icon: 'gear' },
     ];
     if (isGame) return all;
-    return all.filter(b => b.tab === 'info' || b.tab === 'howtoplay' || b.tab === 'settings');
+    return all.filter(
+      b => b.tab === 'info' || b.tab === 'howtoplay' || b.tab === 'settings',
+    );
   }
 
   async connectedCallback() {
@@ -105,7 +106,9 @@ class SCPHelp extends CoreConsumer {
     if (inner) {
       inner.close();
     }
-    this.dispatchEvent(new CustomEvent('quitgame', { bubbles: true, composed: true }));
+    this.dispatchEvent(
+      new CustomEvent('quitgame', { bubbles: true, composed: true }),
+    );
   }
 
   changeTab(ev) {
@@ -142,26 +145,39 @@ class SCPHelp extends CoreConsumer {
         const isGame = window.location.pathname.includes('/game');
         return html`
           <scp-settings></scp-settings>
-          ${isGame ? html`
-            <button
-              class="btn-outline settings__quit"
-              type="button"
-              @click=${() => {
-                self.closeModal();
-                self.dispatchEvent(new CustomEvent('restartgame', { bubbles: true, composed: true }));
-              }}
-            >
-              <scp-icon sprite="${ICONS_SPRITE}" icon="arrows-clockwise" size="1em"></scp-icon>
-              ${msg('Restart')}
-            </button>
-            <button
-              class="btn-outline settings__quit"
-              type="button"
-              @click=${() => { self.quitAndClose(); }}
-            >
-              ${msg('Quit')}
-            </button>
-          ` : ''}
+          ${isGame
+            ? html`
+                <button
+                  class="btn-outline settings__quit"
+                  type="button"
+                  @click=${() => {
+                    self.closeModal();
+                    self.dispatchEvent(
+                      new CustomEvent('restartgame', {
+                        bubbles: true,
+                        composed: true,
+                      }),
+                    );
+                  }}
+                >
+                  <scp-icon
+                    sprite="${ICONS_SPRITE}"
+                    icon="arrows-clockwise"
+                    size="1em"
+                  ></scp-icon>
+                  ${msg('Restart')}
+                </button>
+                <button
+                  class="btn-outline settings__quit"
+                  type="button"
+                  @click=${() => {
+                    self.quitAndClose();
+                  }}
+                >
+                  ${msg('Quit')}
+                </button>
+              `
+            : ''}
         `;
       },
     };
@@ -181,7 +197,9 @@ class SCPHelp extends CoreConsumer {
         ({ label, tab, icon }) => html`
           <button
             key=${tab}
-            class="icon-only ${this.activeModalTab === tab ? 'btn-primary' : 'btn-outline'}"
+            class="icon-only ${this.activeModalTab === tab
+              ? 'btn-primary'
+              : 'btn-outline'}"
             data-tab=${tab}
             title=${label}
             aria-label=${label}

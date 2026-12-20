@@ -5,7 +5,9 @@ import { createVouchers } from '../../core/vouchers/index.js';
 import { isSeen } from '../../core/utils/seenItems.js';
 
 const styles = PDS.createStylesheet(css`
-  :host { display: block; }
+  :host {
+    display: block;
+  }
 
   .group {
     margin-bottom: var(--spacing-5);
@@ -48,7 +50,11 @@ class SCPVouchersList extends LitElement {
 
   async connectedCallback() {
     super.connectedCallback();
-    await PDS.adoptLayers(this.shadowRoot, ['tokens', 'primitives', 'components', 'utilities'], [styles]);
+    await PDS.adoptLayers(
+      this.shadowRoot,
+      ['tokens', 'primitives', 'components', 'utilities'],
+      [styles],
+    );
   }
 
   _grouped() {
@@ -66,17 +72,29 @@ class SCPVouchersList extends LitElement {
     return html`
       ${Object.entries(groups)
         .sort(([a], [b]) => Number(a) - Number(b))
-        .map(([quality, vouchers]) => html`
-          <div class="group">
-            <p class="group__title">${(QUALITY_LABELS[quality] || QUALITY_LABELS[0])()}</p>
-            <div class="items-grid">
-              ${vouchers.map(v => {
-                const item = isSeen(v) ? v : Object.assign(Object.create(v), { _catalog_unknown: true });
-                return html`<scp-shop-item .item=${item} mode="catalog" item-type="vouchers"></scp-shop-item>`;
-              })}
+        .map(
+          ([quality, vouchers]) => html`
+            <div class="group">
+              <p class="group__title">
+                ${(QUALITY_LABELS[quality] || QUALITY_LABELS[0])()}
+              </p>
+              <div class="items-grid">
+                ${vouchers.map(v => {
+                  const item = isSeen(v)
+                    ? v
+                    : Object.assign(Object.create(v), {
+                        _catalog_unknown: true,
+                      });
+                  return html`<scp-shop-item
+                    .item=${item}
+                    mode="catalog"
+                    item-type="vouchers"
+                  ></scp-shop-item>`;
+                })}
+              </div>
             </div>
-          </div>
-        `)}
+          `,
+        )}
     `;
   }
 }

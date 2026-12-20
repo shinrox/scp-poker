@@ -2,8 +2,12 @@
 import { vi } from 'vitest';
 
 vi.mock('@lit/localize', () => ({
-  msg: (val) => (typeof val === 'string' ? val : val?.strings?.join('') ?? String(val)),
+  msg: val =>
+    typeof val === 'string' ? val : (val?.strings?.join('') ?? String(val)),
   str: (strings, ...values) => ({ strings, values, strTag: true }),
   updateWhenLocaleChanges: () => {},
-  configureLocalization: () => ({ getLocale: () => 'en', setLocale: async () => {} }),
+  configureLocalization: () => ({
+    getLocale: () => 'en',
+    setLocale: async () => {},
+  }),
 }));

@@ -13,10 +13,10 @@ export const HandRanking = {
 
   // Extended Pai Gow hands (unlocked when maxPlayingHand >= 6 or 7)
   // These map directly to pokersolver's paigowpokerfull ranks (rank - 1 offset)
-  THREE_PAIR: 10,              // Three pairs in 6+ cards  (solver rank 4)
-  THREE_OF_A_KIND_TWO_PAIR: 11,// Trips + two pair (solver rank 7)
-  TWO_THREE_OF_A_KIND: 12,     // Two separate trips      (solver rank 8)
-  FOUR_OF_A_KIND_PAIR: 13,     // Four of a kind + pair+  (solver rank 13)
+  THREE_PAIR: 10, // Three pairs in 6+ cards  (solver rank 4)
+  THREE_OF_A_KIND_TWO_PAIR: 11, // Trips + two pair (solver rank 7)
+  TWO_THREE_OF_A_KIND: 12, // Two separate trips      (solver rank 8)
+  FOUR_OF_A_KIND_PAIR: 13, // Four of a kind + pair+  (solver rank 13)
 };
 
 export const HandRankingNames = {
@@ -324,7 +324,8 @@ export const getPayoutTable = () => ({
     multiplier: 10,
     timesPlayed: 0,
     upgrade: [40, 5],
-    description: 'Four of a kind with a pair or better. Requires 6+ cards played.',
+    description:
+      'Four of a kind with a pair or better. Requires 6+ cards played.',
     lvl: 1,
   },
 });

@@ -2,13 +2,14 @@ import { msg, str } from '@lit/localize';
 import Joker from './base.js';
 import { ICONS_SPRITE } from '../utils/paths.js';
 
-
 export class SuitJoker extends Joker {
   suit;
 
   bonusMultiplier = 3;
 
-  get id() { return `suit-${this.suit}`; }
+  get id() {
+    return `suit-${this.suit}`;
+  }
 
   get icon() {
     return `suit-${this.suit}`;
@@ -47,9 +48,9 @@ export class SuitJoker extends Joker {
       c: 'Clubs',
       s: 'Spades',
       h: 'Hearts',
-    }
+    };
 
-    return names[this.suit] || ''
+    return names[this.suit] || '';
   }
 
   get name() {

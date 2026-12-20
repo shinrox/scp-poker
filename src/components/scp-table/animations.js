@@ -19,15 +19,15 @@ import gsap from 'gsap';
 // Timing (seconds)
 // ---------------------------------------------------------------------------
 
-const DEAL_DURATION     = 0.5;
-const DEAL_STAGGER      = 0.1;
-const DISCARD_DURATION  = 0.5;
-const DISCARD_STAGGER   = 0.08;
-const PLAY_DURATION     = 0.5;
-const PLAY_STAGGER      = 0.25;
-const EVAL_DURATION     = 0.6;   // up only, no yoyo
-const EVAL_STAGGER      = 0.3;
-const JOKER_DURATION    = 1.0;   // per joker, sequential
+const DEAL_DURATION = 0.5;
+const DEAL_STAGGER = 0.1;
+const DISCARD_DURATION = 0.5;
+const DISCARD_STAGGER = 0.08;
+const PLAY_DURATION = 0.5;
+const PLAY_STAGGER = 0.25;
+const EVAL_DURATION = 0.6; // up only, no yoyo
+const EVAL_STAGGER = 0.3;
+const JOKER_DURATION = 1.0; // per joker, sequential
 
 // ---------------------------------------------------------------------------
 // Deal — cards enter from the right (off-screen deck position)
@@ -205,11 +205,11 @@ export function animateJokers(jokerElements, enabled) {
         el,
         {
           keyframes: [
-            { rotation: 0,  duration: 0 },
-            { rotation: 2,  duration: JOKER_DURATION * 0.25 },
+            { rotation: 0, duration: 0 },
+            { rotation: 2, duration: JOKER_DURATION * 0.25 },
             { rotation: -2, duration: JOKER_DURATION * 0.25 },
-            { rotation: 2,  duration: JOKER_DURATION * 0.25 },
-            { rotation: 0,  duration: JOKER_DURATION * 0.25 },
+            { rotation: 2, duration: JOKER_DURATION * 0.25 },
+            { rotation: 0, duration: JOKER_DURATION * 0.25 },
           ],
           ease: 'none',
           transformOrigin: 'center bottom',
