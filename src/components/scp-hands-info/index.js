@@ -4,7 +4,6 @@ import { msg } from '@lit/localize';
 import CoreConsumer from '../core-consumer/index.js';
 import { ICONS_SPRITE } from '../../core/utils/paths.js';
 
-
 const styles = PDS.createStylesheet(css`
   :host {
     display: block;
@@ -42,10 +41,7 @@ class SCPHandsInfo extends CoreConsumer {
           <td class="text-center">
             <span class="badge badge-outline badge-primary badge-xl">
               <span class="badge badge-info badge-lg">${hand.score}</span>
-              <scp-icon
-                sprite="${ICONS_SPRITE}"
-                icon="x"
-              ></scp-icon>
+              <scp-icon sprite="${ICONS_SPRITE}" icon="x"></scp-icon>
               <span class="badge badge-danger badge-lg">
                 ${hand.multiplier}
               </span>

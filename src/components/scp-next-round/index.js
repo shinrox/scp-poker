@@ -7,7 +7,6 @@ import { msg, str } from '@lit/localize';
 import CoreConsumer from '../core-consumer/index.js';
 import { ICONS_SPRITE } from '../../core/utils/paths.js';
 
-
 const styles = PDS.createStylesheet(css`
   :host {
     display: block;
@@ -247,20 +246,24 @@ class SCPNextRound extends CoreConsumer {
       `;
     }
     const mode = tab === 'inventory' ? 'inventory' : 'shop';
-    return repeat(items, (item) => item.id, item => {
-      const buyEnabled = canBuy && !item.sold
-      const hasChips = item.price <= this.player.chips;
-      const noBuy = !buyEnabled || !hasChips
+    return repeat(
+      items,
+      item => item.id,
+      item => {
+        const buyEnabled = canBuy && !item.sold;
+        const hasChips = item.price <= this.player.chips;
+        const noBuy = !buyEnabled || !hasChips;
 
-      return html`
-        <scp-shop-item
-          .item=${item}
-          mode=${mode}
-          item-type=${type}
-          ?no-buy=${noBuy}
-        ></scp-shop-item>
-      `
-    })
+        return html`
+          <scp-shop-item
+            .item=${item}
+            mode=${mode}
+            item-type=${type}
+            ?no-buy=${noBuy}
+          ></scp-shop-item>
+        `;
+      },
+    );
   }
 
   renderScore() {
@@ -288,10 +291,7 @@ class SCPNextRound extends CoreConsumer {
       <div class="next-round__score-footer">
         <button class="btn-primary" type="button" @click=${this.showShop}>
           ${msg('CASH OUT')}
-          <scp-icon
-            sprite="${ICONS_SPRITE}"
-            icon="coins"
-          ></scp-icon>
+          <scp-icon sprite="${ICONS_SPRITE}" icon="coins"></scp-icon>
           ${this.game.totalPayout}
         </button>
       </div>

@@ -5,7 +5,6 @@ import { msg } from '@lit/localize';
 import CoreConsumer from '../core-consumer/index.js';
 import { ICONS_SPRITE } from '../../core/utils/paths.js';
 
-
 const styles = PDS.createStylesheet(css`
   :host {
     display: block;
@@ -104,8 +103,15 @@ const styles = PDS.createStylesheet(css`
     align-items: center;
     grid-template-columns: 1fr auto;
 
-    h4 { grid-column: 1 / -1; grid-row: 1; }
-    .header__icon { justify-self: flex-end; grid-column: 2; grid-row: 1; }
+    h4 {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+    .header__icon {
+      justify-self: flex-end;
+      grid-column: 2;
+      grid-row: 1;
+    }
   }
 
   .game-over__footer {
@@ -210,12 +216,15 @@ class SCPGameOver extends CoreConsumer {
 
     return html`
       <div class="game-over__container-content surface-elevated">
-
         <!-- Best Hand — full width -->
         <div class="stat-row stat-row--wide">
           <span class="stat-label">${msg('Best Hand')}</span>
           <span class="stat-value">
-            <scp-icon sprite="${ICONS_SPRITE}" icon="coin-vertical" size="sm"></scp-icon>
+            <scp-icon
+              sprite="${ICONS_SPRITE}"
+              icon="coin-vertical"
+              size="sm"
+            ></scp-icon>
             ${bestScore}
           </span>
         </div>
@@ -256,7 +265,11 @@ class SCPGameOver extends CoreConsumer {
             <div class="stat-row">
               <span class="stat-label">${msg('Money Spent')}</span>
               <span class="stat-value">
-                <scp-icon sprite="${ICONS_SPRITE}" icon="coin-vertical" size="sm"></scp-icon>
+                <scp-icon
+                  sprite="${ICONS_SPRITE}"
+                  icon="coin-vertical"
+                  size="sm"
+                ></scp-icon>
                 ${moneySpent}
               </span>
             </div>
@@ -266,10 +279,13 @@ class SCPGameOver extends CoreConsumer {
             </div>
           </div>
           <div class="death-icon">
-            <scp-icon sprite="${ICONS_SPRITE}" icon="smiley-x-eyes" size="5em"></scp-icon>
+            <scp-icon
+              sprite="${ICONS_SPRITE}"
+              icon="smiley-x-eyes"
+              size="5em"
+            ></scp-icon>
           </div>
         </div>
-
       </div>
     `;
   }
@@ -298,9 +314,7 @@ class SCPGameOver extends CoreConsumer {
         <div slot="header" class="game-over__header">
           ${this.renderHeader()}
         </div>
-        <div class="game-over__container">
-          ${this.renderScore()}
-        </div>
+        <div class="game-over__container">${this.renderScore()}</div>
         <div class="game-over__footer">
           <button class="btn-outline" type="button" @click=${this.quitGame}>
             ${msg('QUIT')}

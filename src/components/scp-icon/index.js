@@ -82,18 +82,18 @@ class SCPIcon extends HTMLElement {
     this.#abortController = new AbortController();
     const { signal } = this.#abortController;
 
-    const icon   = this.getAttribute('icon') || '';
+    const icon = this.getAttribute('icon') || '';
     const sprite = this.getAttribute('sprite') || `${ICONS_SPRITE}`;
-    const size   = this._resolveSize(this.getAttribute('size'));
+    const size = this._resolveSize(this.getAttribute('size'));
     const rotate = this.getAttribute('rotate') || '0';
-    const label  = this.getAttribute('label');
+    const label = this.getAttribute('label');
 
     loadSprite(sprite).then(map => {
       if (signal.aborted) return;
 
-      const entry     = map.get(icon);
-      const viewBox   = entry?.viewBox ?? '0 0 256 256';
-      const content   = entry?.content ?? '';
+      const entry = map.get(icon);
+      const viewBox = entry?.viewBox ?? '0 0 256 256';
+      const content = entry?.content ?? '';
       const transform = rotate !== '0' ? `rotate(${rotate}deg)` : 'none';
       const ariaAttrs = label
         ? `role="img" aria-label="${label}"`

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import Game from '../../src/core/GameStore.js';
+import { Game } from '../../src/core/GameStore.js';
 import { SuitJoker } from '../../src/core/jokers/suit.js';
 import { GamePhase } from '../../src/core/state/index.js';
 
@@ -219,15 +219,20 @@ describe('GameStore persistence', () => {
   beforeEach(() => {
     fakeStorage = {};
     globalThis.localStorage = {
-      getItem: key => (Object.hasOwn(fakeStorage, key) ? fakeStorage[key] : null),
-      setItem: (key, value) => { fakeStorage[key] = value; },
-      removeItem: key => { delete fakeStorage[key]; },
+      getItem: key =>
+        Object.hasOwn(fakeStorage, key) ? fakeStorage[key] : null,
+      setItem: (key, value) => {
+        fakeStorage[key] = value;
+      },
+      removeItem: key => {
+        delete fakeStorage[key];
+      },
     };
     store = new Game();
   });
 
   it('loadFromLocalStorage with invalid JSON does not throw and leaves chips unchanged', () => {
-    fakeStorage['pokerGameState'] = 'NOT_VALID_JSON{{{';
+    fakeStorage.pokerGameState = 'NOT_VALID_JSON{{{';
     store.player.chips = 42;
 
     expect(() => store.loadFromLocalStorage()).not.toThrow();
@@ -241,7 +246,7 @@ describe('GameStore persistence', () => {
       score: {},
       ui: {},
     };
-    fakeStorage['pokerGameState'] = JSON.stringify(saveData);
+    fakeStorage.pokerGameState = JSON.stringify(saveData);
 
     store.loadFromLocalStorage();
 
@@ -270,7 +275,7 @@ describe('GameStore persistence', () => {
     store.saveToLocalStorage();
 
     expect(Object.hasOwn(fakeStorage, 'pokerGameState')).toBe(true);
-    const parsed = JSON.parse(fakeStorage['pokerGameState']);
+    const parsed = JSON.parse(fakeStorage.pokerGameState);
     expect(parsed.player.chips).toBe(77);
     expect(parsed.score.highestWin).toBe(55);
   });

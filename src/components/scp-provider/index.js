@@ -7,7 +7,6 @@ import { config } from '../../views/config.js';
 import { BASE_URL } from '../../core/utils/paths.js';
 import { checkConsent } from '../../core/tracking/index.js';
 
-
 import {
   gameContext,
   playerContext,

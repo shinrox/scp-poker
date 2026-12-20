@@ -92,7 +92,10 @@ class SCPSettings extends CoreConsumer {
           >
             ${allLocales.map(
               locale => html`
-                <option value=${locale} ?selected=${locale === this.activeLocale}>
+                <option
+                  value=${locale}
+                  ?selected=${locale === this.activeLocale}
+                >
                   ${LOCALE_LABELS[locale] || locale}
                 </option>
               `,
@@ -115,31 +118,67 @@ class SCPSettings extends CoreConsumer {
             @change=${this._onAnalyticsToggle}
           />
         </div>
-        ${this._analyticsChanged ? html`
-          <p class="settings__hint">${msg('Reload the page to apply tracking changes.')}</p>
-        ` : ''}
+        ${this._analyticsChanged
+          ? html`
+              <p class="settings__hint">
+                ${msg('Reload the page to apply tracking changes.')}
+              </p>
+            `
+          : ''}
         <div class="settings__field">
-          <button class="btn-danger settings__clear" type="button" @click=${this._onClearData}>
+          <button
+            class="btn-danger settings__clear"
+            type="button"
+            @click=${this._onClearData}
+          >
             ${msg('Clear saved data')}
           </button>
         </div>
       </div>
 
-      ${this._confirmOpen ? html`
-        <div class="settings__confirm-backdrop" @click=${this._onCancelClear}>
-          <div class="settings__confirm" role="alertdialog" aria-modal="true" @click=${e => e.stopPropagation()}>
-            <p>${msg('Clear all saved data? This resets game progress and seen items.')}</p>
-            <div class="settings__confirm-actions">
-              <button class="btn-outline" type="button" @click=${this._onCancelClear}>
-                ${msg('Cancel')}
-              </button>
-              <button class="btn-primary" type="button" @click=${this._onConfirmClear}>
-                ${msg('Clear')}
-              </button>
+      ${this._confirmOpen
+        ? html`
+            <div
+              class="settings__confirm-backdrop"
+              role="button"
+              tabindex="0"
+              @click=${this._onCancelClear}
+              @keydown=${this._onCancelClear}
+              aria-label=${msg('Cancel clear saved data')}
+            >
+              <div
+                class="settings__confirm"
+                role="alertdialog"
+                aria-modal="true"
+                aria-label=${msg('Clear saved data')}
+                @click=${e => e.stopPropagation()}
+                @keydown=${e => e.stopPropagation()}
+              >
+                <p>
+                  ${msg(
+                    'Clear all saved data? This resets game progress and seen items.',
+                  )}
+                </p>
+                <div class="settings__confirm-actions">
+                  <button
+                    class="btn-outline"
+                    type="button"
+                    @click=${this._onCancelClear}
+                  >
+                    ${msg('Cancel')}
+                  </button>
+                  <button
+                    class="btn-primary"
+                    type="button"
+                    @click=${this._onConfirmClear}
+                  >
+                    ${msg('Clear')}
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      ` : ''}
+          `
+        : ''}
     `;
   }
 }

@@ -11,7 +11,10 @@ export class HandTrackerJoker extends Joker {
   quality = 1;
 
   icon = 'detective-simple';
-  get id() { return `hand-tracker-${this.rank}`; }
+
+  get id() {
+    return `hand-tracker-${this.rank}`;
+  }
 
   get name() {
     return msg(str`${this.handName} Tracker`);

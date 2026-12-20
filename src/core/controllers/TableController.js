@@ -157,15 +157,11 @@ export class TableController {
     );
     const handChips = computeHandChips(this.table.hand);
 
-    this.table.currentChips =
-      handChips + this.table.handPayout.score;
+    this.table.currentChips = handChips + this.table.handPayout.score;
     this.table.currentMult = this.table.handPayout.multiplier;
     this.table.payoutTable[rank].timesPlayed += 1;
 
-    this.game.lastPayout = computePayout(
-      handChips,
-      this.table.handPayout,
-    );
+    this.game.lastPayout = computePayout(handChips, this.table.handPayout);
     this.game.lastAction = `Hand played: ${name}`;
     this.notify();
   }

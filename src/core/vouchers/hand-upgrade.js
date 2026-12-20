@@ -11,7 +11,10 @@ export class HandUpgrade extends Voucher {
   quality = 1;
 
   icon = 'upgrade-poker-hand';
-  get id() { return `hand-upgrade-${this.rank}`; }
+
+  get id() {
+    return `hand-upgrade-${this.rank}`;
+  }
 
   get name() {
     return msg(str`${this.handName} lvl up`);
@@ -25,7 +28,9 @@ export class HandUpgrade extends Voucher {
   }
 
   get description() {
-    return msg(str`Upgrade ${this.handName} hand, +${this.upgrade[0]} chips and +${this.upgrade[1]} mult`);
+    return msg(
+      str`Upgrade ${this.handName} hand, +${this.upgrade[0]} chips and +${this.upgrade[1]} mult`,
+    );
   }
 
   constructor(data) {

@@ -3,7 +3,6 @@ import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { PDS } from '@pure-ds/core';
 import { ICONS_SPRITE } from '../../core/utils/paths.js';
 
-
 const styles = PDS.createStylesheet(css`
   :host {
     display: inline-flex;

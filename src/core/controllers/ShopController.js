@@ -68,9 +68,7 @@ export class ShopController {
     if (
       type === 'jokers' &&
       soloIds.has(shelfItem.id) &&
-      this.playerState.jokers.some(
-        joker => joker.id === 'scp-1101-ubr-secured',
-      )
+      this.playerState.jokers.some(joker => joker.id === 'scp-1101-ubr-secured')
     ) {
       return;
     }

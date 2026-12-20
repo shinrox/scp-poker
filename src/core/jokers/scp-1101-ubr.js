@@ -4,11 +4,17 @@ import { getRandom } from '../utils/index.js';
 
 export class SCP1101UBR extends Joker {
   id = 'scp-1101-ubr';
+
   _price = 7;
+
   quality = 0;
+
   maxChips = 150;
+
   minChips = 10;
+
   icon = 'spoon-simple';
+
   hasPair = true;
 
   get name() {
@@ -32,9 +38,7 @@ export class SCP1101UBR extends Joker {
 
   onBuy(store) {
     super.onBuy();
-    const partner = store.player?.jokers?.find(
-      j => j.id === 'scp-1000-ubr',
-    );
+    const partner = store.player?.jokers?.find(j => j.id === 'scp-1000-ubr');
     if (partner) {
       return { action: 'fuseJokers', partnerUuid: partner.uuid };
     }
@@ -43,7 +47,7 @@ export class SCP1101UBR extends Joker {
       base: 'game',
       data: {
         maxPlayerJokers: store.game.maxPlayerJokers - 1,
-        maxDiscards:     store.game.maxDiscards + 2,
+        maxDiscards: store.game.maxDiscards + 2,
       },
     };
   }
@@ -55,7 +59,7 @@ export class SCP1101UBR extends Joker {
       base: 'game',
       data: {
         maxPlayerJokers: store.game.maxPlayerJokers + 1,
-        maxDiscards:     store.game.maxDiscards - 2,
+        maxDiscards: store.game.maxDiscards - 2,
       },
     };
   }
@@ -64,9 +68,7 @@ export class SCP1101UBR extends Joker {
     this._scoring = true;
     const bonus = getRandom({ min: this.minChips, max: this.maxChips });
 
-    this.scores = [
-      { type: 'chips', value: `+${bonus}` },
-    ];
+    this.scores = [{ type: 'chips', value: `+${bonus}` }];
     return {
       action: 'update',
       base: 'table',

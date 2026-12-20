@@ -6,12 +6,12 @@
     <script>
       // GitHub Pages SPA redirect: encode the path into the query string
       // and redirect to the base, where index.html will decode it back.
-      var base = '/scp-poker';
-      var path = window.location.pathname.replace(base, '') || '/';
-      var search = window.location.search;
-      var hash = window.location.hash;
+      const base = '/scp-poker';
+      const path = window.location.pathname.replace(base, '') || '/';
+      const {search} = window.location;
+      const {hash} = window.location;
       window.location.replace(
-        base + '/?p=' + encodeURIComponent(path + search) + (hash ? '&h=' + encodeURIComponent(hash) : '')
+        `${base  }/?p=${  encodeURIComponent(path + search)  }${hash ? `&h=${  encodeURIComponent(hash)}` : ''}`
       );
     </script>
   </head>

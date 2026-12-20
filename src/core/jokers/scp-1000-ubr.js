@@ -6,10 +6,15 @@ const isOdd = card => card.order % 2 === 1;
 
 export class SCP1000UBR extends Joker {
   id = 'scp-1000-ubr';
+
   _price = 3;
+
   quality = 2;
+
   bonusMult = 3;
+
   icon = 'scp-frank';
+
   hasPair = true;
 
   get name() {
@@ -32,9 +37,7 @@ export class SCP1000UBR extends Joker {
 
   onBuy(store) {
     super.onBuy();
-    const partner = store.player?.jokers?.find(
-      j => j.id === 'scp-1101-ubr',
-    );
+    const partner = store.player?.jokers?.find(j => j.id === 'scp-1101-ubr');
     if (partner) {
       return { action: 'fuseJokers', partnerUuid: partner.uuid };
     }
@@ -43,7 +46,7 @@ export class SCP1000UBR extends Joker {
       base: 'game',
       data: {
         maxDiscards: store.game.maxDiscards - 1,
-        maxHands:    store.game.maxHands + 2,
+        maxHands: store.game.maxHands + 2,
       },
     };
   }
@@ -55,7 +58,7 @@ export class SCP1000UBR extends Joker {
       base: 'game',
       data: {
         maxDiscards: store.game.maxDiscards + 1,
-        maxHands:    store.game.maxHands - 2,
+        maxHands: store.game.maxHands - 2,
       },
     };
   }

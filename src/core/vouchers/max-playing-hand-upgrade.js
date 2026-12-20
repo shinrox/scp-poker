@@ -3,6 +3,7 @@ import { Voucher } from './base.js';
 
 export class MaxPlayingHandUpgrade extends Voucher {
   id = 'max-playing-hand-upgrade';
+
   _price = 10;
 
   bonusHand = 1;

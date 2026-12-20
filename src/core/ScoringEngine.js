@@ -65,7 +65,9 @@ function findStraightRun(values) {
   }
 
   // Fallback: return first 5 singletons (valid straight should never reach here)
-  return denseGroups(values).filter(g => g.length === 1).slice(0, 5);
+  return denseGroups(values)
+    .filter(g => g.length === 1)
+    .slice(0, 5);
 }
 
 /**
@@ -106,11 +108,9 @@ function cardKeySet(solverCards) {
 //   FOUR_OF_A_KIND_PAIR   → quads + pair (6 cards); lone kicker excluded
 
 const SCORING_CARD_SELECTORS = {
-  [HandRanking.HIGH_CARD]: ({ groups }) =>
-    [groups[0]],
+  [HandRanking.HIGH_CARD]: ({ groups }) => [groups[0]],
 
-  [HandRanking.ONE_PAIR]: ({ groups }) =>
-    groups.filter(g => g.length === 2),
+  [HandRanking.ONE_PAIR]: ({ groups }) => groups.filter(g => g.length === 2),
 
   [HandRanking.TWO_PAIR]: ({ groups }) =>
     groups.filter(g => g.length === 2).slice(0, 2),
@@ -118,23 +118,19 @@ const SCORING_CARD_SELECTORS = {
   [HandRanking.THREE_OF_A_KIND]: ({ groups }) =>
     groups.filter(g => g.length === 3),
 
-  [HandRanking.STRAIGHT]: ({ values }) =>
-    findStraightRun(values),
+  [HandRanking.STRAIGHT]: ({ values }) => findStraightRun(values),
 
   [HandRanking.FLUSH]: ({ groups }) =>
     groups.filter(g => g.length === 1).slice(0, 5),
 
-  [HandRanking.FULL_HOUSE]: ({ groups }) =>
-    groups.filter(g => g.length >= 2),
+  [HandRanking.FULL_HOUSE]: ({ groups }) => groups.filter(g => g.length >= 2),
 
   [HandRanking.FOUR_OF_A_KIND]: ({ groups }) =>
     groups.filter(g => g.length === 4),
 
-  [HandRanking.STRAIGHT_FLUSH]: ({ values }) =>
-    findStraightRun(values),
+  [HandRanking.STRAIGHT_FLUSH]: ({ values }) => findStraightRun(values),
 
-  [HandRanking.ROYAL_FLUSH]: ({ values }) =>
-    findStraightRun(values),
+  [HandRanking.ROYAL_FLUSH]: ({ values }) => findStraightRun(values),
 
   // Pai Gow extended hands
   [HandRanking.THREE_PAIR]: ({ groups }) =>
@@ -245,7 +241,7 @@ export function buildRoundScores(game, player) {
 export function buildRoundReset() {
   return {
     playerReset: { handsPlayed: 0, score: 0, discards: 0 },
-    tableReset:  { hand: [] },
-    gameReset:   { totalPayout: 0 },
+    tableReset: { hand: [] },
+    gameReset: { totalPayout: 0 },
   };
 }

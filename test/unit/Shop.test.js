@@ -6,7 +6,7 @@ describe('filterValidItems', () => {
     { quality: 0, sold: false, uuid: '1' },
     { quality: 1, sold: false, uuid: '2' },
     { quality: 2, sold: false, uuid: '3' },
-    { quality: 0, sold: true,  uuid: '4' },
+    { quality: 0, sold: true, uuid: '4' },
   ];
 
   it('filters by shopLvl — only quality <= shopLvl', () => {
@@ -46,7 +46,8 @@ describe('ShopManager', () => {
 
   it('reset replenishes the pool', () => {
     // drain jokers
-    for (let i = 0; i < 50; i++) shop.getJokers({ maxShopJokers: 2, shopLvl: 2 });
+    for (let i = 0; i < 50; i++)
+      shop.getJokers({ maxShopJokers: 2, shopLvl: 2 });
     shop.reset();
     const jokers = shop.getJokers({ maxShopJokers: 2, shopLvl: 0 });
     expect(jokers.length).toBeGreaterThan(0);

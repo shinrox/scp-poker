@@ -51,7 +51,9 @@ const styles = PDS.createStylesheet(css`
     display: inline-block;
     opacity: 0.8;
     transition: opacity 0.2s;
-    &:hover { opacity: 1; }
+    &:hover {
+      opacity: 1;
+    }
   }
 
   .bmc-img {
@@ -81,7 +83,9 @@ class SCPInfo extends LitElement {
       <div class="info-section">
         <h4>${msg('About')}</h4>
         <p>
-          ${msg('S.C.P. Poker is a browser-based poker card game with an SCP Foundation thematic twist. Beat score targets across rounds using cards, jokers, and vouchers.')}
+          ${msg(
+            'S.C.P. Poker is a browser-based poker card game with an SCP Foundation thematic twist. Beat score targets across rounds using cards, jokers, and vouchers.',
+          )}
         </p>
       </div>
 
@@ -92,28 +96,43 @@ class SCPInfo extends LitElement {
           ${msg('— web components library by Google.')}
         </p>
         <p>
-          <a href=${PDS_URL} target="_blank" rel="noopener noreferrer">Pure Design System</a>
+          <a href=${PDS_URL} target="_blank" rel="noopener noreferrer"
+            >Pure Design System</a
+          >
           ${msg('— design system and component library.')}
         </p>
       </div>
       <div class="info-section">
         <h4>${msg('Privacy & Cookies')}</h4>
         <p>
-          ${msg('This site uses cookies solely to remember your preferences (theme, language) and game progress. No personal data is collected, sold, or shared with third parties.')}
+          ${msg(
+            'This site uses cookies solely to remember your preferences (theme, language) and game progress. No personal data is collected, sold, or shared with third parties.',
+          )}
         </p>
         <p>
-          ${msg('Analytics cookies are optional and only activated with your consent. You can withdraw consent at any time by clearing your browser storage.')}
+          ${msg(
+            'Analytics cookies are optional and only activated with your consent. You can withdraw consent at any time by clearing your browser storage.',
+          )}
         </p>
       </div>
 
       <div class="info-section">
         <h4>${msg('Terms of Use')}</h4>
         <p>
-          ${msg('S.C.P. Poker is free to play and provided as-is, with no warranties. The source code is open and shared under a permissive license — you are welcome to study, fork, and build upon it.')}
+          ${msg(
+            'S.C.P. Poker is free to play and provided as-is, with no warranties. The source code is open and shared under a permissive license — you are welcome to study, fork, and build upon it.',
+          )}
         </p>
         <p>
-          ${msg('SCP Foundation names, lore, and concepts are licensed under Creative Commons Attribution-ShareAlike 3.0.')}
-          <a href="https://scp-wiki.wikidot.com/" target="_blank" rel="noopener noreferrer">scp-wiki.wikidot.com</a>
+          ${msg(
+            'SCP Foundation names, lore, and concepts are licensed under Creative Commons Attribution-ShareAlike 3.0.',
+          )}
+          <a
+            href="https://scp-wiki.wikidot.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >scp-wiki.wikidot.com</a
+          >
         </p>
       </div>
 
@@ -121,29 +140,37 @@ class SCPInfo extends LitElement {
         <h4>${msg('Contact')}</h4>
         <p>
           ${msg('Questions or issues?')}
-          <a href="${GITHUB_URL}/issues" target="_blank" rel="noopener noreferrer">
+          <a
+            href="${GITHUB_URL}/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             ${msg('Open an issue on GitHub')}
           </a>
         </p>
       </div>
 
       <div class="info-footer flex gap-md justify-center items-center">
-          <p>
-            <a href=${GITHUB_URL} target="_blank" rel="noopener noreferrer">
-              ${msg('View source on GitHub')}
-            </a>
-          </p>
-
-          <a
-            class="bmc-link"
-            href=${BMC_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            title=${msg('Buy me a coffee')}
-          >
-            <img src="${BASE_URL}icons/bmc-button.svg" alt="Buy me a coffee" class="bmc-img" />
+        <p>
+          <a href=${GITHUB_URL} target="_blank" rel="noopener noreferrer">
+            ${msg('View source on GitHub')}
           </a>
-        </div>
+        </p>
+
+        <a
+          class="bmc-link"
+          href=${BMC_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          title=${msg('Buy me a coffee')}
+        >
+          <img
+            src="${BASE_URL}icons/bmc-button.svg"
+            alt="Buy me a coffee"
+            class="bmc-img"
+          />
+        </a>
+      </div>
     `;
   }
 }

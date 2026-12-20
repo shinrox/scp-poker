@@ -18,7 +18,7 @@ import { AnimateController } from '@lit-labs/motion';
 // Duration must match the CSS transition on .scp-card__info so the JS timing
 // and CSS transitions stay in sync.
 const SCORING_REVEAL_DURATION = 300;
-const SCORING_REVEAL_STAGGER  = 300; // per-card stagger matches old CSS
+const SCORING_REVEAL_STAGGER = 300; // per-card stagger matches old CSS
 
 /**
  * Wraps AnimateController for a single scp-card host.
@@ -51,7 +51,10 @@ export class CardAnimateController extends AnimateController {
 export function scoringRevealOptions(index, controller) {
   return {
     controller,
-    in: [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+    in: [
+      { opacity: 0, transform: 'translateY(6px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ],
     skipInitial: true,
     keyframeOptions: {
       duration: SCORING_REVEAL_DURATION,

@@ -50,7 +50,9 @@ function inlineCriticalCSS() {
           `register('/scp-poker/sw.js?v=${buildVersion}'`,
         );
         writeFileSync(swRegPath, swReg);
-      } catch {}
+      } catch {
+        // Registration may be absent in non-PWA builds.
+      }
     },
   };
 }
@@ -83,9 +85,7 @@ export default defineConfig(({ command }) => ({
     babel({
       filter: /src\/(?!app\.js|core\/locale\.js).+\.js$/,
       babelConfig: {
-        plugins: [
-          ['@babel/plugin-proposal-decorators', { legacy: true }],
-        ],
+        plugins: [['@babel/plugin-proposal-decorators', { legacy: true }]],
       },
     }),
     commonjs({
@@ -113,7 +113,8 @@ export default defineConfig(({ command }) => ({
       manifest: {
         name: 'S.C.P. Poker',
         short_name: 'S.C.P.Poker',
-        description: 'Secure, Contain, Protect your poker game — a browser-based poker card game with an SCP Foundation thematic twist.',
+        description:
+          'Secure, Contain, Protect your poker game — a browser-based poker card game with an SCP Foundation thematic twist.',
         theme_color: '#171717',
         background_color: '#171717',
         display: 'standalone',
@@ -155,7 +156,13 @@ export default defineConfig(({ command }) => ({
         // Cache app shell and assets — exclude index.html so it's always fetched fresh.
         globPatterns: ['**/*.{js,css,svg,png,ico,woff,woff2}'],
         // Don't cache PDS assets, SW control files, or sitemap
-        globIgnores: ['**/assets/pds/**', '**/sw.js', '**/workbox-*.js', '**/registerSW.js', '**/sitemap.xml'],
+        globIgnores: [
+          '**/assets/pds/**',
+          '**/sw.js',
+          '**/workbox-*.js',
+          '**/registerSW.js',
+          '**/sitemap.xml',
+        ],
         // Network first: always fetch fresh, fall back to cache when offline or slow.
         // Avoids stale PWA assets on GitHub Pages.
         navigationPreload: false,

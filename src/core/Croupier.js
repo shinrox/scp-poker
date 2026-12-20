@@ -32,9 +32,18 @@ const PAI_GOW_GAME = new PokerGame('paigowpokerfull');
  *   13→13 Four of a Kind + Pair or Better (extended)
  */
 const PAI_GOW_RANK_MAP = {
-  1: 0, 2: 1, 3: 2, 4: 10, 5: 3,
-  6: 6, 7: 11, 8: 12, 10: 4, 11: 5,
-  12: 8, 13: 13,
+  1: 0,
+  2: 1,
+  3: 2,
+  4: 10,
+  5: 3,
+  6: 6,
+  7: 11,
+  8: 12,
+  10: 4,
+  11: 5,
+  12: 8,
+  13: 13,
 };
 
 export function mapSolverRank(evaluated, isPaiGow) {

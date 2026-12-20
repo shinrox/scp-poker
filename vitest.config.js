@@ -8,7 +8,11 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/core/**/*.js'],
-      exclude: ['src/core/context.js', 'src/core/tracking/**', 'src/core/locale.js'],
+      exclude: [
+        'src/core/context.js',
+        'src/core/tracking/**',
+        'src/core/locale.js',
+      ],
     },
   },
 });

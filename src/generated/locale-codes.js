@@ -10,14 +10,9 @@ export const sourceLocale = `en`;
  * The other locale codes that this application is localized into. Sorted
  * lexicographically.
  */
-export const targetLocales = [
-  `pt-BR`,
-];
+export const targetLocales = [`pt-BR`];
 
 /**
  * All valid project locale codes. Sorted lexicographically.
  */
-export const allLocales = [
-  `en`,
-  `pt-BR`,
-];
+export const allLocales = [`en`, `pt-BR`];

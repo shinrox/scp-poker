@@ -8,7 +8,6 @@ import CoreConsumer from '../core-consumer/index.js';
 import { consumerProperties } from '../core-consumer/properties.js';
 import { ICONS_SPRITE } from '../../core/utils/paths.js';
 
-
 export class SCPSidebar extends CoreConsumer {
   static properties = {
     ...consumerProperties,
@@ -87,10 +86,7 @@ export class SCPSidebar extends CoreConsumer {
       </div>
 
       <div class="sidebar__round-score card card-outlined shadow-md">
-        <h4
-          class="player__score"
-          title=${msg('Current score')}
-        >
+        <h4 class="player__score" title=${msg('Current score')}>
           ${msg('score')}
           <scp-icon
             class="sidebar__round-score-icon"
@@ -115,11 +111,7 @@ export class SCPSidebar extends CoreConsumer {
           >
             ${this.table.handPayout?.score}
           </span>
-          <scp-icon
-            sprite="${ICONS_SPRITE}"
-            icon="x"
-            size="1em"
-          ></scp-icon>
+          <scp-icon sprite="${ICONS_SPRITE}" icon="x" size="1em"></scp-icon>
           <span
             class="badge pad-lg badge-danger badge-lg hand__mult hand__score"
             title=${msg('Current hand multiplier')}

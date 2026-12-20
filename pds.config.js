@@ -16,7 +16,7 @@ export default {
         secondary: '#ffffff',
         background: '#244532',
         info: '#E8F5E9',
-        danger: '#B90504'
+        danger: '#B90504',
       },
     },
   },

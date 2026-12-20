@@ -28,7 +28,9 @@ export const styles = PDS.createStylesheet(css`
    * ------------------------------------------------------------------------ */
 
   @keyframes bounce {
-    50% { translate: 0 -20px; }
+    50% {
+      translate: 0 -20px;
+    }
   }
 
   /* -------------------------------------------------------------------------
@@ -313,7 +315,10 @@ export const styles = PDS.createStylesheet(css`
     background-color: var(--scp-color-shop-item-bg);
     color: var(--scp-color-shop-item-text);
     width: 200px;
-    position-try-fallbacks: --align-right, --flip-above, --flip-above --align-right;
+    position-try-fallbacks:
+      --align-right,
+      --flip-above,
+      --flip-above --align-right;
     animation: fade-out 0.3s ease-out forwards;
     transform-origin: center top;
     align-items: center;

@@ -6,13 +6,21 @@ const PRIME_LABELS = new Set(['A', '2', '3', '5', '7']);
 
 export class SCP1101UBRSecured extends Joker {
   id = 'scp-1101-ubr-secured';
+
   _price = 15;
+
   quality = 5;
+
   fusionOnly = true; // never appears in shop — obtained only via fusion
+
   bonusMult = 13;
+
   bonusChips = 100;
+
   maxChips = 200;
+
   minChips = 100;
+
   icon = 'tio-spoon';
 
   get name() {
@@ -43,7 +51,7 @@ export class SCP1101UBRSecured extends Joker {
       base: 'game',
       data: {
         maxPlayerJokers: store.game.maxPlayerJokers + 1,
-        maxHands:        store.game.maxHands + 1,
+        maxHands: store.game.maxHands + 1,
       },
     };
   }
@@ -55,7 +63,7 @@ export class SCP1101UBRSecured extends Joker {
       base: 'game',
       data: {
         maxPlayerJokers: store.game.maxPlayerJokers - 1,
-        maxHands:        store.game.maxHands - 1,
+        maxHands: store.game.maxHands - 1,
       },
     };
   }
@@ -67,22 +75,20 @@ export class SCP1101UBRSecured extends Joker {
 
     const bonusChips = getRandom({ min: this.minChips, max: this.maxChips });
 
-    const totalMult  = this.bonusMult;
+    const totalMult = this.bonusMult;
     const totalChips = primeCount * bonusChips;
 
     this._scoring = true;
     this.scores = [
-      { type: 'mult',  value: `+${totalMult}`  },
-      ...(primeCount > 0
-        ? [{ type: 'chips', value: `+${totalChips}` }]
-        : []),
+      { type: 'mult', value: `+${totalMult}` },
+      ...(primeCount > 0 ? [{ type: 'chips', value: `+${totalChips}` }] : []),
     ];
 
     return {
       action: 'update',
       base: 'table',
       data: {
-        currentMult:  store.table.currentMult  + totalMult,
+        currentMult: store.table.currentMult + totalMult,
         currentChips: store.table.currentChips + totalChips,
       },
     };

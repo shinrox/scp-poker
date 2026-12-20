@@ -13,7 +13,10 @@ export class HandJoker extends Joker {
   quality = 1;
 
   icon = 'tracker';
-  get id() { return `hand-${this.rank}`; }
+
+  get id() {
+    return `hand-${this.rank}`;
+  }
 
   get name() {
     return msg(str`${this.handName} Mult`);
@@ -29,7 +32,8 @@ export class HandJoker extends Joker {
   }
 
   get description() {
-    const prefix = this.possibleMatches.length > 1 ? msg('contains') : msg('is');
+    const prefix =
+      this.possibleMatches.length > 1 ? msg('contains') : msg('is');
 
     return `
       <p>

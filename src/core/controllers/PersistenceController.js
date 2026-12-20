@@ -47,10 +47,7 @@ export class PersistenceController {
     if (typeof saved.player?.chips === 'number') {
       this.playerState.chips = saved.player.chips;
     }
-    Object.assign(
-      this.score,
-      saved.score ?? saved.game?.score,
-    );
+    Object.assign(this.score, saved.score ?? saved.game?.score);
     this.game.round = saved.game?.round || 1;
     Object.assign(this.ui, saved.ui);
     if (saved.ui?.locale) {

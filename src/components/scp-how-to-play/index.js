@@ -14,7 +14,9 @@ const styles = PDS.createStylesheet(css`
     padding: var(--spacing-3) 0;
     border-bottom: 1px solid var(--scp-color-border);
 
-    &:last-child { border-bottom: none; }
+    &:last-child {
+      border-bottom: none;
+    }
   }
 
   h4 {
@@ -31,7 +33,8 @@ const styles = PDS.createStylesheet(css`
     line-height: 1.6;
   }
 
-  ul, ol {
+  ul,
+  ol {
     margin: 0;
     padding-left: var(--spacing-4);
     font-size: var(--font-size-sm);
@@ -85,28 +88,68 @@ class SCPHowToPlay extends LitElement {
     return html`
       <div class="section">
         <h4>${msg('Goal')}</h4>
-        <p>${msg('Beat the score target each round by playing poker hands. Win rounds to earn chips, then spend them in the shop on jokers and vouchers before the next round begins.')}</p>
+        <p>
+          ${msg(
+            'Beat the score target each round by playing poker hands. Win rounds to earn chips, then spend them in the shop on jokers and vouchers before the next round begins.',
+          )}
+        </p>
       </div>
 
       <div class="section">
         <h4>${msg('Each Round')}</h4>
         <ol>
           <li>${msg('You are dealt 7 cards.')}</li>
-          <li>${msg('Select up to 5 cards and press Play — or discard them to draw replacements.')}</li>
-          <li>${msg('Your hand is scored: base chips × multiplier, boosted by any active jokers.')}</li>
-          <li>${msg('Reach the round target before you run out of hands to advance.')}</li>
-          <li>${msg('Win the round to enter the shop and prepare for the next one.')}</li>
+          <li>
+            ${msg(
+              'Select up to 5 cards and press Play — or discard them to draw replacements.',
+            )}
+          </li>
+          <li>
+            ${msg(
+              'Your hand is scored: base chips × multiplier, boosted by any active jokers.',
+            )}
+          </li>
+          <li>
+            ${msg(
+              'Reach the round target before you run out of hands to advance.',
+            )}
+          </li>
+          <li>
+            ${msg(
+              'Win the round to enter the shop and prepare for the next one.',
+            )}
+          </li>
         </ol>
       </div>
 
       <div class="section">
         <h4>${msg('Tips')}</h4>
         <ul>
-          <li>${msg('Higher poker hands (Flush, Full House, etc.) have bigger base scores — aim for them when the cards allow.')}</li>
-          <li>${msg('Jokers that trigger on every hand (like +mult or +chips) compound fast — prioritise them early.')}</li>
-          <li>${msg('Discards are limited — use them to fish for a better hand, not to clear bad cards at random.')}</li>
-          <li>${msg('Vouchers are permanent upgrades. Extra hand slots and discard points pay off over many rounds.')}</li>
-          <li>${msg('Check the Hands tab to see which hands you have played and how their base score improves with use.')}</li>
+          <li>
+            ${msg(
+              'Higher poker hands (Flush, Full House, etc.) have bigger base scores — aim for them when the cards allow.',
+            )}
+          </li>
+          <li>
+            ${msg(
+              'Jokers that trigger on every hand (like +mult or +chips) compound fast — prioritise them early.',
+            )}
+          </li>
+          <li>
+            ${msg(
+              'Discards are limited — use them to fish for a better hand, not to clear bad cards at random.',
+            )}
+          </li>
+          <li>
+            ${msg(
+              'Vouchers are permanent upgrades. Extra hand slots and discard points pay off over many rounds.',
+            )}
+          </li>
+          <li>
+            ${msg(
+              'Check the Hands tab to see which hands you have played and how their base score improves with use.',
+            )}
+          </li>
         </ul>
       </div>
 
@@ -114,7 +157,8 @@ class SCPHowToPlay extends LitElement {
         <h4>${msg('Keyboard Shortcuts — Start Screen')}</h4>
         <div class="kbd-table">
           <kbd>N</kbd><span class="kbd-desc">${msg('New game')}</span>
-          <kbd>I</kbd><span class="kbd-desc">${msg('Open info / how to play')}</span>
+          <kbd>I</kbd
+          ><span class="kbd-desc">${msg('Open info / how to play')}</span>
           <kbd>M</kbd><span class="kbd-desc">${msg('Settings')}</span>
         </div>
       </div>
@@ -122,17 +166,19 @@ class SCPHowToPlay extends LitElement {
       <div class="section">
         <h4>${msg('Keyboard Shortcuts — Game')}</h4>
         <div class="kbd-table">
-          <kbd>Enter</kbd><span class="kbd-desc">${msg('Play selected cards')}</span>
-          <kbd>⌫</kbd><span class="kbd-desc">${msg('Discard selected cards')}</span>
+          <kbd>Enter</kbd
+          ><span class="kbd-desc">${msg('Play selected cards')}</span>
+          <kbd>⌫</kbd
+          ><span class="kbd-desc">${msg('Discard selected cards')}</span>
           <kbd>R</kbd><span class="kbd-desc">${msg('Sort hand by rank')}</span>
           <kbd>S</kbd><span class="kbd-desc">${msg('Sort hand by suit')}</span>
           <kbd>D</kbd><span class="kbd-desc">${msg('Deck info')}</span>
           <kbd>H</kbd><span class="kbd-desc">${msg('Hand scores')}</span>
           <kbd>J</kbd><span class="kbd-desc">${msg('Jokers catalog')}</span>
-          <kbd>I</kbd><span class="kbd-desc">${msg('Info')}</span>
-          <kbd>M</kbd><span class="kbd-desc">${msg('Settings')}</span>
-          <kbd>Q</kbd><span class="kbd-desc">${msg('Quit game')}</span>
-          <kbd>T</kbd><span class="kbd-desc">${msg('Toggle theme')}</span>
+          <kbd>I</kbd><span class="kbd-desc">${msg('Info')}</span> <kbd>M</kbd
+          ><span class="kbd-desc">${msg('Settings')}</span> <kbd>Q</kbd
+          ><span class="kbd-desc">${msg('Quit game')}</span> <kbd>T</kbd
+          ><span class="kbd-desc">${msg('Toggle theme')}</span>
         </div>
       </div>
     `;

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { ChipsJoker } from '../../src/core/jokers/chips.js';
 import { MultJoker } from '../../src/core/jokers/multiplier.js';
 import { NoDiscardsJoker } from '../../src/core/jokers/no-discards.js';
@@ -117,9 +117,9 @@ describe('FaceJoker', () => {
     const joker = new FaceJoker();
     const ctx = baseContext();
     ctx.table.hand = [
-      { scoring: true, order: 9 },  // J → face
+      { scoring: true, order: 9 }, // J → face
       { scoring: true, order: 10 }, // Q → face
-      { scoring: true, order: 5 },  // non-face
+      { scoring: true, order: 5 }, // non-face
     ];
     const result = joker.onEvaluated(ctx);
     expect(result.data.currentMult).toBe(6); // 3 * 2

@@ -20,10 +20,26 @@ import { ICONS_SPRITE } from '../../core/utils/paths.js';
  */
 
 const POWER_COLORS = {
-  mult:  { bg: 'rgba(220,38,38,0.12)',  border: 'rgba(220,38,38,0.5)',  text: 'var(--color-mult)'  },
-  chips: { bg: 'rgba(37,99,235,0.12)',  border: 'rgba(37,99,235,0.5)',  text: 'var(--color-chips)' },
-  hand:  { bg: 'rgba(234,179,8,0.12)',  border: 'rgba(234,179,8,0.5)',  text: '#ca8a04'            },
-  joker: { bg: 'rgba(139,92,246,0.12)', border: 'rgba(139,92,246,0.5)', text: '#7c3aed'            },
+  mult: {
+    bg: 'rgba(220,38,38,0.12)',
+    border: 'rgba(220,38,38,0.5)',
+    text: 'var(--color-mult)',
+  },
+  chips: {
+    bg: 'rgba(37,99,235,0.12)',
+    border: 'rgba(37,99,235,0.5)',
+    text: 'var(--color-chips)',
+  },
+  hand: {
+    bg: 'rgba(234,179,8,0.12)',
+    border: 'rgba(234,179,8,0.5)',
+    text: '#ca8a04',
+  },
+  joker: {
+    bg: 'rgba(139,92,246,0.12)',
+    border: 'rgba(139,92,246,0.5)',
+    text: '#7c3aed',
+  },
 };
 
 const styles = PDS.createStylesheet(css`
@@ -34,7 +50,8 @@ const styles = PDS.createStylesheet(css`
     color: var(--scp-color-card-text);
   }
 
-  h4, p {
+  h4,
+  p {
     color: var(--scp-color-card-text);
   }
 
@@ -76,8 +93,12 @@ const styles = PDS.createStylesheet(css`
     -webkit-box-orient: vertical;
     overflow: hidden;
 
-    p { margin: 0 0 var(--spacing-1); }
-    p:last-child { margin-bottom: 0; }
+    p {
+      margin: 0 0 var(--spacing-1);
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
   }
 
   .item-card__powers {
@@ -146,10 +167,10 @@ const styles = PDS.createStylesheet(css`
 
 class SCPShopItem extends LitElement {
   static properties = {
-    item:      { type: Object },
-    mode:      { type: String },   // 'catalog' | 'shop' | 'inventory'
-    noBuy:    { type: Boolean, attribute: 'no-buy' },
-    itemType:  { type: String,  attribute: 'item-type' },
+    item: { type: Object },
+    mode: { type: String }, // 'catalog' | 'shop' | 'inventory'
+    noBuy: { type: Boolean, attribute: 'no-buy' },
+    itemType: { type: String, attribute: 'item-type' },
   };
 
   constructor() {
@@ -169,11 +190,13 @@ class SCPShopItem extends LitElement {
   }
 
   _dispatch(eventName) {
-    this.dispatchEvent(new CustomEvent(eventName, {
-      bubbles: true,
-      composed: true,
-      detail: { type: this.itemType, uuid: this.item.uuid },
-    }));
+    this.dispatchEvent(
+      new CustomEvent(eventName, {
+        bubbles: true,
+        composed: true,
+        detail: { type: this.itemType, uuid: this.item.uuid },
+      }),
+    );
   }
 
   _renderPowerBadge(p) {
@@ -194,7 +217,9 @@ class SCPShopItem extends LitElement {
       <div class="item-card item-card--unknown">
         <div class="item-card__icon">?</div>
         <h4 class="item-card__name">???</h4>
-        <p class="item-card__desc">${msg('Visit the shop to reveal this item.')}</p>
+        <p class="item-card__desc">
+          ${msg('Visit the shop to reveal this item.')}
+        </p>
         <div class="item-card__powers"></div>
       </div>
     `;
@@ -202,16 +227,18 @@ class SCPShopItem extends LitElement {
 
   _renderCard() {
     const { item } = this;
-    const pairBadge = item.hasPair ? html`
-      <span class="item-card__pair-badge">
-        <scp-icon
-          sprite="${ICONS_SPRITE}"
-          icon="link"
-          size="sm"
-          title="${msg('Pair with other joker to reveal secrets')}"
-        ></scp-icon>
-      </span>
-    ` : nothing;
+    const pairBadge = item.hasPair
+      ? html`
+          <span class="item-card__pair-badge">
+            <scp-icon
+              sprite="${ICONS_SPRITE}"
+              icon="link"
+              size="sm"
+              title="${msg('Pair with other joker to reveal secrets')}"
+            ></scp-icon>
+          </span>
+        `
+      : nothing;
 
     return html`
       <div class="item-card">
@@ -240,7 +267,11 @@ class SCPShopItem extends LitElement {
 
     const price = html`
       <span class="item-card__price">
-        <scp-icon sprite="${ICONS_SPRITE}" icon="coin-vertical" size="sm"></scp-icon>
+        <scp-icon
+          sprite="${ICONS_SPRITE}"
+          icon="coin-vertical"
+          size="sm"
+        ></scp-icon>
         ${item.price}
       </span>
     `;
@@ -280,14 +311,11 @@ class SCPShopItem extends LitElement {
   render() {
     if (!this.item) return nothing;
     const { item } = this;
-    const unknown = !item.name || (item._catalog_unknown === true);
+    const unknown = !item.name || item._catalog_unknown === true;
 
     if (unknown) return this._renderUnknown();
 
-    return html`
-      ${this._renderCard()}
-      ${this._renderAction()}
-    `;
+    return html` ${this._renderCard()} ${this._renderAction()} `;
   }
 }
 

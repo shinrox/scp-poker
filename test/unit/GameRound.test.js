@@ -39,7 +39,9 @@ describe('RoundManager', () => {
   it('score is always a positive finite number', () => {
     for (let i = 0; i < 20; i++) {
       const r = rm.next();
-      expect(Number.isFinite(r.score) || r.score === Number.POSITIVE_INFINITY).toBe(true);
+      expect(
+        Number.isFinite(r.score) || r.score === Number.POSITIVE_INFINITY,
+      ).toBe(true);
       expect(r.score).toBeGreaterThan(0);
     }
   });

@@ -79,7 +79,7 @@ await PDS.start({
         secondary: '#ffffff',
         background: '#244532',
         info: '#E8F5E9',
-        danger: '#B90504'
+        danger: '#B90504',
       },
     },
   },
@@ -96,7 +96,10 @@ const splash = document.getElementById('splash');
 if (splash) {
   const cssExit = () => {
     splash.classList.add('exit');
-    const cleanup = () => { splash.classList.add('hidden'); splash.remove(); };
+    const cleanup = () => {
+      splash.classList.add('hidden');
+      splash.remove();
+    };
     splash.addEventListener('transitionend', cleanup, { once: true });
     setTimeout(cleanup, 1200);
   };
@@ -170,6 +173,9 @@ if ('serviceWorker' in navigator) {
   // New SW took control via skipWaiting — reload once to get fresh assets.
   let refreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!refreshing) { refreshing = true; window.location.reload(); }
+    if (!refreshing) {
+      refreshing = true;
+      window.location.reload();
+    }
   });
 }
