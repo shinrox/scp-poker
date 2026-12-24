@@ -166,6 +166,7 @@ if ('serviceWorker' in navigator) {
       if (toast && !toast.classList.contains('visible')) {
         toast.classList.add('visible');
         toast.querySelector('button').onclick = () => window.location.reload();
+        toast.classList.remove('visible');
       }
     });
   });
