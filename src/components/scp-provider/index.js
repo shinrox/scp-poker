@@ -58,29 +58,36 @@ class SCPProvider extends PureSPA {
     // Store no longer receives a provider reference — circular dependency removed.
     this.store = new GameStore();
 
+    const initialStore = this.store.getClonedStore();
+
     this._gameProvider = new ContextProvider(this, {
       context: gameContext,
-      initialValue: this.store.game,
+      initialValue: initialStore.game,
     });
+
     this._playerProvider = new ContextProvider(this, {
       context: playerContext,
-      initialValue: this.store.player,
+      initialValue: initialStore.player,
     });
+
     this._tableProvider = new ContextProvider(this, {
       context: tableContext,
-      initialValue: this.store.table,
+      initialValue: initialStore.table,
     });
+
     this._croupierProvider = new ContextProvider(this, {
       context: croupierContext,
-      initialValue: this.store.croupier,
+      initialValue: initialStore.croupier,
     });
+
     this._scoreProvider = new ContextProvider(this, {
       context: scoreContext,
-      initialValue: this.store.score,
+      initialValue: initialStore.score,
     });
+
     this._uiProvider = new ContextProvider(this, {
       context: uiContext,
-      initialValue: this.store.ui,
+      initialValue: initialStore.ui,
     });
 
     // Push new context values whenever the store notifies
