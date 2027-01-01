@@ -118,6 +118,10 @@ export class PersistenceController {
       'roundScore',
       savedPlayer.roundScore ?? savedPlayer.score,
     );
+    // roundScore is restored so the UI shows the correct persisted value,
+    // but it must be reset before the round starts — the player hasn't played
+    // any hands in this session yet.
+    this.playerState.roundScore = 0;
     copyNumber(this.playerState, 'moneySpent', savedPlayer.moneySpent);
     copyNumber(this.playerState, 'itemsBought', savedPlayer.itemsBought);
     copyNumber(this.playerState, 'playedCount', savedPlayer.playedCount);
