@@ -107,7 +107,7 @@ describe('resolveScoringCards', () => {
 describe('buildRoundScores', () => {
   it('includes base chip reward', () => {
     const { roundScores, totalPayout } = buildRoundScores(
-      { score: 100, chips: 5, maxHands: 3 },
+      { targetScore: 100, chips: 5, maxHands: 3 },
       { handsPlayed: 2, discards: 1 },
     );
     expect(roundScores[0]).toMatchObject({
@@ -125,7 +125,7 @@ describe('buildRoundScores', () => {
 
   it('adds no-discard bonus when discards === 0', () => {
     const { roundScores, totalPayout } = buildRoundScores(
-      { score: 100, chips: 5, maxHands: 3 },
+      { targetScore: 100, chips: 5, maxHands: 3 },
       { handsPlayed: 1, discards: 0 },
     );
     expect(roundScores[2]).toEqual({
@@ -138,7 +138,7 @@ describe('buildRoundScores', () => {
 
   it('no no-discard bonus when discards used', () => {
     const { roundScores } = buildRoundScores(
-      { score: 100, chips: 3, maxHands: 2 },
+      { targetScore: 100, chips: 3, maxHands: 2 },
       { handsPlayed: 2, discards: 1 },
     );
     expect(roundScores).toHaveLength(2);
@@ -148,7 +148,11 @@ describe('buildRoundScores', () => {
 describe('buildRoundReset', () => {
   it('returns correct reset shape', () => {
     const { playerReset, tableReset, gameReset } = buildRoundReset();
-    expect(playerReset).toEqual({ handsPlayed: 0, score: 0, discards: 0 });
+    expect(playerReset).toEqual({
+      handsPlayed: 0,
+      roundScore: 0,
+      discards: 0,
+    });
     expect(tableReset).toEqual({ hand: [] });
     expect(gameReset).toEqual({ totalPayout: 0, roundScores: [] });
   });

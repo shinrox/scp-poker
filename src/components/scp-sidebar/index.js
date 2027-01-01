@@ -81,7 +81,7 @@ export class SCPSidebar extends CoreConsumer {
             icon="poker-chip-fill"
             size="1.2em"
           ></scp-icon>
-          <span>${this.game.score}</span>
+          <span>${this.game.targetScore}</span>
         </span>
       </div>
 
@@ -94,7 +94,7 @@ export class SCPSidebar extends CoreConsumer {
             icon="poker-chip-fill"
             size="1em"
           ></scp-icon>
-          <scp-counter value=${this.player.score}></scp-counter>
+          <scp-counter value=${this.player.roundScore}></scp-counter>
         </h4>
 
         <p class="game-table__hand-name">

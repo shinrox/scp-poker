@@ -144,8 +144,8 @@ describe('GameStore hand results', () => {
     const store = new Game();
     store.game.phase = GamePhase.SCORING;
     store.game.maxHands = 2;
-    store.game.score = 100;
-    store.player.score = 0;
+    store.game.targetScore = 100;
+    store.player.roundScore = 0;
     store.player.handsPlayed = 2;
     store.player.chips = 7;
 
@@ -319,6 +319,7 @@ describe('GameStore persistence', () => {
       player: { chips: 88, unknown: 'ignored' },
       game: {
         round: 3,
+        score: 420,
         maxHands: 5,
         maxDiscards: 4,
         maxHandSize: 8,

@@ -212,7 +212,7 @@ export function buildRoundScores(game, player) {
     {
       id: 'round-bonus',
       chips: game.chips,
-      params: { targetScore: game.score },
+      params: { targetScore: game.targetScore },
     },
     {
       id: 'hands-left',
@@ -235,7 +235,7 @@ export function buildRoundScores(game, player) {
  */
 export function buildRoundReset() {
   return {
-    playerReset: { handsPlayed: 0, score: 0, discards: 0 },
+    playerReset: { handsPlayed: 0, roundScore: 0, discards: 0 },
     tableReset: { hand: [] },
     gameReset: { totalPayout: 0, roundScores: [] },
   };
