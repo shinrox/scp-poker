@@ -158,29 +158,18 @@ if (splash) {
 // SW update detection — with skipWaiting:true the new SW activates automatically.
 // Show toast when an update is found, reload when new SW takes control
 if ('serviceWorker' in navigator) {
+  // Only reload if a SW was already controlling the page — avoids a
+  // pointless reload for first-time visitors when the initial SW claims.
+  const hadController = !!navigator.serviceWorker.controller;
+  let refreshing = false;
+
   navigator.serviceWorker.ready.then(reg => {
     reg.update().catch(() => {});
-
-    reg.addEventListener('updatefound', () => {
-      const toast = document.getElementById('sw-update-toast');
-      if (toast && !toast.classList.contains('visible')) {
-        toast.classList.add('visible');
-        toast.querySelector('button').onclick = (ev) => {
-          ev.preventDefault();
-          ev.stopPropagation();
-          toast.classList.remove('visible');
-          window.location.reload()
-        };
-      }
-    });
   });
 
-  // New SW took control via skipWaiting — reload once to get fresh assets.
-  let refreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!refreshing) {
-      refreshing = true;
-      window.location.reload();
-    }
+    if (!hadController || refreshing) return;
+    refreshing = true;
+    window.location.reload();
   });
 }
