@@ -120,6 +120,8 @@ npm run i18n:extract  # extract translatable strings to xliff/
 npm run i18n:build    # compile xliff translations
 ```
 
+`git config blame.ignoreRevsFile .git-blame-ignore-revs`
+
 ---
 
 ## Project Structure
