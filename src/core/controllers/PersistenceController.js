@@ -69,6 +69,7 @@ export class PersistenceController {
       },
       game: {
         round: this.game.round,
+        targetScore: this.game.targetScore,
         maxHands: this.game.maxHands,
         maxDiscards: this.game.maxDiscards,
         maxHandSize: this.game.maxHandSize,
@@ -112,7 +113,11 @@ export class PersistenceController {
     const safeRound = Number.isInteger(round) && round > 0 ? round : 1;
 
     copyNumber(this.playerState, 'chips', savedPlayer.chips);
-    copyNumber(this.playerState, 'roundScore', savedPlayer.roundScore);
+    copyNumber(
+      this.playerState,
+      'roundScore',
+      savedPlayer.roundScore ?? savedPlayer.score,
+    );
     copyNumber(this.playerState, 'moneySpent', savedPlayer.moneySpent);
     copyNumber(this.playerState, 'itemsBought', savedPlayer.itemsBought);
     copyNumber(this.playerState, 'playedCount', savedPlayer.playedCount);
@@ -128,6 +133,11 @@ export class PersistenceController {
 
     if (saved.version === SAVE_VERSION) {
       copyNumber(this.game, 'maxHands', savedGame.maxHands);
+      copyNumber(
+        this.game,
+        'targetScore',
+        savedGame.targetScore ?? savedGame.score,
+      );
       copyNumber(this.game, 'maxDiscards', savedGame.maxDiscards);
       copyNumber(this.game, 'maxHandSize', savedGame.maxHandSize);
       copyNumber(this.game, 'maxPlayingHand', savedGame.maxPlayingHand);
@@ -185,6 +195,11 @@ export class PersistenceController {
       copyNumber(this.game, 'maxDiscards', savedGame.maxDiscards);
       copyNumber(this.game, 'maxHandSize', savedGame.maxHandSize);
       copyNumber(this.game, 'maxPlayingHand', savedGame.maxPlayingHand);
+      copyNumber(
+        this.game,
+        'targetScore',
+        savedGame.targetScore ?? savedGame.score,
+      );
 
       copyNumber(this.game, 'round', savedGame.round);
       this.playerState.jokers = [];

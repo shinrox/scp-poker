@@ -78,7 +78,10 @@ export class GameController {
 
     Object.assign(this.game, {
       status: 'round-start',
-      ...roundData,
+      round: roundData.round,
+      shopLvl: roundData.shopLvl,
+      chips: roundData.chips,
+      targetScore: roundData.score,
     });
     this.table.dealCards();
   }
@@ -101,7 +104,7 @@ export class GameController {
     this.tableState.currentMult = 0;
     this.tableState.jokerScores = [];
 
-    if (this.playerState.score >= this.game.score) {
+    if (this.playerState.roundScore >= this.game.targetScore) {
       this.croupierState.isDealing = false;
       if (!this.setPhase(GamePhase.SHOPPING)) return;
       this.game.lastAction = 'Ready for next round';

@@ -235,7 +235,7 @@ class SCPNextRound extends CoreConsumer {
   renderHeader() {
     let title = msg(str`ROUND ${this.game.round}`);
     let icon = 'poker-chip-fill';
-    let info = this.player.score;
+    let info = this.player.roundScore;
 
     if (this.activeModalTab === 'shop') {
       title = msg('SHOP');

@@ -52,7 +52,7 @@ describe('PlayerController', () => {
     expect(state.player.discardsCount).toBe(1);
     expect(state.player.handsPlayed).toBe(1);
     expect(state.player.playedCount).toBe(1);
-    expect(state.player.score).toBe(120);
+    expect(state.player.roundScore).toBe(120);
     expect(state.score.highestWin).toBe(120);
     expect(state.game.gameHistory).toHaveLength(1);
   });

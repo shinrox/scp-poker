@@ -107,7 +107,7 @@ export const getGameState = () => ({
   maxShopVouchers: 1,
   shopLvl: 0,
   maxPlayerJokers: 5,
-  score: 0,
+  targetScore: 0,
 });
 
 export const getPlayerState = () => ({
@@ -121,7 +121,7 @@ export const getPlayerState = () => ({
   handsPlayed: 0,
   handsLeft: 0,
   discardsLeft: 0,
-  score: 0,
+  roundScore: 0,
   jokers: [],
   vouchers: [],
   moneySpent: 0,

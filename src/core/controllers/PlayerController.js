@@ -21,7 +21,7 @@ export class PlayerController {
   }
 
   recordHandResult(payout) {
-    this.playerState.score += payout;
+    this.playerState.roundScore += payout;
     this.playerState.winnings = payout;
 
     if (payout > 0) {
