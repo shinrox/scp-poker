@@ -165,8 +165,12 @@ if ('serviceWorker' in navigator) {
       const toast = document.getElementById('sw-update-toast');
       if (toast && !toast.classList.contains('visible')) {
         toast.classList.add('visible');
-        toast.querySelector('button').onclick = () => window.location.reload();
-        toast.classList.remove('visible');
+        toast.querySelector('button').onclick = (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          toast.classList.remove('visible');
+          window.location.reload()
+        };
       }
     });
   });
