@@ -1,6 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { Game } from '../../src/core/GameStore.js';
 import { SuitJoker } from '../../src/core/jokers/suit.js';
+import { ChipsJoker } from '../../src/core/jokers/chips.js';
+import { CashJoker } from '../../src/core/jokers/cash.js';
+import { MaxHandUpgrade } from '../../src/core/vouchers/max-hand-upgrade.js';
 import { GamePhase } from '../../src/core/state/index.js';
 
 /** Starts a fresh game and advances it to the HOLDING phase (7 cards dealt). */
@@ -278,5 +281,80 @@ describe('GameStore persistence', () => {
     const parsed = JSON.parse(fakeStorage.pokerGameState);
     expect(parsed.player.chips).toBe(77);
     expect(parsed.score.highestWin).toBe(55);
+  });
+
+  it('round trips version 2 with jokers and a voucher', () => {
+    store.player.chips = 123;
+    store.player.jokers = [new ChipsJoker(), new CashJoker()];
+    store.player.vouchers = [new MaxHandUpgrade()];
+    store.game.round = 5;
+    store.game.maxHands = 4;
+    store.game.maxDiscards = 4;
+    store.game.maxHandSize = 8;
+    store.game.maxPlayingHand = 6;
+    store.score.highestWin = 321;
+    store.saveToLocalStorage();
+
+    const loaded = new Game();
+    loaded.loadFromLocalStorage();
+
+    expect(loaded.player.chips).toBe(123);
+    expect(loaded.player.jokers.map(joker => joker.id).sort()).toEqual([
+      'chips',
+      'trash-bank',
+    ]);
+    expect(loaded.player.vouchers.map(voucher => voucher.id)).toEqual([
+      'max-hand-upgrade',
+    ]);
+    expect(loaded.game.round).toBe(5);
+    expect(loaded.game.maxHands).toBe(4);
+    expect(loaded.game.maxDiscards).toBe(4);
+    expect(loaded.game.maxHandSize).toBe(8);
+    expect(loaded.game.maxPlayingHand).toBe(6);
+    expect(loaded.score.highestWin).toBe(321);
+  });
+
+  it('loads an old-format save without item data', () => {
+    fakeStorage.pokerGameState = JSON.stringify({
+      player: { chips: 88, unknown: 'ignored' },
+      game: {
+        round: 3,
+        maxHands: 5,
+        maxDiscards: 4,
+        maxHandSize: 8,
+        maxPlayingHand: 6,
+      },
+      score: { highestWin: 999 },
+      ui: { theme: 'dark', locale: 'pt-BR', unknown: true },
+    });
+
+    store.loadFromLocalStorage();
+
+    expect(store.player.chips).toBe(88);
+    expect(store.game.round).toBe(3);
+    expect(store.game.maxHands).toBe(5);
+    expect(store.game.maxDiscards).toBe(4);
+    expect(store.game.maxHandSize).toBe(8);
+    expect(store.game.maxPlayingHand).toBe(6);
+    expect(store.player.jokers).toEqual([]);
+    expect(store.player.vouchers).toEqual([]);
+  });
+
+  it('ignores unknown ids in a version 2 save', () => {
+    fakeStorage.pokerGameState = JSON.stringify({
+      version: 2,
+      player: { chips: 50 },
+      game: { round: 2 },
+      score: {},
+      jokers: ['unknown-joker', 'chips'],
+      vouchers: ['unknown-voucher', 'hand-size-upgrade'],
+      ui: {},
+    });
+
+    expect(() => store.loadFromLocalStorage()).not.toThrow();
+    expect(store.player.jokers.map(joker => joker.id)).toEqual(['chips']);
+    expect(store.player.vouchers.map(voucher => voucher.id)).toEqual([
+      'hand-size-upgrade',
+    ]);
   });
 });

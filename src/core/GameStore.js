@@ -116,9 +116,14 @@ export class Game {
     this.persistenceController = new PersistenceController({
       game: this.game,
       playerState: this.player,
+      table: this.table,
       score: this.score,
       ui: this.ui,
       emit: this._services.emit,
+      roundManager: this._roundManager,
+      croupier: this._gameCroupier,
+      modifierContext: this._modifierContext,
+      applyModifierAction: this._services.applyModifierAction,
     });
   }
 
@@ -276,7 +281,9 @@ export class Game {
   }
 
   loadFromLocalStorage() {
-    this.persistenceController.loadFromLocalStorage();
+    if (this.persistenceController.loadFromLocalStorage()) {
+      this.gameController.prepareNextRound();
+    }
     this.notify();
   }
 }

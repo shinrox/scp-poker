@@ -26,6 +26,15 @@ export class RoundManager {
     this._round = 0;
   }
 
+  restore(round) {
+    this.reset();
+    const safeRound =
+      Number.isInteger(round) && round > 0 ? Math.min(round, 100000) : 1;
+    for (let i = 1; i < safeRound; i += 1) {
+      this.next();
+    }
+  }
+
   /**
    * Advances to the next round and returns the round descriptor.
    * @returns {{ score: number, round: number, shopLvl: number, chips: number }}
